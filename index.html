@@ -5201,8 +5201,8 @@ Object.assign(UNITS, {
   ],
   "sentences": [
    {
-    "ru": "Зима́, весна́, ле́то, о́сень.",
-    "en": "Winter, spring, summer, fall.",
+    "ru": "Сейча́с о́сень.",
+    "en": "It’s fall right now.",
     "set": 0,
     "src": "C"
    },
@@ -5267,16 +5267,14 @@ Object.assign(UNITS, {
     "src": "C"
    },
    {
-    "ru": "Сейча́с о́сень. Сейча́с зима́.",
-    "en": "It’s fall now. It’s winter now.",
+    "ru": "Сейча́с зима́.",
+    "en": "It’s winter right now.",
     "set": 1,
     "src": "C"
    }
   ],
   "blankable": [
-   "Зима́",
-   "весна́",
-   "ле́то",
+   "зима́",
    "о́сень",
    "Весно́й",
    "О́сенью",
@@ -9329,7 +9327,7 @@ new MutationObserver(stripHostBadges).observe(document.documentElement, {childLi
 new MutationObserver(stripHostBadges).observe(document.body, {childList:true});
 setTimeout(stripHostBadges, 500); setTimeout(stripHostBadges, 2500);
 
-const APP_VERSION = "16.11.0 (November 28, 2026, 2:20 PM EST)";
+const APP_VERSION = "16.12.0 (November 29, 2026, 7:43 PM EST)";
 /* ---------- Full screen in the installed app: hides the phone’s bars after the first tap ---------- */
 function goFull(force){
   if (matchMedia("(display-mode: fullscreen)").matches) return;   /* Android opened it full screen: nothing to do, no message */
