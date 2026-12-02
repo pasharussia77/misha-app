@@ -1,7 +1,7 @@
 BATCH 2 OF 7 - AUDIO REVIEW (one audio file: batch_2.mp3, plus this text)
 
 HOW THE AUDIO FILE WORKS
-batch_2.mp3 contains 102 clips one after another. Before each clip a man's English voice says "Clip 1", "Clip 2" and so on, then the Spanish clip follows, then a pause. The list at the bottom of this text gives, for each clip number, whether it is normal or slow speed and the exact text it is SUPPOSED to say. Use the announced number to match. If the numbers you hear do not match the list (a number missing, repeated, or out of order), say so at the top of your report. Listen to the whole file. Report every clip; do not stop early. Clips near the end matter as much as the first ones.
+batch_2.mp3 contains 106 clips one after another. Before each clip a man's English voice says "Clip 1", "Clip 2" and so on, then the Spanish clip follows, then a pause. The list at the bottom of this text gives, for each clip number, whether it is normal or slow speed and the exact text it is SUPPOSED to say. Use the announced number to match. If the numbers you hear do not match the list (a number missing, repeated, or out of order), say so at the top of your report. Listen to the whole file. Report every clip; do not stop early. Clips near the end matter as much as the first ones.
 
 Please redo the whole review from scratch, following these steps. Do not reuse your earlier answers.
 
@@ -65,84 +65,88 @@ Clip 18 | normal | Es mi mochila.
 Clip 19 | slow | Es mi mochila.
 Clip 20 | normal | ¿De quién es el pastel?
 Clip 21 | slow | ¿De quién es el pastel?
-Clip 22 | normal | Es el pastel de Misha.
-Clip 23 | slow | Es el pastel de Misha.
-Clip 24 | normal | ¿Sabes dónde está papá?
-Clip 25 | slow | ¿Sabes dónde está papá?
-Clip 26 | normal | No sé. ¿Y tú?
-Clip 27 | slow | No sé. ¿Y tú?
-Clip 28 | normal | Es una pregunta. ¿Dónde está la respuesta?
-Clip 29 | slow | Es una pregunta. ¿Dónde está la respuesta?
-Clip 30 | normal | Tengo una pregunta.
-Clip 31 | slow | Tengo una pregunta.
-Clip 32 | normal | Tima, ¿de quién es esta mochila?
-Clip 33 | normal | No es mi mochila. No sé.
-Clip 34 | normal | Papá, ¿es tu mochila?
-Clip 35 | normal | Sí, es mi mochila.
-Clip 36 | normal | ¿Por qué está aquí?
-Clip 37 | normal | Porque estoy en casa.
-Clip 38 | normal | Misha, tengo una pregunta. ¿De quién es este teléfono?
-Clip 39 | normal | ¡Es mi teléfono!
-Clip 40 | normal | Aquí está tu teléfono, Misha.
-Clip 41 | normal | Es mi mochila. ¿Sabes dónde está papá?
-Clip 42 | normal | Está bien.
-Clip 43 | normal | No, no sé.
-Clip 44 | normal | El concierto es hoy.
-Clip 45 | normal | la tienda
-Clip 46 | slow | la tienda
-Clip 47 | normal | Papá está en el cine.
-Clip 48 | normal | la calle
-Clip 49 | slow | la calle
-Clip 50 | normal | afuera
-Clip 51 | slow | ¿De quién es este teléfono?
-Clip 52 | slow | afuera
-Clip 53 | normal | el café
-Clip 54 | slow | el café
-Clip 55 | normal | ¿De quién es el pastel?
-Clip 56 | normal | el museo
-Clip 57 | slow | el museo
-Clip 58 | normal | el cine
-Clip 59 | slow | el cine
-Clip 60 | normal | la biblioteca
-Clip 61 | slow | la biblioteca
-Clip 62 | normal | en la tienda
-Clip 63 | slow | en la tienda
-Clip 64 | normal | en el café
-Clip 65 | slow | en el café
-Clip 66 | normal | en el museo
-Clip 67 | slow | en el museo
-Clip 68 | normal | en el cine
-Clip 69 | slow | en el cine
-Clip 70 | normal | en la biblioteca
-Clip 71 | slow | en la biblioteca
-Clip 72 | normal | Esto es una tienda.
-Clip 73 | slow | Esto es una tienda.
-Clip 74 | normal | Mamá está en la tienda.
-Clip 75 | slow | Mamá está en la tienda.
-Clip 76 | normal | ¿Dónde estás? Estoy en el café.
-Clip 77 | slow | ¿Dónde estás? Estoy en el café.
-Clip 78 | normal | Tima está afuera.
-Clip 79 | slow | Tima está afuera.
-Clip 80 | normal | ¿Estás en el cine?
-Clip 81 | slow | ¿Estás en el cine?
-Clip 82 | normal | Estoy en la biblioteca.
-Clip 83 | slow | Estoy en la biblioteca.
-Clip 84 | normal | Papá está en el museo.
-Clip 85 | slow | Papá está en el museo.
-Clip 86 | normal | Leo en la biblioteca.
-Clip 87 | slow | Leo en la biblioteca.
-Clip 88 | normal | Mi abuela está en la tienda.
-Clip 89 | slow | Mi abuela está en la tienda.
-Clip 90 | normal | Misha está en el cine con Tima.
-Clip 91 | slow | Misha está en el cine con Tima.
-Clip 92 | normal | Allí está la calle y aquí está el café.
-Clip 93 | slow | Allí está la calle y aquí está el café.
-Clip 94 | normal | la escuela
-Clip 95 | normal | Hace frío afuera.
-Clip 96 | slow | Hace frío afuera.
-Clip 97 | normal | Mamá, ¿dónde estás?
-Clip 98 | normal | El concierto es hoy.
-Clip 99 | normal | Estoy en la tienda.
-Clip 100 | normal | ¿Y papá? ¿Dónde está papá?
-Clip 101 | slow | ¿Por qué no tocas?
-Clip 102 | normal | Papá no está en el museo. Está en el café.
+Clip 22 | slow | Leo en la biblioteca.
+Clip 23 | normal | Es el pastel de Misha.
+Clip 24 | slow | Es el pastel de Misha.
+Clip 25 | normal | ¿Sabes dónde está papá?
+Clip 26 | slow | ¿Sabes dónde está papá?
+Clip 27 | normal | No sé. ¿Y tú?
+Clip 28 | slow | No sé. ¿Y tú?
+Clip 29 | normal | Es una pregunta. ¿Dónde está la respuesta?
+Clip 30 | slow | Es una pregunta. ¿Dónde está la respuesta?
+Clip 31 | normal | Tengo una pregunta.
+Clip 32 | slow | Tengo una pregunta.
+Clip 33 | normal | Tima, ¿de quién es esta mochila?
+Clip 34 | normal | No es mi mochila. No sé.
+Clip 35 | normal | Papá, ¿es tu mochila?
+Clip 36 | normal | Sí, es mi mochila.
+Clip 37 | normal | ¿Por qué está aquí?
+Clip 38 | normal | Porque estoy en casa.
+Clip 39 | normal | Misha, tengo una pregunta. ¿De quién es este teléfono?
+Clip 40 | normal | ¡Es mi teléfono!
+Clip 41 | normal | Aquí está tu teléfono, Misha.
+Clip 42 | normal | Es mi mochila. ¿Sabes dónde está papá?
+Clip 43 | normal | Está bien.
+Clip 44 | slow | Estoy en el salón.
+Clip 45 | normal | No, no sé.
+Clip 46 | normal | El concierto es hoy.
+Clip 47 | normal | la tienda
+Clip 48 | slow | la tienda
+Clip 49 | normal | Papá está en el cine.
+Clip 50 | normal | la calle
+Clip 51 | slow | la calle
+Clip 52 | normal | afuera
+Clip 53 | slow | ¿De quién es este teléfono?
+Clip 54 | slow | afuera
+Clip 55 | normal | el café
+Clip 56 | slow | el café
+Clip 57 | normal | ¿De quién es el pastel?
+Clip 58 | normal | el museo
+Clip 59 | slow | el museo
+Clip 60 | normal | el cine
+Clip 61 | slow | el cine
+Clip 62 | normal | la biblioteca
+Clip 63 | slow | la biblioteca
+Clip 64 | normal | en la tienda
+Clip 65 | slow | en la tienda
+Clip 66 | slow | Canto en casa.
+Clip 67 | normal | en el café
+Clip 68 | slow | en el café
+Clip 69 | normal | en el museo
+Clip 70 | slow | en el museo
+Clip 71 | normal | en el cine
+Clip 72 | slow | en el cine
+Clip 73 | normal | en la biblioteca
+Clip 74 | slow | en la biblioteca
+Clip 75 | normal | Esto es una tienda.
+Clip 76 | slow | Esto es una tienda.
+Clip 77 | normal | Mamá está en la tienda.
+Clip 78 | slow | Mamá está en la tienda.
+Clip 79 | normal | ¿Dónde estás? Estoy en el café.
+Clip 80 | slow | ¿Dónde estás? Estoy en el café.
+Clip 81 | normal | Tima está afuera.
+Clip 82 | slow | Tima está afuera.
+Clip 83 | normal | ¿Estás en el cine?
+Clip 84 | slow | ¿Estás en el cine?
+Clip 85 | normal | Estoy en la biblioteca.
+Clip 86 | slow | Estoy en la biblioteca.
+Clip 87 | normal | Papá está en el museo.
+Clip 88 | slow | ¿Qué hace papá?
+Clip 89 | slow | Papá está en el museo.
+Clip 90 | normal | Leo en la biblioteca.
+Clip 91 | slow | Leo en la biblioteca.
+Clip 92 | normal | Mi abuela está en la tienda.
+Clip 93 | slow | Mi abuela está en la tienda.
+Clip 94 | normal | Misha está en el cine con Tima.
+Clip 95 | slow | Misha está en el cine con Tima.
+Clip 96 | normal | Allí está la calle y aquí está el café.
+Clip 97 | slow | Allí está la calle y aquí está el café.
+Clip 98 | normal | la escuela
+Clip 99 | normal | Hace frío afuera.
+Clip 100 | slow | Hace frío afuera.
+Clip 101 | normal | Mamá, ¿dónde estás?
+Clip 102 | normal | El concierto es hoy.
+Clip 103 | normal | Estoy en la tienda.
+Clip 104 | normal | ¿Y papá? ¿Dónde está papá?
+Clip 105 | slow | ¿Por qué no tocas?
+Clip 106 | normal | Papá no está en el museo. Está en el café.
