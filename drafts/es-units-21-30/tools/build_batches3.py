@@ -21,7 +21,7 @@ for x in sorted(inv,key=lambda x:(x['unit'],order[x['kind']])):
         if cs in log: items.append((log[cs],'teacher_slow'))
 print('clips available',len(items),'of',len(inv)-0)
 # existing clips (10 already in the app) are skipped; so is anything missing from the log
-SIZES=[93,140,140,139,139];offs=[sum(SIZES[:i]) for i in range(len(SIZES))];NB=len(SIZES)
+SIZES=[93]*7;offs=[sum(SIZES[:i]) for i in range(len(SIZES))];NB=len(SIZES)
 def ann(n):
     p=f'ann/{n}.mp3'
     if os.path.exists(p): return p
@@ -107,6 +107,7 @@ HOW THE AUDIO FILE WORKS
 batch_{b+1}.mp3 contains {len(ents)} clips one after another. Before each clip a man's English voice says "Clip 1", "Clip 2" and so on, then the Spanish clip follows, then a pause. The list at the bottom of this text gives, for each clip number, whether it is normal or slow speed and the exact text it is SUPPOSED to say. Use the announced number to match. If the numbers you hear do not match the list (a number missing, repeated, or out of order), say so at the top of your report. Listen to the whole file. Report every clip; do not stop early. Clips near the end matter as much as the first ones.
 
 '''
+    ins=ins.replace('SPANISH VARIETY AND WHAT NOT TO FLAG\n','SPANISH VARIETY AND WHAT NOT TO FLAG\nIGNORE PUNCTUATION AND CAPITALS. You cannot hear question marks, exclamation marks, commas, full stops or capital letters, so never report them as missing or different. Compare only the words you hear with the expected words.\n')
     body=ins.replace('(Clip 1 to Clip 18)',f'(Clip 1 to Clip {len(ents)})')
     open(f'batches/batch_{b+1}_text.txt','w',encoding='utf8').write(head+body+'\n\nCLIP LIST (clip number | speed | the text it is supposed to say)\n'+'\n'.join(lines)+'\n')
     json.dump(key,open(f'batches/batch_{b+1}_KEY.json','w'),ensure_ascii=False,indent=0)

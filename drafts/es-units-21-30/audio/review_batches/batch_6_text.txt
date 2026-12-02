@@ -1,9 +1,9 @@
 BATCH 6 OF 7 - AUDIO REVIEW (one audio file: batch_6.mp3, plus this text)
 
 HOW THE AUDIO FILE WORKS
-batch_6.mp3 contains 96 clips one after another. Before each clip a man's English voice says "Clip 1", "Clip 2" and so on, then the Spanish clip follows, then a pause. The list at the bottom of this text gives, for each clip number, whether it is normal or slow speed and the exact text it is SUPPOSED to say. Use the announced number to match. If the numbers you hear do not match the list (a number missing, repeated, or out of order), say so at the top of your report. Listen to the whole file. Report every clip; do not stop early.
+batch_6.mp3 contains 102 clips one after another. Before each clip a man's English voice says "Clip 1", "Clip 2" and so on, then the Spanish clip follows, then a pause. The list at the bottom of this text gives, for each clip number, whether it is normal or slow speed and the exact text it is SUPPOSED to say. Use the announced number to match. If the numbers you hear do not match the list (a number missing, repeated, or out of order), say so at the top of your report. Listen to the whole file. Report every clip; do not stop early. Clips near the end matter as much as the first ones.
 
-Please review every clip in this batch, following these steps.
+Please redo the whole review from scratch, following these steps. Do not reuse your earlier answers.
 
 NAME YOURSELF
 The first line of your report must say which AI you are: your name and model version (for example "REVIEWER: Gemini 2.x Pro"). The owner is comparing reports from several AIs.
@@ -31,6 +31,11 @@ NOISE    A click, breath, hiss, stray syllable, silence then a burst, or a sudde
 OTHER    Anything else a native speaker would find wrong. Say what.
 
 SPANISH VARIETY AND WHAT NOT TO FLAG
+IGNORE PUNCTUATION AND CAPITALS. You cannot hear question marks, exclamation marks, commas, full stops or capital letters, so never report them as missing or different. Compare only the words you hear with the expected words.
+IGNORE PUNCTUATION AND CAPITALS. You cannot hear question marks, exclamation marks, commas, full stops or capital letters, so never report them as missing or different. Compare only the words you hear with the expected words.
+IGNORE PUNCTUATION AND CAPITALS. You cannot hear question marks, exclamation marks, commas, full stops or capital letters, so never report them as missing or different. Compare only the words you hear with the expected words.
+IGNORE PUNCTUATION AND CAPITALS. You cannot hear question marks, exclamation marks, commas, full stops or capital letters, so never report them as missing or different. Compare only the words you hear with the expected words.
+IGNORE PUNCTUATION AND CAPITALS. You cannot hear question marks, exclamation marks, commas, full stops or capital letters, so never report them as missing or different. Compare only the words you hear with the expected words.
 Neutral Latin American Spanish for a US learner. Seseo (c/z as "s") is correct. Do not flag regional accent, the voice's age or taste, or small speed or loudness differences. Do not rewrite or comment on the lessons. Do not praise. If unsure, write UNSURE and say why in a few words.
 
 REPORT FORMAT (one copyable text block, nothing before or after it)
@@ -47,95 +52,101 @@ Clip 1 | slow | inteligente
 Clip 2 | normal | alegre
 Clip 3 | slow | alegre
 Clip 4 | normal | rápido
-Clip 5 | slow | rápido
-Clip 6 | normal | rápida
-Clip 7 | slow | rápida
-Clip 8 | normal | divertido
-Clip 9 | slow | divertido
-Clip 10 | normal | divertida
-Clip 11 | slow | divertida
-Clip 12 | normal | ¿Cómo es?
-Clip 13 | slow | ¿Cómo es?
-Clip 14 | normal | eres
-Clip 15 | slow | eres
-Clip 16 | normal | Es una casa vieja.
-Clip 17 | slow | Es una casa vieja.
-Clip 18 | normal | Es una mochila bonita.
-Clip 19 | slow | Es una mochila bonita.
-Clip 20 | normal | Mamá es amable.
-Clip 21 | slow | Mamá es amable.
-Clip 22 | normal | Papá es inteligente.
-Clip 23 | slow | Papá es inteligente.
-Clip 24 | normal | Tima es alegre.
-Clip 25 | slow | Tima es alegre.
-Clip 26 | normal | Mi bicicleta es rápida.
-Clip 27 | slow | Mi bicicleta es rápida.
-Clip 28 | normal | Es un libro viejo.
-Clip 29 | slow | Es un libro viejo.
-Clip 30 | normal | Ella tiene un gorro bonito.
-Clip 31 | slow | Ella tiene un gorro bonito.
-Clip 32 | normal | Misha es rápido y alegre.
-Clip 33 | slow | Misha es rápido y alegre.
-Clip 34 | normal | Mi abuela es amable y muy inteligente.
-Clip 35 | slow | Mi abuela es amable y muy inteligente.
-Clip 36 | normal | Mi abuelo es inteligente y divertido.
-Clip 37 | slow | Mi abuelo es inteligente y divertido.
-Clip 38 | normal | Tengo un teléfono viejo.
-Clip 39 | slow | Tengo un teléfono viejo.
-Clip 40 | normal | Tú eres amable.
-Clip 41 | slow | Tú eres amable.
-Clip 42 | normal | ¿Cómo es tu abuelo?
-Clip 43 | normal | Sí, Misha es rápido.
-Clip 44 | slow | ¿Cómo es tu abuelo?
-Clip 45 | normal | Esta es mi abuela. Mi abuela es amable.
-Clip 46 | normal | ¿Y este es tu abuelo?
-Clip 47 | normal | Sí. Mi abuelo es inteligente y divertido.
-Clip 48 | normal | ¿Y esta es tu bicicleta?
-Clip 49 | normal | Sí, es mi bicicleta nueva. ¡Rápida!
-Clip 50 | normal | ¡Misha, eres inteligente!
-Clip 51 | normal | ¡Gracias! ¡Y tú eres alegre!
-Clip 52 | normal | Misha, ¡qué bonita es tu bicicleta!
-Clip 53 | normal | ¡Gracias, mamá!
-Clip 54 | normal | Es inteligente y divertido. ¿Y tu abuela?
-Clip 55 | normal | Sí, mi mamá es amable.
-Clip 56 | normal | Sí, mi papá es inteligente.
-Clip 57 | normal | Mi teléfono es viejo.
-Clip 58 | normal | Sí, Misha es rápido.
-Clip 59 | normal | Sí, mi abuela es alegre.
-Clip 60 | normal | Sí, es una mochila bonita.
-Clip 61 | normal | la clase
-Clip 62 | slow | la clase
-Clip 63 | normal | en clase
-Clip 64 | slow | en clase
-Clip 65 | normal | el salón
-Clip 66 | slow | el salón
-Clip 67 | normal | el maestro
-Clip 68 | slow | el maestro
-Clip 69 | normal | la maestra
-Clip 70 | slow | la maestra
-Clip 71 | normal | tu bicicleta es rápida.
-Clip 72 | normal | las matemáticas
-Clip 73 | slow | las matemáticas
-Clip 74 | normal | el recreo
-Clip 75 | slow | el recreo
-Clip 76 | normal | en el recreo
-Clip 77 | slow | inteligente
-Clip 78 | slow | en el recreo
-Clip 79 | normal | escribo
-Clip 80 | slow | escribo
-Clip 81 | normal | escribes
-Clip 82 | slow | escribes
-Clip 83 | normal | escribe
-Clip 84 | slow | escribe
-Clip 85 | normal | tenemos
-Clip 86 | slow | tenemos
-Clip 87 | normal | Este es mi salón.
-Clip 88 | slow | Este es mi salón.
-Clip 89 | normal | Estoy en el salón.
-Clip 90 | slow | Estoy en el salón.
-Clip 91 | normal | Este es el maestro.
-Clip 92 | slow | Este es el maestro.
-Clip 93 | normal | Esta es la maestra.
-Clip 94 | slow | Esta es la maestra.
-Clip 95 | normal | Hoy tenemos matemáticas.
-Clip 96 | slow | Hoy tenemos matemáticas.
+Clip 5 | normal | ¿Cómo es tu abuelo?
+Clip 6 | slow | rápido
+Clip 7 | normal | rápida
+Clip 8 | slow | rápida
+Clip 9 | normal | Es inteligente y divertido. ¿Y mi abuela?
+Clip 10 | normal | divertido
+Clip 11 | slow | divertido
+Clip 12 | normal | divertida
+Clip 13 | slow | escribo
+Clip 14 | slow | divertida
+Clip 15 | normal | ¿Cómo es?
+Clip 16 | slow | ¿Cómo es?
+Clip 17 | normal | eres
+Clip 18 | slow | eres
+Clip 19 | normal | Es una casa vieja.
+Clip 20 | slow | Es una casa vieja.
+Clip 21 | normal | Es una mochila bonita.
+Clip 22 | slow | Es una mochila bonita.
+Clip 23 | normal | Mamá es amable.
+Clip 24 | slow | Mamá es amable.
+Clip 25 | normal | Papá es inteligente.
+Clip 26 | slow | Papá es inteligente.
+Clip 27 | normal | Tima es alegre.
+Clip 28 | slow | Tima es alegre.
+Clip 29 | normal | Mi bicicleta es rápida.
+Clip 30 | slow | Mi bicicleta es rápida.
+Clip 31 | normal | Es un libro viejo.
+Clip 32 | slow | Es un libro viejo.
+Clip 33 | normal | Ella tiene un gorro bonito.
+Clip 34 | slow | Ella tiene un gorro bonito.
+Clip 35 | normal | Misha es rápido y alegre.
+Clip 36 | slow | Misha es rápido y alegre.
+Clip 37 | normal | Mi abuela es amable y muy inteligente.
+Clip 38 | slow | Mi abuela es amable y muy inteligente.
+Clip 39 | normal | Mi abuelo es inteligente y divertido.
+Clip 40 | slow | Mi abuelo es inteligente y divertido.
+Clip 41 | normal | Tengo un teléfono viejo.
+Clip 42 | slow | Tengo un teléfono viejo.
+Clip 43 | normal | Tú eres amable.
+Clip 44 | slow | Tú eres amable.
+Clip 45 | normal | ¿Cómo es tu abuelo?
+Clip 46 | slow | ¿Cómo es tu abuelo?
+Clip 47 | normal | Este es el maestro.
+Clip 48 | normal | Esta es mi abuela. Mi abuela es amable.
+Clip 49 | normal | ¿Y este es tu abuelo?
+Clip 50 | normal | Sí. Mi abuelo es inteligente y divertido.
+Clip 51 | normal | Es una escuela vieja.
+Clip 52 | normal | ¿Y esta es tu bicicleta?
+Clip 53 | normal | Sí, es mi bicicleta nueva. ¡Rápida!
+Clip 54 | normal | ¡Misha, eres inteligente!
+Clip 55 | slow | tenemos
+Clip 56 | normal | ¡Gracias! ¡Y tú eres alegre!
+Clip 57 | normal | Misha, ¡qué bonita es tu bicicleta!
+Clip 58 | normal | ¡Gracias, mamá!
+Clip 59 | normal | Es inteligente y divertido. ¿Y tu abuela?
+Clip 60 | normal | Sí, mi mamá es amable.
+Clip 61 | normal | Sí, mi papá es inteligente.
+Clip 62 | normal | Mi teléfono es viejo.
+Clip 63 | normal | Sí, Misha es rápido.
+Clip 64 | normal | Sí, mi abuela es alegre.
+Clip 65 | normal | Sí, es una mochila bonita.
+Clip 66 | normal | la clase
+Clip 67 | slow | la clase
+Clip 68 | normal | en clase
+Clip 69 | slow | en clase
+Clip 70 | normal | el salón
+Clip 71 | slow | el salón
+Clip 72 | normal | el maestro
+Clip 73 | slow | el maestro
+Clip 74 | normal | la maestra
+Clip 75 | slow | la maestra
+Clip 76 | normal | las matemáticas
+Clip 77 | slow | las matemáticas
+Clip 78 | normal | el recreo
+Clip 79 | slow | el recreo
+Clip 80 | normal | en el recreo
+Clip 81 | slow | en el recreo
+Clip 82 | normal | escribo
+Clip 83 | slow | escribo
+Clip 84 | normal | escribes
+Clip 85 | slow | escribes
+Clip 86 | normal | escribe
+Clip 87 | slow | escribe
+Clip 88 | normal | tenemos
+Clip 89 | slow | tenemos
+Clip 90 | normal | Este es mi salón.
+Clip 91 | slow | Este es mi salón.
+Clip 92 | normal | Estoy en el salón.
+Clip 93 | slow | Estoy en el salón.
+Clip 94 | normal | Mamá es inteligente.
+Clip 95 | normal | Este es el maestro.
+Clip 96 | slow | Este es el maestro.
+Clip 97 | normal | Esta es la maestra.
+Clip 98 | slow | ¿Cómo es tu abuelo?
+Clip 99 | slow | Esta es la maestra.
+Clip 100 | normal | Hoy tenemos matemáticas.
+Clip 101 | normal | Sí, mi papá es inteligente.
+Clip 102 | slow | Hoy tenemos matemáticas.

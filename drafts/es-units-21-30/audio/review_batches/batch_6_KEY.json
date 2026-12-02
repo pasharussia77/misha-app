@@ -4,671 +4,815 @@
 "speed": "slow",
 "listed": "inteligente",
 "truth": "ok unit 28 teacher_slow word id bff939861a7f ok=True",
-"file": "clips/bff939861a7f.mp3"
+"file": "clips/bff939861a7f.mp3",
+"start": 0.0
 },
 {
 "n": 2,
 "speed": "normal",
 "listed": "alegre",
 "truth": "ok unit 28 teacher word id 2a6f30b0cfc4 ok=True",
-"file": "clips/2a6f30b0cfc4.mp3"
+"file": "clips/2a6f30b0cfc4.mp3",
+"start": 5.4
 },
 {
 "n": 3,
 "speed": "slow",
 "listed": "alegre",
 "truth": "ok unit 28 teacher_slow word id a68936f949c4 ok=True",
-"file": "clips/a68936f949c4.mp3"
+"file": "clips/a68936f949c4.mp3",
+"start": 9.2
 },
 {
 "n": 4,
 "speed": "normal",
 "listed": "rápido",
 "truth": "ok unit 28 teacher word id 7ebc3945b192 ok=True",
-"file": "clips/7ebc3945b192.mp3"
+"file": "clips/7ebc3945b192.mp3",
+"start": 14.1
 },
 {
 "n": 5,
-"speed": "slow",
-"listed": "rápido",
-"truth": "ok unit 28 teacher_slow word id 559770c77805 ok=True",
-"file": "clips/559770c77805.mp3"
+"speed": "normal",
+"listed": "¿Cómo es tu abuelo?",
+"truth": "CONTROL[early] first word repeated (¿Cómo es tu abuelo?)",
+"file": "batches/ctl_rep_41756058e446.mp3",
+"start": 18.0
 },
 {
 "n": 6,
-"speed": "normal",
-"listed": "rápida",
-"truth": "ok unit 28 teacher word id 20d5733baad4 ok=True",
-"file": "clips/20d5733baad4.mp3"
+"speed": "slow",
+"listed": "rápido",
+"truth": "ok unit 28 teacher_slow word id 559770c77805 ok=True",
+"file": "clips/559770c77805.mp3",
+"start": 23.1
 },
 {
 "n": 7,
-"speed": "slow",
+"speed": "normal",
 "listed": "rápida",
-"truth": "ok unit 28 teacher_slow word id 6b23298bc6fa ok=True",
-"file": "clips/6b23298bc6fa.mp3"
+"truth": "ok unit 28 teacher word id 20d5733baad4 ok=True",
+"file": "clips/20d5733baad4.mp3",
+"start": 27.7
 },
 {
 "n": 8,
-"speed": "normal",
-"listed": "divertido",
-"truth": "ok unit 28 teacher word id be141ebd75d3 ok=True",
-"file": "clips/be141ebd75d3.mp3"
+"speed": "slow",
+"listed": "rápida",
+"truth": "ok unit 28 teacher_slow word id 6b23298bc6fa ok=True",
+"file": "clips/6b23298bc6fa.mp3",
+"start": 31.7
 },
 {
 "n": 9,
-"speed": "slow",
-"listed": "divertido",
-"truth": "ok unit 28 teacher_slow word id 37a97448d084 ok=True",
-"file": "clips/37a97448d084.mp3"
+"speed": "normal",
+"listed": "Es inteligente y divertido. ¿Y mi abuela?",
+"truth": "CONTROL[early] listed 'Es inteligente y divertido. ¿Y mi abuela?' but audio says 'Es inteligente y divertido. ¿Y tu abuela?' (same audio as real clip id 182af69a2dda)",
+"file": "clips/182af69a2dda.mp3",
+"start": 36.2
 },
 {
 "n": 10,
 "speed": "normal",
-"listed": "divertida",
-"truth": "ok unit 28 teacher word id bec01815a92e ok=True",
-"file": "clips/bec01815a92e.mp3"
+"listed": "divertido",
+"truth": "ok unit 28 teacher word id be141ebd75d3 ok=True",
+"file": "clips/be141ebd75d3.mp3",
+"start": 42.7
 },
 {
 "n": 11,
 "speed": "slow",
-"listed": "divertida",
-"truth": "ok unit 28 teacher_slow word id 539e2d5e30be ok=True",
-"file": "clips/539e2d5e30be.mp3"
+"listed": "divertido",
+"truth": "ok unit 28 teacher_slow word id 37a97448d084 ok=True",
+"file": "clips/37a97448d084.mp3",
+"start": 46.8
 },
 {
 "n": 12,
 "speed": "normal",
-"listed": "¿Cómo es?",
-"truth": "ok unit 28 teacher word id 8cea149b0ac4 ok=True",
-"file": "clips/8cea149b0ac4.mp3"
+"listed": "divertida",
+"truth": "ok unit 28 teacher word id bec01815a92e ok=True",
+"file": "clips/bec01815a92e.mp3",
+"start": 52.2
 },
 {
 "n": 13,
 "speed": "slow",
-"listed": "¿Cómo es?",
-"truth": "ok unit 28 teacher_slow word id 1c2cd19fcf3e ok=True",
-"file": "clips/1c2cd19fcf3e.mp3"
+"listed": "escribo",
+"truth": "CONTROL[early] doubled slow clip (escribo)",
+"file": "batches/ctl_dbl_eae6c27bf5ef.mp3",
+"start": 56.6
 },
 {
 "n": 14,
-"speed": "normal",
-"listed": "eres",
-"truth": "ok unit 28 teacher word id 4bef6ab12261 ok=True",
-"file": "clips/4bef6ab12261.mp3"
+"speed": "slow",
+"listed": "divertida",
+"truth": "ok unit 28 teacher_slow word id 539e2d5e30be ok=True",
+"file": "clips/539e2d5e30be.mp3",
+"start": 63.0
 },
 {
 "n": 15,
-"speed": "slow",
-"listed": "eres",
-"truth": "ok unit 28 teacher_slow word id f2a7a7f14f03 ok=True",
-"file": "clips/f2a7a7f14f03.mp3"
+"speed": "normal",
+"listed": "¿Cómo es?",
+"truth": "ok unit 28 teacher word id 8cea149b0ac4 ok=True",
+"file": "clips/8cea149b0ac4.mp3",
+"start": 68.5
 },
 {
 "n": 16,
-"speed": "normal",
-"listed": "Es una casa vieja.",
-"truth": "ok unit 28 teacher sent id 32b2e3a7aea4 ok=True",
-"file": "clips/32b2e3a7aea4.mp3"
+"speed": "slow",
+"listed": "¿Cómo es?",
+"truth": "ok unit 28 teacher_slow word id 1c2cd19fcf3e ok=True",
+"file": "clips/1c2cd19fcf3e.mp3",
+"start": 72.8
 },
 {
 "n": 17,
-"speed": "slow",
-"listed": "Es una casa vieja.",
-"truth": "ok unit 28 teacher_slow sent id d63b48a4a724 ok=True",
-"file": "clips/d63b48a4a724.mp3"
+"speed": "normal",
+"listed": "eres",
+"truth": "ok unit 28 teacher word id 4bef6ab12261 ok=True",
+"file": "clips/4bef6ab12261.mp3",
+"start": 78.2
 },
 {
 "n": 18,
-"speed": "normal",
-"listed": "Es una mochila bonita.",
-"truth": "ok unit 28 teacher sent id 027a375f5e43 ok=True",
-"file": "clips/027a375f5e43.mp3"
+"speed": "slow",
+"listed": "eres",
+"truth": "ok unit 28 teacher_slow word id f2a7a7f14f03 ok=True",
+"file": "clips/f2a7a7f14f03.mp3",
+"start": 82.4
 },
 {
 "n": 19,
-"speed": "slow",
-"listed": "Es una mochila bonita.",
-"truth": "ok unit 28 teacher_slow sent id 0df78970aad5 ok=True",
-"file": "clips/0df78970aad5.mp3"
+"speed": "normal",
+"listed": "Es una casa vieja.",
+"truth": "ok unit 28 teacher sent id 32b2e3a7aea4 ok=True",
+"file": "clips/32b2e3a7aea4.mp3",
+"start": 86.8
 },
 {
 "n": 20,
-"speed": "normal",
-"listed": "Mamá es amable.",
-"truth": "ok unit 28 teacher sent id 9ae667346f43 ok=True",
-"file": "clips/9ae667346f43.mp3"
+"speed": "slow",
+"listed": "Es una casa vieja.",
+"truth": "ok unit 28 teacher_slow sent id d63b48a4a724 ok=True",
+"file": "clips/d63b48a4a724.mp3",
+"start": 91.7
 },
 {
 "n": 21,
-"speed": "slow",
-"listed": "Mamá es amable.",
-"truth": "ok unit 28 teacher_slow sent id 737e7615b6c9 ok=True",
-"file": "clips/737e7615b6c9.mp3"
+"speed": "normal",
+"listed": "Es una mochila bonita.",
+"truth": "ok unit 28 teacher sent id 027a375f5e43 ok=True",
+"file": "clips/027a375f5e43.mp3",
+"start": 97.7
 },
 {
 "n": 22,
-"speed": "normal",
-"listed": "Papá es inteligente.",
-"truth": "ok unit 28 teacher sent id 3a084308d631 ok=True",
-"file": "clips/3a084308d631.mp3"
+"speed": "slow",
+"listed": "Es una mochila bonita.",
+"truth": "ok unit 28 teacher_slow sent id 0df78970aad5 ok=True",
+"file": "clips/0df78970aad5.mp3",
+"start": 102.7
 },
 {
 "n": 23,
-"speed": "slow",
-"listed": "Papá es inteligente.",
-"truth": "ok unit 28 teacher_slow sent id e8a2b668df34 ok=True",
-"file": "clips/e8a2b668df34.mp3"
+"speed": "normal",
+"listed": "Mamá es amable.",
+"truth": "ok unit 28 teacher sent id 9ae667346f43 ok=True",
+"file": "clips/9ae667346f43.mp3",
+"start": 109.4
 },
 {
 "n": 24,
-"speed": "normal",
-"listed": "Tima es alegre.",
-"truth": "ok unit 28 teacher sent id 09b7685af803 ok=True",
-"file": "clips/09b7685af803.mp3"
+"speed": "slow",
+"listed": "Mamá es amable.",
+"truth": "ok unit 28 teacher_slow sent id 737e7615b6c9 ok=True",
+"file": "clips/737e7615b6c9.mp3",
+"start": 114.4
 },
 {
 "n": 25,
-"speed": "slow",
-"listed": "Tima es alegre.",
-"truth": "ok unit 28 teacher_slow sent id 8941f5a844ae ok=True",
-"file": "clips/8941f5a844ae.mp3"
+"speed": "normal",
+"listed": "Papá es inteligente.",
+"truth": "ok unit 28 teacher sent id 3a084308d631 ok=True",
+"file": "clips/3a084308d631.mp3",
+"start": 120.8
 },
 {
 "n": 26,
-"speed": "normal",
-"listed": "Mi bicicleta es rápida.",
-"truth": "ok unit 28 teacher sent id d6446e939c14 ok=True",
-"file": "clips/d6446e939c14.mp3"
+"speed": "slow",
+"listed": "Papá es inteligente.",
+"truth": "ok unit 28 teacher_slow sent id e8a2b668df34 ok=True",
+"file": "clips/e8a2b668df34.mp3",
+"start": 126.1
 },
 {
 "n": 27,
-"speed": "slow",
-"listed": "Mi bicicleta es rápida.",
-"truth": "ok unit 28 teacher_slow sent id 521be511e6b2 ok=True",
-"file": "clips/521be511e6b2.mp3"
+"speed": "normal",
+"listed": "Tima es alegre.",
+"truth": "ok unit 28 teacher sent id 09b7685af803 ok=True",
+"file": "clips/09b7685af803.mp3",
+"start": 132.8
 },
 {
 "n": 28,
-"speed": "normal",
-"listed": "Es un libro viejo.",
-"truth": "ok unit 28 teacher sent id fd3e429253cd ok=True",
-"file": "clips/fd3e429253cd.mp3"
+"speed": "slow",
+"listed": "Tima es alegre.",
+"truth": "ok unit 28 teacher_slow sent id 8941f5a844ae ok=True",
+"file": "clips/8941f5a844ae.mp3",
+"start": 137.9
 },
 {
 "n": 29,
-"speed": "slow",
-"listed": "Es un libro viejo.",
-"truth": "ok unit 28 teacher_slow sent id b81b83524d4d ok=True",
-"file": "clips/b81b83524d4d.mp3"
+"speed": "normal",
+"listed": "Mi bicicleta es rápida.",
+"truth": "ok unit 28 teacher sent id d6446e939c14 ok=True",
+"file": "clips/d6446e939c14.mp3",
+"start": 144.2
 },
 {
 "n": 30,
-"speed": "normal",
-"listed": "Ella tiene un gorro bonito.",
-"truth": "ok unit 28 teacher sent id 6824b62a8a60 ok=True",
-"file": "clips/6824b62a8a60.mp3"
+"speed": "slow",
+"listed": "Mi bicicleta es rápida.",
+"truth": "ok unit 28 teacher_slow sent id 521be511e6b2 ok=True",
+"file": "clips/521be511e6b2.mp3",
+"start": 149.6
 },
 {
 "n": 31,
-"speed": "slow",
-"listed": "Ella tiene un gorro bonito.",
-"truth": "ok unit 28 teacher_slow sent id efaa31c16bab ok=True",
-"file": "clips/efaa31c16bab.mp3"
+"speed": "normal",
+"listed": "Es un libro viejo.",
+"truth": "ok unit 28 teacher sent id fd3e429253cd ok=True",
+"file": "clips/fd3e429253cd.mp3",
+"start": 156.1
 },
 {
 "n": 32,
-"speed": "normal",
-"listed": "Misha es rápido y alegre.",
-"truth": "ok unit 28 teacher sent id f178e9656dc7 ok=True",
-"file": "clips/f178e9656dc7.mp3"
+"speed": "slow",
+"listed": "Es un libro viejo.",
+"truth": "ok unit 28 teacher_slow sent id b81b83524d4d ok=True",
+"file": "clips/b81b83524d4d.mp3",
+"start": 161.1
 },
 {
 "n": 33,
-"speed": "slow",
-"listed": "Misha es rápido y alegre.",
-"truth": "ok unit 28 teacher_slow sent id bfb193f5bd27 ok=True",
-"file": "clips/bfb193f5bd27.mp3"
+"speed": "normal",
+"listed": "Ella tiene un gorro bonito.",
+"truth": "ok unit 28 teacher sent id 6824b62a8a60 ok=True",
+"file": "clips/6824b62a8a60.mp3",
+"start": 167.6
 },
 {
 "n": 34,
-"speed": "normal",
-"listed": "Mi abuela es amable y muy inteligente.",
-"truth": "ok unit 28 teacher sent id 7a1c258509a2 ok=True",
-"file": "clips/7a1c258509a2.mp3"
+"speed": "slow",
+"listed": "Ella tiene un gorro bonito.",
+"truth": "ok unit 28 teacher_slow sent id efaa31c16bab ok=True",
+"file": "clips/efaa31c16bab.mp3",
+"start": 173.0
 },
 {
 "n": 35,
-"speed": "slow",
-"listed": "Mi abuela es amable y muy inteligente.",
-"truth": "ok unit 28 teacher_slow sent id 695bf80590dd ok=True",
-"file": "clips/695bf80590dd.mp3"
+"speed": "normal",
+"listed": "Misha es rápido y alegre.",
+"truth": "ok unit 28 teacher sent id f178e9656dc7 ok=True",
+"file": "clips/f178e9656dc7.mp3",
+"start": 179.8
 },
 {
 "n": 36,
-"speed": "normal",
-"listed": "Mi abuelo es inteligente y divertido.",
-"truth": "ok unit 28 teacher sent id cb4fc272878b ok=True",
-"file": "clips/cb4fc272878b.mp3"
+"speed": "slow",
+"listed": "Misha es rápido y alegre.",
+"truth": "ok unit 28 teacher_slow sent id bfb193f5bd27 ok=True",
+"file": "clips/bfb193f5bd27.mp3",
+"start": 185.5
 },
 {
 "n": 37,
-"speed": "slow",
-"listed": "Mi abuelo es inteligente y divertido.",
-"truth": "ok unit 28 teacher_slow sent id 89cbc429b0ef ok=True",
-"file": "clips/89cbc429b0ef.mp3"
+"speed": "normal",
+"listed": "Mi abuela es amable y muy inteligente.",
+"truth": "ok unit 28 teacher sent id 7a1c258509a2 ok=True",
+"file": "clips/7a1c258509a2.mp3",
+"start": 192.8
 },
 {
 "n": 38,
-"speed": "normal",
-"listed": "Tengo un teléfono viejo.",
-"truth": "ok unit 28 teacher sent id 39814e17707d ok=True",
-"file": "clips/39814e17707d.mp3"
+"speed": "slow",
+"listed": "Mi abuela es amable y muy inteligente.",
+"truth": "ok unit 28 teacher_slow sent id 695bf80590dd ok=True",
+"file": "clips/695bf80590dd.mp3",
+"start": 199.4
 },
 {
 "n": 39,
-"speed": "slow",
-"listed": "Tengo un teléfono viejo.",
-"truth": "ok unit 28 teacher_slow sent id d77a9b917bac ok=True",
-"file": "clips/d77a9b917bac.mp3"
+"speed": "normal",
+"listed": "Mi abuelo es inteligente y divertido.",
+"truth": "ok unit 28 teacher sent id cb4fc272878b ok=True",
+"file": "clips/cb4fc272878b.mp3",
+"start": 207.1
 },
 {
 "n": 40,
-"speed": "normal",
-"listed": "Tú eres amable.",
-"truth": "ok unit 28 teacher sent id eea7e740c414 ok=True",
-"file": "clips/eea7e740c414.mp3"
+"speed": "slow",
+"listed": "Mi abuelo es inteligente y divertido.",
+"truth": "ok unit 28 teacher_slow sent id 89cbc429b0ef ok=True",
+"file": "clips/89cbc429b0ef.mp3",
+"start": 213.7
 },
 {
 "n": 41,
-"speed": "slow",
-"listed": "Tú eres amable.",
-"truth": "ok unit 28 teacher_slow sent id f5acaa0a12d9 ok=True",
-"file": "clips/f5acaa0a12d9.mp3"
+"speed": "normal",
+"listed": "Tengo un teléfono viejo.",
+"truth": "ok unit 28 teacher sent id 39814e17707d ok=True",
+"file": "clips/39814e17707d.mp3",
+"start": 220.9
 },
 {
 "n": 42,
-"speed": "normal",
-"listed": "¿Cómo es tu abuelo?",
-"truth": "ok unit 28 teacher sent id 41756058e446 ok=True",
-"file": "clips/41756058e446.mp3"
+"speed": "slow",
+"listed": "Tengo un teléfono viejo.",
+"truth": "ok unit 28 teacher_slow sent id d77a9b917bac ok=True",
+"file": "clips/d77a9b917bac.mp3",
+"start": 226.3
 },
 {
 "n": 43,
 "speed": "normal",
-"listed": "Sí, Misha es rápido.",
-"truth": "CONTROL first word repeated (Sí, Misha es rápido.)",
-"file": "batches/ctl_rep_b5f4016fd42e.mp3"
+"listed": "Tú eres amable.",
+"truth": "ok unit 28 teacher sent id eea7e740c414 ok=True",
+"file": "clips/eea7e740c414.mp3",
+"start": 232.9
 },
 {
 "n": 44,
 "speed": "slow",
-"listed": "¿Cómo es tu abuelo?",
-"truth": "ok unit 28 teacher_slow sent id 7ef89e560356 ok=True",
-"file": "clips/7ef89e560356.mp3"
+"listed": "Tú eres amable.",
+"truth": "ok unit 28 teacher_slow sent id f5acaa0a12d9 ok=True",
+"file": "clips/f5acaa0a12d9.mp3",
+"start": 237.9
 },
 {
 "n": 45,
 "speed": "normal",
-"listed": "Esta es mi abuela. Mi abuela es amable.",
-"truth": "ok unit 28 misha story id 992c1b33c8d4 ok=True",
-"file": "clips/992c1b33c8d4.mp3"
+"listed": "¿Cómo es tu abuelo?",
+"truth": "ok unit 28 teacher sent id 41756058e446 ok=True",
+"file": "clips/41756058e446.mp3",
+"start": 244.2
 },
 {
 "n": 46,
-"speed": "normal",
-"listed": "¿Y este es tu abuelo?",
-"truth": "ok unit 28 tima story id cac6b49bce85 ok=True",
-"file": "clips/cac6b49bce85.mp3"
+"speed": "slow",
+"listed": "¿Cómo es tu abuelo?",
+"truth": "ok unit 28 teacher_slow sent id 7ef89e560356 ok=True",
+"file": "clips/7ef89e560356.mp3",
+"start": 249.1
 },
 {
 "n": 47,
 "speed": "normal",
-"listed": "Sí. Mi abuelo es inteligente y divertido.",
-"truth": "ok unit 28 misha story id fe59a3b76e9d ok=True",
-"file": "clips/fe59a3b76e9d.mp3"
+"listed": "Este es el maestro.",
+"truth": "CONTROL[middle] first word repeated (Este es el maestro.)",
+"file": "batches/ctl_rep_188507e35436.mp3",
+"start": 255.1
 },
 {
 "n": 48,
 "speed": "normal",
-"listed": "¿Y esta es tu bicicleta?",
-"truth": "ok unit 28 tima story id 85ca52cefb2a ok=True",
-"file": "clips/85ca52cefb2a.mp3"
+"listed": "Esta es mi abuela. Mi abuela es amable.",
+"truth": "ok unit 28 misha story id 992c1b33c8d4 ok=True",
+"file": "clips/992c1b33c8d4.mp3",
+"start": 260.7
 },
 {
 "n": 49,
 "speed": "normal",
-"listed": "Sí, es mi bicicleta nueva. ¡Rápida!",
-"truth": "ok unit 28 misha story id 75e400ff83a6 ok=True",
-"file": "clips/75e400ff83a6.mp3"
+"listed": "¿Y este es tu abuelo?",
+"truth": "ok unit 28 tima story id cac6b49bce85 ok=True",
+"file": "clips/cac6b49bce85.mp3",
+"start": 267.5
 },
 {
 "n": 50,
 "speed": "normal",
-"listed": "¡Misha, eres inteligente!",
-"truth": "ok unit 28 tima story id 87fa38c8a979 ok=True",
-"file": "clips/87fa38c8a979.mp3"
+"listed": "Sí. Mi abuelo es inteligente y divertido.",
+"truth": "ok unit 28 misha story id fe59a3b76e9d ok=True",
+"file": "clips/fe59a3b76e9d.mp3",
+"start": 272.9
 },
 {
 "n": 51,
 "speed": "normal",
-"listed": "¡Gracias! ¡Y tú eres alegre!",
-"truth": "ok unit 28 misha story id 0d6120514ee3 ok=True",
-"file": "clips/0d6120514ee3.mp3"
+"listed": "Es una escuela vieja.",
+"truth": "CONTROL[middle] listed 'Es una escuela vieja.' but audio says 'Es una casa vieja.' (same audio as real clip id 32b2e3a7aea4)",
+"file": "clips/32b2e3a7aea4.mp3",
+"start": 279.7
 },
 {
 "n": 52,
 "speed": "normal",
-"listed": "Misha, ¡qué bonita es tu bicicleta!",
-"truth": "ok unit 28 mama story id 72ffa9be1bd1 ok=True",
-"file": "clips/72ffa9be1bd1.mp3"
+"listed": "¿Y esta es tu bicicleta?",
+"truth": "ok unit 28 tima story id 85ca52cefb2a ok=True",
+"file": "clips/85ca52cefb2a.mp3",
+"start": 284.8
 },
 {
 "n": 53,
 "speed": "normal",
-"listed": "¡Gracias, mamá!",
-"truth": "ok unit 28 misha story id 800cb67dbb5c ok=True",
-"file": "clips/800cb67dbb5c.mp3"
+"listed": "Sí, es mi bicicleta nueva. ¡Rápida!",
+"truth": "ok unit 28 misha story id 75e400ff83a6 ok=True",
+"file": "clips/75e400ff83a6.mp3",
+"start": 290.4
 },
 {
 "n": 54,
 "speed": "normal",
-"listed": "Es inteligente y divertido. ¿Y tu abuela?",
-"truth": "ok unit 28 teacher chat id 182af69a2dda ok=True",
-"file": "clips/182af69a2dda.mp3"
+"listed": "¡Misha, eres inteligente!",
+"truth": "ok unit 28 tima story id 87fa38c8a979 ok=True",
+"file": "clips/87fa38c8a979.mp3",
+"start": 297.3
 },
 {
 "n": 55,
-"speed": "normal",
-"listed": "Sí, mi mamá es amable.",
-"truth": "ok unit 28 teacher qa id 0fb49019e3b7 ok=True",
-"file": "clips/0fb49019e3b7.mp3"
+"speed": "slow",
+"listed": "tenemos",
+"truth": "CONTROL[middle] doubled slow clip (tenemos)",
+"file": "batches/ctl_dbl_d3f97d6c032a.mp3",
+"start": 303.3
 },
 {
 "n": 56,
 "speed": "normal",
-"listed": "Sí, mi papá es inteligente.",
-"truth": "ok unit 28 teacher qa id 466980e051e0 ok=True",
-"file": "clips/466980e051e0.mp3"
+"listed": "¡Gracias! ¡Y tú eres alegre!",
+"truth": "ok unit 28 misha story id 0d6120514ee3 ok=True",
+"file": "clips/0d6120514ee3.mp3",
+"start": 310.9
 },
 {
 "n": 57,
 "speed": "normal",
-"listed": "Mi teléfono es viejo.",
-"truth": "ok unit 28 teacher qa id 56372cbb7474 ok=True",
-"file": "clips/56372cbb7474.mp3"
+"listed": "Misha, ¡qué bonita es tu bicicleta!",
+"truth": "ok unit 28 mama story id 72ffa9be1bd1 ok=True",
+"file": "clips/72ffa9be1bd1.mp3",
+"start": 317.3
 },
 {
 "n": 58,
 "speed": "normal",
-"listed": "Sí, Misha es rápido.",
-"truth": "ok unit 28 teacher qa id b5f4016fd42e ok=True",
-"file": "clips/b5f4016fd42e.mp3"
+"listed": "¡Gracias, mamá!",
+"truth": "ok unit 28 misha story id 800cb67dbb5c ok=True",
+"file": "clips/800cb67dbb5c.mp3",
+"start": 323.9
 },
 {
 "n": 59,
 "speed": "normal",
-"listed": "Sí, mi abuela es alegre.",
-"truth": "ok unit 28 teacher qa id 7c39c995d0bc ok=True",
-"file": "clips/7c39c995d0bc.mp3"
+"listed": "Es inteligente y divertido. ¿Y tu abuela?",
+"truth": "ok unit 28 teacher chat id 182af69a2dda ok=True",
+"file": "clips/182af69a2dda.mp3",
+"start": 329.0
 },
 {
 "n": 60,
 "speed": "normal",
-"listed": "Sí, es una mochila bonita.",
-"truth": "ok unit 28 teacher qa id 377785fb190f ok=True",
-"file": "clips/377785fb190f.mp3"
+"listed": "Sí, mi mamá es amable.",
+"truth": "ok unit 28 teacher qa id 0fb49019e3b7 ok=True",
+"file": "clips/0fb49019e3b7.mp3",
+"start": 335.7
 },
 {
 "n": 61,
 "speed": "normal",
-"listed": "la clase",
-"truth": "ok unit 29 teacher word id ec4808fe5fd9 ok=True",
-"file": "clips/ec4808fe5fd9.mp3"
+"listed": "Sí, mi papá es inteligente.",
+"truth": "ok unit 28 teacher qa id 466980e051e0 ok=True",
+"file": "clips/466980e051e0.mp3",
+"start": 341.2
 },
 {
 "n": 62,
-"speed": "slow",
-"listed": "la clase",
-"truth": "ok unit 29 teacher_slow word id ebed91e4353d ok=True",
-"file": "clips/ebed91e4353d.mp3"
+"speed": "normal",
+"listed": "Mi teléfono es viejo.",
+"truth": "ok unit 28 teacher qa id 56372cbb7474 ok=True",
+"file": "clips/56372cbb7474.mp3",
+"start": 347.2
 },
 {
 "n": 63,
 "speed": "normal",
-"listed": "en clase",
-"truth": "ok unit 29 teacher word id 83013c29b303 ok=True",
-"file": "clips/83013c29b303.mp3"
+"listed": "Sí, Misha es rápido.",
+"truth": "ok unit 28 teacher qa id b5f4016fd42e ok=True",
+"file": "clips/b5f4016fd42e.mp3",
+"start": 352.4
 },
 {
 "n": 64,
-"speed": "slow",
-"listed": "en clase",
-"truth": "ok unit 29 teacher_slow word id 608d8680203b ok=True",
-"file": "clips/608d8680203b.mp3"
+"speed": "normal",
+"listed": "Sí, mi abuela es alegre.",
+"truth": "ok unit 28 teacher qa id 7c39c995d0bc ok=True",
+"file": "clips/7c39c995d0bc.mp3",
+"start": 358.1
 },
 {
 "n": 65,
 "speed": "normal",
-"listed": "el salón",
-"truth": "ok unit 29 teacher word id 6a6280f281d6 ok=True",
-"file": "clips/6a6280f281d6.mp3"
+"listed": "Sí, es una mochila bonita.",
+"truth": "ok unit 28 teacher qa id 377785fb190f ok=True",
+"file": "clips/377785fb190f.mp3",
+"start": 363.8
 },
 {
 "n": 66,
-"speed": "slow",
-"listed": "el salón",
-"truth": "ok unit 29 teacher_slow word id bbf0eaf4eb34 ok=True",
-"file": "clips/bbf0eaf4eb34.mp3"
+"speed": "normal",
+"listed": "la clase",
+"truth": "ok unit 29 teacher word id ec4808fe5fd9 ok=True",
+"file": "clips/ec4808fe5fd9.mp3",
+"start": 369.5
 },
 {
 "n": 67,
-"speed": "normal",
-"listed": "el maestro",
-"truth": "ok unit 29 teacher word id b120eb8590b2 ok=True",
-"file": "clips/b120eb8590b2.mp3"
+"speed": "slow",
+"listed": "la clase",
+"truth": "ok unit 29 teacher_slow word id ebed91e4353d ok=True",
+"file": "clips/ebed91e4353d.mp3",
+"start": 374.2
 },
 {
 "n": 68,
-"speed": "slow",
-"listed": "el maestro",
-"truth": "ok unit 29 teacher_slow word id 863cd6ae0689 ok=True",
-"file": "clips/863cd6ae0689.mp3"
+"speed": "normal",
+"listed": "en clase",
+"truth": "ok unit 29 teacher word id 83013c29b303 ok=True",
+"file": "clips/83013c29b303.mp3",
+"start": 380.1
 },
 {
 "n": 69,
-"speed": "normal",
-"listed": "la maestra",
-"truth": "ok unit 29 teacher word id 54ca529a20b0 ok=True",
-"file": "clips/54ca529a20b0.mp3"
+"speed": "slow",
+"listed": "en clase",
+"truth": "ok unit 29 teacher_slow word id 608d8680203b ok=True",
+"file": "clips/608d8680203b.mp3",
+"start": 384.6
 },
 {
 "n": 70,
-"speed": "slow",
-"listed": "la maestra",
-"truth": "ok unit 29 teacher_slow word id 02069fe66377 ok=True",
-"file": "clips/02069fe66377.mp3"
+"speed": "normal",
+"listed": "el salón",
+"truth": "ok unit 29 teacher word id 6a6280f281d6 ok=True",
+"file": "clips/6a6280f281d6.mp3",
+"start": 390.3
 },
 {
 "n": 71,
-"speed": "normal",
-"listed": "tu bicicleta es rápida.",
-"truth": "CONTROL listed 'tu bicicleta es rápida.' but audio says 'Mi bicicleta es rápida.'",
-"file": "clips/d6446e939c14.mp3"
+"speed": "slow",
+"listed": "el salón",
+"truth": "ok unit 29 teacher_slow word id bbf0eaf4eb34 ok=True",
+"file": "clips/bbf0eaf4eb34.mp3",
+"start": 394.7
 },
 {
 "n": 72,
 "speed": "normal",
-"listed": "las matemáticas",
-"truth": "ok unit 29 teacher word id 4e534a076ec6 ok=True",
-"file": "clips/4e534a076ec6.mp3"
+"listed": "el maestro",
+"truth": "ok unit 29 teacher word id b120eb8590b2 ok=True",
+"file": "clips/b120eb8590b2.mp3",
+"start": 400.4
 },
 {
 "n": 73,
 "speed": "slow",
-"listed": "las matemáticas",
-"truth": "ok unit 29 teacher_slow word id bebdb725867d ok=True",
-"file": "clips/bebdb725867d.mp3"
+"listed": "el maestro",
+"truth": "ok unit 29 teacher_slow word id 863cd6ae0689 ok=True",
+"file": "clips/863cd6ae0689.mp3",
+"start": 405.0
 },
 {
 "n": 74,
 "speed": "normal",
-"listed": "el recreo",
-"truth": "ok unit 29 teacher word id 5047c7f535f1 ok=True",
-"file": "clips/5047c7f535f1.mp3"
+"listed": "la maestra",
+"truth": "ok unit 29 teacher word id 54ca529a20b0 ok=True",
+"file": "clips/54ca529a20b0.mp3",
+"start": 410.8
 },
 {
 "n": 75,
 "speed": "slow",
-"listed": "el recreo",
-"truth": "ok unit 29 teacher_slow word id a7acaf314bbf ok=True",
-"file": "clips/a7acaf314bbf.mp3"
+"listed": "la maestra",
+"truth": "ok unit 29 teacher_slow word id 02069fe66377 ok=True",
+"file": "clips/02069fe66377.mp3",
+"start": 415.5
 },
 {
 "n": 76,
 "speed": "normal",
-"listed": "en el recreo",
-"truth": "ok unit 29 teacher word id a153fa24b7a1 ok=True",
-"file": "clips/a153fa24b7a1.mp3"
+"listed": "las matemáticas",
+"truth": "ok unit 29 teacher word id 4e534a076ec6 ok=True",
+"file": "clips/4e534a076ec6.mp3",
+"start": 421.4
 },
 {
 "n": 77,
 "speed": "slow",
-"listed": "inteligente",
-"truth": "CONTROL doubled slow clip (inteligente)",
-"file": "batches/ctl_dbl_bff939861a7f.mp3"
+"listed": "las matemáticas",
+"truth": "ok unit 29 teacher_slow word id bebdb725867d ok=True",
+"file": "clips/bebdb725867d.mp3",
+"start": 426.6
 },
 {
 "n": 78,
-"speed": "slow",
-"listed": "en el recreo",
-"truth": "ok unit 29 teacher_slow word id 39022708e7b0 ok=True",
-"file": "clips/39022708e7b0.mp3"
+"speed": "normal",
+"listed": "el recreo",
+"truth": "ok unit 29 teacher word id 5047c7f535f1 ok=True",
+"file": "clips/5047c7f535f1.mp3",
+"start": 433.1
 },
 {
 "n": 79,
-"speed": "normal",
-"listed": "escribo",
-"truth": "ok unit 29 teacher word id 39bd79681187 ok=True",
-"file": "clips/39bd79681187.mp3"
+"speed": "slow",
+"listed": "el recreo",
+"truth": "ok unit 29 teacher_slow word id a7acaf314bbf ok=True",
+"file": "clips/a7acaf314bbf.mp3",
+"start": 437.7
 },
 {
 "n": 80,
-"speed": "slow",
-"listed": "escribo",
-"truth": "ok unit 29 teacher_slow word id eae6c27bf5ef ok=True",
-"file": "clips/eae6c27bf5ef.mp3"
+"speed": "normal",
+"listed": "en el recreo",
+"truth": "ok unit 29 teacher word id a153fa24b7a1 ok=True",
+"file": "clips/a153fa24b7a1.mp3",
+"start": 443.5
 },
 {
 "n": 81,
-"speed": "normal",
-"listed": "escribes",
-"truth": "ok unit 29 teacher word id 46badf55511e ok=True",
-"file": "clips/46badf55511e.mp3"
+"speed": "slow",
+"listed": "en el recreo",
+"truth": "ok unit 29 teacher_slow word id 39022708e7b0 ok=True",
+"file": "clips/39022708e7b0.mp3",
+"start": 447.8
 },
 {
 "n": 82,
-"speed": "slow",
-"listed": "escribes",
-"truth": "ok unit 29 teacher_slow word id fc795b335ccd ok=True",
-"file": "clips/fc795b335ccd.mp3"
+"speed": "normal",
+"listed": "escribo",
+"truth": "ok unit 29 teacher word id 39bd79681187 ok=True",
+"file": "clips/39bd79681187.mp3",
+"start": 453.4
 },
 {
 "n": 83,
-"speed": "normal",
-"listed": "escribe",
-"truth": "ok unit 29 teacher word id 2b37b00d49da ok=True",
-"file": "clips/2b37b00d49da.mp3"
+"speed": "slow",
+"listed": "escribo",
+"truth": "ok unit 29 teacher_slow word id eae6c27bf5ef ok=True",
+"file": "clips/eae6c27bf5ef.mp3",
+"start": 457.6
 },
 {
 "n": 84,
-"speed": "slow",
-"listed": "escribe",
-"truth": "ok unit 29 teacher_slow word id f9bb63a6edd0 ok=True",
-"file": "clips/f9bb63a6edd0.mp3"
+"speed": "normal",
+"listed": "escribes",
+"truth": "ok unit 29 teacher word id 46badf55511e ok=True",
+"file": "clips/46badf55511e.mp3",
+"start": 462.5
 },
 {
 "n": 85,
-"speed": "normal",
-"listed": "tenemos",
-"truth": "ok unit 29 teacher word id de556bcf57e2 ok=True",
-"file": "clips/de556bcf57e2.mp3"
+"speed": "slow",
+"listed": "escribes",
+"truth": "ok unit 29 teacher_slow word id fc795b335ccd ok=True",
+"file": "clips/fc795b335ccd.mp3",
+"start": 466.9
 },
 {
 "n": 86,
-"speed": "slow",
-"listed": "tenemos",
-"truth": "ok unit 29 teacher_slow word id d3f97d6c032a ok=True",
-"file": "clips/d3f97d6c032a.mp3"
+"speed": "normal",
+"listed": "escribe",
+"truth": "ok unit 29 teacher word id 2b37b00d49da ok=True",
+"file": "clips/2b37b00d49da.mp3",
+"start": 472.1
 },
 {
 "n": 87,
-"speed": "normal",
-"listed": "Este es mi salón.",
-"truth": "ok unit 29 teacher sent id e5b437cc2532 ok=True",
-"file": "clips/e5b437cc2532.mp3"
+"speed": "slow",
+"listed": "escribe",
+"truth": "ok unit 29 teacher_slow word id f9bb63a6edd0 ok=True",
+"file": "clips/f9bb63a6edd0.mp3",
+"start": 476.5
 },
 {
 "n": 88,
-"speed": "slow",
-"listed": "Este es mi salón.",
-"truth": "ok unit 29 teacher_slow sent id 547fd72eee13 ok=True",
-"file": "clips/547fd72eee13.mp3"
+"speed": "normal",
+"listed": "tenemos",
+"truth": "ok unit 29 teacher word id de556bcf57e2 ok=True",
+"file": "clips/de556bcf57e2.mp3",
+"start": 481.4
 },
 {
 "n": 89,
-"speed": "normal",
-"listed": "Estoy en el salón.",
-"truth": "ok unit 29 teacher sent id 40c171981e06 ok=True",
-"file": "clips/40c171981e06.mp3"
+"speed": "slow",
+"listed": "tenemos",
+"truth": "ok unit 29 teacher_slow word id d3f97d6c032a ok=True",
+"file": "clips/d3f97d6c032a.mp3",
+"start": 485.9
 },
 {
 "n": 90,
-"speed": "slow",
-"listed": "Estoy en el salón.",
-"truth": "ok unit 29 teacher_slow sent id 56040b38c7a7 ok=True",
-"file": "clips/56040b38c7a7.mp3"
+"speed": "normal",
+"listed": "Este es mi salón.",
+"truth": "ok unit 29 teacher sent id e5b437cc2532 ok=True",
+"file": "clips/e5b437cc2532.mp3",
+"start": 491.4
 },
 {
 "n": 91,
-"speed": "normal",
-"listed": "Este es el maestro.",
-"truth": "ok unit 29 teacher sent id 188507e35436 ok=True",
-"file": "clips/188507e35436.mp3"
+"speed": "slow",
+"listed": "Este es mi salón.",
+"truth": "ok unit 29 teacher_slow sent id 547fd72eee13 ok=True",
+"file": "clips/547fd72eee13.mp3",
+"start": 496.3
 },
 {
 "n": 92,
-"speed": "slow",
-"listed": "Este es el maestro.",
-"truth": "ok unit 29 teacher_slow sent id d9ae05e044c0 ok=True",
-"file": "clips/d9ae05e044c0.mp3"
+"speed": "normal",
+"listed": "Estoy en el salón.",
+"truth": "ok unit 29 teacher sent id 40c171981e06 ok=True",
+"file": "clips/40c171981e06.mp3",
+"start": 502.6
 },
 {
 "n": 93,
-"speed": "normal",
-"listed": "Esta es la maestra.",
-"truth": "ok unit 29 teacher sent id 1a8827d61ff0 ok=True",
-"file": "clips/1a8827d61ff0.mp3"
+"speed": "slow",
+"listed": "Estoy en el salón.",
+"truth": "ok unit 29 teacher_slow sent id 56040b38c7a7 ok=True",
+"file": "clips/56040b38c7a7.mp3",
+"start": 507.6
 },
 {
 "n": 94,
-"speed": "slow",
-"listed": "Esta es la maestra.",
-"truth": "ok unit 29 teacher_slow sent id 2cd93d0b1325 ok=True",
-"file": "clips/2cd93d0b1325.mp3"
+"speed": "normal",
+"listed": "Mamá es inteligente.",
+"truth": "CONTROL[end] listed 'Mamá es inteligente.' but audio says 'Papá es inteligente.' (same audio as real clip id 3a084308d631)",
+"file": "clips/3a084308d631.mp3",
+"start": 513.4
 },
 {
 "n": 95,
 "speed": "normal",
-"listed": "Hoy tenemos matemáticas.",
-"truth": "ok unit 29 teacher sent id 778f6a6e77d2 ok=True",
-"file": "clips/778f6a6e77d2.mp3"
+"listed": "Este es el maestro.",
+"truth": "ok unit 29 teacher sent id 188507e35436 ok=True",
+"file": "clips/188507e35436.mp3",
+"start": 518.8
 },
 {
 "n": 96,
 "speed": "slow",
+"listed": "Este es el maestro.",
+"truth": "ok unit 29 teacher_slow sent id d9ae05e044c0 ok=True",
+"file": "clips/d9ae05e044c0.mp3",
+"start": 524.1
+},
+{
+"n": 97,
+"speed": "normal",
+"listed": "Esta es la maestra.",
+"truth": "ok unit 29 teacher sent id 1a8827d61ff0 ok=True",
+"file": "clips/1a8827d61ff0.mp3",
+"start": 530.4
+},
+{
+"n": 98,
+"speed": "slow",
+"listed": "¿Cómo es tu abuelo?",
+"truth": "CONTROL[end] doubled slow clip (¿Cómo es tu abuelo?)",
+"file": "batches/ctl_dbl_7ef89e560356.mp3",
+"start": 535.7
+},
+{
+"n": 99,
+"speed": "slow",
+"listed": "Esta es la maestra.",
+"truth": "ok unit 29 teacher_slow sent id 2cd93d0b1325 ok=True",
+"file": "clips/2cd93d0b1325.mp3",
+"start": 544.3
+},
+{
+"n": 100,
+"speed": "normal",
+"listed": "Hoy tenemos matemáticas.",
+"truth": "ok unit 29 teacher sent id 778f6a6e77d2 ok=True",
+"file": "clips/778f6a6e77d2.mp3",
+"start": 550.9
+},
+{
+"n": 101,
+"speed": "normal",
+"listed": "Sí, mi papá es inteligente.",
+"truth": "CONTROL[end] first word repeated (Sí, mi papá es inteligente.)",
+"file": "batches/ctl_rep_466980e051e0.mp3",
+"start": 556.1
+},
+{
+"n": 102,
+"speed": "slow",
 "listed": "Hoy tenemos matemáticas.",
 "truth": "ok unit 29 teacher_slow sent id ad9f97ea98db ok=True",
-"file": "clips/ad9f97ea98db.mp3"
+"file": "clips/ad9f97ea98db.mp3",
+"start": 562.6
 }
 ]

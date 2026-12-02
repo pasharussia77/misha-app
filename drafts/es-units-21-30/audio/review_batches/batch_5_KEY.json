@@ -1,1186 +1,818 @@
 [
 {
 "n": 1,
-"speed": "normal",
-"listed": "Sí, es mi bicicleta nueva. ¡Rápida!",
-"truth": "ok unit 28 misha story id 75e400ff83a6 ok=True",
-"file": "clips/75e400ff83a6.mp3",
+"speed": "slow",
+"listed": "Jugué al fútbol.",
+"truth": "ok unit 26 teacher_slow sent id a8685b40054d ok=True",
+"file": "clips/a8685b40054d.mp3",
 "start": 0.0
 },
 {
 "n": 2,
 "speed": "normal",
-"listed": "¡Misha, eres inteligente!",
-"truth": "ok unit 28 tima story id 87fa38c8a979 ok=True",
-"file": "clips/87fa38c8a979.mp3",
-"start": 6.4
+"listed": "Tima caminó por el parque y leyó.",
+"truth": "ok unit 26 teacher sent id 243ecc833baf ok=True",
+"file": "clips/243ecc833baf.mp3",
+"start": 5.9
 },
 {
 "n": 3,
-"speed": "normal",
-"listed": "¡Gracias! ¡Y tú eres alegre!",
-"truth": "ok unit 28 misha story id 0d6120514ee3 ok=True",
-"file": "clips/0d6120514ee3.mp3",
-"start": 11.8
+"speed": "slow",
+"listed": "Tima caminó por el parque y leyó.",
+"truth": "ok unit 26 teacher_slow sent id 7e0b2d9a158d ok=True",
+"file": "clips/7e0b2d9a158d.mp3",
+"start": 11.3
 },
 {
 "n": 4,
 "speed": "normal",
-"listed": "Misha, ¡qué bonita es tu bicicleta!",
-"truth": "ok unit 28 mama story id 72ffa9be1bd1 ok=True",
-"file": "clips/72ffa9be1bd1.mp3",
-"start": 17.6
+"listed": "Fui a la tienda.",
+"truth": "ok unit 26 teacher sent id 236bd8652542 ok=True",
+"file": "clips/236bd8652542.mp3",
+"start": 18.2
 },
 {
 "n": 5,
 "speed": "normal",
-"listed": "No, en verano hace calor.",
-"truth": "CONTROL[early] listed 'No, en verano hace calor.' but audio says 'Sí, en verano hace calor.' (same audio as real clip id 4539836d0a25)",
-"file": "clips/4539836d0a25.mp3",
-"start": 23.5
+"listed": "Mamá va en carro.",
+"truth": "CONTROL[early] listed 'Mamá va en carro.' but audio says 'Papá va en carro.' (same audio as real clip id 99524865a1d7)",
+"file": "clips/99524865a1d7.mp3",
+"start": 22.4
 },
 {
 "n": 6,
-"speed": "normal",
-"listed": "¡Gracias, mamá!",
-"truth": "ok unit 28 misha story id 800cb67dbb5c ok=True",
-"file": "clips/800cb67dbb5c.mp3",
-"start": 28.9
+"speed": "slow",
+"listed": "Fui a la tienda.",
+"truth": "ok unit 26 teacher_slow sent id b03b001ae9fd ok=True",
+"file": "clips/b03b001ae9fd.mp3",
+"start": 27.0
 },
 {
 "n": 7,
 "speed": "normal",
-"listed": "Es inteligente y divertido. ¿Y tu abuela?",
-"truth": "ok unit 28 teacher chat id 182af69a2dda ok=True",
-"file": "clips/182af69a2dda.mp3",
-"start": 33.6
+"listed": "Misha, ¿dónde estuviste ayer?",
+"truth": "ok unit 26 mama story id ec136dfd894c ok=True",
+"file": "clips/ec136dfd894c.mp3",
+"start": 32.7
 },
 {
 "n": 8,
 "speed": "normal",
-"listed": "Sí, mi mamá es amable.",
-"truth": "ok unit 28 teacher qa id 0fb49019e3b7 ok=True",
-"file": "clips/0fb49019e3b7.mp3",
-"start": 39.9
+"listed": "Estuve en casa. Leí.",
+"truth": "ok unit 26 misha story id f08c1d5d98e2 ok=True",
+"file": "clips/f08c1d5d98e2.mp3",
+"start": 38.2
 },
 {
 "n": 9,
 "speed": "slow",
-"listed": "el otoño",
-"truth": "CONTROL[early] doubled slow clip (el otoño)",
-"file": "batches/ctl_dbl_3da8da2bc2ea.mp3",
-"start": 45.1
+"listed": "¿Viajas en tren?",
+"truth": "CONTROL[early] doubled slow clip (¿Viajas en tren?)",
+"file": "batches/ctl_dbl_8b8d9ab2cf41.mp3",
+"start": 43.5
 },
 {
 "n": 10,
 "speed": "normal",
-"listed": "Sí, mi papá es inteligente.",
-"truth": "ok unit 28 teacher qa id 466980e051e0 ok=True",
-"file": "clips/466980e051e0.mp3",
-"start": 52.7
+"listed": "¿Y Tima?",
+"truth": "ok unit 26 mama story id d9fe7a589d8d ok=True",
+"file": "clips/d9fe7a589d8d.mp3",
+"start": 51.6
 },
 {
 "n": 11,
 "speed": "normal",
-"listed": "Mi teléfono es viejo.",
-"truth": "ok unit 28 teacher qa id 56372cbb7474 ok=True",
-"file": "clips/56372cbb7474.mp3",
-"start": 58.3
+"listed": "Tima caminó por el parque.",
+"truth": "ok unit 26 misha story id f9434684b30e ok=True",
+"file": "clips/f9434684b30e.mp3",
+"start": 55.6
 },
 {
 "n": 12,
 "speed": "normal",
-"listed": "Sí, Misha es rápido.",
-"truth": "ok unit 28 teacher qa id b5f4016fd42e ok=True",
-"file": "clips/b5f4016fd42e.mp3",
-"start": 63.4
+"listed": "¡Yo no caminé! Vi la tele.",
+"truth": "ok unit 26 tima story id bab595689723 ok=True",
+"file": "clips/bab595689723.mp3",
+"start": 60.8
 },
 {
 "n": 13,
 "speed": "normal",
-"listed": "Mi cumpleaños es en diciembre.",
-"truth": "CONTROL[early] first word repeated (Mi cumpleaños es en diciembre.)",
-"file": "batches/ctl_rep_093096b01709.mp3",
-"start": 68.7
+"listed": "Voy al mar.",
+"truth": "CONTROL[early] first word repeated (Voy al mar.)",
+"file": "batches/ctl_rep_9d540241ecda.mp3",
+"start": 66.5
 },
 {
 "n": 14,
 "speed": "normal",
-"listed": "Sí, mi abuela es alegre.",
-"truth": "ok unit 28 teacher qa id 7c39c995d0bc ok=True",
-"file": "clips/7c39c995d0bc.mp3",
-"start": 74.5
+"listed": "¿La tele? ¡Genial!",
+"truth": "ok unit 26 misha story id e06461808a8c ok=True",
+"file": "clips/e06461808a8c.mp3",
+"start": 71.6
 },
 {
 "n": 15,
 "speed": "normal",
-"listed": "Sí, es una mochila bonita.",
-"truth": "ok unit 28 teacher qa id 377785fb190f ok=True",
-"file": "clips/377785fb190f.mp3",
-"start": 80.0
+"listed": "Sí. Y la abuela leyó.",
+"truth": "ok unit 26 tima story id 9676ca9bf49f ok=True",
+"file": "clips/9676ca9bf49f.mp3",
+"start": 77.0
 },
 {
 "n": 16,
 "speed": "normal",
-"listed": "la clase",
-"truth": "ok unit 29 teacher word id ec4808fe5fd9 ok=True",
-"file": "clips/ec4808fe5fd9.mp3",
-"start": 85.5
+"listed": "Yo jugué al fútbol.",
+"truth": "ok unit 26 papa story id c9338bdaa458 ok=True",
+"file": "clips/c9338bdaa458.mp3",
+"start": 82.6
 },
 {
 "n": 17,
-"speed": "slow",
-"listed": "la clase",
-"truth": "ok unit 29 teacher_slow word id ebed91e4353d ok=True",
-"file": "clips/ebed91e4353d.mp3",
-"start": 89.8
+"speed": "normal",
+"listed": "Y yo fui a la tienda.",
+"truth": "ok unit 26 mama story id e502e23963d2 ok=True",
+"file": "clips/e502e23963d2.mp3",
+"start": 87.6
 },
 {
 "n": 18,
 "speed": "normal",
-"listed": "en clase",
-"truth": "ok unit 29 teacher word id 83013c29b303 ok=True",
-"file": "clips/83013c29b303.mp3",
-"start": 95.6
+"listed": "Estuve en casa. Vi la tele. ¿Y tú?",
+"truth": "ok unit 26 teacher chat id ece9d0f2e5b1 ok=True",
+"file": "clips/ece9d0f2e5b1.mp3",
+"start": 92.9
 },
 {
 "n": 19,
-"speed": "slow",
-"listed": "en clase",
-"truth": "ok unit 29 teacher_slow word id 608d8680203b ok=True",
-"file": "clips/608d8680203b.mp3",
-"start": 99.9
+"speed": "normal",
+"listed": "Sí, mamá leyó ayer.",
+"truth": "ok unit 26 teacher qa id ad3c53f86862 ok=True",
+"file": "clips/ad3c53f86862.mp3",
+"start": 99.0
 },
 {
 "n": 20,
 "speed": "normal",
-"listed": "el salón",
-"truth": "ok unit 29 teacher word id 6a6280f281d6 ok=True",
-"file": "clips/6a6280f281d6.mp3",
-"start": 105.3
+"listed": "Tima caminó por el parque.",
+"truth": "ok unit 26 teacher qa id 0f401352e75e ok=True",
+"file": "clips/0f401352e75e.mp3",
+"start": 104.2
 },
 {
 "n": 21,
-"speed": "slow",
-"listed": "el salón",
-"truth": "ok unit 29 teacher_slow word id bbf0eaf4eb34 ok=True",
-"file": "clips/bbf0eaf4eb34.mp3",
-"start": 109.4
+"speed": "normal",
+"listed": "No, la abuela vio la tele.",
+"truth": "ok unit 26 teacher qa id 03dbc09e2777 ok=True",
+"file": "clips/03dbc09e2777.mp3",
+"start": 109.0
 },
 {
 "n": 22,
 "speed": "normal",
-"listed": "el maestro",
-"truth": "ok unit 29 teacher word id b120eb8590b2 ok=True",
-"file": "clips/b120eb8590b2.mp3",
-"start": 115.0
+"listed": "Sí, papá jugó al fútbol.",
+"truth": "ok unit 26 teacher qa id d9d532c716c3 ok=True",
+"file": "clips/d9d532c716c3.mp3",
+"start": 114.7
 },
 {
 "n": 23,
-"speed": "slow",
-"listed": "el maestro",
-"truth": "ok unit 29 teacher_slow word id 863cd6ae0689 ok=True",
-"file": "clips/863cd6ae0689.mp3",
-"start": 119.5
+"speed": "normal",
+"listed": "La abuela estuvo en casa.",
+"truth": "ok unit 26 teacher qa id c7c0a3e6a599 ok=True",
+"file": "clips/c7c0a3e6a599.mp3",
+"start": 120.3
 },
 {
 "n": 24,
 "speed": "normal",
-"listed": "la maestra",
-"truth": "ok unit 29 teacher word id 54ca529a20b0 ok=True",
-"file": "clips/54ca529a20b0.mp3",
-"start": 125.1
+"listed": "el viaje",
+"truth": "ok unit 27 teacher word id 6b6e64f07718 ok=True",
+"file": "clips/6b6e64f07718.mp3",
+"start": 125.5
 },
 {
 "n": 25,
 "speed": "slow",
-"listed": "la maestra",
-"truth": "ok unit 29 teacher_slow word id 02069fe66377 ok=True",
-"file": "clips/02069fe66377.mp3",
-"start": 129.6
+"listed": "el viaje",
+"truth": "ok unit 27 teacher_slow word id ea4aaff177e5 ok=True",
+"file": "clips/ea4aaff177e5.mp3",
+"start": 129.9
 },
 {
 "n": 26,
 "speed": "normal",
-"listed": "las matemáticas",
-"truth": "ok unit 29 teacher word id 4e534a076ec6 ok=True",
-"file": "clips/4e534a076ec6.mp3",
-"start": 135.3
+"listed": "el tren",
+"truth": "ok unit 27 teacher word id 981f033a29a4 ok=True",
+"file": "clips/981f033a29a4.mp3",
+"start": 135.4
 },
 {
 "n": 27,
 "speed": "slow",
-"listed": "las matemáticas",
-"truth": "ok unit 29 teacher_slow word id bebdb725867d ok=True",
-"file": "clips/bebdb725867d.mp3",
-"start": 140.3
+"listed": "el tren",
+"truth": "ok unit 27 teacher_slow word id 8f7765e748ac ok=True",
+"file": "clips/8f7765e748ac.mp3",
+"start": 139.8
 },
 {
 "n": 28,
 "speed": "normal",
-"listed": "el recreo",
-"truth": "ok unit 29 teacher word id 5047c7f535f1 ok=True",
-"file": "clips/5047c7f535f1.mp3",
-"start": 146.7
+"listed": "el carro",
+"truth": "ok unit 27 teacher word id d413432cebbc ok=True",
+"file": "clips/d413432cebbc.mp3",
+"start": 145.2
 },
 {
 "n": 29,
 "speed": "slow",
-"listed": "el recreo",
-"truth": "ok unit 29 teacher_slow word id a7acaf314bbf ok=True",
-"file": "clips/a7acaf314bbf.mp3",
-"start": 151.1
+"listed": "el carro",
+"truth": "ok unit 27 teacher_slow word id 1eff5b320b0b ok=True",
+"file": "clips/1eff5b320b0b.mp3",
+"start": 149.4
 },
 {
 "n": 30,
 "speed": "normal",
-"listed": "en el recreo",
-"truth": "ok unit 29 teacher word id a153fa24b7a1 ok=True",
-"file": "clips/a153fa24b7a1.mp3",
-"start": 156.7
+"listed": "el avión",
+"truth": "ok unit 27 teacher word id a51105db84db ok=True",
+"file": "clips/a51105db84db.mp3",
+"start": 155.0
 },
 {
 "n": 31,
 "speed": "slow",
-"listed": "en el recreo",
-"truth": "ok unit 29 teacher_slow word id 39022708e7b0 ok=True",
-"file": "clips/39022708e7b0.mp3",
-"start": 161.1
+"listed": "el avión",
+"truth": "ok unit 27 teacher_slow word id 76d363961cf2 ok=True",
+"file": "clips/76d363961cf2.mp3",
+"start": 159.3
 },
 {
 "n": 32,
 "speed": "normal",
-"listed": "escribo",
-"truth": "ok unit 29 teacher word id 39bd79681187 ok=True",
-"file": "clips/39bd79681187.mp3",
-"start": 166.9
+"listed": "en tren",
+"truth": "ok unit 27 teacher word id 0d4cb1c3b55d ok=True",
+"file": "clips/0d4cb1c3b55d.mp3",
+"start": 164.8
 },
 {
 "n": 33,
 "speed": "slow",
-"listed": "escribo",
-"truth": "ok unit 29 teacher_slow word id eae6c27bf5ef ok=True",
-"file": "clips/eae6c27bf5ef.mp3",
-"start": 171.2
+"listed": "en tren",
+"truth": "ok unit 27 teacher_slow word id bfee0118422c ok=True",
+"file": "clips/bfee0118422c.mp3",
+"start": 169.3
 },
 {
 "n": 34,
 "speed": "normal",
-"listed": "escribes",
-"truth": "ok unit 29 teacher word id 46badf55511e ok=True",
-"file": "clips/46badf55511e.mp3",
-"start": 176.2
+"listed": "en carro",
+"truth": "ok unit 27 teacher word id 51243d0599f6 ok=True",
+"file": "clips/51243d0599f6.mp3",
+"start": 174.3
 },
 {
 "n": 35,
 "speed": "slow",
-"listed": "escribes",
-"truth": "ok unit 29 teacher_slow word id fc795b335ccd ok=True",
-"file": "clips/fc795b335ccd.mp3",
-"start": 180.5
+"listed": "en carro",
+"truth": "ok unit 27 teacher_slow word id e9415a6b3f9b ok=True",
+"file": "clips/e9415a6b3f9b.mp3",
+"start": 178.6
 },
 {
 "n": 36,
 "speed": "normal",
-"listed": "escribe",
-"truth": "ok unit 29 teacher word id 2b37b00d49da ok=True",
-"file": "clips/2b37b00d49da.mp3",
-"start": 185.6
+"listed": "en avión",
+"truth": "ok unit 27 teacher word id 1ce0de9412c1 ok=True",
+"file": "clips/1ce0de9412c1.mp3",
+"start": 184.3
 },
 {
 "n": 37,
 "speed": "slow",
-"listed": "escribe",
-"truth": "ok unit 29 teacher_slow word id f9bb63a6edd0 ok=True",
-"file": "clips/f9bb63a6edd0.mp3",
-"start": 190.1
+"listed": "en avión",
+"truth": "ok unit 27 teacher_slow word id 3332d932e95c ok=True",
+"file": "clips/3332d932e95c.mp3",
+"start": 188.9
 },
 {
 "n": 38,
 "speed": "normal",
-"listed": "tenemos",
-"truth": "ok unit 29 teacher word id de556bcf57e2 ok=True",
-"file": "clips/de556bcf57e2.mp3",
-"start": 195.1
+"listed": "viajo",
+"truth": "ok unit 27 teacher word id 91f869ba464a ok=True",
+"file": "clips/91f869ba464a.mp3",
+"start": 194.5
 },
 {
 "n": 39,
 "speed": "slow",
-"listed": "tenemos",
-"truth": "ok unit 29 teacher_slow word id d3f97d6c032a ok=True",
-"file": "clips/d3f97d6c032a.mp3",
-"start": 199.5
+"listed": "viajo",
+"truth": "ok unit 27 teacher_slow word id be3a66ba85cd ok=True",
+"file": "clips/be3a66ba85cd.mp3",
+"start": 198.8
 },
 {
 "n": 40,
 "speed": "normal",
-"listed": "Este es mi salón.",
-"truth": "ok unit 29 teacher sent id e5b437cc2532 ok=True",
-"file": "clips/e5b437cc2532.mp3",
-"start": 205.0
+"listed": "viajas",
+"truth": "ok unit 27 teacher word id 93ec433c8a54 ok=True",
+"file": "clips/93ec433c8a54.mp3",
+"start": 204.2
 },
 {
 "n": 41,
 "speed": "slow",
-"listed": "Este es mi salón.",
-"truth": "ok unit 29 teacher_slow sent id 547fd72eee13 ok=True",
-"file": "clips/547fd72eee13.mp3",
-"start": 209.7
+"listed": "viajas",
+"truth": "ok unit 27 teacher_slow word id 0a64daf60d45 ok=True",
+"file": "clips/0a64daf60d45.mp3",
+"start": 208.2
 },
 {
 "n": 42,
 "speed": "normal",
-"listed": "Estoy en el salón.",
-"truth": "ok unit 29 teacher sent id 40c171981e06 ok=True",
-"file": "clips/40c171981e06.mp3",
-"start": 216.0
+"listed": "viaja",
+"truth": "ok unit 27 teacher word id cb7e9d4aa580 ok=True",
+"file": "clips/cb7e9d4aa580.mp3",
+"start": 213.7
 },
 {
 "n": 43,
 "speed": "slow",
-"listed": "Estoy en el salón.",
-"truth": "ok unit 29 teacher_slow sent id 56040b38c7a7 ok=True",
-"file": "clips/56040b38c7a7.mp3",
-"start": 221.0
+"listed": "viaja",
+"truth": "ok unit 27 teacher_slow word id ac2c0bb48c90 ok=True",
+"file": "clips/ac2c0bb48c90.mp3",
+"start": 218.0
 },
 {
 "n": 44,
 "speed": "normal",
-"listed": "Este es el maestro.",
-"truth": "ok unit 29 teacher sent id 188507e35436 ok=True",
-"file": "clips/188507e35436.mp3",
-"start": 226.8
+"listed": "el mar",
+"truth": "ok unit 27 teacher word id 5f7d5c134164 ok=True",
+"file": "clips/5f7d5c134164.mp3",
+"start": 223.3
 },
 {
 "n": 45,
 "speed": "slow",
-"listed": "Este es el maestro.",
-"truth": "ok unit 29 teacher_slow sent id d9ae05e044c0 ok=True",
-"file": "clips/d9ae05e044c0.mp3",
-"start": 232.0
+"listed": "el mar",
+"truth": "ok unit 27 teacher_slow word id 8b01a8ba3258 ok=True",
+"file": "clips/8b01a8ba3258.mp3",
+"start": 227.6
 },
 {
 "n": 46,
 "speed": "normal",
-"listed": "Esta es la maestra.",
-"truth": "ok unit 29 teacher sent id 1a8827d61ff0 ok=True",
-"file": "clips/1a8827d61ff0.mp3",
-"start": 238.3
+"listed": "al mar",
+"truth": "ok unit 27 teacher word id cd52b3ebe234 ok=True",
+"file": "clips/cd52b3ebe234.mp3",
+"start": 233.2
 },
 {
 "n": 47,
-"speed": "slow",
-"listed": "Esta es la maestra.",
-"truth": "ok unit 29 teacher_slow sent id 2cd93d0b1325 ok=True",
-"file": "clips/2cd93d0b1325.mp3",
-"start": 243.5
+"speed": "normal",
+"listed": "Fui a la escuela.",
+"truth": "CONTROL[middle] listed 'Fui a la escuela.' but audio says 'Fui a la tienda.' (same audio as real clip id 236bd8652542)",
+"file": "clips/236bd8652542.mp3",
+"start": 237.7
 },
 {
 "n": 48,
-"speed": "normal",
-"listed": "Hoy tenemos matemáticas.",
-"truth": "ok unit 29 teacher sent id 778f6a6e77d2 ok=True",
-"file": "clips/778f6a6e77d2.mp3",
-"start": 250.0
+"speed": "slow",
+"listed": "al mar",
+"truth": "ok unit 27 teacher_slow word id 0abeb40ef6e9 ok=True",
+"file": "clips/0abeb40ef6e9.mp3",
+"start": 242.4
 },
 {
 "n": 49,
-"speed": "slow",
-"listed": "Hoy tenemos matemáticas.",
-"truth": "ok unit 29 teacher_slow sent id ad9f97ea98db ok=True",
-"file": "clips/ad9f97ea98db.mp3",
-"start": 255.3
+"speed": "normal",
+"listed": "Esto es un tren.",
+"truth": "ok unit 27 teacher sent id fb09e36ccec9 ok=True",
+"file": "clips/fb09e36ccec9.mp3",
+"start": 247.4
 },
 {
 "n": 50,
-"speed": "normal",
-"listed": "En clase escribo.",
-"truth": "ok unit 29 teacher sent id 251d1e7d57c2 ok=True",
-"file": "clips/251d1e7d57c2.mp3",
-"start": 262.2
+"speed": "slow",
+"listed": "Esto es un tren.",
+"truth": "ok unit 27 teacher_slow sent id 685e70257671 ok=True",
+"file": "clips/685e70257671.mp3",
+"start": 252.5
 },
 {
 "n": 51,
 "speed": "slow",
-"listed": "En clase escribo.",
-"truth": "ok unit 29 teacher_slow sent id f79c7d56ce29 ok=True",
-"file": "clips/f79c7d56ce29.mp3",
-"start": 267.1
+"listed": "Fui a la tienda.",
+"truth": "CONTROL[middle] doubled slow clip (Fui a la tienda.)",
+"file": "batches/ctl_dbl_b03b001ae9fd.mp3",
+"start": 258.7
 },
 {
 "n": 52,
 "speed": "normal",
-"listed": "¿Escribes en clase?",
-"truth": "ok unit 29 teacher sent id 21ea7498eb21 ok=True",
-"file": "clips/21ea7498eb21.mp3",
-"start": 273.6
+"listed": "Esto es un carro.",
+"truth": "ok unit 27 teacher sent id 4a3ca326a9f6 ok=True",
+"file": "clips/4a3ca326a9f6.mp3",
+"start": 267.6
 },
 {
 "n": 53,
 "speed": "slow",
-"listed": "¿Escribes en clase?",
-"truth": "ok unit 29 teacher_slow sent id 8958bc10c6d0 ok=True",
-"file": "clips/8958bc10c6d0.mp3",
-"start": 278.6
+"listed": "Esto es un carro.",
+"truth": "ok unit 27 teacher_slow sent id 28c4e69f2636 ok=True",
+"file": "clips/28c4e69f2636.mp3",
+"start": 272.7
 },
 {
 "n": 54,
 "speed": "normal",
-"listed": "La maestra escribe.",
-"truth": "ok unit 29 teacher sent id 6a37fa8b500c ok=True",
-"file": "clips/6a37fa8b500c.mp3",
-"start": 284.6
+"listed": "Esto es un avión.",
+"truth": "ok unit 27 teacher sent id b8569251b03d ok=True",
+"file": "clips/b8569251b03d.mp3",
+"start": 279.3
 },
 {
 "n": 55,
-"speed": "slow",
-"listed": "La maestra escribe.",
-"truth": "ok unit 29 teacher_slow sent id 069abcc9a297 ok=True",
-"file": "clips/069abcc9a297.mp3",
-"start": 290.0
+"speed": "normal",
+"listed": "Estuve en casa. Vi la tele. ¿Y tú?",
+"truth": "CONTROL[middle] first word repeated (Estuve en casa. Vi la tele. ¿Y tú?)",
+"file": "batches/ctl_rep_ece9d0f2e5b1.mp3",
+"start": 284.5
 },
 {
 "n": 56,
-"speed": "normal",
-"listed": "La maestra está en el salón.",
-"truth": "ok unit 29 teacher sent id 62ce97d2fee7 ok=True",
-"file": "clips/62ce97d2fee7.mp3",
-"start": 296.6
+"speed": "slow",
+"listed": "Esto es un avión.",
+"truth": "ok unit 27 teacher_slow sent id 6a247d572187 ok=True",
+"file": "clips/6a247d572187.mp3",
+"start": 291.1
 },
 {
 "n": 57,
-"speed": "slow",
-"listed": "La maestra está en el salón.",
-"truth": "ok unit 29 teacher_slow sent id 3d51f6a515c5 ok=True",
-"file": "clips/3d51f6a515c5.mp3",
-"start": 302.3
+"speed": "normal",
+"listed": "¿Cómo viajas?",
+"truth": "ok unit 27 teacher sent id ac54bef8129a ok=True",
+"file": "clips/ac54bef8129a.mp3",
+"start": 297.8
 },
 {
 "n": 58,
-"speed": "normal",
-"listed": "¿Qué haces en el recreo?",
-"truth": "ok unit 29 teacher sent id 44e44c1c4231 ok=True",
-"file": "clips/44e44c1c4231.mp3",
-"start": 309.9
+"speed": "slow",
+"listed": "¿Cómo viajas?",
+"truth": "ok unit 27 teacher_slow sent id 3abbb8a40e43 ok=True",
+"file": "clips/3abbb8a40e43.mp3",
+"start": 302.7
 },
 {
 "n": 59,
-"speed": "slow",
-"listed": "¿Qué haces en el recreo?",
-"truth": "ok unit 29 teacher_slow sent id 011f1f9391be ok=True",
-"file": "clips/011f1f9391be.mp3",
-"start": 315.1
+"speed": "normal",
+"listed": "Voy en tren.",
+"truth": "ok unit 27 teacher sent id a3af52eeb7c0 ok=True",
+"file": "clips/a3af52eeb7c0.mp3",
+"start": 308.6
 },
 {
 "n": 60,
-"speed": "normal",
-"listed": "En el recreo juego al fútbol.",
-"truth": "ok unit 29 teacher sent id 5ebbb9af5c8f ok=True",
-"file": "clips/5ebbb9af5c8f.mp3",
-"start": 321.4
+"speed": "slow",
+"listed": "Voy en tren.",
+"truth": "ok unit 27 teacher_slow sent id b032e5869edc ok=True",
+"file": "clips/b032e5869edc.mp3",
+"start": 313.3
 },
 {
 "n": 61,
-"speed": "slow",
-"listed": "En el recreo juego al fútbol.",
-"truth": "ok unit 29 teacher_slow sent id 928abaef763c ok=True",
-"file": "clips/928abaef763c.mp3",
-"start": 326.8
+"speed": "normal",
+"listed": "Este es mi viaje.",
+"truth": "ok unit 27 teacher sent id 4be9c903cbb0 ok=True",
+"file": "clips/4be9c903cbb0.mp3",
+"start": 318.9
 },
 {
 "n": 62,
-"speed": "normal",
-"listed": "Ahora no es clase. Ahora es el recreo.",
-"truth": "ok unit 29 teacher sent id 3c77e2ea3ccf ok=True",
-"file": "clips/3c77e2ea3ccf.mp3",
-"start": 334.0
+"speed": "slow",
+"listed": "Este es mi viaje.",
+"truth": "ok unit 27 teacher_slow sent id 4d2bc92a0c27 ok=True",
+"file": "clips/4d2bc92a0c27.mp3",
+"start": 324.0
 },
 {
 "n": 63,
-"speed": "slow",
-"listed": "Ahora no es clase. Ahora es el recreo.",
-"truth": "ok unit 29 teacher_slow sent id 9e5a19881d7f ok=True",
-"file": "clips/9e5a19881d7f.mp3",
-"start": 340.6
+"speed": "normal",
+"listed": "Voy al mar.",
+"truth": "ok unit 27 teacher sent id 9d540241ecda ok=True",
+"file": "clips/9d540241ecda.mp3",
+"start": 330.2
 },
 {
 "n": 64,
-"speed": "normal",
-"listed": "Buenos días, maestra.",
-"truth": "ok unit 29 teacher sent id 5d61a28156b9 ok=True",
-"file": "clips/5d61a28156b9.mp3",
-"start": 348.8
+"speed": "slow",
+"listed": "Voy al mar.",
+"truth": "ok unit 27 teacher_slow sent id ba1687d31bf0 ok=True",
+"file": "clips/ba1687d31bf0.mp3",
+"start": 334.8
 },
 {
 "n": 65,
-"speed": "slow",
-"listed": "Buenos días, maestra.",
-"truth": "ok unit 29 teacher_slow sent id 96de6813946b ok=True",
-"file": "clips/96de6813946b.mp3",
-"start": 353.8
+"speed": "normal",
+"listed": "Papá va en carro.",
+"truth": "ok unit 27 teacher sent id 99524865a1d7 ok=True",
+"file": "clips/99524865a1d7.mp3",
+"start": 341.0
 },
 {
 "n": 66,
-"speed": "normal",
-"listed": "Perdón, maestra.",
-"truth": "ok unit 29 teacher sent id 530f8bfeef52 ok=True",
-"file": "clips/530f8bfeef52.mp3",
-"start": 360.5
+"speed": "slow",
+"listed": "Papá va en carro.",
+"truth": "ok unit 27 teacher_slow sent id be3eaa85195d ok=True",
+"file": "clips/be3eaa85195d.mp3",
+"start": 346.1
 },
 {
 "n": 67,
-"speed": "slow",
-"listed": "Perdón, maestra.",
-"truth": "ok unit 29 teacher_slow sent id d231d4312f6a ok=True",
-"file": "clips/d231d4312f6a.mp3",
-"start": 365.8
+"speed": "normal",
+"listed": "Misha viaja en tren.",
+"truth": "ok unit 27 teacher sent id 58f9044fd0cd ok=True",
+"file": "clips/58f9044fd0cd.mp3",
+"start": 352.8
 },
 {
 "n": 68,
-"speed": "normal",
-"listed": "¡Buenos días, maestra!",
-"truth": "ok unit 29 misha story id 0fa6cd67ecc9 ok=True",
-"file": "clips/0fa6cd67ecc9.mp3",
-"start": 372.0
+"speed": "slow",
+"listed": "Misha viaja en tren.",
+"truth": "ok unit 27 teacher_slow sent id cb2c11e1eabf ok=True",
+"file": "clips/cb2c11e1eabf.mp3",
+"start": 358.0
 },
 {
 "n": 69,
 "speed": "normal",
-"listed": "¡Buenos días, Misha! Hoy tenemos matemáticas. ¿Escribes?",
-"truth": "ok unit 29 teacher story id 478114fd3aad ok=True",
-"file": "clips/478114fd3aad.mp3",
-"start": 377.3
+"listed": "¿Viajas en tren?",
+"truth": "ok unit 27 teacher sent id e2f1bd7154c4 ok=True",
+"file": "clips/e2f1bd7154c4.mp3",
+"start": 364.9
 },
 {
 "n": 70,
 "speed": "slow",
-"listed": "Mi cumpleaños es en diciembre.",
-"truth": "CONTROL[middle] doubled slow clip (Mi cumpleaños es en diciembre.)",
-"file": "batches/ctl_dbl_438e6d7e4ef1.mp3",
-"start": 385.1
+"listed": "¿Viajas en tren?",
+"truth": "ok unit 27 teacher_slow sent id 8b8d9ab2cf41 ok=True",
+"file": "clips/8b8d9ab2cf41.mp3",
+"start": 369.9
 },
 {
 "n": 71,
 "speed": "normal",
-"listed": "Sí, escribo.",
-"truth": "ok unit 29 misha story id 9c9b78a38954 ok=True",
-"file": "clips/9c9b78a38954.mp3",
-"start": 395.5
+"listed": "¡El mar! Me encanta el mar.",
+"truth": "ok unit 27 teacher sent id 4b9107f9ec1e ok=True",
+"file": "clips/4b9107f9ec1e.mp3",
+"start": 375.4
 },
 {
 "n": 72,
-"speed": "normal",
-"listed": "Tima, ¿qué haces en clase?",
-"truth": "ok unit 29 misha story id b921e9da4059 ok=True",
-"file": "clips/b921e9da4059.mp3",
-"start": 400.8
+"speed": "slow",
+"listed": "¡El mar! Me encanta el mar.",
+"truth": "ok unit 27 teacher_slow sent id 9888fec0fdb1 ok=True",
+"file": "clips/9888fec0fdb1.mp3",
+"start": 381.6
 },
 {
 "n": 73,
 "speed": "normal",
-"listed": "Leo.",
-"truth": "ok unit 29 tima story id f9f2c8d52280 ok=True",
-"file": "clips/f9f2c8d52280.mp3",
-"start": 406.4
+"listed": "La abuela va en autobús.",
+"truth": "ok unit 27 teacher sent id 45e7e5961f5a ok=True",
+"file": "clips/45e7e5961f5a.mp3",
+"start": 389.2
 },
 {
 "n": 74,
-"speed": "normal",
-"listed": "Sí, Misha es rápido.",
-"truth": "CONTROL[middle] first word repeated (Sí, Misha es rápido.)",
-"file": "batches/ctl_rep_b5f4016fd42e.mp3",
-"start": 410.8
+"speed": "slow",
+"listed": "La abuela va en autobús.",
+"truth": "ok unit 27 teacher_slow sent id f8e24f35d401 ok=True",
+"file": "clips/f8e24f35d401.mp3",
+"start": 394.7
 },
 {
 "n": 75,
 "speed": "normal",
-"listed": "Tima, ¡tenemos matemáticas!",
-"truth": "ok unit 29 teacher story id d09e915b552b ok=True",
-"file": "clips/d09e915b552b.mp3",
-"start": 416.9
+"listed": "Misha, ¿adónde vas mañana?",
+"truth": "ok unit 27 tima story id 102210868795 ok=True",
+"file": "clips/102210868795.mp3",
+"start": 401.7
 },
 {
 "n": 76,
 "speed": "normal",
-"listed": "Uy... ¡Perdón, maestra!",
-"truth": "ok unit 29 tima story id f025380491cc ok=True",
-"file": "clips/f025380491cc.mp3",
-"start": 422.8
+"listed": "¡Voy al mar!",
+"truth": "ok unit 27 misha story id 7dfdc3fa9f24 ok=True",
+"file": "clips/7dfdc3fa9f24.mp3",
+"start": 407.6
 },
 {
 "n": 77,
 "speed": "normal",
-"listed": "¡Recreo!",
-"truth": "ok unit 29 misha story id fe143b398a5b ok=True",
-"file": "clips/fe143b398a5b.mp3",
-"start": 428.9
+"listed": "¿Al mar? ¿Viajas en tren?",
+"truth": "ok unit 27 tima story id 6870f603e8a6 ok=True",
+"file": "clips/6870f603e8a6.mp3",
+"start": 412.5
 },
 {
 "n": 78,
 "speed": "normal",
-"listed": "No, en primavera hace buen tiempo.",
-"truth": "CONTROL[middle] listed 'No, en primavera hace buen tiempo.' but audio says 'Sí, en primavera hace buen tiempo.' (same audio as real clip id 386018085aa6)",
-"file": "clips/386018085aa6.mp3",
-"start": 433.8
+"listed": "Sí, en tren.",
+"truth": "ok unit 27 misha story id d9e1a8a5e61f ok=True",
+"file": "clips/d9e1a8a5e61f.mp3",
+"start": 418.5
 },
 {
 "n": 79,
 "speed": "normal",
-"listed": "¡Genial! En el recreo juego al fútbol.",
-"truth": "ok unit 29 tima story id 6fe0ce1ec830 ok=True",
-"file": "clips/6fe0ce1ec830.mp3",
-"start": 440.0
+"listed": "¿Y papá? ¿Va en carro?",
+"truth": "ok unit 27 tima story id a62d656d740d ok=True",
+"file": "clips/a62d656d740d.mp3",
+"start": 423.6
 },
 {
 "n": 80,
 "speed": "normal",
-"listed": "¿Qué haces en clase?",
-"truth": "ok unit 29 teacher chat id 8234386353f9 ok=True",
-"file": "clips/8234386353f9.mp3",
-"start": 446.7
+"listed": "¡Sí! Papá va en carro.",
+"truth": "ok unit 27 misha story id e4c2f2c85d00 ok=True",
+"file": "clips/e4c2f2c85d00.mp3",
+"start": 429.3
 },
 {
 "n": 81,
 "speed": "normal",
-"listed": "Escribo. ¿Y tú?",
-"truth": "ok unit 29 teacher chat id 832b67922145 ok=True",
-"file": "clips/832b67922145.mp3",
-"start": 451.3
+"listed": "¡El mar! ¡Quiero ir al mar!",
+"truth": "ok unit 27 tima story id 7a0b4eb358fa ok=True",
+"file": "clips/7a0b4eb358fa.mp3",
+"start": 434.6
 },
 {
 "n": 82,
 "speed": "normal",
-"listed": "Leo.",
-"truth": "ok unit 29 teacher chat id def3703ac25b ok=True",
-"file": "clips/def3703ac25b.mp3",
-"start": 456.3
+"listed": "¿Quieres ir?",
+"truth": "ok unit 27 misha story id 5a1d694aaa24 ok=True",
+"file": "clips/5a1d694aaa24.mp3",
+"start": 440.5
 },
 {
 "n": 83,
 "speed": "normal",
-"listed": "Sí, estoy en el salón.",
-"truth": "ok unit 29 teacher qa id 6de0509421e4 ok=True",
-"file": "clips/6de0509421e4.mp3",
-"start": 460.4
+"listed": "¡Sí, voy!",
+"truth": "ok unit 27 tima story id 5e26e16074df ok=True",
+"file": "clips/5e26e16074df.mp3",
+"start": 444.9
 },
 {
 "n": 84,
 "speed": "normal",
-"listed": "Sí, hoy tenemos matemáticas.",
-"truth": "ok unit 29 teacher qa id 832ac01a6d81 ok=True",
-"file": "clips/832ac01a6d81.mp3",
-"start": 465.7
+"listed": "Voy al mar. ¿Y tú?",
+"truth": "ok unit 27 teacher chat id f93ea488c97a ok=True",
+"file": "clips/f93ea488c97a.mp3",
+"start": 449.8
 },
 {
 "n": 85,
 "speed": "normal",
-"listed": "No, es el recreo.",
-"truth": "ok unit 29 teacher qa id 61096c2cfc0f ok=True",
-"file": "clips/61096c2cfc0f.mp3",
-"start": 471.5
+"listed": "Sí, viajo en tren.",
+"truth": "ok unit 27 teacher qa id 1a52bed4f4fa ok=True",
+"file": "clips/1a52bed4f4fa.mp3",
+"start": 454.9
 },
 {
 "n": 86,
 "speed": "normal",
-"listed": "la primavera",
-"truth": "ok unit 30 teacher word id 9b1a0101b6fd ok=True",
-"file": "clips/9b1a0101b6fd.mp3",
-"start": 477.0
+"listed": "Mamá va en tren.",
+"truth": "ok unit 27 teacher qa id f684398f52c4 ok=True",
+"file": "clips/f684398f52c4.mp3",
+"start": 460.2
 },
 {
 "n": 87,
-"speed": "slow",
-"listed": "la primavera",
-"truth": "ok unit 30 teacher_slow word id 49fb277f0e16 ok=True",
-"file": "clips/49fb277f0e16.mp3",
-"start": 481.7
+"speed": "normal",
+"listed": "No, voy en tren.",
+"truth": "ok unit 27 teacher qa id 704893698cba ok=True",
+"file": "clips/704893698cba.mp3",
+"start": 465.3
 },
 {
 "n": 88,
 "speed": "normal",
-"listed": "el otoño",
-"truth": "ok unit 30 teacher word id d5608ef76250 ok=True",
-"file": "clips/d5608ef76250.mp3",
-"start": 487.8
+"listed": "Sí, me encanta el mar.",
+"truth": "ok unit 27 teacher qa id f9dfeed4c152 ok=True",
+"file": "clips/f9dfeed4c152.mp3",
+"start": 470.5
 },
 {
 "n": 89,
-"speed": "slow",
-"listed": "el otoño",
-"truth": "ok unit 30 teacher_slow word id 3da8da2bc2ea ok=True",
-"file": "clips/3da8da2bc2ea.mp3",
-"start": 492.5
+"speed": "normal",
+"listed": "viejo",
+"truth": "ok unit 28 teacher word id db3aee6e12c5 ok=True",
+"file": "clips/db3aee6e12c5.mp3",
+"start": 476.2
 },
 {
 "n": 90,
-"speed": "normal",
-"listed": "la estación",
-"truth": "ok unit 30 teacher word id 6cc20bf642be ok=True",
-"file": "clips/6cc20bf642be.mp3",
-"start": 498.1
+"speed": "slow",
+"listed": "viejo",
+"truth": "ok unit 28 teacher_slow word id fb08f562f27b ok=True",
+"file": "clips/fb08f562f27b.mp3",
+"start": 480.6
 },
 {
 "n": 91,
-"speed": "slow",
-"listed": "la estación",
-"truth": "ok unit 30 teacher_slow word id 0d5d4157c052 ok=True",
-"file": "clips/0d5d4157c052.mp3",
-"start": 502.6
+"speed": "normal",
+"listed": "vieja",
+"truth": "ok unit 28 teacher word id c4553febea30 ok=True",
+"file": "clips/c4553febea30.mp3",
+"start": 485.6
 },
 {
 "n": 92,
-"speed": "normal",
-"listed": "el mes",
-"truth": "ok unit 30 teacher word id a9875b9c850e ok=True",
-"file": "clips/a9875b9c850e.mp3",
-"start": 508.4
+"speed": "slow",
+"listed": "vieja",
+"truth": "ok unit 28 teacher_slow word id 62a96edd5dfe ok=True",
+"file": "clips/62a96edd5dfe.mp3",
+"start": 489.9
 },
 {
 "n": 93,
-"speed": "slow",
-"listed": "el mes",
-"truth": "ok unit 30 teacher_slow word id d3cec7738e34 ok=True",
-"file": "clips/d3cec7738e34.mp3",
-"start": 512.8
+"speed": "normal",
+"listed": "bonito",
+"truth": "ok unit 28 teacher word id 556523c61b76 ok=True",
+"file": "clips/556523c61b76.mp3",
+"start": 495.1
 },
 {
 "n": 94,
 "speed": "normal",
-"listed": "el cumpleaños",
-"truth": "ok unit 30 teacher word id 7d0aac38bac7 ok=True",
-"file": "clips/7d0aac38bac7.mp3",
-"start": 518.4
+"listed": "Sí, papá leyó ayer.",
+"truth": "CONTROL[end] listed 'Sí, papá leyó ayer.' but audio says 'Sí, mamá leyó ayer.' (same audio as real clip id ad3c53f86862)",
+"file": "clips/ad3c53f86862.mp3",
+"start": 499.6
 },
 {
 "n": 95,
 "speed": "slow",
-"listed": "el cumpleaños",
-"truth": "ok unit 30 teacher_slow word id 42a2054f2bc1 ok=True",
-"file": "clips/42a2054f2bc1.mp3",
-"start": 523.3
+"listed": "bonito",
+"truth": "ok unit 28 teacher_slow word id 8052d4d26487 ok=True",
+"file": "clips/8052d4d26487.mp3",
+"start": 504.9
 },
 {
 "n": 96,
 "speed": "normal",
-"listed": "mayo",
-"truth": "ok unit 30 teacher word id fe95a73f4db7 ok=True",
-"file": "clips/fe95a73f4db7.mp3",
-"start": 529.6
+"listed": "bonita",
+"truth": "ok unit 28 teacher word id 54739204010f ok=True",
+"file": "clips/54739204010f.mp3",
+"start": 510.5
 },
 {
 "n": 97,
 "speed": "slow",
-"listed": "mayo",
-"truth": "ok unit 30 teacher_slow word id b29b71e4b098 ok=True",
-"file": "clips/b29b71e4b098.mp3",
-"start": 534.0
+"listed": "bonita",
+"truth": "ok unit 28 teacher_slow word id a1222c5beadf ok=True",
+"file": "clips/a1222c5beadf.mp3",
+"start": 515.0
 },
 {
 "n": 98,
-"speed": "normal",
-"listed": "julio",
-"truth": "ok unit 30 teacher word id 7eb135fb63a4 ok=True",
-"file": "clips/7eb135fb63a4.mp3",
-"start": 539.4
+"speed": "slow",
+"listed": "Voy al mar.",
+"truth": "CONTROL[end] doubled slow clip (Voy al mar.)",
+"file": "batches/ctl_dbl_ba1687d31bf0.mp3",
+"start": 520.6
 },
 {
 "n": 99,
-"speed": "slow",
-"listed": "julio",
-"truth": "ok unit 30 teacher_slow word id c8d4e8cf0f7c ok=True",
-"file": "clips/c8d4e8cf0f7c.mp3",
-"start": 543.8
+"speed": "normal",
+"listed": "amable",
+"truth": "ok unit 28 teacher word id 4b370a083879 ok=True",
+"file": "clips/4b370a083879.mp3",
+"start": 529.7
 },
 {
 "n": 100,
-"speed": "normal",
-"listed": "diciembre",
-"truth": "ok unit 30 teacher word id f7c649e48263 ok=True",
-"file": "clips/f7c649e48263.mp3",
-"start": 548.6
+"speed": "slow",
+"listed": "amable",
+"truth": "ok unit 28 teacher_slow word id 494b01348a6a ok=True",
+"file": "clips/494b01348a6a.mp3",
+"start": 534.2
 },
 {
 "n": 101,
-"speed": "slow",
-"listed": "diciembre",
-"truth": "ok unit 30 teacher_slow word id d2477d13b9d7 ok=True",
-"file": "clips/d2477d13b9d7.mp3",
-"start": 553.1
+"speed": "normal",
+"listed": "Esto es un tren.",
+"truth": "CONTROL[end] first word repeated (Esto es un tren.)",
+"file": "batches/ctl_rep_fb09e36ccec9.mp3",
+"start": 539.6
 },
 {
 "n": 102,
 "speed": "normal",
-"listed": "enero",
-"truth": "ok unit 30 teacher word id 5018628befc9 ok=True",
-"file": "clips/5018628befc9.mp3",
-"start": 558.5
-},
-{
-"n": 103,
-"speed": "slow",
-"listed": "enero",
-"truth": "ok unit 30 teacher_slow word id d4bc69301089 ok=True",
-"file": "clips/d4bc69301089.mp3",
-"start": 562.9
-},
-{
-"n": 104,
-"speed": "normal",
-"listed": "en primavera",
-"truth": "ok unit 30 teacher word id d27015cba5da ok=True",
-"file": "clips/d27015cba5da.mp3",
-"start": 567.8
-},
-{
-"n": 105,
-"speed": "slow",
-"listed": "en primavera",
-"truth": "ok unit 30 teacher_slow word id dcca4e544a4f ok=True",
-"file": "clips/dcca4e544a4f.mp3",
-"start": 572.5
-},
-{
-"n": 106,
-"speed": "normal",
-"listed": "en otoño",
-"truth": "ok unit 30 teacher word id 6600b0c25929 ok=True",
-"file": "clips/6600b0c25929.mp3",
-"start": 578.6
-},
-{
-"n": 107,
-"speed": "slow",
-"listed": "en otoño",
-"truth": "ok unit 30 teacher_slow word id 775b8afc92c2 ok=True",
-"file": "clips/775b8afc92c2.mp3",
-"start": 583.5
-},
-{
-"n": 108,
-"speed": "normal",
-"listed": "¿Cuándo es tu cumpleaños?",
-"truth": "ok unit 30 teacher word id 293abfef6538 ok=True",
-"file": "clips/293abfef6538.mp3",
-"start": 589.2
-},
-{
-"n": 109,
-"speed": "slow",
-"listed": "¿Cuándo es tu cumpleaños?",
-"truth": "ok unit 30 teacher_slow word id 715c7aab07d7 ok=True",
-"file": "clips/715c7aab07d7.mp3",
-"start": 594.7
-},
-{
-"n": 110,
-"speed": "normal",
-"listed": "Invierno, primavera, verano, otoño.",
-"truth": "ok unit 30 teacher sent id 7cec2e93efbe ok=True",
-"file": "clips/7cec2e93efbe.mp3",
-"start": 601.4
-},
-{
-"n": 111,
-"speed": "slow",
-"listed": "Invierno, primavera, verano, otoño.",
-"truth": "ok unit 30 teacher_slow sent id 4743ebd62538 ok=True",
-"file": "clips/4743ebd62538.mp3",
-"start": 609.0
-},
-{
-"n": 112,
-"speed": "normal",
-"listed": "En invierno hace frío.",
-"truth": "ok unit 30 teacher sent id f63e15a4d4b7 ok=True",
-"file": "clips/f63e15a4d4b7.mp3",
-"start": 617.8
-},
-{
-"n": 113,
-"speed": "slow",
-"listed": "En invierno hace frío.",
-"truth": "ok unit 30 teacher_slow sent id 7a64aa89966a ok=True",
-"file": "clips/7a64aa89966a.mp3",
-"start": 623.6
-},
-{
-"n": 114,
-"speed": "normal",
-"listed": "En primavera hace buen tiempo.",
-"truth": "ok unit 30 teacher sent id 8ea1e38c8005 ok=True",
-"file": "clips/8ea1e38c8005.mp3",
-"start": 630.7
-},
-{
-"n": 115,
-"speed": "slow",
-"listed": "En primavera hace buen tiempo.",
-"truth": "ok unit 30 teacher_slow sent id 2157a0ca01cf ok=True",
-"file": "clips/2157a0ca01cf.mp3",
-"start": 636.9
-},
-{
-"n": 116,
-"speed": "normal",
-"listed": "En verano hace mucho calor.",
-"truth": "ok unit 30 teacher sent id a48dc89649f8 ok=True",
-"file": "clips/a48dc89649f8.mp3",
-"start": 644.1
-},
-{
-"n": 117,
-"speed": "slow",
-"listed": "En verano hace mucho calor.",
-"truth": "ok unit 30 teacher_slow sent id bbbfeddddca1 ok=True",
-"file": "clips/bbbfeddddca1.mp3",
-"start": 650.3
-},
-{
-"n": 118,
-"speed": "normal",
-"listed": "En otoño llueve.",
-"truth": "ok unit 30 teacher sent id 53dfdad80114 ok=True",
-"file": "clips/53dfdad80114.mp3",
-"start": 657.9
-},
-{
-"n": 119,
-"speed": "slow",
-"listed": "En otoño llueve.",
-"truth": "ok unit 30 teacher_slow sent id 4bcba39e41aa ok=True",
-"file": "clips/4bcba39e41aa.mp3",
-"start": 663.5
-},
-{
-"n": 120,
-"speed": "normal",
-"listed": "Mi cumpleaños es en mayo.",
-"truth": "ok unit 30 teacher sent id d6afad98c035 ok=True",
-"file": "clips/d6afad98c035.mp3",
-"start": 670.0
-},
-{
-"n": 121,
-"speed": "slow",
-"listed": "Mi cumpleaños es en mayo.",
-"truth": "ok unit 30 teacher_slow sent id 2ef3accbc966 ok=True",
-"file": "clips/2ef3accbc966.mp3",
-"start": 675.6
-},
-{
-"n": 122,
-"speed": "normal",
-"listed": "Mi cumpleaños es en julio.",
-"truth": "ok unit 30 teacher sent id 9aa7ce3f68d0 ok=True",
-"file": "clips/9aa7ce3f68d0.mp3",
-"start": 683.1
-},
-{
-"n": 123,
-"speed": "slow",
-"listed": "Mi cumpleaños es en julio.",
-"truth": "ok unit 30 teacher_slow sent id 23304049aebc ok=True",
-"file": "clips/23304049aebc.mp3",
-"start": 689.2
-},
-{
-"n": 124,
-"speed": "normal",
-"listed": "Mi cumpleaños es en diciembre.",
-"truth": "ok unit 30 teacher sent id 093096b01709 ok=True",
-"file": "clips/093096b01709.mp3",
-"start": 696.9
-},
-{
-"n": 125,
-"speed": "slow",
-"listed": "Mi cumpleaños es en diciembre.",
-"truth": "ok unit 30 teacher_slow sent id 438e6d7e4ef1 ok=True",
-"file": "clips/438e6d7e4ef1.mp3",
-"start": 703.1
-},
-{
-"n": 126,
-"speed": "normal",
-"listed": "Mi cumpleaños es en enero.",
-"truth": "ok unit 30 teacher sent id 93fc06194474 ok=True",
-"file": "clips/93fc06194474.mp3",
-"start": 710.7
-},
-{
-"n": 127,
-"speed": "slow",
-"listed": "Mi cumpleaños es en enero.",
-"truth": "ok unit 30 teacher_slow sent id 9648cdda9a35 ok=True",
-"file": "clips/9648cdda9a35.mp3",
-"start": 716.8
-},
-{
-"n": 128,
-"speed": "normal",
-"listed": "¿Qué mes es?",
-"truth": "ok unit 30 teacher sent id 1b5650d412fa ok=True",
-"file": "clips/1b5650d412fa.mp3",
-"start": 724.3
-},
-{
-"n": 129,
-"speed": "slow",
-"listed": "¿Qué mes es?",
-"truth": "ok unit 30 teacher_slow sent id 8f0eb03442ee ok=True",
-"file": "clips/8f0eb03442ee.mp3",
-"start": 729.4
-},
-{
-"n": 130,
-"speed": "normal",
-"listed": "Ahora es otoño.",
-"truth": "ok unit 30 teacher sent id 40aee8a076b4 ok=True",
-"file": "clips/40aee8a076b4.mp3",
-"start": 735.6
-},
-{
-"n": 131,
-"speed": "slow",
-"listed": "Ahora es otoño.",
-"truth": "ok unit 30 teacher_slow sent id 69931ccaf08b ok=True",
-"file": "clips/69931ccaf08b.mp3",
-"start": 741.1
-},
-{
-"n": 132,
-"speed": "normal",
-"listed": "Mamá, ¿cuándo es tu cumpleaños?",
-"truth": "ok unit 30 misha story id 0ab4b013ba6b ok=True",
-"file": "clips/0ab4b013ba6b.mp3",
-"start": 747.9
-},
-{
-"n": 133,
-"speed": "normal",
-"listed": "Mi cumpleaños es en mayo.",
-"truth": "ok unit 30 mama story id ea7b8d945a64 ok=True",
-"file": "clips/ea7b8d945a64.mp3",
-"start": 754.4
-},
-{
-"n": 134,
-"speed": "normal",
-"listed": "¿En mayo? ¡Genial! ¡En primavera hace buen tiempo!",
-"truth": "ok unit 30 misha story id 2784d8f9413e ok=True",
-"file": "clips/2784d8f9413e.mp3",
-"start": 760.4
-},
-{
-"n": 135,
-"speed": "normal",
-"listed": "Mi cumpleaños es en julio.",
-"truth": "ok unit 30 papa story id b4b44b5b4a5f ok=True",
-"file": "clips/b4b44b5b4a5f.mp3",
-"start": 768.8
-},
-{
-"n": 136,
-"speed": "normal",
-"listed": "¡En verano hace mucho calor!",
-"truth": "ok unit 30 misha story id 4d1bcb54176c ok=True",
-"file": "clips/4d1bcb54176c.mp3",
-"start": 774.9
-},
-{
-"n": 137,
-"speed": "normal",
-"listed": "Y mi cumpleaños es en enero.",
-"truth": "ok unit 30 tima story id dfea74c9f547 ok=True",
-"file": "clips/dfea74c9f547.mp3",
-"start": 781.5
-},
-{
-"n": 138,
-"speed": "normal",
-"listed": "¡En invierno hace frío!",
-"truth": "ok unit 30 misha story id f27cc70d63fc ok=True",
-"file": "clips/f27cc70d63fc.mp3",
-"start": 787.8
-},
-{
-"n": 139,
-"speed": "normal",
-"listed": "¿Y cuándo es tu cumpleaños, Misha?",
-"truth": "ok unit 30 tima story id f669fcd340f9 ok=True",
-"file": "clips/f669fcd340f9.mp3",
-"start": 794.0
-},
-{
-"n": 140,
-"speed": "normal",
-"listed": "Sí, mi papá es amable.",
-"truth": "CONTROL[end] listed 'Sí, mi papá es amable.' but audio says 'Sí, mi mamá es amable.' (same audio as real clip id 0fb49019e3b7)",
-"file": "clips/0fb49019e3b7.mp3",
-"start": 800.2
-},
-{
-"n": 141,
-"speed": "normal",
-"listed": "Mi cumpleaños es en diciembre. ¡En invierno nieva!",
-"truth": "ok unit 30 misha story id fa810af46120 ok=True",
-"file": "clips/fa810af46120.mp3",
-"start": 806.2
-},
-{
-"n": 142,
-"speed": "normal",
-"listed": "Mi cumpleaños es en mayo. ¿Y tú?",
-"truth": "ok unit 30 teacher chat id 06d74dab4e01 ok=True",
-"file": "clips/06d74dab4e01.mp3",
-"start": 814.4
-},
-{
-"n": 143,
-"speed": "normal",
-"listed": "Sí, en verano hace calor.",
-"truth": "ok unit 30 teacher qa id 4539836d0a25 ok=True",
-"file": "clips/4539836d0a25.mp3",
-"start": 821.1
-},
-{
-"n": 144,
-"speed": "slow",
-"listed": "escribes",
-"truth": "CONTROL[end] doubled slow clip (escribes)",
-"file": "batches/ctl_dbl_fc795b335ccd.mp3",
-"start": 827.4
-},
-{
-"n": 145,
-"speed": "normal",
-"listed": "Sí, en invierno hace frío.",
-"truth": "ok unit 30 teacher qa id fa138445c7db ok=True",
-"file": "clips/fa138445c7db.mp3",
-"start": 834.8
-},
-{
-"n": 146,
-"speed": "normal",
-"listed": "Sí, en primavera hace buen tiempo.",
-"truth": "ok unit 30 teacher qa id 386018085aa6 ok=True",
-"file": "clips/386018085aa6.mp3",
-"start": 841.5
-},
-{
-"n": 147,
-"speed": "normal",
-"listed": "Sí, mi abuela es alegre.",
-"truth": "CONTROL[end] first word repeated (Sí, mi abuela es alegre.)",
-"file": "batches/ctl_rep_7c39c995d0bc.mp3",
-"start": 848.3
-},
-{
-"n": 148,
-"speed": "normal",
-"listed": "Sí, ahora es invierno.",
-"truth": "ok unit 30 teacher qa id 326589000ecf ok=True",
-"file": "clips/326589000ecf.mp3",
-"start": 855.0
+"listed": "inteligente",
+"truth": "ok unit 28 teacher word id e127e20d13e4 ok=True",
+"file": "clips/e127e20d13e4.mp3",
+"start": 545.0
 }
 ]

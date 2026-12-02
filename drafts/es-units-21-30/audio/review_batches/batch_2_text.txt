@@ -1,7 +1,7 @@
-BATCH 2 OF 5 - AUDIO REVIEW (one audio file: batch_2.mp3, plus this text)
+BATCH 2 OF 7 - AUDIO REVIEW (one audio file: batch_2.mp3, plus this text)
 
 HOW THE AUDIO FILE WORKS
-batch_2.mp3 contains 149 clips one after another. Before each clip a man's English voice says "Clip 1", "Clip 2" and so on, then the Spanish clip follows, then a pause. The list at the bottom of this text gives, for each clip number, whether it is normal or slow speed and the exact text it is SUPPOSED to say. Use the announced number to match. If the numbers you hear do not match the list (a number missing, repeated, or out of order), say so at the top of your report. Listen to the whole file. Report every clip; do not stop early. Clips near the end matter as much as the first ones.
+batch_2.mp3 contains 102 clips one after another. Before each clip a man's English voice says "Clip 1", "Clip 2" and so on, then the Spanish clip follows, then a pause. The list at the bottom of this text gives, for each clip number, whether it is normal or slow speed and the exact text it is SUPPOSED to say. Use the announced number to match. If the numbers you hear do not match the list (a number missing, repeated, or out of order), say so at the top of your report. Listen to the whole file. Report every clip; do not stop early. Clips near the end matter as much as the first ones.
 
 Please redo the whole review from scratch, following these steps. Do not reuse your earlier answers.
 
@@ -31,6 +31,7 @@ NOISE    A click, breath, hiss, stray syllable, silence then a burst, or a sudde
 OTHER    Anything else a native speaker would find wrong. Say what.
 
 SPANISH VARIETY AND WHAT NOT TO FLAG
+IGNORE PUNCTUATION AND CAPITALS. You cannot hear question marks, exclamation marks, commas, full stops or capital letters, so never report them as missing or different. Compare only the words you hear with the expected words.
 Neutral Latin American Spanish for a US learner. Seseo (c/z as "s") is correct. Do not flag regional accent, the voice's age or taste, or small speed or loudness differences. Do not rewrite or comment on the lessons. Do not praise. If unsure, write UNSURE and say why in a few words.
 
 REPORT FORMAT (one copyable text block, nothing before or after it)
@@ -47,15 +48,15 @@ Clip 1 | normal | no sé
 Clip 2 | slow | no sé
 Clip 3 | normal | ¿Cuándo es el concierto?
 Clip 4 | slow | ¿Cuándo es el concierto?
-Clip 5 | normal | Voy a la escuela.
+Clip 5 | normal | Esto es una escuela.
 Clip 6 | normal | ¿Por qué no tocas?
 Clip 7 | slow | ¿Por qué no tocas?
 Clip 8 | normal | Porque estoy cansado.
-Clip 9 | normal | ¿Estás en el cine?
+Clip 9 | normal | Estoy en la biblioteca.
 Clip 10 | slow | Porque estoy cansado.
 Clip 11 | normal | ¿De quién es este teléfono?
 Clip 12 | slow | ¿De quién es este teléfono?
-Clip 13 | slow | a
+Clip 13 | slow | ¿Dónde estás? Estoy en el café.
 Clip 14 | normal | Es mi teléfono.
 Clip 15 | slow | Es mi teléfono.
 Clip 16 | normal | ¿De quién es esta mochila?
@@ -89,38 +90,38 @@ Clip 43 | normal | No, no sé.
 Clip 44 | normal | El concierto es hoy.
 Clip 45 | normal | la tienda
 Clip 46 | slow | la tienda
-Clip 47 | normal | la calle
-Clip 48 | slow | la calle
-Clip 49 | normal | afuera
-Clip 50 | slow | afuera
-Clip 51 | normal | el café
-Clip 52 | slow | el café
-Clip 53 | normal | el museo
-Clip 54 | slow | el museo
-Clip 55 | normal | el cine
-Clip 56 | slow | el cine
-Clip 57 | normal | la biblioteca
-Clip 58 | slow | la biblioteca
-Clip 59 | normal | en la tienda
-Clip 60 | slow | en la tienda
-Clip 61 | normal | en el café
-Clip 62 | slow | en el café
-Clip 63 | normal | en el museo
-Clip 64 | slow | en el museo
-Clip 65 | normal | en el cine
-Clip 66 | slow | en el cine
-Clip 67 | normal | en la biblioteca
-Clip 68 | slow | en la biblioteca
-Clip 69 | normal | Esto es una tienda.
-Clip 70 | normal | La abuela está en la escuela.
-Clip 71 | slow | Esto es una tienda.
-Clip 72 | normal | Mamá está en la tienda.
-Clip 73 | slow | Mamá está en la tienda.
-Clip 74 | slow | Mamá va a la tienda.
-Clip 75 | normal | ¿Dónde estás? Estoy en el café.
-Clip 76 | slow | ¿Dónde estás? Estoy en el café.
-Clip 77 | normal | Tima está afuera.
-Clip 78 | normal | ¿Sabes dónde está papá?
+Clip 47 | normal | Papá está en el cine.
+Clip 48 | normal | la calle
+Clip 49 | slow | la calle
+Clip 50 | normal | afuera
+Clip 51 | slow | ¿De quién es este teléfono?
+Clip 52 | slow | afuera
+Clip 53 | normal | el café
+Clip 54 | slow | el café
+Clip 55 | normal | ¿De quién es el pastel?
+Clip 56 | normal | el museo
+Clip 57 | slow | el museo
+Clip 58 | normal | el cine
+Clip 59 | slow | el cine
+Clip 60 | normal | la biblioteca
+Clip 61 | slow | la biblioteca
+Clip 62 | normal | en la tienda
+Clip 63 | slow | en la tienda
+Clip 64 | normal | en el café
+Clip 65 | slow | en el café
+Clip 66 | normal | en el museo
+Clip 67 | slow | en el museo
+Clip 68 | normal | en el cine
+Clip 69 | slow | en el cine
+Clip 70 | normal | en la biblioteca
+Clip 71 | slow | en la biblioteca
+Clip 72 | normal | Esto es una tienda.
+Clip 73 | slow | Esto es una tienda.
+Clip 74 | normal | Mamá está en la tienda.
+Clip 75 | slow | Mamá está en la tienda.
+Clip 76 | normal | ¿Dónde estás? Estoy en el café.
+Clip 77 | slow | ¿Dónde estás? Estoy en el café.
+Clip 78 | normal | Tima está afuera.
 Clip 79 | slow | Tima está afuera.
 Clip 80 | normal | ¿Estás en el cine?
 Clip 81 | slow | ¿Estás en el cine?
@@ -136,59 +137,12 @@ Clip 90 | normal | Misha está en el cine con Tima.
 Clip 91 | slow | Misha está en el cine con Tima.
 Clip 92 | normal | Allí está la calle y aquí está el café.
 Clip 93 | slow | Allí está la calle y aquí está el café.
-Clip 94 | normal | Hace frío afuera.
-Clip 95 | slow | Hace frío afuera.
-Clip 96 | normal | Mamá, ¿dónde estás?
-Clip 97 | normal | Estoy en la tienda.
-Clip 98 | normal | ¿Y papá? ¿Dónde está papá?
-Clip 99 | normal | Papá no está en el museo. Está en el café.
-Clip 100 | normal | ¡Misha, estoy en el café! ¡Como pastel!
-Clip 101 | normal | ¿Pastel? ¡Genial! ¿Y Tima? ¿Dónde estás, Tima?
-Clip 102 | normal | Estoy afuera. ¡Hace frío aquí!
-Clip 103 | normal | Misha, ¿estás en la biblioteca?
-Clip 104 | normal | ¡No! Estoy afuera con Tima.
-Clip 105 | normal | ¿Dónde estás?
-Clip 106 | normal | Estoy en la biblioteca. ¿Y tú?
-Clip 107 | normal | Estoy en el café. ¡Como pastel!
-Clip 108 | normal | No, estoy en la biblioteca.
-Clip 109 | normal | Estoy en el café.
-Clip 110 | normal | La abuela está en la tienda.
-Clip 111 | normal | ¿adónde?
-Clip 112 | slow | ¿adónde?
-Clip 113 | normal | ir
-Clip 114 | slow | ir
-Clip 115 | normal | voy
-Clip 116 | slow | voy
-Clip 117 | normal | vas
-Clip 118 | slow | vas
-Clip 119 | normal | va
-Clip 120 | slow | va
-Clip 121 | normal | a
-Clip 122 | slow | a
-Clip 123 | normal | el estadio
-Clip 124 | slow | el estadio
-Clip 125 | normal | a casa
-Clip 126 | slow | a casa
-Clip 127 | normal | a pie
-Clip 128 | slow | a pie
-Clip 129 | normal | el autobús
-Clip 130 | slow | el autobús
-Clip 131 | normal | en autobús
-Clip 132 | slow | en autobús
-Clip 133 | normal | ¿Adónde vas?
-Clip 134 | slow | ¿Adónde vas?
-Clip 135 | normal | Voy a la escuela.
-Clip 136 | slow | Voy a la escuela.
-Clip 137 | normal | Voy a la tienda.
-Clip 138 | slow | Voy a la tienda.
-Clip 139 | normal | ¿Vas al parque?
-Clip 140 | slow | ¿Vas al parque?
-Clip 141 | slow | en la tienda
-Clip 142 | normal | Voy a casa.
-Clip 143 | slow | Voy a casa.
-Clip 144 | normal | Mamá va a la tienda.
-Clip 145 | normal | Misha está en el cine con Tima.
-Clip 146 | slow | Mamá va a la tienda.
-Clip 147 | normal | Papá va al estadio.
-Clip 148 | normal | Es tu mochila.
-Clip 149 | slow | Papá va al estadio.
+Clip 94 | normal | la escuela
+Clip 95 | normal | Hace frío afuera.
+Clip 96 | slow | Hace frío afuera.
+Clip 97 | normal | Mamá, ¿dónde estás?
+Clip 98 | normal | El concierto es hoy.
+Clip 99 | normal | Estoy en la tienda.
+Clip 100 | normal | ¿Y papá? ¿Dónde está papá?
+Clip 101 | slow | ¿Por qué no tocas?
+Clip 102 | normal | Papá no está en el museo. Está en el café.

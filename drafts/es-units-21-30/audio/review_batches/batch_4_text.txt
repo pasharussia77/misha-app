@@ -1,7 +1,7 @@
-BATCH 4 OF 5 - AUDIO REVIEW (one audio file: batch_4.mp3, plus this text)
+BATCH 4 OF 7 - AUDIO REVIEW (one audio file: batch_4.mp3, plus this text)
 
 HOW THE AUDIO FILE WORKS
-batch_4.mp3 contains 148 clips one after another. Before each clip a man's English voice says "Clip 1", "Clip 2" and so on, then the Spanish clip follows, then a pause. The list at the bottom of this text gives, for each clip number, whether it is normal or slow speed and the exact text it is SUPPOSED to say. Use the announced number to match. If the numbers you hear do not match the list (a number missing, repeated, or out of order), say so at the top of your report. Listen to the whole file. Report every clip; do not stop early. Clips near the end matter as much as the first ones.
+batch_4.mp3 contains 102 clips one after another. Before each clip a man's English voice says "Clip 1", "Clip 2" and so on, then the Spanish clip follows, then a pause. The list at the bottom of this text gives, for each clip number, whether it is normal or slow speed and the exact text it is SUPPOSED to say. Use the announced number to match. If the numbers you hear do not match the list (a number missing, repeated, or out of order), say so at the top of your report. Listen to the whole file. Report every clip; do not stop early. Clips near the end matter as much as the first ones.
 
 Please redo the whole review from scratch, following these steps. Do not reuse your earlier answers.
 
@@ -31,6 +31,9 @@ NOISE    A click, breath, hiss, stray syllable, silence then a burst, or a sudde
 OTHER    Anything else a native speaker would find wrong. Say what.
 
 SPANISH VARIETY AND WHAT NOT TO FLAG
+IGNORE PUNCTUATION AND CAPITALS. You cannot hear question marks, exclamation marks, commas, full stops or capital letters, so never report them as missing or different. Compare only the words you hear with the expected words.
+IGNORE PUNCTUATION AND CAPITALS. You cannot hear question marks, exclamation marks, commas, full stops or capital letters, so never report them as missing or different. Compare only the words you hear with the expected words.
+IGNORE PUNCTUATION AND CAPITALS. You cannot hear question marks, exclamation marks, commas, full stops or capital letters, so never report them as missing or different. Compare only the words you hear with the expected words.
 Neutral Latin American Spanish for a US learner. Seseo (c/z as "s") is correct. Do not flag regional accent, the voice's age or taste, or small speed or loudness differences. Do not rewrite or comment on the lessons. Do not praise. If unsure, write UNSURE and say why in a few words.
 
 REPORT FORMAT (one copyable text block, nothing before or after it)
@@ -43,151 +46,105 @@ Last line: TOTAL: x OK, y PROBLEM, z UNSURE.
 There is no limit on the number of problems.
 
 CLIP LIST (clip number | speed | the text it is supposed to say)
-Clip 1 | normal | Tima caminó por el parque y leyó.
-Clip 2 | slow | Tima caminó por el parque y leyó.
-Clip 3 | normal | Fui a la tienda.
-Clip 4 | slow | Fui a la tienda.
-Clip 5 | normal | ¿Cómo es tu abuelo?
-Clip 6 | normal | Misha, ¿dónde estuviste ayer?
-Clip 7 | normal | Estuve en casa. Leí.
-Clip 8 | normal | ¿Y Tima?
-Clip 9 | normal | Papá va en tren.
-Clip 10 | normal | Tima caminó por el parque.
-Clip 11 | normal | ¡Yo no caminé! Vi la tele.
-Clip 12 | normal | ¿La tele? ¡Genial!
-Clip 13 | slow | ¿Cómo viajas?
-Clip 14 | normal | Sí. Y la abuela leyó.
-Clip 15 | normal | Yo jugué al fútbol.
-Clip 16 | normal | Y yo fui a la tienda.
-Clip 17 | normal | Estuve en casa. Vi la tele. ¿Y tú?
-Clip 18 | normal | Sí, mamá leyó ayer.
-Clip 19 | normal | Tima caminó por el parque.
-Clip 20 | normal | No, la abuela vio la tele.
-Clip 21 | normal | Sí, papá jugó al fútbol.
-Clip 22 | normal | La abuela estuvo en casa.
-Clip 23 | normal | el viaje
-Clip 24 | slow | el viaje
-Clip 25 | normal | el tren
-Clip 26 | slow | el tren
-Clip 27 | normal | el carro
-Clip 28 | slow | el carro
-Clip 29 | normal | el avión
-Clip 30 | slow | el avión
-Clip 31 | normal | en tren
-Clip 32 | slow | en tren
-Clip 33 | normal | en carro
-Clip 34 | slow | en carro
-Clip 35 | normal | en avión
-Clip 36 | slow | en avión
-Clip 37 | normal | viajo
-Clip 38 | slow | viajo
-Clip 39 | normal | viajas
-Clip 40 | slow | viajas
-Clip 41 | normal | viaja
-Clip 42 | slow | viaja
-Clip 43 | normal | el mar
-Clip 44 | slow | el mar
-Clip 45 | normal | al mar
-Clip 46 | slow | al mar
-Clip 47 | normal | Esto es un tren.
-Clip 48 | slow | Esto es un tren.
-Clip 49 | normal | Esto es un carro.
-Clip 50 | slow | Esto es un carro.
-Clip 51 | normal | Esto es un avión.
-Clip 52 | slow | Esto es un avión.
-Clip 53 | normal | ¿Cómo viajas?
-Clip 54 | slow | ¿Cómo viajas?
-Clip 55 | normal | Voy en tren.
-Clip 56 | slow | Voy en tren.
-Clip 57 | normal | Este es mi viaje.
-Clip 58 | slow | Este es mi viaje.
-Clip 59 | normal | Voy al mar.
-Clip 60 | slow | Voy al mar.
-Clip 61 | normal | Papá va en carro.
-Clip 62 | slow | Papá va en carro.
-Clip 63 | normal | Misha viaja en tren.
-Clip 64 | slow | Misha viaja en tren.
-Clip 65 | normal | ¿Viajas en tren?
-Clip 66 | slow | ¿Viajas en tren?
-Clip 67 | normal | ¡El mar! Me encanta el mar.
-Clip 68 | slow | ¡El mar! Me encanta el mar.
-Clip 69 | normal | La abuela va en autobús.
-Clip 70 | normal | Tu abuelo es inteligente y divertido.
-Clip 71 | slow | La abuela va en autobús.
-Clip 72 | normal | Misha, ¿adónde vas mañana?
-Clip 73 | normal | ¡Voy al mar!
-Clip 74 | normal | Tima es alegre.
-Clip 75 | normal | ¿Al mar? ¿Viajas en tren?
-Clip 76 | normal | Sí, en tren.
-Clip 77 | normal | ¿Y papá? ¿Va en carro?
-Clip 78 | slow | eres
-Clip 79 | normal | ¡Sí! Papá va en carro.
-Clip 80 | normal | ¡El mar! ¡Quiero ir al mar!
-Clip 81 | normal | ¿Quieres ir?
-Clip 82 | normal | ¡Sí, voy!
-Clip 83 | normal | Voy al mar. ¿Y tú?
-Clip 84 | normal | Sí, viajo en tren.
-Clip 85 | normal | Mamá va en tren.
-Clip 86 | normal | No, voy en tren.
-Clip 87 | normal | Sí, me encanta el mar.
-Clip 88 | normal | viejo
-Clip 89 | slow | viejo
-Clip 90 | normal | vieja
-Clip 91 | slow | vieja
-Clip 92 | normal | bonito
-Clip 93 | slow | bonito
-Clip 94 | normal | bonita
-Clip 95 | slow | bonita
-Clip 96 | normal | amable
-Clip 97 | slow | amable
-Clip 98 | normal | inteligente
-Clip 99 | slow | inteligente
-Clip 100 | normal | alegre
-Clip 101 | slow | alegre
-Clip 102 | normal | rápido
-Clip 103 | slow | rápido
-Clip 104 | normal | rápida
-Clip 105 | slow | rápida
-Clip 106 | normal | divertido
-Clip 107 | slow | divertido
-Clip 108 | normal | divertida
-Clip 109 | slow | divertida
-Clip 110 | normal | ¿Cómo es?
-Clip 111 | slow | ¿Cómo es?
-Clip 112 | normal | eres
-Clip 113 | slow | eres
-Clip 114 | normal | Es una casa vieja.
-Clip 115 | slow | Es una casa vieja.
-Clip 116 | normal | Es una mochila bonita.
-Clip 117 | slow | Es una mochila bonita.
-Clip 118 | normal | Mamá es amable.
-Clip 119 | slow | Mamá es amable.
-Clip 120 | normal | Papá es inteligente.
-Clip 121 | slow | Papá es inteligente.
-Clip 122 | normal | Tima es alegre.
-Clip 123 | slow | Tima es alegre.
-Clip 124 | normal | Mi bicicleta es rápida.
-Clip 125 | slow | Mi bicicleta es rápida.
-Clip 126 | normal | Es un libro viejo.
-Clip 127 | slow | Es un libro viejo.
-Clip 128 | normal | Ella tiene un gorro bonito.
-Clip 129 | slow | Ella tiene un gorro bonito.
-Clip 130 | normal | Misha es rápido y alegre.
-Clip 131 | slow | Misha es rápido y alegre.
-Clip 132 | normal | Mi abuela es amable y muy inteligente.
-Clip 133 | slow | Mi abuela es amable y muy inteligente.
-Clip 134 | normal | Mi abuelo es inteligente y divertido.
-Clip 135 | slow | Mi abuelo es inteligente y divertido.
-Clip 136 | normal | Tengo un teléfono viejo.
-Clip 137 | slow | Tengo un teléfono viejo.
-Clip 138 | normal | Tú eres amable.
-Clip 139 | slow | Tú eres amable.
-Clip 140 | slow | alegre
-Clip 141 | normal | ¿Cómo es tu abuelo?
-Clip 142 | slow | ¿Cómo es tu abuelo?
-Clip 143 | normal | Esta es mi abuela. Mi abuela es amable.
-Clip 144 | normal | Estuve en casa. Vi la tele. ¿Y tú?
-Clip 145 | normal | ¿Y este es tu abuelo?
-Clip 146 | normal | Sí. Mi abuelo es inteligente y divertido.
-Clip 147 | normal | Sí, mamá jugó al fútbol.
-Clip 148 | normal | ¿Y esta es tu bicicleta?
+Clip 1 | normal | las monedas
+Clip 2 | slow | las monedas
+Clip 3 | normal | los videojuegos
+Clip 4 | slow | los videojuegos
+Clip 5 | normal | Ayer estuve en casa.
+Clip 6 | normal | ¿Tienes un pasatiempo?
+Clip 7 | slow | ¿Tienes un pasatiempo?
+Clip 8 | normal | Sí, es mi pasatiempo.
+Clip 9 | normal | No, bailo.
+Clip 10 | slow | Sí, es mi pasatiempo.
+Clip 11 | normal | Bailo en casa.
+Clip 12 | slow | Bailo en casa.
+Clip 13 | slow | Mamá leyó ayer.
+Clip 14 | normal | ¿Bailas?
+Clip 15 | slow | ¿Bailas?
+Clip 16 | normal | Me encanta bailar.
+Clip 17 | slow | Me encanta bailar.
+Clip 18 | normal | Tomo fotos en el parque.
+Clip 19 | slow | Tomo fotos en el parque.
+Clip 20 | normal | ¿Coleccionas monedas?
+Clip 21 | slow | ¿Coleccionas monedas?
+Clip 22 | normal | Colecciono piedras.
+Clip 23 | slow | Colecciono piedras.
+Clip 24 | normal | Juego videojuegos.
+Clip 25 | slow | Juego videojuegos.
+Clip 26 | normal | A mamá le gusta bailar.
+Clip 27 | slow | A mamá le gusta bailar.
+Clip 28 | normal | ¿Te gusta tomar fotos?
+Clip 29 | slow | ¿Te gusta tomar fotos?
+Clip 30 | normal | Tengo monedas y piedras.
+Clip 31 | slow | Tengo monedas y piedras.
+Clip 32 | normal | Tima, ¿tienes un pasatiempo?
+Clip 33 | normal | ¡Sí! Tomo fotos.
+Clip 34 | normal | ¡Genial! Y yo colecciono piedras.
+Clip 35 | normal | ¿Piedras? ¿Es un pasatiempo?
+Clip 36 | normal | ¡Sí! Aquí tienes mis piedras.
+Clip 37 | normal | Misha, ¿bailas?
+Clip 38 | normal | ¡Sí! Bailo y juego videojuegos.
+Clip 39 | normal | Misha, ¡me encanta coleccionar monedas!
+Clip 40 | normal | ¿Coleccionas monedas?
+Clip 41 | normal | No. Colecciono piedras.
+Clip 42 | normal | Sí, bailo. ¿Y tú?
+Clip 43 | normal | Sí, bailo.
+Clip 44 | normal | Sí, me gusta tomar fotos.
+Clip 45 | normal | Sí, juego videojuegos.
+Clip 46 | normal | No, colecciono piedras.
+Clip 47 | normal | Papá leyó ayer.
+Clip 48 | normal | Sí, me encanta bailar.
+Clip 49 | normal | ayer
+Clip 50 | slow | ayer
+Clip 51 | normal | Vi la tele.
+Clip 52 | normal | estuve
+Clip 53 | slow | estuve
+Clip 54 | normal | estuviste
+Clip 55 | slow | ¿Bailas?
+Clip 56 | slow | estuviste
+Clip 57 | normal | estuvo
+Clip 58 | slow | estuvo
+Clip 59 | normal | leí
+Clip 60 | slow | leí
+Clip 61 | normal | leyó
+Clip 62 | slow | leyó
+Clip 63 | normal | vi
+Clip 64 | slow | vi
+Clip 65 | normal | vio
+Clip 66 | slow | vio
+Clip 67 | normal | jugué
+Clip 68 | slow | jugué
+Clip 69 | normal | jugó
+Clip 70 | slow | jugó
+Clip 71 | normal | caminé
+Clip 72 | slow | caminé
+Clip 73 | normal | caminó
+Clip 74 | slow | caminó
+Clip 75 | normal | fui
+Clip 76 | slow | fui
+Clip 77 | normal | por el parque
+Clip 78 | slow | por el parque
+Clip 79 | normal | Ayer estuve en casa.
+Clip 80 | slow | Ayer estuve en casa.
+Clip 81 | normal | Ayer mamá estuvo en la tienda.
+Clip 82 | slow | Ayer mamá estuvo en la tienda.
+Clip 83 | normal | ¿Dónde estuviste ayer?
+Clip 84 | slow | ¿Dónde estuviste ayer?
+Clip 85 | normal | Caminé por el parque.
+Clip 86 | slow | Caminé por el parque.
+Clip 87 | normal | Ayer leí un libro.
+Clip 88 | slow | Ayer leí un libro.
+Clip 89 | normal | Mamá leyó ayer.
+Clip 90 | slow | Mamá leyó ayer.
+Clip 91 | normal | Vi la tele.
+Clip 92 | slow | Vi la tele.
+Clip 93 | normal | La abuela vio la tele.
+Clip 94 | normal | No, bailo. ¿Y tú?
+Clip 95 | slow | La abuela vio la tele.
+Clip 96 | normal | Tima jugó al ajedrez.
+Clip 97 | slow | Tima jugó al ajedrez.
+Clip 98 | normal | Sí, es mi pasatiempo.
+Clip 99 | normal | Ayer papá estuvo en casa.
+Clip 100 | slow | Ayer papá estuvo en casa.
+Clip 101 | slow | Bailo en casa.
+Clip 102 | normal | Jugué al fútbol.

@@ -1,7 +1,7 @@
-BATCH 3 OF 5 - AUDIO REVIEW (one audio file: batch_3.mp3, plus this text)
+BATCH 3 OF 7 - AUDIO REVIEW (one audio file: batch_3.mp3, plus this text)
 
 HOW THE AUDIO FILE WORKS
-batch_3.mp3 contains 149 clips one after another. Before each clip a man's English voice says "Clip 1", "Clip 2" and so on, then the Spanish clip follows, then a pause. The list at the bottom of this text gives, for each clip number, whether it is normal or slow speed and the exact text it is SUPPOSED to say. Use the announced number to match. If the numbers you hear do not match the list (a number missing, repeated, or out of order), say so at the top of your report. Listen to the whole file. Report every clip; do not stop early. Clips near the end matter as much as the first ones.
+batch_3.mp3 contains 102 clips one after another. Before each clip a man's English voice says "Clip 1", "Clip 2" and so on, then the Spanish clip follows, then a pause. The list at the bottom of this text gives, for each clip number, whether it is normal or slow speed and the exact text it is SUPPOSED to say. Use the announced number to match. If the numbers you hear do not match the list (a number missing, repeated, or out of order), say so at the top of your report. Listen to the whole file. Report every clip; do not stop early. Clips near the end matter as much as the first ones.
 
 Please redo the whole review from scratch, following these steps. Do not reuse your earlier answers.
 
@@ -31,6 +31,8 @@ NOISE    A click, breath, hiss, stray syllable, silence then a burst, or a sudde
 OTHER    Anything else a native speaker would find wrong. Say what.
 
 SPANISH VARIETY AND WHAT NOT TO FLAG
+IGNORE PUNCTUATION AND CAPITALS. You cannot hear question marks, exclamation marks, commas, full stops or capital letters, so never report them as missing or different. Compare only the words you hear with the expected words.
+IGNORE PUNCTUATION AND CAPITALS. You cannot hear question marks, exclamation marks, commas, full stops or capital letters, so never report them as missing or different. Compare only the words you hear with the expected words.
 Neutral Latin American Spanish for a US learner. Seseo (c/z as "s") is correct. Do not flag regional accent, the voice's age or taste, or small speed or loudness differences. Do not rewrite or comment on the lessons. Do not praise. If unsure, write UNSURE and say why in a few words.
 
 REPORT FORMAT (one copyable text block, nothing before or after it)
@@ -43,152 +45,105 @@ Last line: TOTAL: x OK, y PROBLEM, z UNSURE.
 There is no limit on the number of problems.
 
 CLIP LIST (clip number | speed | the text it is supposed to say)
-Clip 1 | normal | Voy a la biblioteca.
-Clip 2 | slow | Voy a la biblioteca.
-Clip 3 | normal | Tima va a pie.
-Clip 4 | slow | Tima va a pie.
-Clip 5 | slow | Bailo en casa.
-Clip 6 | normal | El autobús va a la escuela.
-Clip 7 | slow | El autobús va a la escuela.
-Clip 8 | normal | ¿Adónde va el autobús?
-Clip 9 | normal | Ayer estuve en escuela.
-Clip 10 | slow | ¿Adónde va el autobús?
-Clip 11 | normal | Misha va a casa.
-Clip 12 | slow | Misha va a casa.
-Clip 13 | normal | Ayer papá estuvo en casa.
-Clip 14 | normal | Voy en autobús.
-Clip 15 | slow | Voy en autobús.
-Clip 16 | normal | Tima, ¿adónde vas?
-Clip 17 | normal | Voy a la tienda. ¿Y tú?
-Clip 18 | normal | Voy al estadio. ¡Papá está allí!
-Clip 19 | normal | ¿Al estadio? ¡Yo también voy al estadio!
-Clip 20 | normal | ¡Genial! ¿Vas a pie?
-Clip 21 | normal | No, voy en autobús.
-Clip 22 | normal | Está bien. ¡Aquí está el autobús!
-Clip 23 | normal | ¿Adónde va el autobús?
-Clip 24 | normal | El autobús va al estadio.
-Clip 25 | normal | ¡Misha, Tima! ¡Estoy aquí!
-Clip 26 | normal | Voy a la escuela. ¿Y tú?
-Clip 27 | normal | ¡Adiós!
-Clip 28 | normal | No, voy en autobús.
-Clip 29 | normal | Sí, voy a la biblioteca.
-Clip 30 | normal | el pasatiempo
-Clip 31 | slow | el pasatiempo
-Clip 32 | normal | bailar
-Clip 33 | slow | bailar
-Clip 34 | normal | bailo
-Clip 35 | slow | bailo
-Clip 36 | normal | bailas
-Clip 37 | slow | bailas
-Clip 38 | normal | tomar fotos
-Clip 39 | slow | tomar fotos
-Clip 40 | normal | tomo fotos
-Clip 41 | slow | tomo fotos
-Clip 42 | normal | coleccionar
-Clip 43 | slow | coleccionar
-Clip 44 | normal | colecciono
-Clip 45 | slow | colecciono
-Clip 46 | normal | coleccionas
-Clip 47 | slow | coleccionas
-Clip 48 | normal | las piedras
-Clip 49 | slow | las piedras
-Clip 50 | normal | las monedas
-Clip 51 | slow | las monedas
-Clip 52 | normal | los videojuegos
-Clip 53 | slow | los videojuegos
-Clip 54 | normal | ¿Tienes un pasatiempo?
-Clip 55 | slow | ¿Tienes un pasatiempo?
-Clip 56 | normal | Sí, es mi pasatiempo.
-Clip 57 | slow | Sí, es mi pasatiempo.
-Clip 58 | normal | Bailo en casa.
-Clip 59 | slow | Bailo en casa.
-Clip 60 | normal | ¿Bailas?
-Clip 61 | slow | ¿Bailas?
-Clip 62 | normal | Me encanta bailar.
-Clip 63 | slow | Me encanta bailar.
-Clip 64 | normal | Tomo fotos en el parque.
-Clip 65 | slow | Tomo fotos en el parque.
-Clip 66 | normal | ¿Coleccionas monedas?
-Clip 67 | slow | ¿Coleccionas monedas?
-Clip 68 | normal | Colecciono piedras.
-Clip 69 | slow | Colecciono piedras.
-Clip 70 | normal | No, voy a la biblioteca.
-Clip 71 | normal | Juego videojuegos.
-Clip 72 | slow | Juego videojuegos.
-Clip 73 | normal | A mamá le gusta bailar.
-Clip 74 | normal | Ayer mamá estuvo en la tienda.
-Clip 75 | slow | A mamá le gusta bailar.
-Clip 76 | normal | ¿Te gusta tomar fotos?
-Clip 77 | slow | ¿Te gusta tomar fotos?
-Clip 78 | slow | Mamá leyó ayer.
-Clip 79 | normal | Tengo monedas y piedras.
-Clip 80 | slow | Tengo monedas y piedras.
-Clip 81 | normal | Tima, ¿tienes un pasatiempo?
-Clip 82 | normal | ¡Sí! Tomo fotos.
-Clip 83 | normal | ¡Genial! Y yo colecciono piedras.
-Clip 84 | normal | ¿Piedras? ¿Es un pasatiempo?
-Clip 85 | normal | ¡Sí! Aquí tienes mis piedras.
-Clip 86 | normal | Misha, ¿bailas?
-Clip 87 | normal | ¡Sí! Bailo y juego videojuegos.
-Clip 88 | normal | Misha, ¡me encanta coleccionar monedas!
-Clip 89 | normal | ¿Coleccionas monedas?
-Clip 90 | normal | No. Colecciono piedras.
-Clip 91 | normal | Sí, bailo. ¿Y tú?
-Clip 92 | normal | Sí, bailo.
-Clip 93 | normal | Sí, me gusta tomar fotos.
-Clip 94 | normal | Sí, juego videojuegos.
-Clip 95 | normal | No, colecciono piedras.
-Clip 96 | normal | Sí, me encanta bailar.
-Clip 97 | normal | ayer
-Clip 98 | slow | ayer
-Clip 99 | normal | estuve
-Clip 100 | slow | estuve
-Clip 101 | normal | estuviste
-Clip 102 | slow | estuviste
-Clip 103 | normal | estuvo
-Clip 104 | slow | estuvo
-Clip 105 | normal | leí
-Clip 106 | slow | leí
-Clip 107 | normal | leyó
-Clip 108 | slow | leyó
-Clip 109 | normal | vi
-Clip 110 | slow | vi
-Clip 111 | normal | vio
-Clip 112 | slow | vio
-Clip 113 | normal | jugué
-Clip 114 | slow | jugué
-Clip 115 | normal | jugó
-Clip 116 | slow | jugó
-Clip 117 | normal | caminé
-Clip 118 | slow | caminé
-Clip 119 | normal | caminó
-Clip 120 | slow | caminó
-Clip 121 | normal | fui
-Clip 122 | slow | fui
-Clip 123 | normal | por el parque
-Clip 124 | slow | por el parque
-Clip 125 | normal | Ayer estuve en casa.
-Clip 126 | slow | Ayer estuve en casa.
-Clip 127 | normal | Ayer mamá estuvo en la tienda.
-Clip 128 | slow | Ayer mamá estuvo en la tienda.
-Clip 129 | normal | ¿Dónde estuviste ayer?
-Clip 130 | slow | ¿Dónde estuviste ayer?
-Clip 131 | normal | Caminé por el parque.
-Clip 132 | slow | Caminé por el parque.
-Clip 133 | normal | Ayer leí un libro.
-Clip 134 | slow | Ayer leí un libro.
-Clip 135 | normal | Mamá leyó ayer.
-Clip 136 | slow | Mamá leyó ayer.
-Clip 137 | normal | Vi la tele.
-Clip 138 | slow | Vi la tele.
-Clip 139 | normal | La abuela vio la tele.
-Clip 140 | slow | La abuela vio la tele.
-Clip 141 | normal | No, me gusta tomar fotos.
-Clip 142 | normal | Tima jugó al ajedrez.
-Clip 143 | slow | Tima jugó al ajedrez.
-Clip 144 | normal | Ayer papá estuvo en casa.
-Clip 145 | normal | Sí, juego videojuegos.
-Clip 146 | slow | Ayer papá estuvo en casa.
-Clip 147 | normal | Jugué al fútbol.
-Clip 148 | slow | leí
-Clip 149 | slow | Jugué al fútbol.
+Clip 1 | normal | ¡Misha, estoy en el café! ¡Como pastel!
+Clip 2 | normal | ¿Pastel? ¡Genial! ¿Y Tima? ¿Dónde estás, Tima?
+Clip 3 | normal | Estoy afuera. ¡Hace frío aquí!
+Clip 4 | normal | Misha, ¿estás en la biblioteca?
+Clip 5 | slow | Papá va al estadio.
+Clip 6 | normal | ¡No! Estoy afuera con Tima.
+Clip 7 | normal | ¿Dónde estás?
+Clip 8 | normal | Estoy en la biblioteca. ¿Y tú?
+Clip 9 | normal | Misha va a escuela.
+Clip 10 | normal | Estoy en el café. ¡Como pastel!
+Clip 11 | normal | No, estoy en la biblioteca.
+Clip 12 | normal | Estoy en el café.
+Clip 13 | normal | Sí, voy a la biblioteca.
+Clip 14 | normal | La abuela está en la tienda.
+Clip 15 | normal | ¿adónde?
+Clip 16 | slow | ¿adónde?
+Clip 17 | normal | ir
+Clip 18 | slow | ir
+Clip 19 | normal | voy
+Clip 20 | slow | voy
+Clip 21 | normal | vas
+Clip 22 | slow | vas
+Clip 23 | normal | va
+Clip 24 | slow | va
+Clip 25 | normal | a
+Clip 26 | slow | a
+Clip 27 | normal | el estadio
+Clip 28 | slow | el estadio
+Clip 29 | normal | a casa
+Clip 30 | slow | a casa
+Clip 31 | normal | a pie
+Clip 32 | slow | a pie
+Clip 33 | normal | el autobús
+Clip 34 | slow | el autobús
+Clip 35 | normal | en autobús
+Clip 36 | slow | en autobús
+Clip 37 | normal | ¿Adónde vas?
+Clip 38 | slow | ¿Adónde vas?
+Clip 39 | normal | Voy a la escuela.
+Clip 40 | slow | Voy a la escuela.
+Clip 41 | normal | Voy a la tienda.
+Clip 42 | slow | Voy a la tienda.
+Clip 43 | normal | ¿Vas al parque?
+Clip 44 | slow | ¿Vas al parque?
+Clip 45 | normal | Voy a casa.
+Clip 46 | slow | Voy a casa.
+Clip 47 | normal | La abuela está en la escuela.
+Clip 48 | normal | Mamá va a la tienda.
+Clip 49 | slow | Mamá va a la tienda.
+Clip 50 | normal | Papá va al estadio.
+Clip 51 | normal | No, estoy en la biblioteca.
+Clip 52 | slow | Papá va al estadio.
+Clip 53 | normal | Voy a la biblioteca.
+Clip 54 | slow | Voy a la biblioteca.
+Clip 55 | slow | coleccionas
+Clip 56 | normal | Tima va a pie.
+Clip 57 | slow | Tima va a pie.
+Clip 58 | normal | El autobús va a la escuela.
+Clip 59 | slow | El autobús va a la escuela.
+Clip 60 | normal | ¿Adónde va el autobús?
+Clip 61 | slow | ¿Adónde va el autobús?
+Clip 62 | normal | Misha va a casa.
+Clip 63 | slow | Misha va a casa.
+Clip 64 | normal | Voy en autobús.
+Clip 65 | slow | Voy en autobús.
+Clip 66 | normal | Tima, ¿adónde vas?
+Clip 67 | normal | Voy a la tienda. ¿Y tú?
+Clip 68 | normal | Voy al estadio. ¡Papá está allí!
+Clip 69 | normal | ¿Al estadio? ¡Yo también voy al estadio!
+Clip 70 | normal | ¡Genial! ¿Vas a pie?
+Clip 71 | normal | No, voy en autobús.
+Clip 72 | normal | Está bien. ¡Aquí está el autobús!
+Clip 73 | normal | ¿Adónde va el autobús?
+Clip 74 | normal | El autobús va al estadio.
+Clip 75 | normal | ¡Misha, Tima! ¡Estoy aquí!
+Clip 76 | normal | Voy a la escuela. ¿Y tú?
+Clip 77 | normal | ¡Adiós!
+Clip 78 | normal | No, voy en autobús.
+Clip 79 | normal | Sí, voy a la biblioteca.
+Clip 80 | normal | el pasatiempo
+Clip 81 | slow | el pasatiempo
+Clip 82 | normal | bailar
+Clip 83 | slow | bailar
+Clip 84 | normal | bailo
+Clip 85 | slow | bailo
+Clip 86 | normal | bailas
+Clip 87 | slow | bailas
+Clip 88 | normal | tomar fotos
+Clip 89 | slow | tomar fotos
+Clip 90 | normal | tomo fotos
+Clip 91 | slow | tomo fotos
+Clip 92 | normal | coleccionar
+Clip 93 | slow | coleccionar
+Clip 94 | slow | Mamá va a la tienda.
+Clip 95 | normal | colecciono
+Clip 96 | slow | colecciono
+Clip 97 | normal | coleccionas
+Clip 98 | normal | Papá va al estadio.
+Clip 99 | slow | coleccionas
+Clip 100 | normal | las piedras
+Clip 101 | normal | Mamá va a la escuela.
+Clip 102 | slow | las piedras
