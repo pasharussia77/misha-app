@@ -1,0 +1,674 @@
+[
+{
+"n": 1,
+"speed": "normal",
+"listed": "la canción",
+"truth": "ok unit 21 teacher word id 9a14dbe6ce7f ok=True",
+"file": "clips/9a14dbe6ce7f.mp3"
+},
+{
+"n": 2,
+"speed": "slow",
+"listed": "la canción",
+"truth": "ok unit 21 teacher_slow word id 1e04ab20f84e ok=True",
+"file": "clips/1e04ab20f84e.mp3"
+},
+{
+"n": 3,
+"speed": "normal",
+"listed": "cantar",
+"truth": "ok unit 21 teacher word id 5d63bb6906c9 ok=True",
+"file": "clips/5d63bb6906c9.mp3"
+},
+{
+"n": 4,
+"speed": "slow",
+"listed": "cantar",
+"truth": "ok unit 21 teacher_slow word id 7ed92080cd05 ok=True",
+"file": "clips/7ed92080cd05.mp3"
+},
+{
+"n": 5,
+"speed": "normal",
+"listed": "canto",
+"truth": "ok unit 21 teacher word id 8fd9f05e6698 ok=True",
+"file": "clips/8fd9f05e6698.mp3"
+},
+{
+"n": 6,
+"speed": "slow",
+"listed": "canto",
+"truth": "ok unit 21 teacher_slow word id 8b353a824ee5 ok=True",
+"file": "clips/8b353a824ee5.mp3"
+},
+{
+"n": 7,
+"speed": "normal",
+"listed": "cantas",
+"truth": "ok unit 21 teacher word id 2d064b05401b ok=True",
+"file": "clips/2d064b05401b.mp3"
+},
+{
+"n": 8,
+"speed": "slow",
+"listed": "cantas",
+"truth": "ok unit 21 teacher_slow word id f55e5837ccd1 ok=True",
+"file": "clips/f55e5837ccd1.mp3"
+},
+{
+"n": 9,
+"speed": "normal",
+"listed": "canta",
+"truth": "ok unit 21 teacher word id e9c1457e7a26 ok=True",
+"file": "clips/e9c1457e7a26.mp3"
+},
+{
+"n": 10,
+"speed": "slow",
+"listed": "canta",
+"truth": "ok unit 21 teacher_slow word id 970b46fc60a9 ok=True",
+"file": "clips/970b46fc60a9.mp3"
+},
+{
+"n": 11,
+"speed": "normal",
+"listed": "la guitarra",
+"truth": "ok unit 21 teacher word id 6f5a97e94d5e ok=True",
+"file": "clips/6f5a97e94d5e.mp3"
+},
+{
+"n": 12,
+"speed": "slow",
+"listed": "la guitarra",
+"truth": "ok unit 21 teacher_slow word id 14386b62f69d ok=True",
+"file": "clips/14386b62f69d.mp3"
+},
+{
+"n": 13,
+"speed": "normal",
+"listed": "el piano",
+"truth": "ok unit 21 teacher word id 5305c768f829 ok=True",
+"file": "clips/5305c768f829.mp3"
+},
+{
+"n": 14,
+"speed": "slow",
+"listed": "el piano",
+"truth": "ok unit 21 teacher_slow word id b929e2a12271 ok=True",
+"file": "clips/b929e2a12271.mp3"
+},
+{
+"n": 15,
+"speed": "normal",
+"listed": "tocar",
+"truth": "ok unit 21 teacher word id b88b49522139 ok=True",
+"file": "clips/b88b49522139.mp3"
+},
+{
+"n": 16,
+"speed": "slow",
+"listed": "tocar",
+"truth": "ok unit 21 teacher_slow word id 0c560dae8877 ok=True",
+"file": "clips/0c560dae8877.mp3"
+},
+{
+"n": 17,
+"speed": "normal",
+"listed": "toco",
+"truth": "ok unit 21 teacher word id 5f813b195c66 ok=True",
+"file": "clips/5f813b195c66.mp3"
+},
+{
+"n": 18,
+"speed": "slow",
+"listed": "toco",
+"truth": "ok unit 21 teacher_slow word id 79c3ec19dd3e ok=True",
+"file": "clips/79c3ec19dd3e.mp3"
+},
+{
+"n": 19,
+"speed": "normal",
+"listed": "tocas",
+"truth": "ok unit 21 teacher word id 031b28be0630 ok=True",
+"file": "clips/031b28be0630.mp3"
+},
+{
+"n": 20,
+"speed": "slow",
+"listed": "tocas",
+"truth": "ok unit 21 teacher_slow word id b1a4eb56912e ok=True",
+"file": "clips/b1a4eb56912e.mp3"
+},
+{
+"n": 21,
+"speed": "normal",
+"listed": "toca",
+"truth": "ok unit 21 teacher word id 074f2e770c70 ok=True",
+"file": "clips/074f2e770c70.mp3"
+},
+{
+"n": 22,
+"speed": "slow",
+"listed": "toca",
+"truth": "ok unit 21 teacher_slow word id 4421305f80c1 ok=True",
+"file": "clips/4421305f80c1.mp3"
+},
+{
+"n": 23,
+"speed": "normal",
+"listed": "fuerte",
+"truth": "ok unit 21 teacher word id 6ccb7727feb7 ok=True",
+"file": "clips/6ccb7727feb7.mp3"
+},
+{
+"n": 24,
+"speed": "slow",
+"listed": "fuerte",
+"truth": "ok unit 21 teacher_slow word id 269964b3fd8b ok=True",
+"file": "clips/269964b3fd8b.mp3"
+},
+{
+"n": 25,
+"speed": "normal",
+"listed": "bajito",
+"truth": "ok unit 21 teacher word id 545135d5d558 ok=True",
+"file": "clips/545135d5d558.mp3"
+},
+{
+"n": 26,
+"speed": "slow",
+"listed": "bajito",
+"truth": "ok unit 21 teacher_slow word id 430183442e57 ok=True",
+"file": "clips/430183442e57.mp3"
+},
+{
+"n": 27,
+"speed": "normal",
+"listed": "el concierto",
+"truth": "ok unit 21 teacher word id ee85dee68404 ok=True",
+"file": "clips/ee85dee68404.mp3"
+},
+{
+"n": 28,
+"speed": "slow",
+"listed": "el concierto",
+"truth": "ok unit 21 teacher_slow word id bbb126689670 ok=True",
+"file": "clips/bbb126689670.mp3"
+},
+{
+"n": 29,
+"speed": "normal",
+"listed": "Me gusta la música.",
+"truth": "ok unit 21 teacher sent id 586a97e0ecbe ok=True",
+"file": "clips/586a97e0ecbe.mp3"
+},
+{
+"n": 30,
+"speed": "slow",
+"listed": "Me gusta la música.",
+"truth": "ok unit 21 teacher_slow sent id 11a59fc10211 ok=True",
+"file": "clips/11a59fc10211.mp3"
+},
+{
+"n": 31,
+"speed": "normal",
+"listed": "Esta es mi canción.",
+"truth": "ok unit 21 teacher sent id 67fd2d5e8bf6 ok=True",
+"file": "clips/67fd2d5e8bf6.mp3"
+},
+{
+"n": 32,
+"speed": "slow",
+"listed": "Esta es mi canción.",
+"truth": "ok unit 21 teacher_slow sent id cb76b359415c ok=True",
+"file": "clips/cb76b359415c.mp3"
+},
+{
+"n": 33,
+"speed": "normal",
+"listed": "¿Te gusta cantar?",
+"truth": "ok unit 21 teacher sent id 817b79b481d7 ok=True",
+"file": "clips/817b79b481d7.mp3"
+},
+{
+"n": 34,
+"speed": "slow",
+"listed": "¿Te gusta cantar?",
+"truth": "ok unit 21 teacher_slow sent id 3c18a8dc5e45 ok=True",
+"file": "clips/3c18a8dc5e45.mp3"
+},
+{
+"n": 35,
+"speed": "normal",
+"listed": "Canto en casa.",
+"truth": "ok unit 21 teacher sent id db949c34c469 ok=True",
+"file": "clips/db949c34c469.mp3"
+},
+{
+"n": 36,
+"speed": "slow",
+"listed": "Canto en casa.",
+"truth": "ok unit 21 teacher_slow sent id 7d66c2e3b10c ok=True",
+"file": "clips/7d66c2e3b10c.mp3"
+},
+{
+"n": 37,
+"speed": "normal",
+"listed": "¿Cantas en la escuela?",
+"truth": "ok unit 21 teacher sent id 94d321be6043 ok=True",
+"file": "clips/94d321be6043.mp3"
+},
+{
+"n": 38,
+"speed": "slow",
+"listed": "¿Cantas en la escuela?",
+"truth": "ok unit 21 teacher_slow sent id a4b8b998fb7e ok=True",
+"file": "clips/a4b8b998fb7e.mp3"
+},
+{
+"n": 39,
+"speed": "normal",
+"listed": "Mi papá toca la guitarra.",
+"truth": "ok unit 21 teacher sent id 58114b82d7d3 ok=True",
+"file": "clips/58114b82d7d3.mp3"
+},
+{
+"n": 40,
+"speed": "slow",
+"listed": "Mi papá toca la guitarra.",
+"truth": "ok unit 21 teacher_slow sent id b37fae87d6d6 ok=True",
+"file": "clips/b37fae87d6d6.mp3"
+},
+{
+"n": 41,
+"speed": "normal",
+"listed": "Yo toco el piano.",
+"truth": "ok unit 21 teacher sent id ff1962fc4977 ok=True",
+"file": "clips/ff1962fc4977.mp3"
+},
+{
+"n": 42,
+"speed": "slow",
+"listed": "Yo toco el piano.",
+"truth": "ok unit 21 teacher_slow sent id 397a85cd8e67 ok=True",
+"file": "clips/397a85cd8e67.mp3"
+},
+{
+"n": 43,
+"speed": "normal",
+"listed": "Tima canta muy fuerte.",
+"truth": "ok unit 21 teacher sent id d87520224327 ok=True",
+"file": "clips/d87520224327.mp3"
+},
+{
+"n": 44,
+"speed": "slow",
+"listed": "Tima canta muy fuerte.",
+"truth": "ok unit 21 teacher_slow sent id 1b3b4341d980 ok=True",
+"file": "clips/1b3b4341d980.mp3"
+},
+{
+"n": 45,
+"speed": "normal",
+"listed": "Mamá canta bajito.",
+"truth": "ok unit 21 teacher sent id 45a8b5aaffb5 ok=True",
+"file": "clips/45a8b5aaffb5.mp3"
+},
+{
+"n": 46,
+"speed": "slow",
+"listed": "Mamá canta bajito.",
+"truth": "ok unit 21 teacher_slow sent id 9ae15cfa4434 ok=True",
+"file": "clips/9ae15cfa4434.mp3"
+},
+{
+"n": 47,
+"speed": "normal",
+"listed": "Hoy es el concierto.",
+"truth": "ok unit 21 teacher sent id ac7a39292ad7 ok=True",
+"file": "clips/ac7a39292ad7.mp3"
+},
+{
+"n": 48,
+"speed": "normal",
+"listed": "¿Cantas en la escuela?",
+"truth": "CONTROL first word repeated (¿Cantas en la escuela?)",
+"file": "batches/ctl_rep_94d321be6043.mp3"
+},
+{
+"n": 49,
+"speed": "slow",
+"listed": "Hoy es el concierto.",
+"truth": "ok unit 21 teacher_slow sent id 176a0ded7c9b ok=True",
+"file": "clips/176a0ded7c9b.mp3"
+},
+{
+"n": 50,
+"speed": "normal",
+"listed": "Toco la guitarra y canto.",
+"truth": "ok unit 21 teacher sent id a8846fcc8322 ok=True",
+"file": "clips/a8846fcc8322.mp3"
+},
+{
+"n": 51,
+"speed": "slow",
+"listed": "Toco la guitarra y canto.",
+"truth": "ok unit 21 teacher_slow sent id b8b25e6953a3 ok=True",
+"file": "clips/b8b25e6953a3.mp3"
+},
+{
+"n": 52,
+"speed": "normal",
+"listed": "¡Bajito! Misha toca el piano.",
+"truth": "ok unit 21 teacher sent id 814721655ab4 ok=True",
+"file": "clips/814721655ab4.mp3"
+},
+{
+"n": 53,
+"speed": "slow",
+"listed": "¡Bajito! Misha toca el piano.",
+"truth": "ok unit 21 teacher_slow sent id 71954ef2a77e ok=True",
+"file": "clips/71954ef2a77e.mp3"
+},
+{
+"n": 54,
+"speed": "normal",
+"listed": "No sé cantar.",
+"truth": "ok unit 21 teacher sent id 73405f264341 ok=True",
+"file": "clips/73405f264341.mp3"
+},
+{
+"n": 55,
+"speed": "slow",
+"listed": "No sé cantar.",
+"truth": "ok unit 21 teacher_slow sent id 28398319e13c ok=True",
+"file": "clips/28398319e13c.mp3"
+},
+{
+"n": 56,
+"speed": "normal",
+"listed": "¡No te preocupes!",
+"truth": "ok unit 21 teacher sent id 3f7a9edcf014 ok=True",
+"file": "clips/3f7a9edcf014.mp3"
+},
+{
+"n": 57,
+"speed": "slow",
+"listed": "¡No te preocupes!",
+"truth": "ok unit 21 teacher_slow sent id 407d43e66c26 ok=True",
+"file": "clips/407d43e66c26.mp3"
+},
+{
+"n": 58,
+"speed": "normal",
+"listed": "Tima, ¡hoy es el concierto!",
+"truth": "ok unit 21 misha story id a1e148abf6dd ok=True",
+"file": "clips/a1e148abf6dd.mp3"
+},
+{
+"n": 59,
+"speed": "normal",
+"listed": "Esta es tu canción.",
+"truth": "CONTROL listed 'Esta es tu canción.' but audio says 'Esta es mi canción.'",
+"file": "clips/67fd2d5e8bf6.mp3"
+},
+{
+"n": 60,
+"speed": "normal",
+"listed": "¿El concierto? No sé cantar.",
+"truth": "ok unit 21 tima story id 45b3f8387acb ok=True",
+"file": "clips/45b3f8387acb.mp3"
+},
+{
+"n": 61,
+"speed": "normal",
+"listed": "Yo toco la guitarra y tú tocas el piano.",
+"truth": "ok unit 21 misha story id 793a7191bff8 ok=True",
+"file": "clips/793a7191bff8.mp3"
+},
+{
+"n": 62,
+"speed": "normal",
+"listed": "¿El piano? Está bien.",
+"truth": "ok unit 21 tima story id f2236d04eb45 ok=True",
+"file": "clips/f2236d04eb45.mp3"
+},
+{
+"n": 63,
+"speed": "normal",
+"listed": "¿Y quién canta?",
+"truth": "ok unit 21 misha story id 1ce0fd0e9608 ok=True",
+"file": "clips/1ce0fd0e9608.mp3"
+},
+{
+"n": 64,
+"speed": "normal",
+"listed": "Yo canto. ¡Esta es mi canción!",
+"truth": "ok unit 21 mama story id 6978227e8153 ok=True",
+"file": "clips/6978227e8153.mp3"
+},
+{
+"n": 65,
+"speed": "normal",
+"listed": "Misha, ¡bajito! Mamá canta.",
+"truth": "ok unit 21 tima story id d873073bb877 ok=True",
+"file": "clips/d873073bb877.mp3"
+},
+{
+"n": 66,
+"speed": "normal",
+"listed": "¡Mamá, cantas muy bien!",
+"truth": "ok unit 21 misha story id 79ef17c0c3eb ok=True",
+"file": "clips/79ef17c0c3eb.mp3"
+},
+{
+"n": 67,
+"speed": "normal",
+"listed": "¡Gracias, Misha! Tima, ¡no te preocupes! Yo canto fuerte.",
+"truth": "ok unit 21 mama story id 7829529bfb84 ok=True",
+"file": "clips/7829529bfb84.mp3"
+},
+{
+"n": 68,
+"speed": "slow",
+"listed": "¡Bajito! Misha toca el piano.",
+"truth": "CONTROL doubled slow clip (¡Bajito! Misha toca el piano.)",
+"file": "batches/ctl_dbl_71954ef2a77e.mp3"
+},
+{
+"n": 69,
+"speed": "normal",
+"listed": "¿Te gusta la música?",
+"truth": "ok unit 21 teacher chat id a15ffeb024d3 ok=True",
+"file": "clips/a15ffeb024d3.mp3"
+},
+{
+"n": 70,
+"speed": "normal",
+"listed": "¡Sí! Toco la guitarra. ¿Y tú?",
+"truth": "ok unit 21 teacher chat id 2b93ce07ae21 ok=True",
+"file": "clips/2b93ce07ae21.mp3"
+},
+{
+"n": 71,
+"speed": "normal",
+"listed": "Yo canto en casa.",
+"truth": "ok unit 21 teacher chat id 8fb18fb6cab0 ok=True",
+"file": "clips/8fb18fb6cab0.mp3"
+},
+{
+"n": 72,
+"speed": "normal",
+"listed": "¡Genial!",
+"truth": "ok unit 21 teacher chat id d66cb3b63544 ok=True",
+"file": "clips/d66cb3b63544.mp3"
+},
+{
+"n": 73,
+"speed": "normal",
+"listed": "Sí, me gusta la música.",
+"truth": "ok unit 21 teacher qa id 8a6ae8e6d13e ok=True",
+"file": "clips/8a6ae8e6d13e.mp3"
+},
+{
+"n": 74,
+"speed": "normal",
+"listed": "Sí, canto en casa.",
+"truth": "ok unit 21 teacher qa id ee173d254043 ok=True",
+"file": "clips/ee173d254043.mp3"
+},
+{
+"n": 75,
+"speed": "normal",
+"listed": "Sí, mi papá toca la guitarra.",
+"truth": "ok unit 21 teacher qa id f248a26e8b66 ok=True",
+"file": "clips/f248a26e8b66.mp3"
+},
+{
+"n": 76,
+"speed": "normal",
+"listed": "No, toco la guitarra.",
+"truth": "ok unit 21 teacher qa id 750e8abc5d01 ok=True",
+"file": "clips/750e8abc5d01.mp3"
+},
+{
+"n": 77,
+"speed": "normal",
+"listed": "No, mamá canta bajito.",
+"truth": "ok unit 21 teacher qa id 745bd2f28458 ok=True",
+"file": "clips/745bd2f28458.mp3"
+},
+{
+"n": 78,
+"speed": "normal",
+"listed": "Sí, hoy es el concierto.",
+"truth": "ok unit 21 teacher qa id 6ce4a5ba170b ok=True",
+"file": "clips/6ce4a5ba170b.mp3"
+},
+{
+"n": 79,
+"speed": "normal",
+"listed": "¿cuándo?",
+"truth": "ok unit 22 teacher word id 32046f5c8dbd ok=True",
+"file": "clips/32046f5c8dbd.mp3"
+},
+{
+"n": 80,
+"speed": "slow",
+"listed": "¿cuándo?",
+"truth": "ok unit 22 teacher_slow word id aefeeee329f6 ok=True",
+"file": "clips/aefeeee329f6.mp3"
+},
+{
+"n": 81,
+"speed": "normal",
+"listed": "¿por qué?",
+"truth": "ok unit 22 teacher word id 381256871fd0 ok=True",
+"file": "clips/381256871fd0.mp3"
+},
+{
+"n": 82,
+"speed": "slow",
+"listed": "¿por qué?",
+"truth": "ok unit 22 teacher_slow word id f2fa9039e66f ok=True",
+"file": "clips/f2fa9039e66f.mp3"
+},
+{
+"n": 83,
+"speed": "normal",
+"listed": "porque",
+"truth": "ok unit 22 teacher word id 0e610383a280 ok=True",
+"file": "clips/0e610383a280.mp3"
+},
+{
+"n": 84,
+"speed": "slow",
+"listed": "porque",
+"truth": "ok unit 22 teacher_slow word id 86383415a0ba ok=True",
+"file": "clips/86383415a0ba.mp3"
+},
+{
+"n": 85,
+"speed": "normal",
+"listed": "¿cómo?",
+"truth": "ok unit 22 teacher word id 8bf8862f92af ok=True",
+"file": "clips/8bf8862f92af.mp3"
+},
+{
+"n": 86,
+"speed": "slow",
+"listed": "¿cómo?",
+"truth": "ok unit 22 teacher_slow word id 9f4c44d9551a ok=True",
+"file": "clips/9f4c44d9551a.mp3"
+},
+{
+"n": 87,
+"speed": "normal",
+"listed": "¿De quién es?",
+"truth": "ok unit 22 teacher word id 0de2084889a4 ok=True",
+"file": "clips/0de2084889a4.mp3"
+},
+{
+"n": 88,
+"speed": "slow",
+"listed": "¿De quién es?",
+"truth": "ok unit 22 teacher_slow word id 0781f6147cf6 ok=True",
+"file": "clips/0781f6147cf6.mp3"
+},
+{
+"n": 89,
+"speed": "normal",
+"listed": "la pregunta",
+"truth": "ok unit 22 teacher word id 124c0ddc1025 ok=True",
+"file": "clips/124c0ddc1025.mp3"
+},
+{
+"n": 90,
+"speed": "slow",
+"listed": "la pregunta",
+"truth": "ok unit 22 teacher_slow word id 5cc41d2ae0cf ok=True",
+"file": "clips/5cc41d2ae0cf.mp3"
+},
+{
+"n": 91,
+"speed": "normal",
+"listed": "la respuesta",
+"truth": "ok unit 22 teacher word id f2f962a729b9 ok=True",
+"file": "clips/f2f962a729b9.mp3"
+},
+{
+"n": 92,
+"speed": "slow",
+"listed": "la respuesta",
+"truth": "ok unit 22 teacher_slow word id d364135e3c46 ok=True",
+"file": "clips/d364135e3c46.mp3"
+},
+{
+"n": 93,
+"speed": "normal",
+"listed": "sé",
+"truth": "ok unit 22 teacher word id 3a9d899a3f94 ok=True",
+"file": "clips/3a9d899a3f94.mp3"
+},
+{
+"n": 94,
+"speed": "slow",
+"listed": "sé",
+"truth": "ok unit 22 teacher_slow word id 07866a535264 ok=True",
+"file": "clips/07866a535264.mp3"
+},
+{
+"n": 95,
+"speed": "normal",
+"listed": "sabes",
+"truth": "ok unit 22 teacher word id 8928552de2fb ok=True",
+"file": "clips/8928552de2fb.mp3"
+},
+{
+"n": 96,
+"speed": "slow",
+"listed": "sabes",
+"truth": "ok unit 22 teacher_slow word id 8bfe6d1d47e2 ok=True",
+"file": "clips/8bfe6d1d47e2.mp3"
+}
+]

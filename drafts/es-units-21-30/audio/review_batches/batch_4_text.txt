@@ -1,0 +1,141 @@
+BATCH 4 OF 7 - AUDIO REVIEW (one audio file: batch_4.mp3, plus this text)
+
+HOW THE AUDIO FILE WORKS
+batch_4.mp3 contains 96 clips one after another. Before each clip a man's English voice says "Clip 1", "Clip 2" and so on, then the Spanish clip follows, then a pause. The list at the bottom of this text gives, for each clip number, whether it is normal or slow speed and the exact text it is SUPPOSED to say. Use the announced number to match. If the numbers you hear do not match the list (a number missing, repeated, or out of order), say so at the top of your report. Listen to the whole file. Report every clip; do not stop early.
+
+Please review every clip in this batch, following these steps.
+
+NAME YOURSELF
+The first line of your report must say which AI you are: your name and model version (for example "REVIEWER: Gemini 2.x Pro"). The owner is comparing reports from several AIs.
+
+HONESTY
+If you cannot actually hear the audio, say so in one line and stop. Do not guess from file names or from the text. Mark any clip you did not hear as NOT LISTENED.
+
+STEP 1 - WRITE WHAT YOU HEARD
+For every clip, first write down exactly what you hear, word by word, as a transcript. Write what is actually said, not what it should say. Rules for the transcript:
+- If a word or phrase is said twice, write it twice ("qué qué hace papá").
+- If a word is wrong, missing, added, or cut off, write it as heard. Do not tidy it, correct it, or fill it in from the text.
+- Do not look at the expected text in the list below until you have written the transcript for that clip.
+
+STEP 2 - COMPARE
+Compare your transcript with the expected text in the list below. Any difference is a problem: wrong word, missing word, added word, repeated word, or a clip that belongs to a different sentence. Then listen once more for how it sounds (codes below).
+
+CODES
+REPEAT   A word or the whole sentence is said twice, or the clip restarts. This happened often, especially at the START of slow clips and in the first word, so listen to the first second of every clip with extra care.
+WORDS    The transcript differs from the expected text (wrong, missing, added word, or a different sentence).
+SOUND    A word is mispronounced (r/rr, ll, j, h, ñ, a swallowed syllable, an English-sounding vowel). Name the word.
+STRESS   Wrong syllable stressed (papá said as PA-pa), or the sentence melody is wrong (a question that sounds like a statement, or the reverse).
+STRETCH  A slow clip is so stretched it sounds unnatural, broken, or the words do not join into a sentence.
+CUT      The start or end is cut off.
+NOISE    A click, breath, hiss, stray syllable, silence then a burst, or a sudden volume jump.
+OTHER    Anything else a native speaker would find wrong. Say what.
+
+SPANISH VARIETY AND WHAT NOT TO FLAG
+Neutral Latin American Spanish for a US learner. Seseo (c/z as "s") is correct. Do not flag regional accent, the voice's age or taste, or small speed or loudness differences. Do not rewrite or comment on the lessons. Do not praise. If unsure, write UNSURE and say why in a few words.
+
+REPORT FORMAT (one copyable text block, nothing before or after it)
+Line 1: REVIEWER: your name and version
+Line 2: LISTENED: all / some / none (say which if some)
+Then one line per clip, in clip-number order:
+  Clip N | OK or PROBLEM or UNSURE or NOT LISTENED | code(s) | HEARD: your transcript of what was said
+Every clip gets a line with its HEARD transcript, including OK clips. For a PROBLEM or UNSURE clip add, after the transcript, at most 12 words about what is wrong.
+Last line: TOTAL: x OK, y PROBLEM, z UNSURE.
+There is no limit on the number of problems.
+
+CLIP LIST (clip number | speed | the text it is supposed to say)
+Clip 1 | normal | las monedas
+Clip 2 | slow | las monedas
+Clip 3 | normal | los videojuegos
+Clip 4 | slow | los videojuegos
+Clip 5 | normal | ¿Tienes un pasatiempo?
+Clip 6 | slow | ¿Tienes un pasatiempo?
+Clip 7 | normal | Sí, es mi pasatiempo.
+Clip 8 | slow | Sí, es mi pasatiempo.
+Clip 9 | normal | Bailo en casa.
+Clip 10 | slow | Bailo en casa.
+Clip 11 | normal | ¿Bailas?
+Clip 12 | slow | ¿Bailas?
+Clip 13 | normal | no, bailo.
+Clip 14 | normal | Me encanta bailar.
+Clip 15 | slow | Me encanta bailar.
+Clip 16 | normal | Tomo fotos en el parque.
+Clip 17 | slow | Tomo fotos en el parque.
+Clip 18 | normal | ¿Coleccionas monedas?
+Clip 19 | slow | ¿Coleccionas monedas?
+Clip 20 | normal | Colecciono piedras.
+Clip 21 | slow | Colecciono piedras.
+Clip 22 | normal | Juego videojuegos.
+Clip 23 | slow | Juego videojuegos.
+Clip 24 | normal | A mamá le gusta bailar.
+Clip 25 | slow | A mamá le gusta bailar.
+Clip 26 | normal | ¿Te gusta tomar fotos?
+Clip 27 | slow | ¿Te gusta tomar fotos?
+Clip 28 | normal | Tengo monedas y piedras.
+Clip 29 | slow | Tengo monedas y piedras.
+Clip 30 | normal | Tima, ¿tienes un pasatiempo?
+Clip 31 | normal | ¡Sí! Tomo fotos.
+Clip 32 | normal | ¡Genial! Y yo colecciono piedras.
+Clip 33 | normal | ¿Piedras? ¿Es un pasatiempo?
+Clip 34 | normal | ¡Sí! Aquí tienes mis piedras.
+Clip 35 | normal | Misha, ¿bailas?
+Clip 36 | normal | ¡Sí! Bailo y juego videojuegos.
+Clip 37 | normal | Misha, ¡me encanta coleccionar monedas!
+Clip 38 | normal | ¿Coleccionas monedas?
+Clip 39 | normal | No. Colecciono piedras.
+Clip 40 | normal | Sí, bailo. ¿Y tú?
+Clip 41 | normal | Sí, bailo.
+Clip 42 | normal | Sí, me gusta tomar fotos.
+Clip 43 | normal | Sí, juego videojuegos.
+Clip 44 | normal | No, colecciono piedras.
+Clip 45 | normal | Sí, me encanta bailar.
+Clip 46 | normal | ayer
+Clip 47 | slow | ayer
+Clip 48 | normal | estuve
+Clip 49 | slow | estuve
+Clip 50 | normal | estuviste
+Clip 51 | slow | estuviste
+Clip 52 | normal | estuvo
+Clip 53 | slow | estuvo
+Clip 54 | normal | leí
+Clip 55 | slow | leí
+Clip 56 | normal | leyó
+Clip 57 | slow | leyó
+Clip 58 | normal | vi
+Clip 59 | slow | vi
+Clip 60 | normal | vio
+Clip 61 | slow | vio
+Clip 62 | normal | jugué
+Clip 63 | slow | jugué
+Clip 64 | normal | jugó
+Clip 65 | slow | jugó
+Clip 66 | normal | caminé
+Clip 67 | slow | caminé
+Clip 68 | normal | caminó
+Clip 69 | slow | caminó
+Clip 70 | normal | fui
+Clip 71 | slow | fui
+Clip 72 | normal | por el parque
+Clip 73 | slow | por el parque
+Clip 74 | normal | Ayer estuve en casa.
+Clip 75 | slow | Ayer estuve en casa.
+Clip 76 | normal | Ayer mamá estuvo en la tienda.
+Clip 77 | slow | Ayer mamá estuvo en la tienda.
+Clip 78 | normal | ¿Dónde estuviste ayer?
+Clip 79 | slow | ¿Dónde estuviste ayer?
+Clip 80 | normal | Caminé por el parque.
+Clip 81 | slow | Tengo monedas y piedras.
+Clip 82 | slow | Caminé por el parque.
+Clip 83 | normal | Ayer leí un libro.
+Clip 84 | slow | Ayer leí un libro.
+Clip 85 | normal | Mamá leyó ayer.
+Clip 86 | slow | Mamá leyó ayer.
+Clip 87 | normal | Vi la tele.
+Clip 88 | slow | Vi la tele.
+Clip 89 | normal | La abuela vio la tele.
+Clip 90 | slow | La abuela vio la tele.
+Clip 91 | normal | Tima jugó al ajedrez.
+Clip 92 | slow | Tima jugó al ajedrez.
+Clip 93 | normal | Ayer papá estuvo en casa.
+Clip 94 | normal | Tima jugó al ajedrez.
+Clip 95 | slow | Ayer papá estuvo en casa.
+Clip 96 | normal | Jugué al fútbol.

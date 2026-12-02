@@ -1,0 +1,141 @@
+BATCH 5 OF 7 - AUDIO REVIEW (one audio file: batch_5.mp3, plus this text)
+
+HOW THE AUDIO FILE WORKS
+batch_5.mp3 contains 96 clips one after another. Before each clip a man's English voice says "Clip 1", "Clip 2" and so on, then the Spanish clip follows, then a pause. The list at the bottom of this text gives, for each clip number, whether it is normal or slow speed and the exact text it is SUPPOSED to say. Use the announced number to match. If the numbers you hear do not match the list (a number missing, repeated, or out of order), say so at the top of your report. Listen to the whole file. Report every clip; do not stop early.
+
+Please review every clip in this batch, following these steps.
+
+NAME YOURSELF
+The first line of your report must say which AI you are: your name and model version (for example "REVIEWER: Gemini 2.x Pro"). The owner is comparing reports from several AIs.
+
+HONESTY
+If you cannot actually hear the audio, say so in one line and stop. Do not guess from file names or from the text. Mark any clip you did not hear as NOT LISTENED.
+
+STEP 1 - WRITE WHAT YOU HEARD
+For every clip, first write down exactly what you hear, word by word, as a transcript. Write what is actually said, not what it should say. Rules for the transcript:
+- If a word or phrase is said twice, write it twice ("qué qué hace papá").
+- If a word is wrong, missing, added, or cut off, write it as heard. Do not tidy it, correct it, or fill it in from the text.
+- Do not look at the expected text in the list below until you have written the transcript for that clip.
+
+STEP 2 - COMPARE
+Compare your transcript with the expected text in the list below. Any difference is a problem: wrong word, missing word, added word, repeated word, or a clip that belongs to a different sentence. Then listen once more for how it sounds (codes below).
+
+CODES
+REPEAT   A word or the whole sentence is said twice, or the clip restarts. This happened often, especially at the START of slow clips and in the first word, so listen to the first second of every clip with extra care.
+WORDS    The transcript differs from the expected text (wrong, missing, added word, or a different sentence).
+SOUND    A word is mispronounced (r/rr, ll, j, h, ñ, a swallowed syllable, an English-sounding vowel). Name the word.
+STRESS   Wrong syllable stressed (papá said as PA-pa), or the sentence melody is wrong (a question that sounds like a statement, or the reverse).
+STRETCH  A slow clip is so stretched it sounds unnatural, broken, or the words do not join into a sentence.
+CUT      The start or end is cut off.
+NOISE    A click, breath, hiss, stray syllable, silence then a burst, or a sudden volume jump.
+OTHER    Anything else a native speaker would find wrong. Say what.
+
+SPANISH VARIETY AND WHAT NOT TO FLAG
+Neutral Latin American Spanish for a US learner. Seseo (c/z as "s") is correct. Do not flag regional accent, the voice's age or taste, or small speed or loudness differences. Do not rewrite or comment on the lessons. Do not praise. If unsure, write UNSURE and say why in a few words.
+
+REPORT FORMAT (one copyable text block, nothing before or after it)
+Line 1: REVIEWER: your name and version
+Line 2: LISTENED: all / some / none (say which if some)
+Then one line per clip, in clip-number order:
+  Clip N | OK or PROBLEM or UNSURE or NOT LISTENED | code(s) | HEARD: your transcript of what was said
+Every clip gets a line with its HEARD transcript, including OK clips. For a PROBLEM or UNSURE clip add, after the transcript, at most 12 words about what is wrong.
+Last line: TOTAL: x OK, y PROBLEM, z UNSURE.
+There is no limit on the number of problems.
+
+CLIP LIST (clip number | speed | the text it is supposed to say)
+Clip 1 | slow | Jugué al fútbol.
+Clip 2 | normal | Tima caminó por el parque y leyó.
+Clip 3 | slow | Tima caminó por el parque y leyó.
+Clip 4 | normal | Fui a la tienda.
+Clip 5 | slow | Fui a la tienda.
+Clip 6 | normal | Misha, ¿dónde estuviste ayer?
+Clip 7 | normal | Estuve en casa. Leí.
+Clip 8 | normal | ¿Y Tima?
+Clip 9 | normal | Tima caminó por el parque.
+Clip 10 | normal | ¡Yo no caminé! Vi la tele.
+Clip 11 | normal | ¿La tele? ¡Genial!
+Clip 12 | normal | Sí. Y la abuela leyó.
+Clip 13 | normal | Sí, mamá jugó al fútbol.
+Clip 14 | normal | Yo jugué al fútbol.
+Clip 15 | normal | Y yo fui a la tienda.
+Clip 16 | normal | Estuve en casa. Vi la tele. ¿Y tú?
+Clip 17 | normal | Sí, mamá leyó ayer.
+Clip 18 | normal | Tima caminó por el parque.
+Clip 19 | normal | No, la abuela vio la tele.
+Clip 20 | normal | Tima caminó por el parque y leyó.
+Clip 21 | normal | Sí, papá jugó al fútbol.
+Clip 22 | normal | La abuela estuvo en casa.
+Clip 23 | normal | el viaje
+Clip 24 | slow | el viaje
+Clip 25 | normal | el tren
+Clip 26 | slow | el tren
+Clip 27 | normal | el carro
+Clip 28 | slow | el carro
+Clip 29 | normal | el avión
+Clip 30 | slow | el avión
+Clip 31 | normal | en tren
+Clip 32 | slow | en tren
+Clip 33 | normal | en carro
+Clip 34 | slow | en carro
+Clip 35 | normal | en avión
+Clip 36 | slow | en avión
+Clip 37 | normal | viajo
+Clip 38 | slow | viajo
+Clip 39 | normal | viajas
+Clip 40 | slow | viajas
+Clip 41 | normal | viaja
+Clip 42 | slow | viaja
+Clip 43 | normal | el mar
+Clip 44 | slow | el mar
+Clip 45 | normal | al mar
+Clip 46 | slow | al mar
+Clip 47 | normal | Esto es un tren.
+Clip 48 | slow | Esto es un tren.
+Clip 49 | normal | Esto es un carro.
+Clip 50 | slow | Esto es un carro.
+Clip 51 | normal | Esto es un avión.
+Clip 52 | slow | Esto es un avión.
+Clip 53 | normal | ¿Cómo viajas?
+Clip 54 | slow | ¿Cómo viajas?
+Clip 55 | normal | Voy en tren.
+Clip 56 | slow | Voy en tren.
+Clip 57 | normal | Este es mi viaje.
+Clip 58 | slow | Este es mi viaje.
+Clip 59 | normal | Voy al mar.
+Clip 60 | slow | Voy al mar.
+Clip 61 | normal | Papá va en carro.
+Clip 62 | slow | Papá va en carro.
+Clip 63 | normal | Misha viaja en tren.
+Clip 64 | slow | Misha viaja en tren.
+Clip 65 | normal | ¿Viajas en tren?
+Clip 66 | slow | ¿Viajas en tren?
+Clip 67 | normal | ¡El mar! Me encanta el mar.
+Clip 68 | slow | ¡El mar! Me encanta el mar.
+Clip 69 | normal | La abuela va en autobús.
+Clip 70 | slow | La abuela va en autobús.
+Clip 71 | normal | Misha, ¿adónde vas mañana?
+Clip 72 | normal | ¡Voy al mar!
+Clip 73 | normal | ¿Al mar? ¿Viajas en tren?
+Clip 74 | normal | Sí, en tren.
+Clip 75 | normal | ¿Y papá? ¿Va en carro?
+Clip 76 | normal | ¡Sí! Papá va en carro.
+Clip 77 | normal | ¡El mar! ¡Quiero ir al mar!
+Clip 78 | normal | ¿Quieres ir?
+Clip 79 | normal | ¡Sí, voy!
+Clip 80 | normal | Voy al mar. ¿Y tú?
+Clip 81 | normal | Sí, viajo en tren.
+Clip 82 | normal | Mamá va en tren.
+Clip 83 | normal | No, voy en tren.
+Clip 84 | normal | Sí, me encanta el mar.
+Clip 85 | normal | viejo
+Clip 86 | slow | viejo
+Clip 87 | slow | en avión
+Clip 88 | normal | vieja
+Clip 89 | slow | vieja
+Clip 90 | normal | bonito
+Clip 91 | slow | bonito
+Clip 92 | normal | bonita
+Clip 93 | slow | bonita
+Clip 94 | normal | amable
+Clip 95 | slow | amable
+Clip 96 | normal | inteligente

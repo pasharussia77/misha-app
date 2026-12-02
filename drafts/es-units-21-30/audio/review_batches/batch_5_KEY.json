@@ -1,0 +1,674 @@
+[
+{
+"n": 1,
+"speed": "slow",
+"listed": "Jugué al fútbol.",
+"truth": "ok unit 26 teacher_slow sent id a8685b40054d ok=True",
+"file": "clips/a8685b40054d.mp3"
+},
+{
+"n": 2,
+"speed": "normal",
+"listed": "Tima caminó por el parque y leyó.",
+"truth": "ok unit 26 teacher sent id 243ecc833baf ok=True",
+"file": "clips/243ecc833baf.mp3"
+},
+{
+"n": 3,
+"speed": "slow",
+"listed": "Tima caminó por el parque y leyó.",
+"truth": "ok unit 26 teacher_slow sent id 7e0b2d9a158d ok=True",
+"file": "clips/7e0b2d9a158d.mp3"
+},
+{
+"n": 4,
+"speed": "normal",
+"listed": "Fui a la tienda.",
+"truth": "ok unit 26 teacher sent id 236bd8652542 ok=True",
+"file": "clips/236bd8652542.mp3"
+},
+{
+"n": 5,
+"speed": "slow",
+"listed": "Fui a la tienda.",
+"truth": "ok unit 26 teacher_slow sent id b03b001ae9fd ok=True",
+"file": "clips/b03b001ae9fd.mp3"
+},
+{
+"n": 6,
+"speed": "normal",
+"listed": "Misha, ¿dónde estuviste ayer?",
+"truth": "ok unit 26 mama story id ec136dfd894c ok=True",
+"file": "clips/ec136dfd894c.mp3"
+},
+{
+"n": 7,
+"speed": "normal",
+"listed": "Estuve en casa. Leí.",
+"truth": "ok unit 26 misha story id f08c1d5d98e2 ok=True",
+"file": "clips/f08c1d5d98e2.mp3"
+},
+{
+"n": 8,
+"speed": "normal",
+"listed": "¿Y Tima?",
+"truth": "ok unit 26 mama story id d9fe7a589d8d ok=True",
+"file": "clips/d9fe7a589d8d.mp3"
+},
+{
+"n": 9,
+"speed": "normal",
+"listed": "Tima caminó por el parque.",
+"truth": "ok unit 26 misha story id f9434684b30e ok=True",
+"file": "clips/f9434684b30e.mp3"
+},
+{
+"n": 10,
+"speed": "normal",
+"listed": "¡Yo no caminé! Vi la tele.",
+"truth": "ok unit 26 tima story id bab595689723 ok=True",
+"file": "clips/bab595689723.mp3"
+},
+{
+"n": 11,
+"speed": "normal",
+"listed": "¿La tele? ¡Genial!",
+"truth": "ok unit 26 misha story id e06461808a8c ok=True",
+"file": "clips/e06461808a8c.mp3"
+},
+{
+"n": 12,
+"speed": "normal",
+"listed": "Sí. Y la abuela leyó.",
+"truth": "ok unit 26 tima story id 9676ca9bf49f ok=True",
+"file": "clips/9676ca9bf49f.mp3"
+},
+{
+"n": 13,
+"speed": "normal",
+"listed": "Sí, mamá jugó al fútbol.",
+"truth": "CONTROL listed 'Sí, mamá jugó al fútbol.' but audio says 'Sí, papá jugó al fútbol.'",
+"file": "clips/d9d532c716c3.mp3"
+},
+{
+"n": 14,
+"speed": "normal",
+"listed": "Yo jugué al fútbol.",
+"truth": "ok unit 26 papa story id c9338bdaa458 ok=True",
+"file": "clips/c9338bdaa458.mp3"
+},
+{
+"n": 15,
+"speed": "normal",
+"listed": "Y yo fui a la tienda.",
+"truth": "ok unit 26 mama story id e502e23963d2 ok=True",
+"file": "clips/e502e23963d2.mp3"
+},
+{
+"n": 16,
+"speed": "normal",
+"listed": "Estuve en casa. Vi la tele. ¿Y tú?",
+"truth": "ok unit 26 teacher chat id ece9d0f2e5b1 ok=True",
+"file": "clips/ece9d0f2e5b1.mp3"
+},
+{
+"n": 17,
+"speed": "normal",
+"listed": "Sí, mamá leyó ayer.",
+"truth": "ok unit 26 teacher qa id ad3c53f86862 ok=True",
+"file": "clips/ad3c53f86862.mp3"
+},
+{
+"n": 18,
+"speed": "normal",
+"listed": "Tima caminó por el parque.",
+"truth": "ok unit 26 teacher qa id 0f401352e75e ok=True",
+"file": "clips/0f401352e75e.mp3"
+},
+{
+"n": 19,
+"speed": "normal",
+"listed": "No, la abuela vio la tele.",
+"truth": "ok unit 26 teacher qa id 03dbc09e2777 ok=True",
+"file": "clips/03dbc09e2777.mp3"
+},
+{
+"n": 20,
+"speed": "normal",
+"listed": "Tima caminó por el parque y leyó.",
+"truth": "CONTROL first word repeated (Tima caminó por el parque y leyó.)",
+"file": "batches/ctl_rep_243ecc833baf.mp3"
+},
+{
+"n": 21,
+"speed": "normal",
+"listed": "Sí, papá jugó al fútbol.",
+"truth": "ok unit 26 teacher qa id d9d532c716c3 ok=True",
+"file": "clips/d9d532c716c3.mp3"
+},
+{
+"n": 22,
+"speed": "normal",
+"listed": "La abuela estuvo en casa.",
+"truth": "ok unit 26 teacher qa id c7c0a3e6a599 ok=True",
+"file": "clips/c7c0a3e6a599.mp3"
+},
+{
+"n": 23,
+"speed": "normal",
+"listed": "el viaje",
+"truth": "ok unit 27 teacher word id 6b6e64f07718 ok=True",
+"file": "clips/6b6e64f07718.mp3"
+},
+{
+"n": 24,
+"speed": "slow",
+"listed": "el viaje",
+"truth": "ok unit 27 teacher_slow word id ea4aaff177e5 ok=True",
+"file": "clips/ea4aaff177e5.mp3"
+},
+{
+"n": 25,
+"speed": "normal",
+"listed": "el tren",
+"truth": "ok unit 27 teacher word id 981f033a29a4 ok=True",
+"file": "clips/981f033a29a4.mp3"
+},
+{
+"n": 26,
+"speed": "slow",
+"listed": "el tren",
+"truth": "ok unit 27 teacher_slow word id 8f7765e748ac ok=True",
+"file": "clips/8f7765e748ac.mp3"
+},
+{
+"n": 27,
+"speed": "normal",
+"listed": "el carro",
+"truth": "ok unit 27 teacher word id d413432cebbc ok=True",
+"file": "clips/d413432cebbc.mp3"
+},
+{
+"n": 28,
+"speed": "slow",
+"listed": "el carro",
+"truth": "ok unit 27 teacher_slow word id 1eff5b320b0b ok=True",
+"file": "clips/1eff5b320b0b.mp3"
+},
+{
+"n": 29,
+"speed": "normal",
+"listed": "el avión",
+"truth": "ok unit 27 teacher word id a51105db84db ok=True",
+"file": "clips/a51105db84db.mp3"
+},
+{
+"n": 30,
+"speed": "slow",
+"listed": "el avión",
+"truth": "ok unit 27 teacher_slow word id 76d363961cf2 ok=True",
+"file": "clips/76d363961cf2.mp3"
+},
+{
+"n": 31,
+"speed": "normal",
+"listed": "en tren",
+"truth": "ok unit 27 teacher word id 0d4cb1c3b55d ok=True",
+"file": "clips/0d4cb1c3b55d.mp3"
+},
+{
+"n": 32,
+"speed": "slow",
+"listed": "en tren",
+"truth": "ok unit 27 teacher_slow word id bfee0118422c ok=True",
+"file": "clips/bfee0118422c.mp3"
+},
+{
+"n": 33,
+"speed": "normal",
+"listed": "en carro",
+"truth": "ok unit 27 teacher word id 51243d0599f6 ok=True",
+"file": "clips/51243d0599f6.mp3"
+},
+{
+"n": 34,
+"speed": "slow",
+"listed": "en carro",
+"truth": "ok unit 27 teacher_slow word id e9415a6b3f9b ok=True",
+"file": "clips/e9415a6b3f9b.mp3"
+},
+{
+"n": 35,
+"speed": "normal",
+"listed": "en avión",
+"truth": "ok unit 27 teacher word id 1ce0de9412c1 ok=True",
+"file": "clips/1ce0de9412c1.mp3"
+},
+{
+"n": 36,
+"speed": "slow",
+"listed": "en avión",
+"truth": "ok unit 27 teacher_slow word id 3332d932e95c ok=True",
+"file": "clips/3332d932e95c.mp3"
+},
+{
+"n": 37,
+"speed": "normal",
+"listed": "viajo",
+"truth": "ok unit 27 teacher word id 91f869ba464a ok=True",
+"file": "clips/91f869ba464a.mp3"
+},
+{
+"n": 38,
+"speed": "slow",
+"listed": "viajo",
+"truth": "ok unit 27 teacher_slow word id be3a66ba85cd ok=True",
+"file": "clips/be3a66ba85cd.mp3"
+},
+{
+"n": 39,
+"speed": "normal",
+"listed": "viajas",
+"truth": "ok unit 27 teacher word id 93ec433c8a54 ok=True",
+"file": "clips/93ec433c8a54.mp3"
+},
+{
+"n": 40,
+"speed": "slow",
+"listed": "viajas",
+"truth": "ok unit 27 teacher_slow word id 0a64daf60d45 ok=True",
+"file": "clips/0a64daf60d45.mp3"
+},
+{
+"n": 41,
+"speed": "normal",
+"listed": "viaja",
+"truth": "ok unit 27 teacher word id cb7e9d4aa580 ok=True",
+"file": "clips/cb7e9d4aa580.mp3"
+},
+{
+"n": 42,
+"speed": "slow",
+"listed": "viaja",
+"truth": "ok unit 27 teacher_slow word id ac2c0bb48c90 ok=True",
+"file": "clips/ac2c0bb48c90.mp3"
+},
+{
+"n": 43,
+"speed": "normal",
+"listed": "el mar",
+"truth": "ok unit 27 teacher word id 5f7d5c134164 ok=True",
+"file": "clips/5f7d5c134164.mp3"
+},
+{
+"n": 44,
+"speed": "slow",
+"listed": "el mar",
+"truth": "ok unit 27 teacher_slow word id 8b01a8ba3258 ok=True",
+"file": "clips/8b01a8ba3258.mp3"
+},
+{
+"n": 45,
+"speed": "normal",
+"listed": "al mar",
+"truth": "ok unit 27 teacher word id cd52b3ebe234 ok=True",
+"file": "clips/cd52b3ebe234.mp3"
+},
+{
+"n": 46,
+"speed": "slow",
+"listed": "al mar",
+"truth": "ok unit 27 teacher_slow word id 0abeb40ef6e9 ok=True",
+"file": "clips/0abeb40ef6e9.mp3"
+},
+{
+"n": 47,
+"speed": "normal",
+"listed": "Esto es un tren.",
+"truth": "ok unit 27 teacher sent id fb09e36ccec9 ok=True",
+"file": "clips/fb09e36ccec9.mp3"
+},
+{
+"n": 48,
+"speed": "slow",
+"listed": "Esto es un tren.",
+"truth": "ok unit 27 teacher_slow sent id 685e70257671 ok=True",
+"file": "clips/685e70257671.mp3"
+},
+{
+"n": 49,
+"speed": "normal",
+"listed": "Esto es un carro.",
+"truth": "ok unit 27 teacher sent id 4a3ca326a9f6 ok=True",
+"file": "clips/4a3ca326a9f6.mp3"
+},
+{
+"n": 50,
+"speed": "slow",
+"listed": "Esto es un carro.",
+"truth": "ok unit 27 teacher_slow sent id 28c4e69f2636 ok=True",
+"file": "clips/28c4e69f2636.mp3"
+},
+{
+"n": 51,
+"speed": "normal",
+"listed": "Esto es un avión.",
+"truth": "ok unit 27 teacher sent id b8569251b03d ok=True",
+"file": "clips/b8569251b03d.mp3"
+},
+{
+"n": 52,
+"speed": "slow",
+"listed": "Esto es un avión.",
+"truth": "ok unit 27 teacher_slow sent id 6a247d572187 ok=True",
+"file": "clips/6a247d572187.mp3"
+},
+{
+"n": 53,
+"speed": "normal",
+"listed": "¿Cómo viajas?",
+"truth": "ok unit 27 teacher sent id ac54bef8129a ok=True",
+"file": "clips/ac54bef8129a.mp3"
+},
+{
+"n": 54,
+"speed": "slow",
+"listed": "¿Cómo viajas?",
+"truth": "ok unit 27 teacher_slow sent id 3abbb8a40e43 ok=True",
+"file": "clips/3abbb8a40e43.mp3"
+},
+{
+"n": 55,
+"speed": "normal",
+"listed": "Voy en tren.",
+"truth": "ok unit 27 teacher sent id a3af52eeb7c0 ok=True",
+"file": "clips/a3af52eeb7c0.mp3"
+},
+{
+"n": 56,
+"speed": "slow",
+"listed": "Voy en tren.",
+"truth": "ok unit 27 teacher_slow sent id b032e5869edc ok=True",
+"file": "clips/b032e5869edc.mp3"
+},
+{
+"n": 57,
+"speed": "normal",
+"listed": "Este es mi viaje.",
+"truth": "ok unit 27 teacher sent id 4be9c903cbb0 ok=True",
+"file": "clips/4be9c903cbb0.mp3"
+},
+{
+"n": 58,
+"speed": "slow",
+"listed": "Este es mi viaje.",
+"truth": "ok unit 27 teacher_slow sent id 4d2bc92a0c27 ok=True",
+"file": "clips/4d2bc92a0c27.mp3"
+},
+{
+"n": 59,
+"speed": "normal",
+"listed": "Voy al mar.",
+"truth": "ok unit 27 teacher sent id 9d540241ecda ok=True",
+"file": "clips/9d540241ecda.mp3"
+},
+{
+"n": 60,
+"speed": "slow",
+"listed": "Voy al mar.",
+"truth": "ok unit 27 teacher_slow sent id ba1687d31bf0 ok=True",
+"file": "clips/ba1687d31bf0.mp3"
+},
+{
+"n": 61,
+"speed": "normal",
+"listed": "Papá va en carro.",
+"truth": "ok unit 27 teacher sent id 99524865a1d7 ok=True",
+"file": "clips/99524865a1d7.mp3"
+},
+{
+"n": 62,
+"speed": "slow",
+"listed": "Papá va en carro.",
+"truth": "ok unit 27 teacher_slow sent id be3eaa85195d ok=True",
+"file": "clips/be3eaa85195d.mp3"
+},
+{
+"n": 63,
+"speed": "normal",
+"listed": "Misha viaja en tren.",
+"truth": "ok unit 27 teacher sent id 58f9044fd0cd ok=True",
+"file": "clips/58f9044fd0cd.mp3"
+},
+{
+"n": 64,
+"speed": "slow",
+"listed": "Misha viaja en tren.",
+"truth": "ok unit 27 teacher_slow sent id cb2c11e1eabf ok=True",
+"file": "clips/cb2c11e1eabf.mp3"
+},
+{
+"n": 65,
+"speed": "normal",
+"listed": "¿Viajas en tren?",
+"truth": "ok unit 27 teacher sent id e2f1bd7154c4 ok=True",
+"file": "clips/e2f1bd7154c4.mp3"
+},
+{
+"n": 66,
+"speed": "slow",
+"listed": "¿Viajas en tren?",
+"truth": "ok unit 27 teacher_slow sent id 8b8d9ab2cf41 ok=True",
+"file": "clips/8b8d9ab2cf41.mp3"
+},
+{
+"n": 67,
+"speed": "normal",
+"listed": "¡El mar! Me encanta el mar.",
+"truth": "ok unit 27 teacher sent id 4b9107f9ec1e ok=True",
+"file": "clips/4b9107f9ec1e.mp3"
+},
+{
+"n": 68,
+"speed": "slow",
+"listed": "¡El mar! Me encanta el mar.",
+"truth": "ok unit 27 teacher_slow sent id 9888fec0fdb1 ok=True",
+"file": "clips/9888fec0fdb1.mp3"
+},
+{
+"n": 69,
+"speed": "normal",
+"listed": "La abuela va en autobús.",
+"truth": "ok unit 27 teacher sent id 45e7e5961f5a ok=True",
+"file": "clips/45e7e5961f5a.mp3"
+},
+{
+"n": 70,
+"speed": "slow",
+"listed": "La abuela va en autobús.",
+"truth": "ok unit 27 teacher_slow sent id f8e24f35d401 ok=True",
+"file": "clips/f8e24f35d401.mp3"
+},
+{
+"n": 71,
+"speed": "normal",
+"listed": "Misha, ¿adónde vas mañana?",
+"truth": "ok unit 27 tima story id 102210868795 ok=True",
+"file": "clips/102210868795.mp3"
+},
+{
+"n": 72,
+"speed": "normal",
+"listed": "¡Voy al mar!",
+"truth": "ok unit 27 misha story id 7dfdc3fa9f24 ok=True",
+"file": "clips/7dfdc3fa9f24.mp3"
+},
+{
+"n": 73,
+"speed": "normal",
+"listed": "¿Al mar? ¿Viajas en tren?",
+"truth": "ok unit 27 tima story id 6870f603e8a6 ok=True",
+"file": "clips/6870f603e8a6.mp3"
+},
+{
+"n": 74,
+"speed": "normal",
+"listed": "Sí, en tren.",
+"truth": "ok unit 27 misha story id d9e1a8a5e61f ok=True",
+"file": "clips/d9e1a8a5e61f.mp3"
+},
+{
+"n": 75,
+"speed": "normal",
+"listed": "¿Y papá? ¿Va en carro?",
+"truth": "ok unit 27 tima story id a62d656d740d ok=True",
+"file": "clips/a62d656d740d.mp3"
+},
+{
+"n": 76,
+"speed": "normal",
+"listed": "¡Sí! Papá va en carro.",
+"truth": "ok unit 27 misha story id e4c2f2c85d00 ok=True",
+"file": "clips/e4c2f2c85d00.mp3"
+},
+{
+"n": 77,
+"speed": "normal",
+"listed": "¡El mar! ¡Quiero ir al mar!",
+"truth": "ok unit 27 tima story id 7a0b4eb358fa ok=True",
+"file": "clips/7a0b4eb358fa.mp3"
+},
+{
+"n": 78,
+"speed": "normal",
+"listed": "¿Quieres ir?",
+"truth": "ok unit 27 misha story id 5a1d694aaa24 ok=True",
+"file": "clips/5a1d694aaa24.mp3"
+},
+{
+"n": 79,
+"speed": "normal",
+"listed": "¡Sí, voy!",
+"truth": "ok unit 27 tima story id 5e26e16074df ok=True",
+"file": "clips/5e26e16074df.mp3"
+},
+{
+"n": 80,
+"speed": "normal",
+"listed": "Voy al mar. ¿Y tú?",
+"truth": "ok unit 27 teacher chat id f93ea488c97a ok=True",
+"file": "clips/f93ea488c97a.mp3"
+},
+{
+"n": 81,
+"speed": "normal",
+"listed": "Sí, viajo en tren.",
+"truth": "ok unit 27 teacher qa id 1a52bed4f4fa ok=True",
+"file": "clips/1a52bed4f4fa.mp3"
+},
+{
+"n": 82,
+"speed": "normal",
+"listed": "Mamá va en tren.",
+"truth": "ok unit 27 teacher qa id f684398f52c4 ok=True",
+"file": "clips/f684398f52c4.mp3"
+},
+{
+"n": 83,
+"speed": "normal",
+"listed": "No, voy en tren.",
+"truth": "ok unit 27 teacher qa id 704893698cba ok=True",
+"file": "clips/704893698cba.mp3"
+},
+{
+"n": 84,
+"speed": "normal",
+"listed": "Sí, me encanta el mar.",
+"truth": "ok unit 27 teacher qa id f9dfeed4c152 ok=True",
+"file": "clips/f9dfeed4c152.mp3"
+},
+{
+"n": 85,
+"speed": "normal",
+"listed": "viejo",
+"truth": "ok unit 28 teacher word id db3aee6e12c5 ok=True",
+"file": "clips/db3aee6e12c5.mp3"
+},
+{
+"n": 86,
+"speed": "slow",
+"listed": "viejo",
+"truth": "ok unit 28 teacher_slow word id fb08f562f27b ok=True",
+"file": "clips/fb08f562f27b.mp3"
+},
+{
+"n": 87,
+"speed": "slow",
+"listed": "en avión",
+"truth": "CONTROL doubled slow clip (en avión)",
+"file": "batches/ctl_dbl_3332d932e95c.mp3"
+},
+{
+"n": 88,
+"speed": "normal",
+"listed": "vieja",
+"truth": "ok unit 28 teacher word id c4553febea30 ok=True",
+"file": "clips/c4553febea30.mp3"
+},
+{
+"n": 89,
+"speed": "slow",
+"listed": "vieja",
+"truth": "ok unit 28 teacher_slow word id 62a96edd5dfe ok=True",
+"file": "clips/62a96edd5dfe.mp3"
+},
+{
+"n": 90,
+"speed": "normal",
+"listed": "bonito",
+"truth": "ok unit 28 teacher word id 556523c61b76 ok=True",
+"file": "clips/556523c61b76.mp3"
+},
+{
+"n": 91,
+"speed": "slow",
+"listed": "bonito",
+"truth": "ok unit 28 teacher_slow word id 8052d4d26487 ok=True",
+"file": "clips/8052d4d26487.mp3"
+},
+{
+"n": 92,
+"speed": "normal",
+"listed": "bonita",
+"truth": "ok unit 28 teacher word id 54739204010f ok=True",
+"file": "clips/54739204010f.mp3"
+},
+{
+"n": 93,
+"speed": "slow",
+"listed": "bonita",
+"truth": "ok unit 28 teacher_slow word id a1222c5beadf ok=True",
+"file": "clips/a1222c5beadf.mp3"
+},
+{
+"n": 94,
+"speed": "normal",
+"listed": "amable",
+"truth": "ok unit 28 teacher word id 4b370a083879 ok=True",
+"file": "clips/4b370a083879.mp3"
+},
+{
+"n": 95,
+"speed": "slow",
+"listed": "amable",
+"truth": "ok unit 28 teacher_slow word id 494b01348a6a ok=True",
+"file": "clips/494b01348a6a.mp3"
+},
+{
+"n": 96,
+"speed": "normal",
+"listed": "inteligente",
+"truth": "ok unit 28 teacher word id e127e20d13e4 ok=True",
+"file": "clips/e127e20d13e4.mp3"
+}
+]

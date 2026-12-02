@@ -1,0 +1,674 @@
+[
+{
+"n": 1,
+"speed": "normal",
+"listed": "En clase escribo.",
+"truth": "ok unit 29 teacher sent id 251d1e7d57c2 ok=True",
+"file": "clips/251d1e7d57c2.mp3"
+},
+{
+"n": 2,
+"speed": "slow",
+"listed": "En clase escribo.",
+"truth": "ok unit 29 teacher_slow sent id f79c7d56ce29 ok=True",
+"file": "clips/f79c7d56ce29.mp3"
+},
+{
+"n": 3,
+"speed": "normal",
+"listed": "¿Escribes en clase?",
+"truth": "ok unit 29 teacher sent id 21ea7498eb21 ok=True",
+"file": "clips/21ea7498eb21.mp3"
+},
+{
+"n": 4,
+"speed": "slow",
+"listed": "¿Escribes en clase?",
+"truth": "ok unit 29 teacher_slow sent id 8958bc10c6d0 ok=True",
+"file": "clips/8958bc10c6d0.mp3"
+},
+{
+"n": 5,
+"speed": "normal",
+"listed": "La maestra escribe.",
+"truth": "ok unit 29 teacher sent id 6a37fa8b500c ok=True",
+"file": "clips/6a37fa8b500c.mp3"
+},
+{
+"n": 6,
+"speed": "slow",
+"listed": "La maestra escribe.",
+"truth": "ok unit 29 teacher_slow sent id 069abcc9a297 ok=True",
+"file": "clips/069abcc9a297.mp3"
+},
+{
+"n": 7,
+"speed": "normal",
+"listed": "La maestra está en el salón.",
+"truth": "ok unit 29 teacher sent id 62ce97d2fee7 ok=True",
+"file": "clips/62ce97d2fee7.mp3"
+},
+{
+"n": 8,
+"speed": "slow",
+"listed": "La maestra está en el salón.",
+"truth": "ok unit 29 teacher_slow sent id 3d51f6a515c5 ok=True",
+"file": "clips/3d51f6a515c5.mp3"
+},
+{
+"n": 9,
+"speed": "normal",
+"listed": "¿Qué haces en el recreo?",
+"truth": "ok unit 29 teacher sent id 44e44c1c4231 ok=True",
+"file": "clips/44e44c1c4231.mp3"
+},
+{
+"n": 10,
+"speed": "slow",
+"listed": "¿Qué haces en el recreo?",
+"truth": "ok unit 29 teacher_slow sent id 011f1f9391be ok=True",
+"file": "clips/011f1f9391be.mp3"
+},
+{
+"n": 11,
+"speed": "normal",
+"listed": "Sí, en primavera hace buen tiempo.",
+"truth": "CONTROL first word repeated (Sí, en primavera hace buen tiempo.)",
+"file": "batches/ctl_rep_386018085aa6.mp3"
+},
+{
+"n": 12,
+"speed": "slow",
+"listed": "¿Qué mes es?",
+"truth": "CONTROL doubled slow clip (¿Qué mes es?)",
+"file": "batches/ctl_dbl_8f0eb03442ee.mp3"
+},
+{
+"n": 13,
+"speed": "normal",
+"listed": "En el recreo juego al fútbol.",
+"truth": "ok unit 29 teacher sent id 5ebbb9af5c8f ok=True",
+"file": "clips/5ebbb9af5c8f.mp3"
+},
+{
+"n": 14,
+"speed": "slow",
+"listed": "En el recreo juego al fútbol.",
+"truth": "ok unit 29 teacher_slow sent id 928abaef763c ok=True",
+"file": "clips/928abaef763c.mp3"
+},
+{
+"n": 15,
+"speed": "normal",
+"listed": "Ahora no es clase. Ahora es el recreo.",
+"truth": "ok unit 29 teacher sent id 3c77e2ea3ccf ok=True",
+"file": "clips/3c77e2ea3ccf.mp3"
+},
+{
+"n": 16,
+"speed": "slow",
+"listed": "Ahora no es clase. Ahora es el recreo.",
+"truth": "ok unit 29 teacher_slow sent id 9e5a19881d7f ok=True",
+"file": "clips/9e5a19881d7f.mp3"
+},
+{
+"n": 17,
+"speed": "normal",
+"listed": "Buenos días, maestra.",
+"truth": "ok unit 29 teacher sent id 5d61a28156b9 ok=True",
+"file": "clips/5d61a28156b9.mp3"
+},
+{
+"n": 18,
+"speed": "slow",
+"listed": "Buenos días, maestra.",
+"truth": "ok unit 29 teacher_slow sent id 96de6813946b ok=True",
+"file": "clips/96de6813946b.mp3"
+},
+{
+"n": 19,
+"speed": "normal",
+"listed": "Perdón, maestra.",
+"truth": "ok unit 29 teacher sent id 530f8bfeef52 ok=True",
+"file": "clips/530f8bfeef52.mp3"
+},
+{
+"n": 20,
+"speed": "slow",
+"listed": "Perdón, maestra.",
+"truth": "ok unit 29 teacher_slow sent id d231d4312f6a ok=True",
+"file": "clips/d231d4312f6a.mp3"
+},
+{
+"n": 21,
+"speed": "normal",
+"listed": "¡Buenos días, maestra!",
+"truth": "ok unit 29 misha story id 0fa6cd67ecc9 ok=True",
+"file": "clips/0fa6cd67ecc9.mp3"
+},
+{
+"n": 22,
+"speed": "normal",
+"listed": "¡Buenos días, Misha! Hoy tenemos matemáticas. ¿Escribes?",
+"truth": "ok unit 29 teacher story id 478114fd3aad ok=True",
+"file": "clips/478114fd3aad.mp3"
+},
+{
+"n": 23,
+"speed": "normal",
+"listed": "Sí, escribo.",
+"truth": "ok unit 29 misha story id 9c9b78a38954 ok=True",
+"file": "clips/9c9b78a38954.mp3"
+},
+{
+"n": 24,
+"speed": "normal",
+"listed": "Tima, ¿qué haces en clase?",
+"truth": "ok unit 29 misha story id b921e9da4059 ok=True",
+"file": "clips/b921e9da4059.mp3"
+},
+{
+"n": 25,
+"speed": "normal",
+"listed": "Leo.",
+"truth": "ok unit 29 tima story id f9f2c8d52280 ok=True",
+"file": "clips/f9f2c8d52280.mp3"
+},
+{
+"n": 26,
+"speed": "normal",
+"listed": "Tima, ¡tenemos matemáticas!",
+"truth": "ok unit 29 teacher story id d09e915b552b ok=True",
+"file": "clips/d09e915b552b.mp3"
+},
+{
+"n": 27,
+"speed": "normal",
+"listed": "Uy... ¡Perdón, maestra!",
+"truth": "ok unit 29 tima story id f025380491cc ok=True",
+"file": "clips/f025380491cc.mp3"
+},
+{
+"n": 28,
+"speed": "normal",
+"listed": "¡Recreo!",
+"truth": "ok unit 29 misha story id fe143b398a5b ok=True",
+"file": "clips/fe143b398a5b.mp3"
+},
+{
+"n": 29,
+"speed": "normal",
+"listed": "¡Genial! En el recreo juego al fútbol.",
+"truth": "ok unit 29 tima story id 6fe0ce1ec830 ok=True",
+"file": "clips/6fe0ce1ec830.mp3"
+},
+{
+"n": 30,
+"speed": "normal",
+"listed": "¿Qué haces en clase?",
+"truth": "ok unit 29 teacher chat id 8234386353f9 ok=True",
+"file": "clips/8234386353f9.mp3"
+},
+{
+"n": 31,
+"speed": "normal",
+"listed": "Escribo. ¿Y tú?",
+"truth": "ok unit 29 teacher chat id 832b67922145 ok=True",
+"file": "clips/832b67922145.mp3"
+},
+{
+"n": 32,
+"speed": "normal",
+"listed": "Leo.",
+"truth": "ok unit 29 teacher chat id def3703ac25b ok=True",
+"file": "clips/def3703ac25b.mp3"
+},
+{
+"n": 33,
+"speed": "normal",
+"listed": "Sí, estoy en el salón.",
+"truth": "ok unit 29 teacher qa id 6de0509421e4 ok=True",
+"file": "clips/6de0509421e4.mp3"
+},
+{
+"n": 34,
+"speed": "normal",
+"listed": "Sí, hoy tenemos matemáticas.",
+"truth": "ok unit 29 teacher qa id 832ac01a6d81 ok=True",
+"file": "clips/832ac01a6d81.mp3"
+},
+{
+"n": 35,
+"speed": "normal",
+"listed": "No, es el recreo.",
+"truth": "ok unit 29 teacher qa id 61096c2cfc0f ok=True",
+"file": "clips/61096c2cfc0f.mp3"
+},
+{
+"n": 36,
+"speed": "normal",
+"listed": "la primavera",
+"truth": "ok unit 30 teacher word id 9b1a0101b6fd ok=True",
+"file": "clips/9b1a0101b6fd.mp3"
+},
+{
+"n": 37,
+"speed": "slow",
+"listed": "la primavera",
+"truth": "ok unit 30 teacher_slow word id 49fb277f0e16 ok=True",
+"file": "clips/49fb277f0e16.mp3"
+},
+{
+"n": 38,
+"speed": "normal",
+"listed": "tu cumpleaños es en mayo. ¿Y tú?",
+"truth": "CONTROL listed 'tu cumpleaños es en mayo. ¿Y tú?' but audio says 'Mi cumpleaños es en mayo. ¿Y tú?'",
+"file": "clips/06d74dab4e01.mp3"
+},
+{
+"n": 39,
+"speed": "normal",
+"listed": "el otoño",
+"truth": "ok unit 30 teacher word id d5608ef76250 ok=True",
+"file": "clips/d5608ef76250.mp3"
+},
+{
+"n": 40,
+"speed": "slow",
+"listed": "el otoño",
+"truth": "ok unit 30 teacher_slow word id 3da8da2bc2ea ok=True",
+"file": "clips/3da8da2bc2ea.mp3"
+},
+{
+"n": 41,
+"speed": "normal",
+"listed": "la estación",
+"truth": "ok unit 30 teacher word id 6cc20bf642be ok=True",
+"file": "clips/6cc20bf642be.mp3"
+},
+{
+"n": 42,
+"speed": "slow",
+"listed": "la estación",
+"truth": "ok unit 30 teacher_slow word id 0d5d4157c052 ok=True",
+"file": "clips/0d5d4157c052.mp3"
+},
+{
+"n": 43,
+"speed": "normal",
+"listed": "el mes",
+"truth": "ok unit 30 teacher word id a9875b9c850e ok=True",
+"file": "clips/a9875b9c850e.mp3"
+},
+{
+"n": 44,
+"speed": "slow",
+"listed": "el mes",
+"truth": "ok unit 30 teacher_slow word id d3cec7738e34 ok=True",
+"file": "clips/d3cec7738e34.mp3"
+},
+{
+"n": 45,
+"speed": "normal",
+"listed": "el cumpleaños",
+"truth": "ok unit 30 teacher word id 7d0aac38bac7 ok=True",
+"file": "clips/7d0aac38bac7.mp3"
+},
+{
+"n": 46,
+"speed": "slow",
+"listed": "el cumpleaños",
+"truth": "ok unit 30 teacher_slow word id 42a2054f2bc1 ok=True",
+"file": "clips/42a2054f2bc1.mp3"
+},
+{
+"n": 47,
+"speed": "normal",
+"listed": "mayo",
+"truth": "ok unit 30 teacher word id fe95a73f4db7 ok=True",
+"file": "clips/fe95a73f4db7.mp3"
+},
+{
+"n": 48,
+"speed": "slow",
+"listed": "mayo",
+"truth": "ok unit 30 teacher_slow word id b29b71e4b098 ok=True",
+"file": "clips/b29b71e4b098.mp3"
+},
+{
+"n": 49,
+"speed": "normal",
+"listed": "julio",
+"truth": "ok unit 30 teacher word id 7eb135fb63a4 ok=True",
+"file": "clips/7eb135fb63a4.mp3"
+},
+{
+"n": 50,
+"speed": "slow",
+"listed": "julio",
+"truth": "ok unit 30 teacher_slow word id c8d4e8cf0f7c ok=True",
+"file": "clips/c8d4e8cf0f7c.mp3"
+},
+{
+"n": 51,
+"speed": "normal",
+"listed": "diciembre",
+"truth": "ok unit 30 teacher word id f7c649e48263 ok=True",
+"file": "clips/f7c649e48263.mp3"
+},
+{
+"n": 52,
+"speed": "slow",
+"listed": "diciembre",
+"truth": "ok unit 30 teacher_slow word id d2477d13b9d7 ok=True",
+"file": "clips/d2477d13b9d7.mp3"
+},
+{
+"n": 53,
+"speed": "normal",
+"listed": "enero",
+"truth": "ok unit 30 teacher word id 5018628befc9 ok=True",
+"file": "clips/5018628befc9.mp3"
+},
+{
+"n": 54,
+"speed": "slow",
+"listed": "enero",
+"truth": "ok unit 30 teacher_slow word id d4bc69301089 ok=True",
+"file": "clips/d4bc69301089.mp3"
+},
+{
+"n": 55,
+"speed": "normal",
+"listed": "en primavera",
+"truth": "ok unit 30 teacher word id d27015cba5da ok=True",
+"file": "clips/d27015cba5da.mp3"
+},
+{
+"n": 56,
+"speed": "slow",
+"listed": "en primavera",
+"truth": "ok unit 30 teacher_slow word id dcca4e544a4f ok=True",
+"file": "clips/dcca4e544a4f.mp3"
+},
+{
+"n": 57,
+"speed": "normal",
+"listed": "en otoño",
+"truth": "ok unit 30 teacher word id 6600b0c25929 ok=True",
+"file": "clips/6600b0c25929.mp3"
+},
+{
+"n": 58,
+"speed": "slow",
+"listed": "en otoño",
+"truth": "ok unit 30 teacher_slow word id 775b8afc92c2 ok=True",
+"file": "clips/775b8afc92c2.mp3"
+},
+{
+"n": 59,
+"speed": "normal",
+"listed": "¿Cuándo es tu cumpleaños?",
+"truth": "ok unit 30 teacher word id 293abfef6538 ok=True",
+"file": "clips/293abfef6538.mp3"
+},
+{
+"n": 60,
+"speed": "slow",
+"listed": "¿Cuándo es tu cumpleaños?",
+"truth": "ok unit 30 teacher_slow word id 715c7aab07d7 ok=True",
+"file": "clips/715c7aab07d7.mp3"
+},
+{
+"n": 61,
+"speed": "normal",
+"listed": "Invierno, primavera, verano, otoño.",
+"truth": "ok unit 30 teacher sent id 7cec2e93efbe ok=True",
+"file": "clips/7cec2e93efbe.mp3"
+},
+{
+"n": 62,
+"speed": "slow",
+"listed": "Invierno, primavera, verano, otoño.",
+"truth": "ok unit 30 teacher_slow sent id 4743ebd62538 ok=True",
+"file": "clips/4743ebd62538.mp3"
+},
+{
+"n": 63,
+"speed": "normal",
+"listed": "En invierno hace frío.",
+"truth": "ok unit 30 teacher sent id f63e15a4d4b7 ok=True",
+"file": "clips/f63e15a4d4b7.mp3"
+},
+{
+"n": 64,
+"speed": "slow",
+"listed": "En invierno hace frío.",
+"truth": "ok unit 30 teacher_slow sent id 7a64aa89966a ok=True",
+"file": "clips/7a64aa89966a.mp3"
+},
+{
+"n": 65,
+"speed": "normal",
+"listed": "En primavera hace buen tiempo.",
+"truth": "ok unit 30 teacher sent id 8ea1e38c8005 ok=True",
+"file": "clips/8ea1e38c8005.mp3"
+},
+{
+"n": 66,
+"speed": "slow",
+"listed": "En primavera hace buen tiempo.",
+"truth": "ok unit 30 teacher_slow sent id 2157a0ca01cf ok=True",
+"file": "clips/2157a0ca01cf.mp3"
+},
+{
+"n": 67,
+"speed": "normal",
+"listed": "En verano hace mucho calor.",
+"truth": "ok unit 30 teacher sent id a48dc89649f8 ok=True",
+"file": "clips/a48dc89649f8.mp3"
+},
+{
+"n": 68,
+"speed": "slow",
+"listed": "En verano hace mucho calor.",
+"truth": "ok unit 30 teacher_slow sent id bbbfeddddca1 ok=True",
+"file": "clips/bbbfeddddca1.mp3"
+},
+{
+"n": 69,
+"speed": "normal",
+"listed": "En otoño llueve.",
+"truth": "ok unit 30 teacher sent id 53dfdad80114 ok=True",
+"file": "clips/53dfdad80114.mp3"
+},
+{
+"n": 70,
+"speed": "slow",
+"listed": "En otoño llueve.",
+"truth": "ok unit 30 teacher_slow sent id 4bcba39e41aa ok=True",
+"file": "clips/4bcba39e41aa.mp3"
+},
+{
+"n": 71,
+"speed": "normal",
+"listed": "Mi cumpleaños es en mayo.",
+"truth": "ok unit 30 teacher sent id d6afad98c035 ok=True",
+"file": "clips/d6afad98c035.mp3"
+},
+{
+"n": 72,
+"speed": "slow",
+"listed": "Mi cumpleaños es en mayo.",
+"truth": "ok unit 30 teacher_slow sent id 2ef3accbc966 ok=True",
+"file": "clips/2ef3accbc966.mp3"
+},
+{
+"n": 73,
+"speed": "normal",
+"listed": "Mi cumpleaños es en julio.",
+"truth": "ok unit 30 teacher sent id 9aa7ce3f68d0 ok=True",
+"file": "clips/9aa7ce3f68d0.mp3"
+},
+{
+"n": 74,
+"speed": "slow",
+"listed": "Mi cumpleaños es en julio.",
+"truth": "ok unit 30 teacher_slow sent id 23304049aebc ok=True",
+"file": "clips/23304049aebc.mp3"
+},
+{
+"n": 75,
+"speed": "normal",
+"listed": "Mi cumpleaños es en diciembre.",
+"truth": "ok unit 30 teacher sent id 093096b01709 ok=True",
+"file": "clips/093096b01709.mp3"
+},
+{
+"n": 76,
+"speed": "slow",
+"listed": "Mi cumpleaños es en diciembre.",
+"truth": "ok unit 30 teacher_slow sent id 438e6d7e4ef1 ok=True",
+"file": "clips/438e6d7e4ef1.mp3"
+},
+{
+"n": 77,
+"speed": "normal",
+"listed": "Mi cumpleaños es en enero.",
+"truth": "ok unit 30 teacher sent id 93fc06194474 ok=True",
+"file": "clips/93fc06194474.mp3"
+},
+{
+"n": 78,
+"speed": "slow",
+"listed": "Mi cumpleaños es en enero.",
+"truth": "ok unit 30 teacher_slow sent id 9648cdda9a35 ok=True",
+"file": "clips/9648cdda9a35.mp3"
+},
+{
+"n": 79,
+"speed": "normal",
+"listed": "¿Qué mes es?",
+"truth": "ok unit 30 teacher sent id 1b5650d412fa ok=True",
+"file": "clips/1b5650d412fa.mp3"
+},
+{
+"n": 80,
+"speed": "slow",
+"listed": "¿Qué mes es?",
+"truth": "ok unit 30 teacher_slow sent id 8f0eb03442ee ok=True",
+"file": "clips/8f0eb03442ee.mp3"
+},
+{
+"n": 81,
+"speed": "normal",
+"listed": "Ahora es otoño.",
+"truth": "ok unit 30 teacher sent id 40aee8a076b4 ok=True",
+"file": "clips/40aee8a076b4.mp3"
+},
+{
+"n": 82,
+"speed": "slow",
+"listed": "Ahora es otoño.",
+"truth": "ok unit 30 teacher_slow sent id 69931ccaf08b ok=True",
+"file": "clips/69931ccaf08b.mp3"
+},
+{
+"n": 83,
+"speed": "normal",
+"listed": "Mamá, ¿cuándo es tu cumpleaños?",
+"truth": "ok unit 30 misha story id 0ab4b013ba6b ok=True",
+"file": "clips/0ab4b013ba6b.mp3"
+},
+{
+"n": 84,
+"speed": "normal",
+"listed": "Mi cumpleaños es en mayo.",
+"truth": "ok unit 30 mama story id ea7b8d945a64 ok=True",
+"file": "clips/ea7b8d945a64.mp3"
+},
+{
+"n": 85,
+"speed": "normal",
+"listed": "¿En mayo? ¡Genial! ¡En primavera hace buen tiempo!",
+"truth": "ok unit 30 misha story id 2784d8f9413e ok=True",
+"file": "clips/2784d8f9413e.mp3"
+},
+{
+"n": 86,
+"speed": "normal",
+"listed": "Mi cumpleaños es en julio.",
+"truth": "ok unit 30 papa story id b4b44b5b4a5f ok=True",
+"file": "clips/b4b44b5b4a5f.mp3"
+},
+{
+"n": 87,
+"speed": "normal",
+"listed": "¡En verano hace mucho calor!",
+"truth": "ok unit 30 misha story id 4d1bcb54176c ok=True",
+"file": "clips/4d1bcb54176c.mp3"
+},
+{
+"n": 88,
+"speed": "normal",
+"listed": "Y mi cumpleaños es en enero.",
+"truth": "ok unit 30 tima story id dfea74c9f547 ok=True",
+"file": "clips/dfea74c9f547.mp3"
+},
+{
+"n": 89,
+"speed": "normal",
+"listed": "¡En invierno hace frío!",
+"truth": "ok unit 30 misha story id f27cc70d63fc ok=True",
+"file": "clips/f27cc70d63fc.mp3"
+},
+{
+"n": 90,
+"speed": "normal",
+"listed": "¿Y cuándo es tu cumpleaños, Misha?",
+"truth": "ok unit 30 tima story id f669fcd340f9 ok=True",
+"file": "clips/f669fcd340f9.mp3"
+},
+{
+"n": 91,
+"speed": "normal",
+"listed": "Mi cumpleaños es en diciembre. ¡En invierno nieva!",
+"truth": "ok unit 30 misha story id fa810af46120 ok=True",
+"file": "clips/fa810af46120.mp3"
+},
+{
+"n": 92,
+"speed": "normal",
+"listed": "Mi cumpleaños es en mayo. ¿Y tú?",
+"truth": "ok unit 30 teacher chat id 06d74dab4e01 ok=True",
+"file": "clips/06d74dab4e01.mp3"
+},
+{
+"n": 93,
+"speed": "normal",
+"listed": "Sí, en verano hace calor.",
+"truth": "ok unit 30 teacher qa id 4539836d0a25 ok=True",
+"file": "clips/4539836d0a25.mp3"
+},
+{
+"n": 94,
+"speed": "normal",
+"listed": "Sí, en invierno hace frío.",
+"truth": "ok unit 30 teacher qa id fa138445c7db ok=True",
+"file": "clips/fa138445c7db.mp3"
+},
+{
+"n": 95,
+"speed": "normal",
+"listed": "Sí, en primavera hace buen tiempo.",
+"truth": "ok unit 30 teacher qa id 386018085aa6 ok=True",
+"file": "clips/386018085aa6.mp3"
+},
+{
+"n": 96,
+"speed": "normal",
+"listed": "Sí, ahora es invierno.",
+"truth": "ok unit 30 teacher qa id 326589000ecf ok=True",
+"file": "clips/326589000ecf.mp3"
+}
+]

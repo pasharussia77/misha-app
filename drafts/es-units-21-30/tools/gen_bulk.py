@@ -51,7 +51,7 @@ def gen(x,normal_dur):
     vid,stab=VOICE[role];base=int(hashlib.sha1(f'{role}|{x["text"]}'.encode()).hexdigest()[:8],16);c=cid(role,x['text']);best=None
     MAXT=3
     for k in range(MAXT):
-        seed=base+k*7919; body={'text':text,'model_id':'eleven_v4_turbo','language_code':'es','seed':seed,'voice_settings':{'stability':stab}}
+        seed=base+(k+int(os.environ.get('SEEDSHIFT','0')))*7919; body={'text':text,'model_id':'eleven_v4_turbo','language_code':'es','seed':seed,'voice_settings':{'stability':stab}}
         if x.get('prev') and role not in('teacher','teacher_slow'): body['previous_text']=x['prev']
         cost=len(text)*0.2
         with lock:

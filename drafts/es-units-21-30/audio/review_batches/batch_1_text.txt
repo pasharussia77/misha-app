@@ -1,0 +1,141 @@
+BATCH 1 OF 7 - AUDIO REVIEW (one audio file: batch_1.mp3, plus this text)
+
+HOW THE AUDIO FILE WORKS
+batch_1.mp3 contains 96 clips one after another. Before each clip a man's English voice says "Clip 1", "Clip 2" and so on, then the Spanish clip follows, then a pause. The list at the bottom of this text gives, for each clip number, whether it is normal or slow speed and the exact text it is SUPPOSED to say. Use the announced number to match. If the numbers you hear do not match the list (a number missing, repeated, or out of order), say so at the top of your report. Listen to the whole file. Report every clip; do not stop early.
+
+Please review every clip in this batch, following these steps.
+
+NAME YOURSELF
+The first line of your report must say which AI you are: your name and model version (for example "REVIEWER: Gemini 2.x Pro"). The owner is comparing reports from several AIs.
+
+HONESTY
+If you cannot actually hear the audio, say so in one line and stop. Do not guess from file names or from the text. Mark any clip you did not hear as NOT LISTENED.
+
+STEP 1 - WRITE WHAT YOU HEARD
+For every clip, first write down exactly what you hear, word by word, as a transcript. Write what is actually said, not what it should say. Rules for the transcript:
+- If a word or phrase is said twice, write it twice ("qué qué hace papá").
+- If a word is wrong, missing, added, or cut off, write it as heard. Do not tidy it, correct it, or fill it in from the text.
+- Do not look at the expected text in the list below until you have written the transcript for that clip.
+
+STEP 2 - COMPARE
+Compare your transcript with the expected text in the list below. Any difference is a problem: wrong word, missing word, added word, repeated word, or a clip that belongs to a different sentence. Then listen once more for how it sounds (codes below).
+
+CODES
+REPEAT   A word or the whole sentence is said twice, or the clip restarts. This happened often, especially at the START of slow clips and in the first word, so listen to the first second of every clip with extra care.
+WORDS    The transcript differs from the expected text (wrong, missing, added word, or a different sentence).
+SOUND    A word is mispronounced (r/rr, ll, j, h, ñ, a swallowed syllable, an English-sounding vowel). Name the word.
+STRESS   Wrong syllable stressed (papá said as PA-pa), or the sentence melody is wrong (a question that sounds like a statement, or the reverse).
+STRETCH  A slow clip is so stretched it sounds unnatural, broken, or the words do not join into a sentence.
+CUT      The start or end is cut off.
+NOISE    A click, breath, hiss, stray syllable, silence then a burst, or a sudden volume jump.
+OTHER    Anything else a native speaker would find wrong. Say what.
+
+SPANISH VARIETY AND WHAT NOT TO FLAG
+Neutral Latin American Spanish for a US learner. Seseo (c/z as "s") is correct. Do not flag regional accent, the voice's age or taste, or small speed or loudness differences. Do not rewrite or comment on the lessons. Do not praise. If unsure, write UNSURE and say why in a few words.
+
+REPORT FORMAT (one copyable text block, nothing before or after it)
+Line 1: REVIEWER: your name and version
+Line 2: LISTENED: all / some / none (say which if some)
+Then one line per clip, in clip-number order:
+  Clip N | OK or PROBLEM or UNSURE or NOT LISTENED | code(s) | HEARD: your transcript of what was said
+Every clip gets a line with its HEARD transcript, including OK clips. For a PROBLEM or UNSURE clip add, after the transcript, at most 12 words about what is wrong.
+Last line: TOTAL: x OK, y PROBLEM, z UNSURE.
+There is no limit on the number of problems.
+
+CLIP LIST (clip number | speed | the text it is supposed to say)
+Clip 1 | normal | la canción
+Clip 2 | slow | la canción
+Clip 3 | normal | cantar
+Clip 4 | slow | cantar
+Clip 5 | normal | canto
+Clip 6 | slow | canto
+Clip 7 | normal | cantas
+Clip 8 | slow | cantas
+Clip 9 | normal | canta
+Clip 10 | slow | canta
+Clip 11 | normal | la guitarra
+Clip 12 | slow | la guitarra
+Clip 13 | normal | el piano
+Clip 14 | slow | el piano
+Clip 15 | normal | tocar
+Clip 16 | slow | tocar
+Clip 17 | normal | toco
+Clip 18 | slow | toco
+Clip 19 | normal | tocas
+Clip 20 | slow | tocas
+Clip 21 | normal | toca
+Clip 22 | slow | toca
+Clip 23 | normal | fuerte
+Clip 24 | slow | fuerte
+Clip 25 | normal | bajito
+Clip 26 | slow | bajito
+Clip 27 | normal | el concierto
+Clip 28 | slow | el concierto
+Clip 29 | normal | Me gusta la música.
+Clip 30 | slow | Me gusta la música.
+Clip 31 | normal | Esta es mi canción.
+Clip 32 | slow | Esta es mi canción.
+Clip 33 | normal | ¿Te gusta cantar?
+Clip 34 | slow | ¿Te gusta cantar?
+Clip 35 | normal | Canto en casa.
+Clip 36 | slow | Canto en casa.
+Clip 37 | normal | ¿Cantas en la escuela?
+Clip 38 | slow | ¿Cantas en la escuela?
+Clip 39 | normal | Mi papá toca la guitarra.
+Clip 40 | slow | Mi papá toca la guitarra.
+Clip 41 | normal | Yo toco el piano.
+Clip 42 | slow | Yo toco el piano.
+Clip 43 | normal | Tima canta muy fuerte.
+Clip 44 | slow | Tima canta muy fuerte.
+Clip 45 | normal | Mamá canta bajito.
+Clip 46 | slow | Mamá canta bajito.
+Clip 47 | normal | Hoy es el concierto.
+Clip 48 | normal | ¿Cantas en la escuela?
+Clip 49 | slow | Hoy es el concierto.
+Clip 50 | normal | Toco la guitarra y canto.
+Clip 51 | slow | Toco la guitarra y canto.
+Clip 52 | normal | ¡Bajito! Misha toca el piano.
+Clip 53 | slow | ¡Bajito! Misha toca el piano.
+Clip 54 | normal | No sé cantar.
+Clip 55 | slow | No sé cantar.
+Clip 56 | normal | ¡No te preocupes!
+Clip 57 | slow | ¡No te preocupes!
+Clip 58 | normal | Tima, ¡hoy es el concierto!
+Clip 59 | normal | Esta es tu canción.
+Clip 60 | normal | ¿El concierto? No sé cantar.
+Clip 61 | normal | Yo toco la guitarra y tú tocas el piano.
+Clip 62 | normal | ¿El piano? Está bien.
+Clip 63 | normal | ¿Y quién canta?
+Clip 64 | normal | Yo canto. ¡Esta es mi canción!
+Clip 65 | normal | Misha, ¡bajito! Mamá canta.
+Clip 66 | normal | ¡Mamá, cantas muy bien!
+Clip 67 | normal | ¡Gracias, Misha! Tima, ¡no te preocupes! Yo canto fuerte.
+Clip 68 | slow | ¡Bajito! Misha toca el piano.
+Clip 69 | normal | ¿Te gusta la música?
+Clip 70 | normal | ¡Sí! Toco la guitarra. ¿Y tú?
+Clip 71 | normal | Yo canto en casa.
+Clip 72 | normal | ¡Genial!
+Clip 73 | normal | Sí, me gusta la música.
+Clip 74 | normal | Sí, canto en casa.
+Clip 75 | normal | Sí, mi papá toca la guitarra.
+Clip 76 | normal | No, toco la guitarra.
+Clip 77 | normal | No, mamá canta bajito.
+Clip 78 | normal | Sí, hoy es el concierto.
+Clip 79 | normal | ¿cuándo?
+Clip 80 | slow | ¿cuándo?
+Clip 81 | normal | ¿por qué?
+Clip 82 | slow | ¿por qué?
+Clip 83 | normal | porque
+Clip 84 | slow | porque
+Clip 85 | normal | ¿cómo?
+Clip 86 | slow | ¿cómo?
+Clip 87 | normal | ¿De quién es?
+Clip 88 | slow | ¿De quién es?
+Clip 89 | normal | la pregunta
+Clip 90 | slow | la pregunta
+Clip 91 | normal | la respuesta
+Clip 92 | slow | la respuesta
+Clip 93 | normal | sé
+Clip 94 | slow | sé
+Clip 95 | normal | sabes
+Clip 96 | slow | sabes
