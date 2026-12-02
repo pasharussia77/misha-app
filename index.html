@@ -9327,7 +9327,7 @@ new MutationObserver(stripHostBadges).observe(document.documentElement, {childLi
 new MutationObserver(stripHostBadges).observe(document.body, {childList:true});
 setTimeout(stripHostBadges, 500); setTimeout(stripHostBadges, 2500);
 
-const APP_VERSION = "16.13.0 (December 1, 2026, 10:31 PM EST)";
+const APP_VERSION = "16.13.1 (December 2, 2026, 12:03 AM EST)";
 /* ---------- Full screen in the installed app: hides the phone’s bars after the first tap ---------- */
 function goFull(force){
   if (matchMedia("(display-mode: fullscreen)").matches) return;   /* Android opened it full screen: nothing to do, no message */
@@ -9922,7 +9922,7 @@ ESU[8] = {title:"Numbers 1 to 10", cls:"u8", icon:"<img class='wp' src='img/b2cb
     {q:"¿Cinco más cinco?", pic:"<img class='wp' src='img/4fb7004a8c9d.webp' alt=''>", a:"Diez."},
     {q:"¿Cuántos?", pic:"<img class='wp' src='img/b2cb4b5fd037.webp' alt=''>", a:"Cinco."}
   ]};
-ESU[9] = {title:"Colours", cls:"u9", icon:"<img class='wp' src='img/123732ba0b2c.webp' alt=''>", storyTitle:"Tima paints a picture", doneLine:"You can say the colours of everything around you!",
+ESU[9] = {title:"Colors", cls:"u9", icon:"<img class='wp' src='img/123732ba0b2c.webp' alt=''>", storyTitle:"Tima paints a picture", doneLine:"You can say the colors of everything around you!",
   words:[
     {id:"es_rojo", ru:"rojo", en:"red", tr:"ROH-hoh", pic:"<img class='wp' src='img/a5798d14d5a7.webp' alt=''>"},
     {id:"es_azul", ru:"azul", en:"blue", tr:"ah-SOOL", pic:"<img class='wp' src='img/6b831751267d.webp' alt=''>"},
@@ -9932,13 +9932,13 @@ ESU[9] = {title:"Colours", cls:"u9", icon:"<img class='wp' src='img/123732ba0b2c
     {id:"es_negro", ru:"negro", en:"black", tr:"NEH-groh", pic:"<img class='wp' src='img/45db662eeaa1.webp' alt=''>"},
     {id:"es_rosa", ru:"rosa", en:"pink", tr:"RROH-sah", pic:"<img class='wp' src='img/f46042e2e715.webp' alt=''>"},
     {id:"es_naranja", ru:"naranja", en:"orange", tr:"nah-RAHN-hah", pic:"<img class='wp' src='img/9516e0ba05bb.webp' alt=''>"},
-    {id:"es_color", ru:"color", en:"colour", tr:"koh-LOHR", pic:"<img class='wp' src='img/123732ba0b2c.webp' alt=''>"},
-    {id:"es_favorito", ru:"favorito", en:"favourite", tr:"fah-boh-REE-toh", pic:"<img class='wp' src='img/de7bb1415ba9.webp' alt=''>"},
-    {id:"es_de_que_color", ru:"¿De qué color es?", en:"What colour is it?", tr:"deh keh koh-LOHR ehs", pic:"<img class='wp' src='img/3499153d17eb.webp' alt=''>"}
+    {id:"es_color", ru:"color", en:"color", tr:"koh-LOHR", pic:"<img class='wp' src='img/123732ba0b2c.webp' alt=''>"},
+    {id:"es_favorito", ru:"favorito", en:"favorite", tr:"fah-boh-REE-toh", pic:"<img class='wp' src='img/de7bb1415ba9.webp' alt=''>"},
+    {id:"es_de_que_color", ru:"¿De qué color es?", en:"What color is it?", tr:"deh keh koh-LOHR ehs", pic:"<img class='wp' src='img/3499153d17eb.webp' alt=''>"}
   ],
   groups:[["es_rojo","es_azul","es_verde","es_amarillo"],["es_blanco","es_negro","es_rosa","es_naranja"],["es_color","es_favorito","es_de_que_color"]],
   sentences:[
-    {ru:"¿De qué color es?", en:"What colour is it?", set:0, src:"T#2980399 marcelostockle"},
+    {ru:"¿De qué color es?", en:"What color is it?", set:0, src:"T#2980399 marcelostockle"},
     {ru:"Es rojo.", en:"It’s red.", set:0, src:"T#5769257 arh"},
     {ru:"¿Es azul?", en:"Is it blue?", set:0, src:"T#9706887 Shishir"},
     {ru:"La leche es blanca.", en:"Milk is white.", set:0, src:"T#10274601 manufrutos"},
@@ -9949,23 +9949,23 @@ ESU[9] = {title:"Colours", cls:"u9", icon:"<img class='wp' src='img/123732ba0b2c
     {ru:"Mi teléfono es rosa.", en:"My phone is pink.", set:1, src:"C"},
     {ru:"Es una casa amarilla.", en:"It’s a yellow house.", set:1, src:"C"},
     {ru:"El pez es naranja.", en:"The fish is orange.", set:1, src:"C"},
-    {ru:"Mi color favorito es el azul.", en:"My favourite colour is blue.", set:1, src:"C"}
+    {ru:"Mi color favorito es el azul.", en:"My favorite color is blue.", set:1, src:"C"}
   ],
   blankable:["rojo", "roja", "azul", "verde", "amarilla", "blanco", "negro", "naranja", "rosa", "color", "favorito", "blanca"],
   story:[
     {who:"tima", ru:"Misha, ¡esta es tu familia!", en:"Misha, this is your family!"},
     {who:"misha", ru:"¡Uy! ¡Papá no es verde!", en:"Oh! Dad isn’t green!"},
     {who:"tima", ru:"Papá es verde, mamá es roja y la abuela es azul.", en:"Dad is green, Mom is red and Grandma is blue."},
-    {q:"What colour did Tima paint Dad?", options:["green","red","blue"], answer:0},
-    {who:"misha", ru:"¡La abuela no es azul! ¿De qué color es mi abuela?", en:"Grandma isn’t blue! What colour is my grandma?"},
+    {q:"What color did Tima paint Dad?", options:["green","red","blue"], answer:0},
+    {who:"misha", ru:"¡La abuela no es azul! ¿De qué color es mi abuela?", en:"Grandma isn’t blue! What color is my grandma?"},
     {who:"tima", ru:"¿Naranja?", en:"Orange?"},
     {who:"misha", ru:"¡Sí! Y yo también soy naranja.", en:"Yes! And I’m orange too."},
-    {q:"What colour is Misha’s family really?", options:["orange","green","pink"], answer:0},
-    {who:"tima", ru:"Mi color favorito es el verde.", en:"My favourite colour is green."},
-    {q:"Which one means “My favourite colour is green”?", options:["Mi color favorito es el verde.","Mi gato es verde.","Es una casa verde."], answer:0}
+    {q:"What color is Misha’s family really?", options:["orange","green","pink"], answer:0},
+    {who:"tima", ru:"Mi color favorito es el verde.", en:"My favorite color is green."},
+    {q:"Which one means “My favorite color is green”?", options:["Mi color favorito es el verde.","Mi gato es verde.","Es una casa verde."], answer:0}
   ],
-  chat:[["l","¿De qué color es tu teléfono?","What colour is your phone?"],["r","Mi teléfono es negro.","My phone is black."],["l","Mi color favorito es el azul. ¿Y tú?","My favourite colour is blue. And you?"],["r","Mi color favorito es el verde.","My favourite colour is green."]],
-  tips:["Colour words ending in -o change to -a for she-words: el gato negro, la casa negra; la pelota es roja.","«Azul», «verde», «naranja» and «rosa» stay the same for everything.","In Spanish the colour usually comes after the thing: una casa amarilla.","«¿De qué color es?» means “What colour is it?”. Learn it whole."],
+  chat:[["l","¿De qué color es tu teléfono?","What color is your phone?"],["r","Mi teléfono es negro.","My phone is black."],["l","Mi color favorito es el azul. ¿Y tú?","My favorite color is blue. And you?"],["r","Mi color favorito es el verde.","My favorite color is green."]],
+  tips:["Color words ending in -o change to -a for she-words: el gato negro, la casa negra; la pelota es roja.","«Azul», «verde», «naranja» and «rosa» stay the same for everything.","In Spanish the color usually comes after the thing: una casa amarilla.","«¿De qué color es?» means “What color is it?”. Learn it whole."],
   qa:[
     {q:"¿De qué color es la pelota?", pic:"<img class='wp' src='img/a5798d14d5a7.webp' alt=''>", a:"La pelota es roja."},
     {q:"¿De qué color es el gato?", pic:"<img class='wp' src='img/45db662eeaa1.webp' alt=''>", a:"El gato es negro."},
@@ -10047,7 +10047,7 @@ ESU[11] = {title:"I have", cls:"u11", icon:"🎒", storyTitle:"Where’s my penc
   sentences:[
     {ru:"Tengo una bicicleta.", en:"I have a bike.", set:0, src:"T#329870 tatoerique"},
     {ru:"¿Tienes un lápiz?", en:"Do you have a pencil?", set:0, src:"T#868470 cueyayotl"},
-    {ru:"No tengo lápiz.", en:"I don't have a pencil.", set:0, src:"T#1457525 marcelostockle"},
+    {ru:"No tengo lápiz.", en:"I don’t have a pencil.", set:0, src:"T#1457525 marcelostockle"},
     {ru:"Tengo una pluma.", en:"I have a pen.", set:0, src:"T#623899 arashi_29"},
     {ru:"Ella tiene una bicicleta.", en:"She has a bike.", set:0, src:"T#1551517 Shishir"},
     {ru:"Este es mi cuaderno.", en:"This is my notebook.", set:0, src:"T#1355616 marcelostockle"},
@@ -10060,13 +10060,13 @@ ESU[11] = {title:"I have", cls:"u11", icon:"🎒", storyTitle:"Where’s my penc
   ],
   blankable:["bicicleta", "lápiz", "pluma", "tiene", "cuaderno", "computadora", "goma", "videojuego", "regla"],
   story:[
-    {who:"misha", ru:"¡Uy! ¿Dónde está mi lápiz?", en:"Oh no! Where's my pencil?"},
+    {who:"misha", ru:"¡Uy! ¿Dónde está mi lápiz?", en:"Oh no! Where’s my pencil?"},
     {who:"tima", ru:"¿Tu lápiz? Yo tengo una pluma.", en:"Your pencil? I have a pen."},
     {who:"misha", ru:"Gracias, Tima. ¿Tienes una goma?", en:"Thanks, Tima. Do you have an eraser?"},
     {q:"What is Misha looking for?", options:["his pencil", "his pen", "his bike"], answer:0},
     {who:"tima", ru:"Sí, aquí está.", en:"Yes, here it is."},
     {who:"mama", ru:"Misha, ¿es tu mochila?", en:"Misha, is this your backpack?"},
-    {who:"misha", ru:"Sí, mamá, es mi mochila.", en:"Yes, Mom, it's my backpack."},
+    {who:"misha", ru:"Sí, mamá, es mi mochila.", en:"Yes, Mom, it’s my backpack."},
     {who:"mama", ru:"¡Tu lápiz está aquí, en la mochila!", en:"Your pencil is here, in the backpack!"},
     {q:"Where is the pencil?", options:["in the backpack", "on the table", "at school"], answer:0},
     {who:"misha", ru:"¡Uy! Gracias, mamá.", en:"Oops! Thanks, Mom."},
@@ -10074,14 +10074,14 @@ ESU[11] = {title:"I have", cls:"u11", icon:"🎒", storyTitle:"Where’s my penc
     {q:"How do you say “I have a pen”?", options:["Tengo una pluma.", "¿Tienes una pluma?", "Tiene una pluma."], answer:0}
   ],
   chat:[["l", "¿Tienes una bicicleta?", "Do you have a bike?"], ["r", "Sí, tengo una bicicleta.", "Yes, I have a bike."], ["l", "¿Y una computadora?", "And a computer?"], ["r", "No. ¿Y tú?", "No. And you?"], ["l", "Yo tengo una computadora.", "I have a computer."]],
-  tips:["«Tengo» = I have, «tienes» = you have, «tiene» = he / she has.", "«No tengo» = I don't have.", "«Pluma» (pen) is the Mexican word; other countries say «bolígrafo» or «lapicero». «Goma» (eraser) is also called «borrador»."],
+  tips:["«Tengo» = I have, «tienes» = you have, «tiene» = he / she has.", "«No tengo» = I don’t have.", "«Pluma» (pen) is the Mexican word; other countries say «bolígrafo» or «lapicero». «Goma» (eraser) is also called «borrador»."],
   qa:[
     {q:"¿Tienes una pluma?", hint:"Say: yes, I have a pen", pic:"🖊️", a:"Sí, tengo una pluma."},
     {q:"¿Tienes una bicicleta?", hint:"Say: yes, I have a bike", pic:"🚲", a:"Sí, tengo una bicicleta."},
-    {q:"¿Qué es esto?", hint:"It's a pencil", pic:"✏️", a:"Es un lápiz."},
-    {q:"¿Es tu mochila?", hint:"Say: yes, it's my backpack", pic:"🎒", a:"Sí, es mi mochila."},
+    {q:"¿Qué es esto?", hint:"It’s a pencil", pic:"✏️", a:"Es un lápiz."},
+    {q:"¿Es tu mochila?", hint:"Say: yes, it’s my backpack", pic:"🎒", a:"Sí, es mi mochila."},
     {q:"¿Tienes una computadora?", hint:"Say: no, I have a phone", pic:"📱", a:"No, tengo un teléfono."},
-    {q:"¿Es tu cuaderno?", hint:"Say: yes, it's my notebook", pic:"📓", a:"Sí, es mi cuaderno."}
+    {q:"¿Es tu cuaderno?", hint:"Say: yes, it’s my notebook", pic:"📓", a:"Sí, es mi cuaderno."}
   ]};
 ESU[12] = {title:"Where do you live?", cls:"u12", icon:"🏙️", storyTitle:"Hello, Grandma!", doneLine:"You can say where you live and what you speak!",
   words:[
@@ -10104,7 +10104,7 @@ ESU[12] = {title:"Where do you live?", cls:"u12", icon:"🏙️", storyTitle:"He
     {ru:"Vivo en Estados Unidos.", en:"I live in the United States.", set:0, src:"C"},
     {ru:"Mi abuela vive en México.", en:"My grandma lives in Mexico.", set:0, src:"C"},
     {ru:"¿Vives aquí?", en:"Do you live here?", set:0, src:"T#455728 Shishir"},
-    {ru:"Es una ciudad grande.", en:"It's a big city.", set:0, src:"C"},
+    {ru:"Es una ciudad grande.", en:"It’s a big city.", set:0, src:"C"},
     {ru:"Hablo inglés.", en:"I speak English.", set:0, src:"T#855938 opor"},
     {ru:"¿Hablas español?", en:"Do you speak Spanish?", set:1, src:"C"},
     {ru:"Hablo un poco de español.", en:"I speak a little Spanish.", set:1, src:"C"},
@@ -10119,7 +10119,7 @@ ESU[12] = {title:"Where do you live?", cls:"u12", icon:"🏙️", storyTitle:"He
     {who:"misha", ru:"Mi abuela vive en México.", en:"My grandma lives in Mexico."},
     {who:"tima", ru:"¿En México? ¿Y tú?", en:"In Mexico? And you?"},
     {who:"misha", ru:"Yo vivo aquí, en Estados Unidos.", en:"I live here, in the United States."},
-    {q:"Where does Misha's grandma live?", options:["in Mexico", "in the United States", "in Russia"], answer:0},
+    {q:"Where does Misha’s grandma live?", options:["in Mexico", "in the United States", "in Russia"], answer:0},
     {who:"tima", ru:"¿Tu abuela habla inglés?", en:"Does your grandma speak English?"},
     {who:"misha", ru:"Un poco. ¡Y yo hablo español!", en:"A little. And I speak Spanish!"},
     {who:"tima", ru:"¿Hablas español? ¡Genial!", en:"You speak Spanish? Great!"},
@@ -10135,7 +10135,7 @@ ESU[12] = {title:"Where do you live?", cls:"u12", icon:"🏙️", storyTitle:"He
     {q:"¿Hablas español?", hint:"Say: yes, a little", pic:"🤏", a:"Sí, un poco."},
     {q:"¿Hablas inglés?", hint:"Say: yes, I speak English", pic:"🔤", a:"Sí, hablo inglés."},
     {q:"¿Dónde vive tu abuela?", hint:"Say: my grandma lives in Mexico", pic:"🇲🇽", a:"Mi abuela vive en México."},
-    {q:"¿Es una ciudad grande?", hint:"Say: no, it's a small city", pic:"🏘️", a:"No, es una ciudad pequeña."},
+    {q:"¿Es una ciudad grande?", hint:"Say: no, it’s a small city", pic:"🏘️", a:"No, es una ciudad pequeña."},
     {q:"¿Vives aquí?", hint:"Say: yes, I live here", pic:"🏠", a:"Sí, vivo aquí."}
   ]};
 ESU[13] = {title:"What are you doing?", cls:"u13", icon:"🎧", storyTitle:"Shh, Misha is sleeping!", doneLine:"You can say what you’re doing!",
@@ -10156,42 +10156,42 @@ ESU[13] = {title:"What are you doing?", cls:"u13", icon:"🎧", storyTitle:"Shh,
   groups:[["es_que_haces", "es_hago", "es_ahora", "es_escucho"], ["es_veo", "es_la_tele", "es_leo", "es_estudio"], ["es_juego", "es_duermo", "es_duerme", "es_nada"]],
   sentences:[
     {ru:"¿Qué haces?", en:"What are you doing?", set:0, src:"T#4052592 Georgelliot"},
-    {ru:"Leo el libro.", en:"I'm reading the book.", set:0, src:"T#1003088 Shishir"},
-    {ru:"Yo escucho música.", en:"I'm listening to music.", set:0, src:"T#1173016 marcelostockle"},
-    {ru:"Veo la tele.", en:"I'm watching TV.", set:0, src:"A#506734 Shishir"},
+    {ru:"Leo el libro.", en:"I’m reading the book.", set:0, src:"T#1003088 Shishir"},
+    {ru:"Yo escucho música.", en:"I’m listening to music.", set:0, src:"T#1173016 marcelostockle"},
+    {ru:"Veo la tele.", en:"I’m watching TV.", set:0, src:"A#506734 Shishir"},
     {ru:"El gato duerme.", en:"The cat is sleeping.", set:0, src:"C"},
     {ru:"¿Estudias?", en:"Are you studying?", set:0, src:"T#536690 Leono"},
     {ru:"¿Qué haces, mamá?", en:"What are you doing, Mom?", set:1, src:"C"},
     {ru:"Mi hermano ve la tele.", en:"My brother is watching TV.", set:1, src:"C"},
-    {ru:"Ahora estoy en casa.", en:"I'm at home now.", set:1, src:"T#3221083 Shishir"},
-    {ru:"No hago nada.", en:"I'm not doing anything.", set:1, src:"C"},
+    {ru:"Ahora estoy en casa.", en:"I’m at home now.", set:1, src:"T#3221083 Shishir"},
+    {ru:"No hago nada.", en:"I’m not doing anything.", set:1, src:"C"},
     {ru:"Juego al fútbol.", en:"I play soccer.", set:1, src:"T#4770933 alegarvid"},
     {ru:"Tima lee y Misha duerme.", en:"Tima is reading, and Misha is sleeping.", set:1, src:"C"}
   ],
   blankable:["leo", "escucho", "veo", "duerme", "estudias", "ve", "ahora", "hago", "nada", "juego", "lee"],
   story:[
     {who:"tima", ru:"Misha, ¿qué haces?", en:"Misha, what are you doing?"},
-    {who:"misha", ru:"Duermo.", en:"I'm sleeping."},
-    {who:"tima", ru:"¿Duermes? ¿Ahora?", en:"You're sleeping? Now?"},
+    {who:"misha", ru:"Duermo.", en:"I’m sleeping."},
+    {who:"tima", ru:"¿Duermes? ¿Ahora?", en:"You’re sleeping? Now?"},
     {who:"misha", ru:"Sí. Buenas noches.", en:"Yes. Good night."},
     {q:"What is Misha doing?", options:["sleeping", "reading", "studying"], answer:0},
     {who:"tima", ru:"Mamá, ¿qué hace Misha?", en:"Mom, what is Misha doing?"},
-    {who:"mama", ru:"Misha duerme. Y yo leo.", en:"Misha is sleeping. And I'm reading."},
+    {who:"mama", ru:"Misha duerme. Y yo leo.", en:"Misha is sleeping. And I’m reading."},
     {who:"tima", ru:"¿Y qué hace papá?", en:"And what is Dad doing?"},
     {who:"mama", ru:"Papá ve el fútbol.", en:"Dad is watching soccer."},
     {q:"What is Dad doing?", options:["watching soccer", "sleeping", "reading"], answer:0},
-    {who:"misha", ru:"¿Fútbol? ¡No duermo! ¡Yo también veo!", en:"Soccer? I'm not sleeping! I'm watching too!"},
+    {who:"misha", ru:"¿Fútbol? ¡No duermo! ¡Yo también veo!", en:"Soccer? I’m not sleeping! I’m watching too!"},
     {q:"Why does Misha wake up?", options:["He wants to watch soccer.", "He wants to read.", "He wants to study."], answer:0}
   ],
-  chat:[["l", "¿Qué haces?", "What are you doing?"], ["r", "Escucho música. ¿Y tú?", "I'm listening to music. And you?"], ["l", "Veo la tele.", "I'm watching TV."], ["r", "¡Genial!", "Great!"]],
+  chat:[["l", "¿Qué haces?", "What are you doing?"], ["r", "Escucho música. ¿Y tú?", "I’m listening to music. And you?"], ["l", "Veo la tele.", "I’m watching TV."], ["r", "¡Genial!", "Great!"]],
   tips:["«¿Qué haces?» = What are you doing? Verbs for “I” end in -o: escucho, miro, leo.", "Spanish «j», as in «juego», is stronger than English “h”: a soft, breathy sound from the back of the throat."],
   qa:[
-    {q:"¿Qué haces?", hint:"Say: I'm reading a book", pic:"📖", a:"Leo un libro."},
-    {q:"¿Qué haces ahora?", hint:"Say: I'm listening to music", pic:"🎧", a:"Escucho música."},
-    {q:"¿Duermes?", hint:"Say: no, I'm watching TV", pic:"📺", a:"No, veo la tele."},
+    {q:"¿Qué haces?", hint:"Say: I’m reading a book", pic:"📖", a:"Leo un libro."},
+    {q:"¿Qué haces ahora?", hint:"Say: I’m listening to music", pic:"🎧", a:"Escucho música."},
+    {q:"¿Duermes?", hint:"Say: no, I’m watching TV", pic:"📺", a:"No, veo la tele."},
     {q:"¿Qué hace el gato?", hint:"Say: the cat is sleeping", pic:"🐱", a:"El gato duerme."},
-    {q:"¿Estudias?", hint:"Say: yes, I'm studying English", pic:"📚", a:"Sí, estudio inglés."},
-    {q:"¿Qué haces?", hint:"Say: I'm not doing anything", pic:"🫥", a:"No hago nada."}
+    {q:"¿Estudias?", hint:"Say: yes, I’m studying English", pic:"📚", a:"Sí, estudio inglés."},
+    {q:"¿Qué haces?", hint:"Say: I’m not doing anything", pic:"🫥", a:"No hago nada."}
   ]};
 ESU[14] = {title:"Days of the week", cls:"u14", icon:"📅", storyTitle:"Is it Saturday yet?", doneLine:"You know all the days of the week!",
   words:[
@@ -10214,10 +10214,10 @@ ESU[14] = {title:"Days of the week", cls:"u14", icon:"📅", storyTitle:"Is it S
     {ru:"Mañana es domingo.", en:"Tomorrow is Sunday.", set:0, src:"T#656878 Shishir"},
     {ru:"¿Hoy es lunes?", en:"Is today Monday?", set:0, src:"T#2311671 hayastan"},
     {ru:"“¿Qué día es hoy?” “Miércoles.”", en:"“What day is it?” “Wednesday.”", set:0, src:"T#4633281 AucaCoyan"},
-    {ru:"Hoy no es lunes.", en:"Today isn't Monday.", set:1, src:"T#5769367 arh"},
+    {ru:"Hoy no es lunes.", en:"Today isn’t Monday.", set:1, src:"T#5769367 arh"},
     {ru:"¿Qué haces mañana?", en:"What are you doing tomorrow?", set:1, src:"C"},
     {ru:"Una semana tiene siete días.", en:"A week has seven days.", set:1, src:"T#655268 Shishir"},
-    {ru:"Mi día favorito es el sábado.", en:"My favourite day is Saturday.", set:1, src:"C"},
+    {ru:"Mi día favorito es el sábado.", en:"My favorite day is Saturday.", set:1, src:"C"},
     {ru:"Hoy es jueves y mañana es viernes.", en:"Today is Thursday, and tomorrow is Friday.", set:1, src:"C"},
     {ru:"¿Cómo estás hoy?", en:"How are you today?", set:1, src:"T#1130328 cueyayotl"}
   ],
@@ -10228,10 +10228,10 @@ ESU[14] = {title:"Days of the week", cls:"u14", icon:"📅", storyTitle:"Is it S
     {who:"misha", ru:"¿Viernes? ¡Y mañana es sábado! ¡Genial!", en:"Friday? And tomorrow is Saturday! Great!"},
     {q:"What day does Tima say it is?", options:["Friday", "Saturday", "Monday"], answer:0},
     {who:"tima", ru:"¿Qué haces mañana?", en:"What are you doing tomorrow?"},
-    {who:"misha", ru:"Mañana juego al fútbol en el parque. ¿Y tú?", en:"Tomorrow I'm playing soccer in the park. And you?"},
-    {who:"tima", ru:"Yo también. Y el domingo es mi día favorito.", en:"Me too. And Sunday is my favourite day."},
-    {q:"What is Tima's favourite day?", options:["Sunday", "Monday", "Friday"], answer:0},
-    {who:"mama", ru:"Misha, Tima, hoy no es viernes. ¡Hoy es jueves!", en:"Misha, Tima: today isn't Friday. Today is Thursday!"},
+    {who:"misha", ru:"Mañana juego al fútbol en el parque. ¿Y tú?", en:"Tomorrow I’m playing soccer in the park. And you?"},
+    {who:"tima", ru:"Yo también. Y el domingo es mi día favorito.", en:"Me too. And Sunday is my favorite day."},
+    {q:"What is Tima’s favorite day?", options:["Sunday", "Monday", "Friday"], answer:0},
+    {who:"mama", ru:"Misha, Tima, hoy no es viernes. ¡Hoy es jueves!", en:"Misha, Tima: today isn’t Friday. Today is Thursday!"},
     {who:"misha", ru:"¡Uy!", en:"Oh no!"},
     {who:"tima", ru:"¡Perdón, Misha!", en:"Sorry, Misha!"},
     {q:"What day is it really?", options:["Thursday", "Friday", "Sunday"], answer:0}
@@ -10242,62 +10242,62 @@ ESU[14] = {title:"Days of the week", cls:"u14", icon:"📅", storyTitle:"Is it S
     {q:"¿Qué día es hoy?", hint:"Say: today is Monday", pic:"📅", a:"Hoy es lunes."},
     {q:"¿Hoy es martes?", hint:"Say: no, today is Wednesday", pic:"3️⃣", a:"No, hoy es miércoles."},
     {q:"¿Qué día es mañana?", hint:"Say: tomorrow is Saturday", pic:"6️⃣", a:"Mañana es sábado."},
-    {q:"¿Te gusta el sábado?", hint:"Say: yes, Saturday is my favourite day", pic:"⭐", a:"Sí, el sábado es mi día favorito."},
-    {q:"¿Qué haces mañana?", hint:"Say: tomorrow I'm reading at home", pic:"📖", a:"Mañana leo en casa."},
+    {q:"¿Te gusta el sábado?", hint:"Say: yes, Saturday is my favorite day", pic:"⭐", a:"Sí, el sábado es mi día favorito."},
+    {q:"¿Qué haces mañana?", hint:"Say: tomorrow I’m reading at home", pic:"📖", a:"Mañana leo en casa."},
     {q:"¿Hoy es viernes?", hint:"Say: yes, today is Friday", pic:"5️⃣", a:"Sí, hoy es viernes."}
   ]};
 ESU[15] = {title:"The weather", cls:"u15", icon:"⛅", storyTitle:"Snow!", doneLine:"You can talk about the weather!",
   words:[
-    {id:"es_que_tiempo_hace", ru:"¿Qué tiempo hace?", en:"What's the weather like?", tr:"keh TYEHM-poh AH-seh", pic:"🌤️"},
+    {id:"es_que_tiempo_hace", ru:"¿Qué tiempo hace?", en:"What’s the weather like?", tr:"keh TYEHM-poh AH-seh", pic:"🌤️"},
     {id:"es_hace", ru:"hace", en:"it is (weather), it makes", tr:"AH-seh", pic:"🌡️"},
     {id:"es_frio", ru:"frío", en:"cold", tr:"FREE-oh", pic:"🥶"},
     {id:"es_calor", ru:"calor", en:"heat, hot", tr:"kah-LOHR", pic:"🥵"},
     {id:"es_sol", ru:"sol", en:"sun", tr:"sohl", pic:"☀️"},
-    {id:"es_llueve", ru:"llueve", en:"it's raining", tr:"YWEH-beh", pic:"🌧️"},
-    {id:"es_nieva", ru:"nieva", en:"it's snowing", tr:"NYEH-bah", pic:"❄️"},
+    {id:"es_llueve", ru:"llueve", en:"it’s raining", tr:"YWEH-beh", pic:"🌧️"},
+    {id:"es_nieva", ru:"nieva", en:"it’s snowing", tr:"NYEH-bah", pic:"❄️"},
     {id:"es_buen_tiempo", ru:"buen tiempo", en:"nice weather", tr:"bwehn TYEHM-poh", pic:"😎"},
     {id:"es_invierno", ru:"invierno", en:"winter", tr:"een-BYEHR-noh", pic:"☃️"},
     {id:"es_verano", ru:"verano", en:"summer", tr:"beh-RAH-noh", pic:"🏖️"},
-    {id:"es_tengo_frio", ru:"tengo frío", en:"I'm cold", tr:"TEHN-goh FREE-oh", pic:"🧊"}
+    {id:"es_tengo_frio", ru:"tengo frío", en:"I’m cold", tr:"TEHN-goh FREE-oh", pic:"🧊"}
   ],
   groups:[["es_que_tiempo_hace", "es_hace", "es_frio", "es_calor"], ["es_sol", "es_llueve", "es_nieva", "es_buen_tiempo"], ["es_invierno", "es_verano", "es_tengo_frio"]],
   sentences:[
-    {ru:"¿Qué tiempo hace?", en:"What's the weather like?", set:0, src:"C"},
-    {ru:"Hace frío.", en:"It's cold.", set:0, src:"T#2926 Shishir"},
-    {ru:"Hoy hace calor.", en:"It's hot today.", set:0, src:"T#345513 tatoerique"},
-    {ru:"Hoy hace sol.", en:"It's sunny today.", set:0, src:"T#571877 Shishir"},
+    {ru:"¿Qué tiempo hace?", en:"What’s the weather like?", set:0, src:"C"},
+    {ru:"Hace frío.", en:"It’s cold.", set:0, src:"T#2926 Shishir"},
+    {ru:"Hoy hace calor.", en:"It’s hot today.", set:0, src:"T#345513 tatoerique"},
+    {ru:"Hoy hace sol.", en:"It’s sunny today.", set:0, src:"T#571877 Shishir"},
     {ru:"¿Llueve?", en:"Is it raining?", set:0, src:"T#6701165 arh"},
     {ru:"Hace buen tiempo.", en:"The weather is nice.", set:0, src:"T#1215730 wallebot"},
-    {ru:"Tengo mucho frío.", en:"I'm very cold.", set:1, src:"T#2267241 Shishir"},
+    {ru:"Tengo mucho frío.", en:"I’m very cold.", set:1, src:"T#2267241 Shishir"},
     {ru:"¿Tienes calor?", en:"Are you hot?", set:1, src:"T#6683680 arh"},
     {ru:"En invierno nieva mucho.", en:"It snows a lot in winter.", set:1, src:"C"},
-    {ru:"En verano hace calor.", en:"It's hot in summer.", set:1, src:"T#8323875 arh"},
-    {ru:"Hace calor aquí.", en:"It's hot here.", set:1, src:"T#610310 Shishir"},
+    {ru:"En verano hace calor.", en:"It’s hot in summer.", set:1, src:"T#8323875 arh"},
+    {ru:"Hace calor aquí.", en:"It’s hot here.", set:1, src:"T#610310 Shishir"},
     {ru:"Me gusta el verano.", en:"I like summer.", set:1, src:"C"}
   ],
   blankable:["tiempo", "hace", "frío", "calor", "sol", "llueve", "invierno", "nieva", "verano"],
   story:[
-    {who:"misha", ru:"Tima, ¿qué tiempo hace hoy?", en:"Tima, what's the weather like today?"},
-    {who:"tima", ru:"Hace frío. ¡Nieva!", en:"It's cold. It's snowing!"},
-    {who:"misha", ru:"¿Nieva? ¡Genial! ¡Me encanta el invierno!", en:"It's snowing? Great! I love winter!"},
-    {q:"What's the weather like?", options:["It's snowing.", "It's raining.", "It's hot."], answer:0},
-    {who:"tima", ru:"Yo no. Me gusta el verano. En verano hace calor.", en:"Not me. I like summer. It's hot in summer."},
-    {who:"misha", ru:"En verano hace mucho calor. ¡Y en invierno nieva!", en:"In summer it's very hot. And in winter it snows!"},
+    {who:"misha", ru:"Tima, ¿qué tiempo hace hoy?", en:"Tima, what’s the weather like today?"},
+    {who:"tima", ru:"Hace frío. ¡Nieva!", en:"It’s cold. It’s snowing!"},
+    {who:"misha", ru:"¿Nieva? ¡Genial! ¡Me encanta el invierno!", en:"It’s snowing? Great! I love winter!"},
+    {q:"What’s the weather like?", options:["It’s snowing.", "It’s raining.", "It’s hot."], answer:0},
+    {who:"tima", ru:"Yo no. Me gusta el verano. En verano hace calor.", en:"Not me. I like summer. It’s hot in summer."},
+    {who:"misha", ru:"En verano hace mucho calor. ¡Y en invierno nieva!", en:"In summer it’s very hot. And in winter it snows!"},
     {q:"Which season does Tima like?", options:["summer", "winter", "neither"], answer:0},
-    {who:"mama", ru:"Misha, ¿no tienes frío?", en:"Misha, aren't you cold?"},
-    {who:"misha", ru:"No, mamá. ¡Tengo calor!", en:"No, Mom. I'm hot!"},
-    {who:"tima", ru:"¡Uy! Yo tengo mucho frío.", en:"Oh! I'm very cold."},
-    {q:"How do you say “It's cold”?", options:["Hace frío.", "Hace calor.", "Hace sol."], answer:0}
+    {who:"mama", ru:"Misha, ¿no tienes frío?", en:"Misha, aren’t you cold?"},
+    {who:"misha", ru:"No, mamá. ¡Tengo calor!", en:"No, Mom. I’m hot!"},
+    {who:"tima", ru:"¡Uy! Yo tengo mucho frío.", en:"Oh! I’m very cold."},
+    {q:"How do you say “It’s cold”?", options:["Hace frío.", "Hace calor.", "Hace sol."], answer:0}
   ],
-  chat:[["l", "¿Qué tiempo hace hoy?", "What's the weather like today?"], ["r", "Hace buen tiempo. ¡Hace sol!", "It's nice. It's sunny!"], ["l", "Aquí llueve.", "Here it's raining."], ["r", "¡Uy!", "Oh no!"]],
-  tips:["«Hace frío» = It's cold (literally “it makes cold”).", "«Llueve» = It's raining, «nieva» = it's snowing."],
+  chat:[["l", "¿Qué tiempo hace hoy?", "What’s the weather like today?"], ["r", "Hace buen tiempo. ¡Hace sol!", "It’s nice. It’s sunny!"], ["l", "Aquí llueve.", "Here it’s raining."], ["r", "¡Uy!", "Oh no!"]],
+  tips:["«Hace frío» = It’s cold (literally “it makes cold”).", "«Llueve» = It’s raining, «nieva» = it’s snowing."],
   qa:[
-    {q:"¿Qué tiempo hace hoy?", hint:"Say: it's cold today", pic:"🥶", a:"Hoy hace frío."},
-    {q:"¿Tienes frío?", hint:"Say: no, I'm hot", pic:"🥵", a:"No, tengo calor."},
-    {q:"¿Nieva?", hint:"Say: no, it's raining", pic:"🌧️", a:"No, llueve."},
-    {q:"¿Qué tiempo hace en verano?", hint:"Say: in summer it's hot", pic:"🏖️", a:"En verano hace calor."},
+    {q:"¿Qué tiempo hace hoy?", hint:"Say: it’s cold today", pic:"🥶", a:"Hoy hace frío."},
+    {q:"¿Tienes frío?", hint:"Say: no, I’m hot", pic:"🥵", a:"No, tengo calor."},
+    {q:"¿Nieva?", hint:"Say: no, it’s raining", pic:"🌧️", a:"No, llueve."},
+    {q:"¿Qué tiempo hace en verano?", hint:"Say: in summer it’s hot", pic:"🏖️", a:"En verano hace calor."},
     {q:"¿Te gusta el invierno?", hint:"Say: yes, I love winter", pic:"☃️", a:"Sí, me encanta el invierno."},
-    {q:"¿Hace buen tiempo?", hint:"Say: yes, it's sunny", pic:"☀️", a:"Sí, hace sol."}
+    {q:"¿Hace buen tiempo?", hint:"Say: yes, it’s sunny", pic:"☀️", a:"Sí, hace sol."}
   ]};
 ESU[16] = {title:"Clothes", cls:"u16", icon:"🧢", storyTitle:"Put on your hat!", doneLine:"You can talk about clothes!",
   words:[
@@ -10319,41 +10319,41 @@ ESU[16] = {title:"Clothes", cls:"u16", icon:"🧢", storyTitle:"Put on your hat!
     {ru:"Ponte tus zapatos.", en:"Put on your shoes.", set:0, src:"T#1422029 marcelostockle"},
     {ru:"Me gusta tu bufanda.", en:"I like your scarf.", set:0, src:"T#2005632 Shishir"},
     {ru:"El vestido es verde.", en:"The dress is green.", set:0, src:"T#909258 Shishir"},
-    {ru:"Es una camiseta nueva.", en:"It's a new T-shirt.", set:0, src:"C"},
-    {ru:"¿Dónde está mi gorro?", en:"Where's my hat?", set:0, src:"C"},
+    {ru:"Es una camiseta nueva.", en:"It’s a new T-shirt.", set:0, src:"C"},
+    {ru:"¿Dónde está mi gorro?", en:"Where’s my hat?", set:0, src:"C"},
     {ru:"Ponte una camiseta.", en:"Put on a T-shirt.", set:1, src:"T#10093005 manufrutos"},
     {ru:"Quiero un vestido nuevo.", en:"I want a new dress.", set:1, src:"C"},
-    {ru:"Son mis tenis.", en:"They're my sneakers.", set:1, src:"C"},
+    {ru:"Son mis tenis.", en:"They’re my sneakers.", set:1, src:"C"},
     {ru:"¿Dónde están mis pantalones?", en:"Where are my pants?", set:1, src:"C"},
     {ru:"Tengo una bufanda nueva.", en:"I have a new scarf.", set:1, src:"C"},
     {ru:"Mi gorro es rojo.", en:"My hat is red.", set:1, src:"C"}
   ],
   blankable:["ponte", "suéter", "tus", "zapatos", "bufanda", "vestido", "camiseta", "nueva", "gorro", "nuevo", "mis", "tenis", "están", "pantalones"],
   story:[
-    {who:"mama", ru:"Misha, hoy hace frío. ¡Ponte el gorro!", en:"Misha, it's cold today. Put on your hat!"},
-    {who:"misha", ru:"Mamá, ¿dónde está mi gorro?", en:"Mom, where's my hat?"},
+    {who:"mama", ru:"Misha, hoy hace frío. ¡Ponte el gorro!", en:"Misha, it’s cold today. Put on your hat!"},
+    {who:"misha", ru:"Mamá, ¿dónde está mi gorro?", en:"Mom, where’s my hat?"},
     {who:"mama", ru:"Tu gorro está en la mesa.", en:"Your hat is on the table."},
     {q:"Where is the hat?", options:["on the table", "in the backpack", "at school"], answer:0},
-    {who:"misha", ru:"Este no es mi gorro. Mi gorro es rojo.", en:"This isn't my hat. My hat is red."},
-    {who:"mama", ru:"Es tu gorro nuevo.", en:"It's your new hat."},
-    {who:"misha", ru:"¿Nuevo? ¡Genial! ¿Y dónde está mi bufanda?", en:"New? Great! And where's my scarf?"},
-    {q:"Why doesn't Misha know the hat?", options:["It's new.", "It's Tima's.", "It's blue."], answer:0},
+    {who:"misha", ru:"Este no es mi gorro. Mi gorro es rojo.", en:"This isn’t my hat. My hat is red."},
+    {who:"mama", ru:"Es tu gorro nuevo.", en:"It’s your new hat."},
+    {who:"misha", ru:"¿Nuevo? ¡Genial! ¿Y dónde está mi bufanda?", en:"New? Great! And where’s my scarf?"},
+    {q:"Why doesn’t Misha know the hat?", options:["It’s new.", "It’s Tima’s.", "It’s blue."], answer:0},
     {who:"mama", ru:"Tu bufanda está aquí. ¡Y ponte el suéter!", en:"Your scarf is here. And put on your sweater!"},
-    {who:"misha", ru:"Mamá, soy una ardilla. ¡No tengo frío!", en:"Mom, I'm a chipmunk. I'm not cold!"},
+    {who:"misha", ru:"Mamá, soy una ardilla. ¡No tengo frío!", en:"Mom, I’m a chipmunk. I’m not cold!"},
     {who:"mama", ru:"¡Misha! ¡Ponte el suéter!", en:"Misha! Put on your sweater!"},
     {q:"How do you say “Put on your sweater”?", options:["¡Ponte el suéter!", "¡Ponte el gorro!", "¿Dónde está mi suéter?"], answer:0}
   ],
-  chat:[["l", "¿Es tu camiseta?", "Is this your T-shirt?"], ["r", "Sí, es mi camiseta nueva.", "Yes, it's my new T-shirt."], ["l", "¡Genial! ¿Y son tus tenis?", "Great! And are these your sneakers?"], ["r", "No, no son mis tenis.", "No, they're not my sneakers."]],
+  chat:[["l", "¿Es tu camiseta?", "Is this your T-shirt?"], ["r", "Sí, es mi camiseta nueva.", "Yes, it’s my new T-shirt."], ["l", "¡Genial! ¿Y son tus tenis?", "Great! And are these your sneakers?"], ["r", "No, no son mis tenis.", "No, they’re not my sneakers."]],
   tips:["Describing words match the thing: un gorro nuevo, una camiseta nueva.", "«Ponte…» = Put on…!", "«Tenis» (sneakers) is used in Mexico and Central America; other countries say «zapatillas» or «zapatos deportivos».", "«Gorro» has a rolled «rr»; a single «r», as in «suéter», is a quick tap."],
   qa:[
     {q:"¿Dónde está tu gorro?", hint:"Say: my hat is on the table", pic:"🧢", a:"Mi gorro está en la mesa."},
-    {q:"¿Es tu suéter?", hint:"Say: yes, it's my sweater", pic:"🧥", a:"Sí, es mi suéter."},
+    {q:"¿Es tu suéter?", hint:"Say: yes, it’s my sweater", pic:"🧥", a:"Sí, es mi suéter."},
     {q:"Hoy hace frío.", hint:"Tell a friend: put on your hat!", pic:"🥶", a:"¡Ponte el gorro!"},
-    {q:"¿Es un vestido nuevo?", hint:"Say: yes, it's a new dress", pic:"👗", a:"Sí, es un vestido nuevo."},
+    {q:"¿Es un vestido nuevo?", hint:"Say: yes, it’s a new dress", pic:"👗", a:"Sí, es un vestido nuevo."},
     {q:"¿De qué color es tu bufanda?", hint:"Say: my scarf is blue", pic:"🧣", a:"Mi bufanda es azul."},
-    {q:"¿Son tus tenis?", hint:"Say: yes, they're my sneakers", pic:"👟", a:"Sí, son mis tenis."}
+    {q:"¿Son tus tenis?", hint:"Say: yes, they’re my sneakers", pic:"👟", a:"Sí, son mis tenis."}
   ]};
-ESU[17] = {title:"I don't feel well", cls:"u17", icon:"🤒", storyTitle:"The big cake", doneLine:"You can say what hurts!",
+ESU[17] = {title:"I don’t feel well", cls:"u17", icon:"🤒", storyTitle:"The big cake", doneLine:"You can say what hurts!",
   words:[
     {id:"es_cabeza", ru:"cabeza", en:"head", tr:"kah-BEH-sah", pic:"🙆"},
     {id:"es_mano", ru:"mano", en:"hand", tr:"MAH-noh", pic:"✋"},
@@ -10372,11 +10372,11 @@ ESU[17] = {title:"I don't feel well", cls:"u17", icon:"🤒", storyTitle:"The bi
     {ru:"¿Dónde te duele?", en:"Where does it hurt?", set:0, src:"T#345728 tatoerique"},
     {ru:"Me duele el estómago.", en:"My stomach hurts.", set:0, src:"T#346304 tatoerique"},
     {ru:"¿Te duele el brazo?", en:"Does your arm hurt?", set:0, src:"T#4916985 Shishir"},
-    {ru:"Estoy muy cansado.", en:"I'm very tired. (boy)", set:0, src:"T#377265 hayastan"},
+    {ru:"Estoy muy cansado.", en:"I’m very tired. (boy)", set:0, src:"T#377265 hayastan"},
     {ru:"¿Estás cansada?", en:"Are you tired? (to a girl)", set:0, src:"T#2306613 marcelostockle"},
     {ru:"Me duele la pierna.", en:"My leg hurts.", set:1, src:"T#1359449 marcelostockle"},
     {ru:"¿Duele mucho?", en:"Does it hurt a lot?", set:1, src:"T#1332270 Shishir"},
-    {ru:"No estoy cansada.", en:"I'm not tired. (girl)", set:1, src:"T#2001460 Shishir"},
+    {ru:"No estoy cansada.", en:"I’m not tired. (girl)", set:1, src:"T#2001460 Shishir"},
     {ru:"¿Es doctor?", en:"Is he a doctor?", set:1, src:"T#1237128 Shishir"},
     {ru:"Me duele la mano.", en:"My hand hurts.", set:1, src:"C"},
     {ru:"Aquí duele.", en:"It hurts here.", set:1, src:"T#1666848 marcelostockle"}
@@ -10385,26 +10385,26 @@ ESU[17] = {title:"I don't feel well", cls:"u17", icon:"🤒", storyTitle:"The bi
   story:[
     {who:"mama", ru:"Misha, ¿qué te duele?", en:"Misha, what hurts?"},
     {who:"misha", ru:"Mamá, me duele el estómago.", en:"Mom, my stomach hurts."},
-    {who:"mama", ru:"¿El estómago? ¿Y dónde está el pastel?", en:"Your stomach? And where's the cake?"},
+    {who:"mama", ru:"¿El estómago? ¿Y dónde está el pastel?", en:"Your stomach? And where’s the cake?"},
     {who:"misha", ru:"¿Qué pastel?", en:"What cake?"},
     {q:"What hurts?", options:["his stomach", "his head", "his arm"], answer:0},
     {who:"mama", ru:"¡El pastel grande, Misha!", en:"The big cake, Misha!"},
     {who:"misha", ru:"Uy... Perdón, mamá.", en:"Oops… Sorry, Mom."},
-    {q:"Why does Misha's stomach hurt?", options:["He ate the big cake.", "He played soccer.", "He is cold."], answer:0},
-    {who:"tima", ru:"Yo soy doctor. ¿Dónde te duele? ¿Aquí?", en:"I'm the doctor. Where does it hurt? Here?"},
-    {who:"misha", ru:"Sí, aquí. Tima, estoy cansado.", en:"Yes, here. Tima, I'm tired."},
+    {q:"Why does Misha’s stomach hurt?", options:["He ate the big cake.", "He played soccer.", "He is cold."], answer:0},
+    {who:"tima", ru:"Yo soy doctor. ¿Dónde te duele? ¿Aquí?", en:"I’m the doctor. Where does it hurt? Here?"},
+    {who:"misha", ru:"Sí, aquí. Tima, estoy cansado.", en:"Yes, here. Tima, I’m tired."},
     {who:"tima", ru:"Buenas noches, Misha. Mañana, una manzana. ¡No un pastel!", en:"Good night, Misha. Tomorrow, an apple. Not a cake!"},
-    {q:"How does a boy say “I'm tired”?", options:["Estoy cansado.", "Estoy cansada.", "Me duele."], answer:0}
+    {q:"How does a boy say “I’m tired”?", options:["Estoy cansado.", "Estoy cansada.", "Me duele."], answer:0}
   ],
   chat:[["l", "¿Cómo estás?", "How are you?"], ["r", "Mal. Me duele la cabeza.", "Bad. My head hurts."], ["l", "¡Uy! ¿Duele mucho?", "Oh no! Does it hurt a lot?"], ["r", "Un poco.", "A little."]],
   tips:["«Me duele la cabeza» = My head hurts (literally “the head hurts me”).", "Spanish says «la», not «mi», for body parts."],
   qa:[
     {q:"¿Qué te duele?", hint:"Say: my head hurts", pic:"🤕", a:"Me duele la cabeza."},
     {q:"¿Dónde te duele?", hint:"Say: it hurts here", pic:"👉", a:"Me duele aquí."},
-    {q:"¿Estás cansado?", hint:"You're a boy. Say: yes, I'm tired", pic:"🥱", a:"Sí, estoy cansado."},
-    {q:"¿Estás cansada?", hint:"You're a girl. Say: no, I'm not tired", pic:"💪", a:"No, no estoy cansada."},
+    {q:"¿Estás cansado?", hint:"You’re a boy. Say: yes, I’m tired", pic:"🥱", a:"Sí, estoy cansado."},
+    {q:"¿Estás cansada?", hint:"You’re a girl. Say: no, I’m not tired", pic:"💪", a:"No, no estoy cansada."},
     {q:"¿Te duele el brazo?", hint:"Say: no, my leg hurts", pic:"🦵", a:"No, me duele la pierna."},
-    {q:"¿Quién es?", hint:"Say: he's a doctor", pic:"🩺", a:"Es doctor."}
+    {q:"¿Quién es?", hint:"Say: he’s a doctor", pic:"🩺", a:"Es doctor."}
   ]};
 ESU[18] = {title:"My home", cls:"u18", icon:"🛋️", storyTitle:"Hide and seek", doneLine:"You can name the rooms in your home!",
   words:[
@@ -10413,7 +10413,7 @@ ESU[18] = {title:"My home", cls:"u18", icon:"🛋️", storyTitle:"Hide and seek
     {id:"es_sala", ru:"sala", en:"living room", tr:"SAH-lah", pic:"🛋️"},
     {id:"es_ventana", ru:"ventana", en:"window", tr:"behn-TAH-nah", pic:"🪟"},
     {id:"es_puerta", ru:"puerta", en:"door", tr:"PWEHR-tah", pic:"🚪"},
-    {id:"es_sofa", ru:"sofá", en:"sofa", tr:"soh-FAH", pic:"🛋️"},
+    {id:"es_sofa", ru:"sofá", en:"couch", tr:"soh-FAH", pic:"🛋️"},
     {id:"es_lampara", ru:"lámpara", en:"lamp", tr:"LAHM-pah-rah", pic:"💡"},
     {id:"es_closet", ru:"clóset", en:"closet", tr:"KLOH-seht", pic:"👚"},
     {id:"es_jardin", ru:"jardín", en:"garden", tr:"hahr-DEEN", pic:"🌳"},
@@ -10421,43 +10421,43 @@ ESU[18] = {title:"My home", cls:"u18", icon:"🛋️", storyTitle:"Hide and seek
   ],
   groups:[["es_cocina", "es_bano", "es_sala", "es_ventana"], ["es_puerta", "es_sofa", "es_lampara"], ["es_closet", "es_jardin", "es_piso"]],
   sentences:[
-    {ru:"Estoy en la cocina.", en:"I'm in the kitchen.", set:0, src:"T#5165683 ecorralest101"},
-    {ru:"¿Dónde está el baño?", en:"Where's the bathroom?", set:0, src:"T#338917 tatoerique"},
+    {ru:"Estoy en la cocina.", en:"I’m in the kitchen.", set:0, src:"T#5165683 ecorralest101"},
+    {ru:"¿Dónde está el baño?", en:"Where’s the bathroom?", set:0, src:"T#338917 tatoerique"},
     {ru:"Este es el baño.", en:"This is the bathroom.", set:0, src:"T#9883976 Teiruzu"},
-    {ru:"El gato duerme en el sofá.", en:"The cat is sleeping on the sofa.", set:0, src:"T#1689440 termito2nd"},
-    {ru:"Estoy en el jardín.", en:"I'm in the garden.", set:0, src:"T#1321020 hayastan"},
-    {ru:"¿Quién está en la cocina?", en:"Who's in the kitchen?", set:0, src:"T#8806167 Shishir"},
+    {ru:"El gato duerme en el sofá.", en:"The cat is sleeping on the couch.", set:0, src:"T#1689440 termito2nd"},
+    {ru:"Estoy en el jardín.", en:"I’m in the garden.", set:0, src:"T#1321020 hayastan"},
+    {ru:"¿Quién está en la cocina?", en:"Who’s in the kitchen?", set:0, src:"T#8806167 Shishir"},
     {ru:"Mi mamá está en la cocina.", en:"My mom is in the kitchen.", set:1, src:"A#1981274 hayastan"},
     {ru:"Mi jardín es pequeño.", en:"My garden is small.", set:1, src:"T#832099 LugoIlmer"},
     {ru:"Mi suéter está en el clóset.", en:"My sweater is in the closet.", set:1, src:"C"},
     {ru:"La puerta es azul.", en:"The door is blue.", set:1, src:"C"},
     {ru:"La lámpara es nueva.", en:"The lamp is new.", set:1, src:"C"},
-    {ru:"En la cocina hace mucho calor.", en:"It's very hot in the kitchen.", set:1, src:"T#10159917 Seael"}
+    {ru:"En la cocina hace mucho calor.", en:"It’s very hot in the kitchen.", set:1, src:"T#10159917 Seael"}
   ],
   blankable:["cocina", "baño", "sofá", "jardín", "clóset", "puerta", "lámpara"],
   story:[
     {who:"misha", ru:"¡Tima! ¿Dónde estás?", en:"Tima! Where are you?"},
     {who:"mama", ru:"¿Tima está en la cocina?", en:"Is Tima in the kitchen?"},
-    {who:"misha", ru:"No, el gato está en la cocina.", en:"No, the cat's in the kitchen."},
+    {who:"misha", ru:"No, el gato está en la cocina.", en:"No, the cat’s in the kitchen."},
     {who:"misha", ru:"¿En el baño? No. ¿En la sala? No.", en:"In the bathroom? No. In the living room? No."},
     {q:"Who is in the kitchen?", options:["the cat", "Tima", "Mom"], answer:0},
     {who:"mama", ru:"Misha, ¿y el clóset?", en:"Misha, what about the closet?"},
     {who:"misha", ru:"¿El clóset? Mi suéter, mi gorro... ¡y Tima!", en:"The closet? My sweater, my hat… and Tima!"},
-    {q:"Where is Tima?", options:["in the closet", "on the sofa", "in the garden"], answer:0},
+    {q:"Where is Tima?", options:["in the closet", "on the couch", "in the garden"], answer:0},
     {who:"tima", ru:"¡Hola, Misha! ¡Aquí estoy!", en:"Hi, Misha! Here I am!"},
-    {who:"misha", ru:"Tima, ¡el clóset no es una cama!", en:"Tima, the closet isn't a bed!"},
-    {who:"tima", ru:"Aquí hace calor. ¡Duermo!", en:"It's warm in here. I'm sleeping!"},
+    {who:"misha", ru:"Tima, ¡el clóset no es una cama!", en:"Tima, the closet isn’t a bed!"},
+    {who:"tima", ru:"Aquí hace calor. ¡Duermo!", en:"It’s warm in here. I’m sleeping!"},
     {q:"How do you say “in the kitchen”?", options:["en la cocina", "en el baño", "en el clóset"], answer:0}
   ],
-  chat:[["l", "¿Dónde está mamá?", "Where's Mom?"], ["r", "Mamá está en la cocina.", "Mom is in the kitchen."], ["l", "¿Y papá?", "And Dad?"], ["r", "Papá está en la sala. Ve la tele.", "Dad's in the living room. He's watching TV."]],
+  chat:[["l", "¿Dónde está mamá?", "Where’s Mom?"], ["r", "Mamá está en la cocina.", "Mom is in the kitchen."], ["l", "¿Y papá?", "And Dad?"], ["r", "Papá está en la sala. Ve la tele.", "Dad’s in the living room. He’s watching TV."]],
   tips:["«En la cocina» = in the kitchen, «en el baño» = in the bathroom: «la» for she-words, «el» for he-words.", "«Clóset» is common across Latin America; «armario» is understood everywhere."],
   qa:[
     {q:"¿Dónde está mamá?", hint:"Say: Mom is in the kitchen", pic:"🍳", a:"Mamá está en la cocina."},
-    {q:"¿Dónde está el gato?", hint:"Say: the cat is on the sofa", pic:"🛋️", a:"El gato está en el sofá."},
+    {q:"¿Dónde está el gato?", hint:"Say: the cat is on the couch", pic:"🛋️", a:"El gato está en el sofá."},
     {q:"¿Dónde está tu suéter?", hint:"Say: my sweater is in the closet", pic:"👚", a:"Mi suéter está en el clóset."},
     {q:"¿Dónde está el libro?", hint:"Say: the book is on the floor", pic:"🟫", a:"El libro está en el piso."},
-    {q:"¿Dónde estás?", hint:"Say: I'm in the garden", pic:"🌳", a:"Estoy en el jardín."},
-    {q:"¿Qué es esto?", hint:"It's a window", pic:"🪟", a:"Es una ventana."}
+    {q:"¿Dónde estás?", hint:"Say: I’m in the garden", pic:"🌳", a:"Estoy en el jardín."},
+    {q:"¿Qué es esto?", hint:"It’s a window", pic:"🪟", a:"Es una ventana."}
   ]};
 ESU[19] = {title:"Breakfast and dinner", cls:"u19", icon:"🥣", storyTitle:"Eggs or tortillas?", doneLine:"You can talk about breakfast and dinner!",
   words:[
@@ -10491,16 +10491,16 @@ ESU[19] = {title:"Breakfast and dinner", cls:"u19", icon:"🥣", storyTitle:"Egg
   ],
   blankable:["comes", "como", "arroz", "pollo", "sopa", "cena", "para", "desayuno", "huevos", "come", "con", "frijoles", "tortillas"],
   story:[
-    {who:"misha", ru:"Mamá, ¿qué hay para el desayuno?", en:"Mom, what's for breakfast?"},
+    {who:"misha", ru:"Mamá, ¿qué hay para el desayuno?", en:"Mom, what’s for breakfast?"},
     {who:"mama", ru:"Huevos.", en:"Eggs."},
     {who:"misha", ru:"¿Huevos? Uy... ¿Y tortillas?", en:"Eggs? Oh… What about tortillas?"},
-    {q:"What's for breakfast?", options:["eggs", "tortillas", "soup"], answer:0},
+    {q:"What’s for breakfast?", options:["eggs", "tortillas", "soup"], answer:0},
     {who:"mama", ru:"Tortillas para la cena.", en:"Tortillas are for dinner."},
-    {who:"tima", ru:"Yo como huevos. ¡Qué rico!", en:"I'm eating eggs. Yummy!"},
+    {who:"tima", ru:"Yo como huevos. ¡Qué rico!", en:"I’m eating eggs. Yummy!"},
     {who:"misha", ru:"Yo también quiero huevos.", en:"I want eggs too."},
     {q:"Who says the eggs are yummy?", options:["Tima", "Misha", "Mom"], answer:0},
     {who:"mama", ru:"Misha, Tima, ¡la cena! Pollo con arroz y tortillas.", en:"Misha, Tima: dinner! Chicken with rice and tortillas."},
-    {who:"misha", ru:"¡Tortillas! ¡Como, como, como!", en:"Tortillas! I'm eating and eating and eating!"},
+    {who:"misha", ru:"¡Tortillas! ¡Como, como, como!", en:"Tortillas! I’m eating and eating and eating!"},
     {who:"tima", ru:"¡Misha! ¿Y yo?", en:"Misha! What about me?"},
     {q:"How do you say “I eat eggs”?", options:["Como huevos.", "¿Comes huevos?", "Mamá come huevos."], answer:0}
   ],
@@ -10508,7 +10508,7 @@ ESU[19] = {title:"Breakfast and dinner", cls:"u19", icon:"🥣", storyTitle:"Egg
   tips:["«Como» = I eat, «comes» = you eat, «come» = he / she eats.", "«Para el desayuno» = for breakfast.", "«Frijoles» (beans) is the word in Mexico and Central America; other countries say «porotos», «habichuelas» or «caraotas».", "These «tortillas» are Mexican corn tortillas. In Spain, a «tortilla» is an omelette."],
   qa:[
     {q:"¿Qué comes para el desayuno?", hint:"Say: I eat eggs", pic:"🥚", a:"Como huevos."},
-    {q:"¿Qué comes?", hint:"Say: I'm eating soup", pic:"🍜", a:"Como sopa."},
+    {q:"¿Qué comes?", hint:"Say: I’m eating soup", pic:"🍜", a:"Como sopa."},
     {q:"¿Te gusta el pollo?", hint:"Say: yes, I love chicken", pic:"🍗", a:"Sí, me encanta el pollo."},
     {q:"¿Qué quieres para la cena?", hint:"Say: I want rice and beans", pic:"🫘", a:"Quiero arroz con frijoles."},
     {q:"¿Quieres sopa?", hint:"Say: no, I want tortillas", pic:"🫓", a:"No, quiero tortillas."},
@@ -10551,7 +10551,7 @@ ESU[20] = {title:"Sports", cls:"u20", icon:"⚽", storyTitle:"Is chess a sport?"
     {who:"misha", ru:"¡Sí! Me encanta patinar.", en:"Yes! I love skating."},
     {q:"Can Tima skate?", options:["No", "Yes", "A little"], answer:0},
     {who:"tima", ru:"Y yo sé jugar al ajedrez.", en:"And I can play chess."},
-    {who:"misha", ru:"¿Ajedrez? ¡No es un deporte!", en:"Chess? It's not a sport!"},
+    {who:"misha", ru:"¿Ajedrez? ¡No es un deporte!", en:"Chess? It’s not a sport!"},
     {who:"tima", ru:"¡Sí es un deporte!", en:"Yes, it is a sport!"},
     {q:"What can Tima do?", options:["play chess", "skate", "swim"], answer:0},
     {who:"misha", ru:"Está bien. ¡Hoy ajedrez y mañana béisbol!", en:"OK. Chess today and baseball tomorrow!"},
@@ -10566,14 +10566,14 @@ ESU[20] = {title:"Sports", cls:"u20", icon:"⚽", storyTitle:"Is chess a sport?"
     {q:"¿Juegas al ajedrez?", hint:"Say: no, I play baseball", pic:"⚾", a:"No, juego al béisbol."},
     {q:"¿Sabes andar en bicicleta?", hint:"Say: yes, I can ride a bike", pic:"🚴", a:"Sí, sé andar en bicicleta."},
     {q:"¿Te gusta correr?", hint:"Say: yes, I love running", pic:"🏃", a:"Sí, me encanta correr."},
-    {q:"¿Sabes patinar?", hint:"Say: no, I can't", pic:"⛸️", a:"No, no sé."}
+    {q:"¿Sabes patinar?", hint:"Say: no, I can’t", pic:"⛸️", a:"No, no sé."}
   ]};
 /* tap-to-translate for Spanish (keys without accent marks; ñ kept) */
 const ES_GLOSS = {
   "hola":"hello", "adios":"goodbye", "buenos":"good · «buenos días» = good morning", "dias":"days · «buenos días» = good morning", "me":"me, myself · «me llamo» = my name is · «me gusta» = I like · «me duele» = it hurts me",
   "llamo":"«me llamo» = my name is", "como":"how · «¿cómo te llamas?» = what’s your name? · I eat", "te":"you · «te llamas», «te gusta» · «te duele» = it hurts you", "llamas":"«¿cómo te llamas?» = what’s your name?",
   "yo":"I", "soy":"I am", "si":"yes", "no":"no, not", "mama":"mom", "papa":"dad", "misha":"Misha (a name)", "tima":"Tima (a name)", "ana":"Ana (a girl’s name)", "uy":"oops! oh!",
-  "que":"what · «¡qué rico!» = yummy! · «¿Qué haces?» = What are you doing? · «¿Qué tiempo hace?» = What's the weather like?", "es":"is, it is", "esto":"this", "un":"a (he-words)", "una":"a (she-words)", "gato":"cat", "perro":"dog", "casa":"house · «en casa» = at home", "libro":"book",
+  "que":"what · «¡qué rico!» = yummy! · «¿Qué haces?» = What are you doing? · «¿Qué tiempo hace?» = What’s the weather like?", "es":"is, it is", "esto":"this", "un":"a (he-words)", "una":"a (she-words)", "gato":"cat", "perro":"dog", "casa":"house · «en casa» = at home", "libro":"book",
   "pelota":"ball", "telefono":"phone", "escuela":"school", "y":"and", "quien":"who",
   "pan":"bread", "queso":"cheese", "jugo":"juice", "leche":"milk", "manzana":"apple", "agua":"water", "quiero":"I want", "quieres":"you want", "gracias":"thank you",
   "por":"«por favor» = please", "favor":"«por favor» = please", "rico":"«¡qué rico!» = yummy!", "tu":"your · «tú» with an accent = you",
@@ -10585,12 +10585,12 @@ const ES_GLOSS = {
   "bien":"fine, well", "muy":"very", "genial":"great", "mal":"bad", "mas":"more, plus · «más o menos» = so-so", "o":"or", "menos":"less · «más o menos» = so-so", "tambien":"too, also", "perdon":"sorry",
   "hasta":"until · «hasta luego» = see you later", "luego":"later", "mañana":"tomorrow · «hasta mañana» = see you tomorrow", "buenas":"good · «buenas tardes», «buenas noches»", "tardes":"afternoon", "noches":"nights · «buenas noches» = good night",
   "uno":"one", "dos":"two", "tres":"three", "cuatro":"four", "cinco":"five", "seis":"six", "siete":"seven", "ocho":"eight", "nueve":"nine", "diez":"ten", "son":"are, make (in sums)",
-  "cuantos":"how many · «¿cuántos años tienes?» = how old are you?", "años":"years", "tienes":"you have · «¿cuántos años tienes?» = how old are you? · Do you have…?", "tengo":"I have · «tengo nueve años» = I’m nine · «tengo frío» = I'm cold · «tengo calor» = I'm hot",
+  "cuantos":"how many · «¿cuántos años tienes?» = how old are you?", "años":"years", "tienes":"you have · «¿cuántos años tienes?» = how old are you? · Do you have…?", "tengo":"I have · «tengo nueve años» = I’m nine · «tengo frío» = I’m cold · «tengo calor» = I’m hot",
   "rojo":"red", "roja":"red (she-words)", "azul":"blue", "verde":"green", "amarillo":"yellow", "amarilla":"yellow (she-words)", "blanco":"white", "blanca":"white (she-words)", "negro":"black", "rosa":"pink · also a name, Rosa", "naranja":"orange",
-  "color":"colour", "favorito":"favourite", "de":"of · «¿de qué color es?» = what colour is it?",
+  "color":"color", "favorito":"favorite", "de":"of · «¿de qué color es?» = what color is it?",
   "gusta":"pleases · «me gusta» = I like", "encanta":"«me encanta» = I love", "le":"him, her · «le gusta» = he / she likes · «le duele» = it hurts him / her", "mucho":"a lot", "chocolate":"chocolate", "helado":"ice cream", "pastel":"cake",
   "musica":"music", "jugar":"to play", "leer":"to read", "dibujar":"to draw", "futbol":"soccer", "al":"to the · «jugar al fútbol» = play soccer",
-  "tiene":"he / she has", "lapiz":"pencil", "pluma":"pen", "cuaderno":"notebook", "goma":"eraser", "regla":"ruler", "bicicleta":"bike · «andar en bicicleta» = to ride a bike", "computadora":"computer", "videojuego":"video game", "vivo":"I live", "vives":"you live", "vive":"he / she lives", "estados":"«Estados Unidos» = the United States", "unidos":"«Estados Unidos» = the United States", "mexico":"Mexico", "ciudad":"city", "hablo":"I speak", "hablas":"you speak", "español":"Spanish", "ingles":"English", "ruso":"Russian", "poco":"«un poco» = a little", "habla":"he / she speaks", "nosotros":"we", "vivimos":"we live", "haces":"«¿Qué haces?» = What are you doing?", "hago":"I do, I make", "ahora":"now", "escucho":"I listen to", "veo":"I watch, I see", "tele":"«la tele» = TV", "leo":"I read", "estudio":"I study", "juego":"I play", "duermo":"I sleep", "duerme":"he / she sleeps", "nada":"nothing", "hace":"he / she does, makes · «¿Qué tiempo hace?» = What's the weather like? · it is (weather), it makes", "lee":"he / she reads", "escuchas":"you listen to", "ves":"you watch", "ve":"he / she watches", "duermes":"you sleep", "estudias":"you study", "escucha":"he / she listens to", "estudia":"he / she studies", "hoy":"today", "dia":"day", "semana":"week", "lunes":"Monday", "martes":"Tuesday", "miercoles":"Wednesday", "jueves":"Thursday", "viernes":"Friday", "sabado":"Saturday", "domingo":"Sunday", "tiempo":"«¿Qué tiempo hace?» = What's the weather like? · «buen tiempo» = nice weather", "frio":"cold · «tengo frío» = I'm cold", "calor":"heat, hot · «tengo calor» = I'm hot", "sol":"sun", "llueve":"it's raining", "nieva":"it's snowing", "buen":"«buen tiempo» = nice weather", "invierno":"winter", "verano":"summer", "gorro":"winter hat", "sueter":"sweater", "camiseta":"T-shirt", "bufanda":"scarf", "tenis":"sneakers", "pantalones":"pants", "vestido":"dress", "zapatos":"shoes", "nuevo":"new (he-words)", "nueva":"new (she-words)", "ponte":"put on!", "mis":"my (plural)", "tus":"your (plural)", "estan":"are (somewhere)", "cabeza":"head", "mano":"hand", "brazo":"arm", "pierna":"leg", "estomago":"stomach", "duele":"«me duele» = it hurts me · «te duele» = it hurts you · «le duele» = it hurts him / her", "doctor":"doctor", "cansado":"tired (boy)", "cansada":"tired (girl)", "cocina":"kitchen", "baño":"bathroom", "sala":"living room", "ventana":"window", "puerta":"door", "sofa":"sofa", "lampara":"lamp", "closet":"closet", "jardin":"garden", "piso":"floor", "desayuno":"breakfast", "cena":"dinner", "comes":"you eat", "come":"he / she eats", "arroz":"rice", "frijoles":"beans", "huevos":"eggs", "tortillas":"corn tortillas", "sopa":"soup", "pollo":"chicken", "para":"for", "los":"the (plural)", "con":"with", "hay":"there is, there are", "deporte":"sport", "se":"I know how", "sabes":"you know how", "nadar":"to swim", "correr":"to run", "patinar":"to skate", "andar":"«andar en bicicleta» = to ride a bike", "juegas":"you play", "beisbol":"baseball", "basquetbol":"basketball", "ajedrez":"chess", "equipo":"team", "sabe":"he / she knows how", "juega":"he / she plays"
+  "tiene":"he / she has", "lapiz":"pencil", "pluma":"pen", "cuaderno":"notebook", "goma":"eraser", "regla":"ruler", "bicicleta":"bike · «andar en bicicleta» = to ride a bike", "computadora":"computer", "videojuego":"video game", "vivo":"I live", "vives":"you live", "vive":"he / she lives", "estados":"«Estados Unidos» = the United States", "unidos":"«Estados Unidos» = the United States", "mexico":"Mexico", "ciudad":"city", "hablo":"I speak", "hablas":"you speak", "español":"Spanish", "ingles":"English", "ruso":"Russian", "poco":"«un poco» = a little", "habla":"he / she speaks", "nosotros":"we", "vivimos":"we live", "haces":"«¿Qué haces?» = What are you doing?", "hago":"I do, I make", "ahora":"now", "escucho":"I listen to", "veo":"I watch, I see", "tele":"«la tele» = TV", "leo":"I read", "estudio":"I study", "juego":"I play", "duermo":"I sleep", "duerme":"he / she sleeps", "nada":"nothing", "hace":"he / she does, makes · «¿Qué tiempo hace?» = What’s the weather like? · it is (weather), it makes", "lee":"he / she reads", "escuchas":"you listen to", "ves":"you watch", "ve":"he / she watches", "duermes":"you sleep", "estudias":"you study", "escucha":"he / she listens to", "estudia":"he / she studies", "hoy":"today", "dia":"day", "semana":"week", "lunes":"Monday", "martes":"Tuesday", "miercoles":"Wednesday", "jueves":"Thursday", "viernes":"Friday", "sabado":"Saturday", "domingo":"Sunday", "tiempo":"«¿Qué tiempo hace?» = What’s the weather like? · «buen tiempo» = nice weather", "frio":"cold · «tengo frío» = I’m cold", "calor":"heat, hot · «tengo calor» = I’m hot", "sol":"sun", "llueve":"it’s raining", "nieva":"it’s snowing", "buen":"«buen tiempo» = nice weather", "invierno":"winter", "verano":"summer", "gorro":"winter hat", "sueter":"sweater", "camiseta":"T-shirt", "bufanda":"scarf", "tenis":"sneakers", "pantalones":"pants", "vestido":"dress", "zapatos":"shoes", "nuevo":"new (he-words)", "nueva":"new (she-words)", "ponte":"put on!", "mis":"my (plural)", "tus":"your (plural)", "estan":"are (somewhere)", "cabeza":"head", "mano":"hand", "brazo":"arm", "pierna":"leg", "estomago":"stomach", "duele":"«me duele» = it hurts me · «te duele» = it hurts you · «le duele» = it hurts him / her", "doctor":"doctor", "cansado":"tired (boy)", "cansada":"tired (girl)", "cocina":"kitchen", "baño":"bathroom", "sala":"living room", "ventana":"window", "puerta":"door", "sofa":"couch", "lampara":"lamp", "closet":"closet", "jardin":"garden", "piso":"floor", "desayuno":"breakfast", "cena":"dinner", "comes":"you eat", "come":"he / she eats", "arroz":"rice", "frijoles":"beans", "huevos":"eggs", "tortillas":"corn tortillas", "sopa":"soup", "pollo":"chicken", "para":"for", "los":"the (plural)", "con":"with", "hay":"there is, there are", "deporte":"sport", "se":"I know how", "sabes":"you know how", "nadar":"to swim", "correr":"to run", "patinar":"to skate", "andar":"«andar en bicicleta» = to ride a bike", "juegas":"you play", "beisbol":"baseball", "basquetbol":"basketball", "ajedrez":"chess", "equipo":"team", "sabe":"he / she knows how", "juega":"he / she plays"
 };
 
 /* ---------- 🌍 The two courses. Russian content is captured here before anything switches. ---------- */
