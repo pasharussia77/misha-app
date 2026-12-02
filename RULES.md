@@ -134,6 +134,8 @@ Recorded Nov 26 2026 from the earlier picture-redesign chats (how the existing ~
   - Past tense, question words, months and a few others have no picture (see the units 21-30 plan).
 - Process for new units: first an analysis page marking each word redraw / new / no picture, compared against all existing pictures for conflicts (Galina reviews by tapping); then 1-3 test pictures, estimated cost stated, then the batch; show every picture in the same message it is generated; needs an OpenAI key (pasted per session). Never draw before the unit's text is approved.
 
+- UNITS 11-20 PICTURES (live in 16.13.0, Dec 1 2026): 93 drawn pictures (gpt-image-2, same style as units 1-10 and 21-30; scripts, refs and webp files in drafts/ru-units-11-20-pics/ on branch draft-ru-units-21-30), 21 words deliberately without a picture (pic:""). Galina's picture notes to remember: no gift box or other attention-grabbing prop for «у меня/тебя/него/неё» (small ordinary key); yawns cover the mouth with the paw; hockey and skating are on a real rink; weekdays are a Sun-Sat calendar with the weekday column circled and the English abbreviation on top; «сегодня»/«завтра» are built from the «вчера» calendar strip; listening is a paw cupped behind the ear, not a salute; Tima is a HEDGEHOG (use the Tima-alone reference, not the Misha-and-Tima one).
+
 ## 7. App and course facts
 
 - Family devices: 4 Samsung Galaxy S24 phones + 1 Samsung Galaxy tablet. Two phones use the Android APK (package com.mishaling.app, release apk-latest). Signing key exists only as repo secrets ANDROID_KEYSTORE_B64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS: offer Galina a safe backup.
