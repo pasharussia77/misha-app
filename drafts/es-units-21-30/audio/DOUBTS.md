@@ -24,24 +24,14 @@ Started Dec 2 2026. Add the findings of every reviewer report here; decide at th
 | Sí, en tren. | normal | 27 | ¡Sí! ¡Entren! |
 | Mamá va en tren. | normal | 27 | Mamá va a entrenar. |
 
-## C. Slow clips that were fixed locally (listen for naturalness)
+## C. Slow clips fixed locally, NOT yet heard by any reviewer (units 23-30)
+
+The 10 fixed clips in batch 1 were cleared by both Gemini and Grok and were removed from this list; «porque» and «sé» moved to section A.
 
 Slowed copy of the normal clip (atempo 0.6) or a repeat cut off. A slowed copy can sound less natural than a voice-made slow clip.
 
 | Clip text | Unit | Fix |
 |---|---|---|
-| cantar | 21 | atempo 0.6 of the normal clip |
-| canto | 21 | atempo 0.6 of the normal clip |
-| canta | 21 | atempo 0.6 of the normal clip |
-| tocar | 21 | atempo 0.6 of the normal clip |
-| toco | 21 | atempo 0.6 of the normal clip; ASR unsure about this word, reviewers d |
-| tocas | 21 | atempo 0.6 of the normal clip |
-| toca | 21 | atempo 0.6 of the normal clip |
-| fuerte | 21 | atempo 0.6 of the normal clip |
-| ¿cuándo? | 22 | atempo 0.6 of the normal clip |
-| porque | 22 | atempo 0.6 of the normal clip; ASR unsure about this word, reviewers d |
-| ¿cómo? | 22 | atempo 0.6 of the normal clip |
-| sé | 22 | atempo 0.6 of the normal clip |
 | no sé | 22 | trimmed 0.00-1.83 (shortest matching piece) |
 | Tengo una pregunta. | 22 | trimmed 0.00-3.12 (shortest matching piece) |
 | afuera | 23 | atempo 0.6 of the normal clip |
