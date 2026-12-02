@@ -19,6 +19,13 @@ Started Dec 2 2026. After every batch report I add the clips a reviewer flagged 
 | Tima, ¿de quién es esta mochila? | normal (Misha story line) | 22 | Grok heard "Dima" for "Tima" (t/d confusion; Gemini heard "Tima") | Grok only |
 | Leo en la biblioteca. | slow | 23 | Grok: start cut or incomplete (this clip is a slowed copy of the normal clip; Gemini heard it fine) | Grok only |
 
+## C. Flagged by one reviewer on a real clip (batch 3)
+
+| Clip text | Speed | Unit | Flag | Who |
+|---|---|---|---|---|
+| Papá va al estadio. | slow | 24 | Gemini: stutter "Pa- papá" (Grok heard it clean) | Gemini only |
+| ¡Misha, Tima! ¡Estoy aquí! (papa voice, story) | normal | 23 | Grok heard "Dima" for "Tima" (t/d again; Gemini heard "Tima") | Grok only |
+
 ## D. Other things to check by ear
 
 - Papa lines use a new voice (Julián); no earlier Spanish clip used it. Galina listens.
