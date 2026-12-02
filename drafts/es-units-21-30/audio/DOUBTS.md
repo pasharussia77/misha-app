@@ -26,6 +26,14 @@ Started Dec 2 2026. After every batch report I add the clips a reviewer flagged 
 | Papá va al estadio. | slow | 24 | Gemini: stutter "Pa- papá" (Grok heard it clean) | Gemini only |
 | ¡Misha, Tima! ¡Estoy aquí! (papa voice, story) | normal | 23 | Grok heard "Dima" for "Tima" (t/d again; Gemini heard "Tima") | Grok only |
 
+## E. Flagged by one reviewer on a real clip (batch 4)
+
+| Clip text | Speed | Unit | Flag | Who |
+|---|---|---|---|---|
+| Tima, ¿tienes un pasatiempo? (Misha story) | normal | 25 | Grok heard "Dima" for "Tima" (Gemini heard "Tima") | Grok only |
+| vi | normal | 26 | Grok heard "seis" (Gemini heard "vi") | Grok only |
+| vi | slow | 26 | Grok heard "seis" (Gemini heard "vi") | Grok only |
+
 ## D. Other things to check by ear
 
 - Papa lines use a new voice (Julián); no earlier Spanish clip used it. Galina listens.
