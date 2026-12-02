@@ -1,9 +1,9 @@
-BATCH 5 OF 7 - AUDIO REVIEW (one audio file: batch_5.mp3, plus this text)
+BATCH 5 OF 5 - AUDIO REVIEW (one audio file: batch_5.mp3, plus this text)
 
 HOW THE AUDIO FILE WORKS
-batch_5.mp3 contains 96 clips one after another. Before each clip a man's English voice says "Clip 1", "Clip 2" and so on, then the Spanish clip follows, then a pause. The list at the bottom of this text gives, for each clip number, whether it is normal or slow speed and the exact text it is SUPPOSED to say. Use the announced number to match. If the numbers you hear do not match the list (a number missing, repeated, or out of order), say so at the top of your report. Listen to the whole file. Report every clip; do not stop early.
+batch_5.mp3 contains 148 clips one after another. Before each clip a man's English voice says "Clip 1", "Clip 2" and so on, then the Spanish clip follows, then a pause. The list at the bottom of this text gives, for each clip number, whether it is normal or slow speed and the exact text it is SUPPOSED to say. Use the announced number to match. If the numbers you hear do not match the list (a number missing, repeated, or out of order), say so at the top of your report. Listen to the whole file. Report every clip; do not stop early. Clips near the end matter as much as the first ones.
 
-Please review every clip in this batch, following these steps.
+Please redo the whole review from scratch, following these steps. Do not reuse your earlier answers.
 
 NAME YOURSELF
 The first line of your report must say which AI you are: your name and model version (for example "REVIEWER: Gemini 2.x Pro"). The owner is comparing reports from several AIs.
@@ -43,99 +43,151 @@ Last line: TOTAL: x OK, y PROBLEM, z UNSURE.
 There is no limit on the number of problems.
 
 CLIP LIST (clip number | speed | the text it is supposed to say)
-Clip 1 | slow | Jugué al fútbol.
-Clip 2 | normal | Tima caminó por el parque y leyó.
-Clip 3 | slow | Tima caminó por el parque y leyó.
-Clip 4 | normal | Fui a la tienda.
-Clip 5 | slow | Fui a la tienda.
-Clip 6 | normal | Misha, ¿dónde estuviste ayer?
-Clip 7 | normal | Estuve en casa. Leí.
-Clip 8 | normal | ¿Y Tima?
-Clip 9 | normal | Tima caminó por el parque.
-Clip 10 | normal | ¡Yo no caminé! Vi la tele.
-Clip 11 | normal | ¿La tele? ¡Genial!
-Clip 12 | normal | Sí. Y la abuela leyó.
-Clip 13 | normal | Sí, mamá jugó al fútbol.
-Clip 14 | normal | Yo jugué al fútbol.
-Clip 15 | normal | Y yo fui a la tienda.
-Clip 16 | normal | Estuve en casa. Vi la tele. ¿Y tú?
-Clip 17 | normal | Sí, mamá leyó ayer.
-Clip 18 | normal | Tima caminó por el parque.
-Clip 19 | normal | No, la abuela vio la tele.
-Clip 20 | normal | Tima caminó por el parque y leyó.
-Clip 21 | normal | Sí, papá jugó al fútbol.
-Clip 22 | normal | La abuela estuvo en casa.
-Clip 23 | normal | el viaje
-Clip 24 | slow | el viaje
-Clip 25 | normal | el tren
-Clip 26 | slow | el tren
-Clip 27 | normal | el carro
-Clip 28 | slow | el carro
-Clip 29 | normal | el avión
-Clip 30 | slow | el avión
-Clip 31 | normal | en tren
-Clip 32 | slow | en tren
-Clip 33 | normal | en carro
-Clip 34 | slow | en carro
-Clip 35 | normal | en avión
-Clip 36 | slow | en avión
-Clip 37 | normal | viajo
-Clip 38 | slow | viajo
-Clip 39 | normal | viajas
-Clip 40 | slow | viajas
-Clip 41 | normal | viaja
-Clip 42 | slow | viaja
-Clip 43 | normal | el mar
-Clip 44 | slow | el mar
-Clip 45 | normal | al mar
-Clip 46 | slow | al mar
-Clip 47 | normal | Esto es un tren.
-Clip 48 | slow | Esto es un tren.
-Clip 49 | normal | Esto es un carro.
-Clip 50 | slow | Esto es un carro.
-Clip 51 | normal | Esto es un avión.
-Clip 52 | slow | Esto es un avión.
-Clip 53 | normal | ¿Cómo viajas?
-Clip 54 | slow | ¿Cómo viajas?
-Clip 55 | normal | Voy en tren.
-Clip 56 | slow | Voy en tren.
-Clip 57 | normal | Este es mi viaje.
-Clip 58 | slow | Este es mi viaje.
-Clip 59 | normal | Voy al mar.
-Clip 60 | slow | Voy al mar.
-Clip 61 | normal | Papá va en carro.
-Clip 62 | slow | Papá va en carro.
-Clip 63 | normal | Misha viaja en tren.
-Clip 64 | slow | Misha viaja en tren.
-Clip 65 | normal | ¿Viajas en tren?
-Clip 66 | slow | ¿Viajas en tren?
-Clip 67 | normal | ¡El mar! Me encanta el mar.
-Clip 68 | slow | ¡El mar! Me encanta el mar.
-Clip 69 | normal | La abuela va en autobús.
-Clip 70 | slow | La abuela va en autobús.
-Clip 71 | normal | Misha, ¿adónde vas mañana?
-Clip 72 | normal | ¡Voy al mar!
-Clip 73 | normal | ¿Al mar? ¿Viajas en tren?
-Clip 74 | normal | Sí, en tren.
-Clip 75 | normal | ¿Y papá? ¿Va en carro?
-Clip 76 | normal | ¡Sí! Papá va en carro.
-Clip 77 | normal | ¡El mar! ¡Quiero ir al mar!
-Clip 78 | normal | ¿Quieres ir?
-Clip 79 | normal | ¡Sí, voy!
-Clip 80 | normal | Voy al mar. ¿Y tú?
-Clip 81 | normal | Sí, viajo en tren.
-Clip 82 | normal | Mamá va en tren.
-Clip 83 | normal | No, voy en tren.
-Clip 84 | normal | Sí, me encanta el mar.
-Clip 85 | normal | viejo
-Clip 86 | slow | viejo
-Clip 87 | slow | en avión
-Clip 88 | normal | vieja
-Clip 89 | slow | vieja
-Clip 90 | normal | bonito
-Clip 91 | slow | bonito
-Clip 92 | normal | bonita
-Clip 93 | slow | bonita
-Clip 94 | normal | amable
-Clip 95 | slow | amable
-Clip 96 | normal | inteligente
+Clip 1 | normal | Sí, es mi bicicleta nueva. ¡Rápida!
+Clip 2 | normal | ¡Misha, eres inteligente!
+Clip 3 | normal | ¡Gracias! ¡Y tú eres alegre!
+Clip 4 | normal | Misha, ¡qué bonita es tu bicicleta!
+Clip 5 | normal | No, en verano hace calor.
+Clip 6 | normal | ¡Gracias, mamá!
+Clip 7 | normal | Es inteligente y divertido. ¿Y tu abuela?
+Clip 8 | normal | Sí, mi mamá es amable.
+Clip 9 | slow | el otoño
+Clip 10 | normal | Sí, mi papá es inteligente.
+Clip 11 | normal | Mi teléfono es viejo.
+Clip 12 | normal | Sí, Misha es rápido.
+Clip 13 | normal | Mi cumpleaños es en diciembre.
+Clip 14 | normal | Sí, mi abuela es alegre.
+Clip 15 | normal | Sí, es una mochila bonita.
+Clip 16 | normal | la clase
+Clip 17 | slow | la clase
+Clip 18 | normal | en clase
+Clip 19 | slow | en clase
+Clip 20 | normal | el salón
+Clip 21 | slow | el salón
+Clip 22 | normal | el maestro
+Clip 23 | slow | el maestro
+Clip 24 | normal | la maestra
+Clip 25 | slow | la maestra
+Clip 26 | normal | las matemáticas
+Clip 27 | slow | las matemáticas
+Clip 28 | normal | el recreo
+Clip 29 | slow | el recreo
+Clip 30 | normal | en el recreo
+Clip 31 | slow | en el recreo
+Clip 32 | normal | escribo
+Clip 33 | slow | escribo
+Clip 34 | normal | escribes
+Clip 35 | slow | escribes
+Clip 36 | normal | escribe
+Clip 37 | slow | escribe
+Clip 38 | normal | tenemos
+Clip 39 | slow | tenemos
+Clip 40 | normal | Este es mi salón.
+Clip 41 | slow | Este es mi salón.
+Clip 42 | normal | Estoy en el salón.
+Clip 43 | slow | Estoy en el salón.
+Clip 44 | normal | Este es el maestro.
+Clip 45 | slow | Este es el maestro.
+Clip 46 | normal | Esta es la maestra.
+Clip 47 | slow | Esta es la maestra.
+Clip 48 | normal | Hoy tenemos matemáticas.
+Clip 49 | slow | Hoy tenemos matemáticas.
+Clip 50 | normal | En clase escribo.
+Clip 51 | slow | En clase escribo.
+Clip 52 | normal | ¿Escribes en clase?
+Clip 53 | slow | ¿Escribes en clase?
+Clip 54 | normal | La maestra escribe.
+Clip 55 | slow | La maestra escribe.
+Clip 56 | normal | La maestra está en el salón.
+Clip 57 | slow | La maestra está en el salón.
+Clip 58 | normal | ¿Qué haces en el recreo?
+Clip 59 | slow | ¿Qué haces en el recreo?
+Clip 60 | normal | En el recreo juego al fútbol.
+Clip 61 | slow | En el recreo juego al fútbol.
+Clip 62 | normal | Ahora no es clase. Ahora es el recreo.
+Clip 63 | slow | Ahora no es clase. Ahora es el recreo.
+Clip 64 | normal | Buenos días, maestra.
+Clip 65 | slow | Buenos días, maestra.
+Clip 66 | normal | Perdón, maestra.
+Clip 67 | slow | Perdón, maestra.
+Clip 68 | normal | ¡Buenos días, maestra!
+Clip 69 | normal | ¡Buenos días, Misha! Hoy tenemos matemáticas. ¿Escribes?
+Clip 70 | slow | Mi cumpleaños es en diciembre.
+Clip 71 | normal | Sí, escribo.
+Clip 72 | normal | Tima, ¿qué haces en clase?
+Clip 73 | normal | Leo.
+Clip 74 | normal | Sí, Misha es rápido.
+Clip 75 | normal | Tima, ¡tenemos matemáticas!
+Clip 76 | normal | Uy... ¡Perdón, maestra!
+Clip 77 | normal | ¡Recreo!
+Clip 78 | normal | No, en primavera hace buen tiempo.
+Clip 79 | normal | ¡Genial! En el recreo juego al fútbol.
+Clip 80 | normal | ¿Qué haces en clase?
+Clip 81 | normal | Escribo. ¿Y tú?
+Clip 82 | normal | Leo.
+Clip 83 | normal | Sí, estoy en el salón.
+Clip 84 | normal | Sí, hoy tenemos matemáticas.
+Clip 85 | normal | No, es el recreo.
+Clip 86 | normal | la primavera
+Clip 87 | slow | la primavera
+Clip 88 | normal | el otoño
+Clip 89 | slow | el otoño
+Clip 90 | normal | la estación
+Clip 91 | slow | la estación
+Clip 92 | normal | el mes
+Clip 93 | slow | el mes
+Clip 94 | normal | el cumpleaños
+Clip 95 | slow | el cumpleaños
+Clip 96 | normal | mayo
+Clip 97 | slow | mayo
+Clip 98 | normal | julio
+Clip 99 | slow | julio
+Clip 100 | normal | diciembre
+Clip 101 | slow | diciembre
+Clip 102 | normal | enero
+Clip 103 | slow | enero
+Clip 104 | normal | en primavera
+Clip 105 | slow | en primavera
+Clip 106 | normal | en otoño
+Clip 107 | slow | en otoño
+Clip 108 | normal | ¿Cuándo es tu cumpleaños?
+Clip 109 | slow | ¿Cuándo es tu cumpleaños?
+Clip 110 | normal | Invierno, primavera, verano, otoño.
+Clip 111 | slow | Invierno, primavera, verano, otoño.
+Clip 112 | normal | En invierno hace frío.
+Clip 113 | slow | En invierno hace frío.
+Clip 114 | normal | En primavera hace buen tiempo.
+Clip 115 | slow | En primavera hace buen tiempo.
+Clip 116 | normal | En verano hace mucho calor.
+Clip 117 | slow | En verano hace mucho calor.
+Clip 118 | normal | En otoño llueve.
+Clip 119 | slow | En otoño llueve.
+Clip 120 | normal | Mi cumpleaños es en mayo.
+Clip 121 | slow | Mi cumpleaños es en mayo.
+Clip 122 | normal | Mi cumpleaños es en julio.
+Clip 123 | slow | Mi cumpleaños es en julio.
+Clip 124 | normal | Mi cumpleaños es en diciembre.
+Clip 125 | slow | Mi cumpleaños es en diciembre.
+Clip 126 | normal | Mi cumpleaños es en enero.
+Clip 127 | slow | Mi cumpleaños es en enero.
+Clip 128 | normal | ¿Qué mes es?
+Clip 129 | slow | ¿Qué mes es?
+Clip 130 | normal | Ahora es otoño.
+Clip 131 | slow | Ahora es otoño.
+Clip 132 | normal | Mamá, ¿cuándo es tu cumpleaños?
+Clip 133 | normal | Mi cumpleaños es en mayo.
+Clip 134 | normal | ¿En mayo? ¡Genial! ¡En primavera hace buen tiempo!
+Clip 135 | normal | Mi cumpleaños es en julio.
+Clip 136 | normal | ¡En verano hace mucho calor!
+Clip 137 | normal | Y mi cumpleaños es en enero.
+Clip 138 | normal | ¡En invierno hace frío!
+Clip 139 | normal | ¿Y cuándo es tu cumpleaños, Misha?
+Clip 140 | normal | Sí, mi papá es amable.
+Clip 141 | normal | Mi cumpleaños es en diciembre. ¡En invierno nieva!
+Clip 142 | normal | Mi cumpleaños es en mayo. ¿Y tú?
+Clip 143 | normal | Sí, en verano hace calor.
+Clip 144 | slow | escribes
+Clip 145 | normal | Sí, en invierno hace frío.
+Clip 146 | normal | Sí, en primavera hace buen tiempo.
+Clip 147 | normal | Sí, mi abuela es alegre.
+Clip 148 | normal | Sí, ahora es invierno.

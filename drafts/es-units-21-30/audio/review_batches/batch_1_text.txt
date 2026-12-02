@@ -1,9 +1,9 @@
 BATCH 1 OF 7 - AUDIO REVIEW (one audio file: batch_1.mp3, plus this text)
 
 HOW THE AUDIO FILE WORKS
-batch_1.mp3 contains 96 clips one after another. Before each clip a man's English voice says "Clip 1", "Clip 2" and so on, then the Spanish clip follows, then a pause. The list at the bottom of this text gives, for each clip number, whether it is normal or slow speed and the exact text it is SUPPOSED to say. Use the announced number to match. If the numbers you hear do not match the list (a number missing, repeated, or out of order), say so at the top of your report. Listen to the whole file. Report every clip; do not stop early.
+batch_1.mp3 contains 102 clips one after another. Before each clip a man's English voice says "Clip 1", "Clip 2" and so on, then the Spanish clip follows, then a pause. The list at the bottom of this text gives, for each clip number, whether it is normal or slow speed and the exact text it is SUPPOSED to say. Use the announced number to match. If the numbers you hear do not match the list (a number missing, repeated, or out of order), say so at the top of your report. Listen to the whole file. Report every clip; do not stop early. Clips near the end matter as much as the first ones.
 
-Please review every clip in this batch, following these steps.
+Please redo the whole review from scratch, following these steps. Do not reuse your earlier answers.
 
 NAME YOURSELF
 The first line of your report must say which AI you are: your name and model version (for example "REVIEWER: Gemini 2.x Pro"). The owner is comparing reports from several AIs.
@@ -39,6 +39,7 @@ Line 2: LISTENED: all / some / none (say which if some)
 Then one line per clip, in clip-number order:
   Clip N | OK or PROBLEM or UNSURE or NOT LISTENED | code(s) | HEARD: your transcript of what was said
 Every clip gets a line with its HEARD transcript, including OK clips. For a PROBLEM or UNSURE clip add, after the transcript, at most 12 words about what is wrong.
+After the clip lines, add one line: TIMES: Clip 10 = m:ss, Clip 20 = m:ss, and so on for every 10th clip. Each time is where in the audio file the voice starts saying that clip number (your best reading of the audio, not a guess from the list). If you cannot tell, write TIMES: not available.
 Last line: TOTAL: x OK, y PROBLEM, z UNSURE.
 There is no limit on the number of problems.
 
@@ -47,95 +48,101 @@ Clip 1 | normal | la canción
 Clip 2 | slow | la canción
 Clip 3 | normal | cantar
 Clip 4 | slow | cantar
-Clip 5 | normal | canto
-Clip 6 | slow | canto
-Clip 7 | normal | cantas
-Clip 8 | slow | cantas
-Clip 9 | normal | canta
-Clip 10 | slow | canta
-Clip 11 | normal | la guitarra
-Clip 12 | slow | la guitarra
-Clip 13 | normal | el piano
-Clip 14 | slow | el piano
-Clip 15 | normal | tocar
-Clip 16 | slow | tocar
-Clip 17 | normal | toco
-Clip 18 | slow | toco
-Clip 19 | normal | tocas
-Clip 20 | slow | tocas
-Clip 21 | normal | toca
-Clip 22 | slow | toca
-Clip 23 | normal | fuerte
-Clip 24 | slow | fuerte
-Clip 25 | normal | bajito
-Clip 26 | slow | bajito
-Clip 27 | normal | el concierto
-Clip 28 | slow | el concierto
-Clip 29 | normal | Me gusta la música.
-Clip 30 | slow | Me gusta la música.
-Clip 31 | normal | Esta es mi canción.
-Clip 32 | slow | Esta es mi canción.
-Clip 33 | normal | ¿Te gusta cantar?
-Clip 34 | slow | ¿Te gusta cantar?
-Clip 35 | normal | Canto en casa.
-Clip 36 | slow | Canto en casa.
-Clip 37 | normal | ¿Cantas en la escuela?
-Clip 38 | slow | ¿Cantas en la escuela?
-Clip 39 | normal | Mi papá toca la guitarra.
-Clip 40 | slow | Mi papá toca la guitarra.
-Clip 41 | normal | Yo toco el piano.
-Clip 42 | slow | Yo toco el piano.
-Clip 43 | normal | Tima canta muy fuerte.
-Clip 44 | slow | Tima canta muy fuerte.
-Clip 45 | normal | Mamá canta bajito.
-Clip 46 | slow | Mamá canta bajito.
-Clip 47 | normal | Hoy es el concierto.
-Clip 48 | normal | ¿Cantas en la escuela?
-Clip 49 | slow | Hoy es el concierto.
-Clip 50 | normal | Toco la guitarra y canto.
-Clip 51 | slow | Toco la guitarra y canto.
-Clip 52 | normal | ¡Bajito! Misha toca el piano.
-Clip 53 | slow | ¡Bajito! Misha toca el piano.
-Clip 54 | normal | No sé cantar.
-Clip 55 | slow | No sé cantar.
-Clip 56 | normal | ¡No te preocupes!
-Clip 57 | slow | ¡No te preocupes!
-Clip 58 | normal | Tima, ¡hoy es el concierto!
-Clip 59 | normal | Esta es tu canción.
-Clip 60 | normal | ¿El concierto? No sé cantar.
-Clip 61 | normal | Yo toco la guitarra y tú tocas el piano.
-Clip 62 | normal | ¿El piano? Está bien.
-Clip 63 | normal | ¿Y quién canta?
-Clip 64 | normal | Yo canto. ¡Esta es mi canción!
-Clip 65 | normal | Misha, ¡bajito! Mamá canta.
-Clip 66 | normal | ¡Mamá, cantas muy bien!
-Clip 67 | normal | ¡Gracias, Misha! Tima, ¡no te preocupes! Yo canto fuerte.
-Clip 68 | slow | ¡Bajito! Misha toca el piano.
-Clip 69 | normal | ¿Te gusta la música?
-Clip 70 | normal | ¡Sí! Toco la guitarra. ¿Y tú?
-Clip 71 | normal | Yo canto en casa.
-Clip 72 | normal | ¡Genial!
-Clip 73 | normal | Sí, me gusta la música.
-Clip 74 | normal | Sí, canto en casa.
-Clip 75 | normal | Sí, mi papá toca la guitarra.
-Clip 76 | normal | No, toco la guitarra.
-Clip 77 | normal | No, mamá canta bajito.
-Clip 78 | normal | Sí, hoy es el concierto.
-Clip 79 | normal | ¿cuándo?
-Clip 80 | slow | ¿cuándo?
-Clip 81 | normal | ¿por qué?
-Clip 82 | slow | ¿por qué?
-Clip 83 | normal | porque
-Clip 84 | slow | porque
-Clip 85 | normal | ¿cómo?
-Clip 86 | slow | ¿cómo?
-Clip 87 | normal | ¿De quién es?
-Clip 88 | slow | ¿De quién es?
-Clip 89 | normal | la pregunta
-Clip 90 | slow | la pregunta
-Clip 91 | normal | la respuesta
-Clip 92 | slow | la respuesta
-Clip 93 | normal | sé
-Clip 94 | slow | sé
-Clip 95 | normal | sabes
-Clip 96 | slow | sabes
+Clip 5 | slow | ¿cómo?
+Clip 6 | normal | canto
+Clip 7 | slow | canto
+Clip 8 | normal | cantas
+Clip 9 | normal | No, canto la guitarra.
+Clip 10 | slow | cantas
+Clip 11 | normal | canta
+Clip 12 | slow | canta
+Clip 13 | normal | No sé cantar.
+Clip 14 | normal | la guitarra
+Clip 15 | slow | la guitarra
+Clip 16 | normal | el piano
+Clip 17 | slow | el piano
+Clip 18 | normal | tocar
+Clip 19 | slow | tocar
+Clip 20 | normal | toco
+Clip 21 | slow | toco
+Clip 22 | normal | tocas
+Clip 23 | slow | tocas
+Clip 24 | normal | toca
+Clip 25 | slow | toca
+Clip 26 | normal | fuerte
+Clip 27 | slow | fuerte
+Clip 28 | normal | bajito
+Clip 29 | slow | bajito
+Clip 30 | normal | el concierto
+Clip 31 | slow | el concierto
+Clip 32 | normal | Me gusta la música.
+Clip 33 | slow | Me gusta la música.
+Clip 34 | normal | Esta es mi canción.
+Clip 35 | slow | Esta es mi canción.
+Clip 36 | normal | ¿Te gusta cantar?
+Clip 37 | slow | ¿Te gusta cantar?
+Clip 38 | normal | Canto en casa.
+Clip 39 | slow | Canto en casa.
+Clip 40 | normal | ¿Cantas en la escuela?
+Clip 41 | slow | ¿Cantas en la escuela?
+Clip 42 | normal | Mi papá toca la guitarra.
+Clip 43 | slow | Mi papá toca la guitarra.
+Clip 44 | normal | Yo toco el piano.
+Clip 45 | slow | Yo toco el piano.
+Clip 46 | normal | ¿De quién es?
+Clip 47 | normal | Tima canta muy fuerte.
+Clip 48 | slow | Tima canta muy fuerte.
+Clip 49 | normal | Mamá canta bajito.
+Clip 50 | normal | No, me gusta la música.
+Clip 51 | slow | Mamá canta bajito.
+Clip 52 | normal | Hoy es el concierto.
+Clip 53 | slow | Hoy es el concierto.
+Clip 54 | slow | el piano
+Clip 55 | normal | Toco la guitarra y canto.
+Clip 56 | slow | Toco la guitarra y canto.
+Clip 57 | normal | ¡Bajito! Misha toca el piano.
+Clip 58 | slow | ¡Bajito! Misha toca el piano.
+Clip 59 | normal | No sé cantar.
+Clip 60 | slow | No sé cantar.
+Clip 61 | normal | ¡No te preocupes!
+Clip 62 | slow | ¡No te preocupes!
+Clip 63 | normal | Tima, ¡hoy es el concierto!
+Clip 64 | normal | ¿El concierto? No sé cantar.
+Clip 65 | normal | Yo toco la guitarra y tú tocas el piano.
+Clip 66 | normal | ¿El piano? Está bien.
+Clip 67 | normal | ¿Y quién canta?
+Clip 68 | normal | Yo canto. ¡Esta es mi canción!
+Clip 69 | normal | Misha, ¡bajito! Mamá canta.
+Clip 70 | normal | ¡Mamá, cantas muy bien!
+Clip 71 | normal | ¡Gracias, Misha! Tima, ¡no te preocupes! Yo canto fuerte.
+Clip 72 | normal | ¿Te gusta la música?
+Clip 73 | normal | ¡Sí! Toco la guitarra. ¿Y tú?
+Clip 74 | normal | Yo canto en casa.
+Clip 75 | normal | ¡Genial!
+Clip 76 | normal | Sí, me gusta la música.
+Clip 77 | normal | Sí, canto en casa.
+Clip 78 | normal | Sí, mi papá toca la guitarra.
+Clip 79 | normal | No, toco la guitarra.
+Clip 80 | normal | No, mamá canta bajito.
+Clip 81 | normal | Sí, hoy es el concierto.
+Clip 82 | normal | ¿cuándo?
+Clip 83 | slow | ¿cuándo?
+Clip 84 | normal | ¿por qué?
+Clip 85 | slow | ¿por qué?
+Clip 86 | normal | porque
+Clip 87 | slow | porque
+Clip 88 | normal | ¿cómo?
+Clip 89 | slow | ¿cómo?
+Clip 90 | normal | ¿De quién es?
+Clip 91 | slow | ¿De quién es?
+Clip 92 | normal | la pregunta
+Clip 93 | slow | la pregunta
+Clip 94 | normal | Canto la guitarra y canto.
+Clip 95 | normal | la respuesta
+Clip 96 | slow | la respuesta
+Clip 97 | normal | sé
+Clip 98 | normal | Esta es mi canción.
+Clip 99 | slow | sé
+Clip 100 | normal | sabes
+Clip 101 | slow | canto
+Clip 102 | slow | sabes
