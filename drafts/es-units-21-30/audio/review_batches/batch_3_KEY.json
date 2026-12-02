@@ -169,650 +169,682 @@
 },
 {
 "n": 22,
-"speed": "slow",
-"listed": "vas",
-"truth": "ok unit 24 teacher_slow word id 136b41b4ba36 ok=True",
-"file": "clips/136b41b4ba36.mp3",
+"speed": "normal",
+"listed": "Papá va al estadio.",
+"truth": "CONTROL[first-sound stutter] first sound \"p\" repeated 1x (120 ms splice) in Papá va al estadio.",
+"file": "extras/b3_1.mp3",
 "start": 112.0
 },
 {
 "n": 23,
+"speed": "slow",
+"listed": "vas",
+"truth": "ok unit 24 teacher_slow word id 136b41b4ba36 ok=True",
+"file": "clips/136b41b4ba36.mp3",
+"start": 117.1
+},
+{
+"n": 24,
 "speed": "normal",
 "listed": "va",
 "truth": "ok unit 24 teacher word id 023a12b7322c ok=True",
 "file": "clips/023a12b7322c.mp3",
-"start": 117.0
+"start": 122.2
 },
 {
-"n": 24,
+"n": 25,
 "speed": "slow",
 "listed": "va",
 "truth": "ok unit 24 teacher_slow word id e9b3bd543e70 ok=True",
 "file": "clips/e9b3bd543e70.mp3",
-"start": 121.1
+"start": 126.3
 },
 {
-"n": 25,
+"n": 26,
 "speed": "normal",
 "listed": "a",
 "truth": "ok unit 24 teacher word id ca0f4a585e2a ok=True",
 "file": "clips/ca0f4a585e2a.mp3",
-"start": 126.1
+"start": 131.4
 },
 {
-"n": 26,
+"n": 27,
 "speed": "slow",
 "listed": "a",
 "truth": "ok unit 24 teacher_slow word id ed17e16f869e ok=True",
 "file": "clips/ed17e16f869e.mp3",
-"start": 130.3
+"start": 135.6
 },
 {
-"n": 27,
+"n": 28,
 "speed": "normal",
 "listed": "el estadio",
 "truth": "ok unit 24 teacher word id aa9ce7d92b6b ok=True",
 "file": "clips/aa9ce7d92b6b.mp3",
-"start": 135.0
+"start": 140.3
 },
 {
-"n": 28,
+"n": 29,
 "speed": "slow",
 "listed": "el estadio",
 "truth": "ok unit 24 teacher_slow word id 84d9e6548f9e ok=True",
 "file": "clips/84d9e6548f9e.mp3",
-"start": 139.6
+"start": 144.7
 },
 {
-"n": 29,
+"n": 30,
 "speed": "normal",
 "listed": "a casa",
 "truth": "ok unit 24 teacher word id 012782d5839f ok=True",
 "file": "clips/012782d5839f.mp3",
-"start": 144.9
+"start": 150.2
 },
 {
-"n": 30,
+"n": 31,
 "speed": "slow",
 "listed": "a casa",
 "truth": "ok unit 24 teacher_slow word id 0801fa9801a7 ok=True",
 "file": "clips/0801fa9801a7.mp3",
-"start": 149.3
+"start": 154.4
 },
 {
-"n": 31,
+"n": 32,
 "speed": "normal",
 "listed": "a pie",
 "truth": "ok unit 24 teacher word id 0df11d1ab74d ok=True",
 "file": "clips/0df11d1ab74d.mp3",
-"start": 154.6
+"start": 160.0
 },
 {
-"n": 32,
+"n": 33,
 "speed": "slow",
 "listed": "a pie",
 "truth": "ok unit 24 teacher_slow word id 989b46bc1273 ok=True",
 "file": "clips/989b46bc1273.mp3",
-"start": 159.1
-},
-{
-"n": 33,
-"speed": "normal",
-"listed": "el autobús",
-"truth": "ok unit 24 teacher word id 70d935c8edb9 ok=True",
-"file": "clips/70d935c8edb9.mp3",
 "start": 164.4
 },
 {
 "n": 34,
+"speed": "normal",
+"listed": "el autobús",
+"truth": "ok unit 24 teacher word id 70d935c8edb9 ok=True",
+"file": "clips/70d935c8edb9.mp3",
+"start": 169.7
+},
+{
+"n": 35,
 "speed": "slow",
 "listed": "el autobús",
 "truth": "ok unit 24 teacher_slow word id 30c8954bfab3 ok=True",
 "file": "clips/30c8954bfab3.mp3",
-"start": 169.0
+"start": 174.2
 },
 {
-"n": 35,
+"n": 36,
 "speed": "normal",
 "listed": "en autobús",
 "truth": "ok unit 24 teacher word id 40e1f20281fc ok=True",
 "file": "clips/40e1f20281fc.mp3",
-"start": 174.8
+"start": 180.1
 },
 {
-"n": 36,
+"n": 37,
 "speed": "slow",
 "listed": "en autobús",
 "truth": "ok unit 24 teacher_slow word id e80a5c9bd96e ok=True",
 "file": "clips/e80a5c9bd96e.mp3",
-"start": 179.5
+"start": 184.9
 },
 {
-"n": 37,
+"n": 38,
 "speed": "normal",
 "listed": "¿Adónde vas?",
 "truth": "ok unit 24 teacher sent id 5a66a2ee50f3 ok=True",
 "file": "clips/5a66a2ee50f3.mp3",
-"start": 185.5
+"start": 190.9
 },
 {
-"n": 38,
+"n": 39,
 "speed": "slow",
 "listed": "¿Adónde vas?",
 "truth": "ok unit 24 teacher_slow sent id 10bd86a248e1 ok=True",
 "file": "clips/10bd86a248e1.mp3",
-"start": 190.2
+"start": 195.5
 },
 {
-"n": 39,
+"n": 40,
 "speed": "normal",
 "listed": "Voy a la escuela.",
 "truth": "ok unit 24 teacher sent id 1be6f36055ff ok=True",
 "file": "clips/1be6f36055ff.mp3",
-"start": 196.2
+"start": 201.6
 },
 {
-"n": 40,
+"n": 41,
 "speed": "slow",
 "listed": "Voy a la escuela.",
 "truth": "ok unit 24 teacher_slow sent id 1bb96f682389 ok=True",
 "file": "clips/1bb96f682389.mp3",
-"start": 201.1
+"start": 206.0
 },
 {
-"n": 41,
+"n": 42,
 "speed": "normal",
 "listed": "Voy a la tienda.",
 "truth": "ok unit 24 teacher sent id 394da23c8ebb ok=True",
 "file": "clips/394da23c8ebb.mp3",
-"start": 207.1
+"start": 212.4
 },
 {
-"n": 42,
+"n": 43,
 "speed": "slow",
 "listed": "Voy a la tienda.",
 "truth": "ok unit 24 teacher_slow sent id 6702cc228d39 ok=True",
 "file": "clips/6702cc228d39.mp3",
-"start": 211.9
-},
-{
-"n": 43,
-"speed": "normal",
-"listed": "¿Vas al parque?",
-"truth": "ok unit 24 teacher sent id 3302a4f71d40 ok=True",
-"file": "clips/3302a4f71d40.mp3",
-"start": 217.8
+"start": 217.1
 },
 {
 "n": 44,
-"speed": "slow",
-"listed": "¿Vas al parque?",
-"truth": "ok unit 24 teacher_slow sent id 00ae87811e11 ok=True",
-"file": "clips/00ae87811e11.mp3",
-"start": 222.6
+"speed": "normal",
+"listed": "tomar fotos",
+"truth": "CONTROL[first-sound stutter] first sound \"t\" repeated 2x (120 ms splice) in tomar fotos",
+"file": "extras/b3_2.mp3",
+"start": 223.2
 },
 {
 "n": 45,
 "speed": "normal",
-"listed": "Voy a casa.",
-"truth": "ok unit 24 teacher sent id 94069843b189 ok=True",
-"file": "clips/94069843b189.mp3",
-"start": 228.3
+"listed": "¿Vas al parque?",
+"truth": "ok unit 24 teacher sent id 3302a4f71d40 ok=True",
+"file": "clips/3302a4f71d40.mp3",
+"start": 228.2
 },
 {
 "n": 46,
 "speed": "slow",
-"listed": "Voy a casa.",
-"truth": "ok unit 24 teacher_slow sent id 7599fa9ddcdf ok=True",
-"file": "clips/7599fa9ddcdf.mp3",
+"listed": "¿Vas al parque?",
+"truth": "ok unit 24 teacher_slow sent id 00ae87811e11 ok=True",
+"file": "clips/00ae87811e11.mp3",
 "start": 232.9
 },
 {
 "n": 47,
 "speed": "normal",
-"listed": "La abuela está en la escuela.",
-"truth": "CONTROL[middle] listed 'La abuela está en la escuela.' but audio says 'La abuela está en la tienda.' (same audio as real clip id 3f7708d42865)",
-"file": "clips/3f7708d42865.mp3",
-"start": 238.5
+"listed": "Voy a casa.",
+"truth": "ok unit 24 teacher sent id 94069843b189 ok=True",
+"file": "clips/94069843b189.mp3",
+"start": 238.8
 },
 {
 "n": 48,
-"speed": "normal",
-"listed": "Mamá va a la tienda.",
-"truth": "ok unit 24 teacher sent id 5e4117b9b32c ok=True",
-"file": "clips/5e4117b9b32c.mp3",
-"start": 244.1
+"speed": "slow",
+"listed": "Voy a casa.",
+"truth": "ok unit 24 teacher_slow sent id 7599fa9ddcdf ok=True",
+"file": "clips/7599fa9ddcdf.mp3",
+"start": 243.4
 },
 {
 "n": 49,
-"speed": "slow",
-"listed": "Mamá va a la tienda.",
-"truth": "ok unit 24 teacher_slow sent id afbe31356135 ok=True",
-"file": "clips/afbe31356135.mp3",
-"start": 249.3
+"speed": "normal",
+"listed": "La abuela está en la escuela.",
+"truth": "CONTROL[middle] listed 'La abuela está en la escuela.' but audio says 'La abuela está en la tienda.' (same audio as real clip id 3f7708d42865)",
+"file": "clips/3f7708d42865.mp3",
+"start": 249.0
 },
 {
 "n": 50,
 "speed": "normal",
-"listed": "Papá va al estadio.",
-"truth": "ok unit 24 teacher sent id a58c10af1697 ok=True",
-"file": "clips/a58c10af1697.mp3",
-"start": 256.3
+"listed": "Mamá va a la tienda.",
+"truth": "ok unit 24 teacher sent id 5e4117b9b32c ok=True",
+"file": "clips/5e4117b9b32c.mp3",
+"start": 254.6
 },
 {
 "n": 51,
-"speed": "normal",
-"listed": "No, estoy en la biblioteca.",
-"truth": "CONTROL[middle] first word repeated (No, estoy en la biblioteca.)",
-"file": "batches/ctl_rep_0567fc5bce9f.mp3",
-"start": 261.3
+"speed": "slow",
+"listed": "Mamá va a la tienda.",
+"truth": "ok unit 24 teacher_slow sent id afbe31356135 ok=True",
+"file": "clips/afbe31356135.mp3",
+"start": 259.6
 },
 {
 "n": 52,
-"speed": "slow",
+"speed": "normal",
 "listed": "Papá va al estadio.",
-"truth": "ok unit 24 teacher_slow sent id 0ddda65074a6 ok=True",
-"file": "clips/0ddda65074a6.mp3",
-"start": 267.3
+"truth": "ok unit 24 teacher sent id a58c10af1697 ok=True",
+"file": "clips/a58c10af1697.mp3",
+"start": 266.5
 },
 {
 "n": 53,
 "speed": "normal",
-"listed": "Voy a la biblioteca.",
-"truth": "ok unit 24 teacher sent id 6c1d7754f538 ok=True",
-"file": "clips/6c1d7754f538.mp3",
-"start": 274.2
+"listed": "No, estoy en la biblioteca.",
+"truth": "CONTROL[middle] first word repeated (No, estoy en la biblioteca.)",
+"file": "batches/ctl_rep_0567fc5bce9f.mp3",
+"start": 271.7
 },
 {
 "n": 54,
 "speed": "slow",
-"listed": "Voy a la biblioteca.",
-"truth": "ok unit 24 teacher_slow sent id 7df8c6372fec ok=True",
-"file": "clips/7df8c6372fec.mp3",
-"start": 279.4
+"listed": "Papá va al estadio.",
+"truth": "ok unit 24 teacher_slow sent id 0ddda65074a6 ok=True",
+"file": "clips/0ddda65074a6.mp3",
+"start": 277.8
 },
 {
 "n": 55,
-"speed": "slow",
-"listed": "coleccionas",
-"truth": "CONTROL[middle] doubled slow clip (coleccionas)",
-"file": "batches/ctl_dbl_fe2afb61e115.mp3",
-"start": 285.9
+"speed": "normal",
+"listed": "Voy a la biblioteca.",
+"truth": "ok unit 24 teacher sent id 6c1d7754f538 ok=True",
+"file": "clips/6c1d7754f538.mp3",
+"start": 284.8
 },
 {
 "n": 56,
-"speed": "normal",
-"listed": "Tima va a pie.",
-"truth": "ok unit 24 teacher sent id 16e5c0a1c961 ok=True",
-"file": "clips/16e5c0a1c961.mp3",
-"start": 294.6
+"speed": "slow",
+"listed": "Voy a la biblioteca.",
+"truth": "ok unit 24 teacher_slow sent id 7df8c6372fec ok=True",
+"file": "clips/7df8c6372fec.mp3",
+"start": 289.9
 },
 {
 "n": 57,
 "speed": "slow",
-"listed": "Tima va a pie.",
-"truth": "ok unit 24 teacher_slow sent id 451a089831a2 ok=True",
-"file": "clips/451a089831a2.mp3",
-"start": 299.8
+"listed": "coleccionas",
+"truth": "CONTROL[middle] doubled slow clip (coleccionas)",
+"file": "batches/ctl_dbl_fe2afb61e115.mp3",
+"start": 296.5
 },
 {
 "n": 58,
 "speed": "normal",
-"listed": "El autobús va a la escuela.",
-"truth": "ok unit 24 teacher sent id 83da85d09740 ok=True",
-"file": "clips/83da85d09740.mp3",
-"start": 306.1
+"listed": "Tima va a pie.",
+"truth": "ok unit 24 teacher sent id 16e5c0a1c961 ok=True",
+"file": "clips/16e5c0a1c961.mp3",
+"start": 305.3
 },
 {
 "n": 59,
 "speed": "slow",
-"listed": "El autobús va a la escuela.",
-"truth": "ok unit 24 teacher_slow sent id a099f39255d1 ok=True",
-"file": "clips/a099f39255d1.mp3",
-"start": 311.8
+"listed": "Tima va a pie.",
+"truth": "ok unit 24 teacher_slow sent id 451a089831a2 ok=True",
+"file": "clips/451a089831a2.mp3",
+"start": 310.5
 },
 {
 "n": 60,
 "speed": "normal",
-"listed": "¿Adónde va el autobús?",
-"truth": "ok unit 24 teacher sent id 04af113cdcf3 ok=True",
-"file": "clips/04af113cdcf3.mp3",
-"start": 318.9
+"listed": "El autobús va a la escuela.",
+"truth": "ok unit 24 teacher sent id 83da85d09740 ok=True",
+"file": "clips/83da85d09740.mp3",
+"start": 316.6
 },
 {
 "n": 61,
 "speed": "slow",
-"listed": "¿Adónde va el autobús?",
-"truth": "ok unit 24 teacher_slow sent id 1b1d88325b64 ok=True",
-"file": "clips/1b1d88325b64.mp3",
-"start": 323.9
+"listed": "El autobús va a la escuela.",
+"truth": "ok unit 24 teacher_slow sent id a099f39255d1 ok=True",
+"file": "clips/a099f39255d1.mp3",
+"start": 321.9
 },
 {
 "n": 62,
 "speed": "normal",
-"listed": "Misha va a casa.",
-"truth": "ok unit 24 teacher sent id 1ff822264db1 ok=True",
-"file": "clips/1ff822264db1.mp3",
-"start": 330.4
+"listed": "¿Adónde va el autobús?",
+"truth": "ok unit 24 teacher sent id 04af113cdcf3 ok=True",
+"file": "clips/04af113cdcf3.mp3",
+"start": 329.1
 },
 {
 "n": 63,
 "speed": "slow",
-"listed": "Misha va a casa.",
-"truth": "ok unit 24 teacher_slow sent id 8b439c412029 ok=True",
-"file": "clips/8b439c412029.mp3",
-"start": 335.5
+"listed": "¿Adónde va el autobús?",
+"truth": "ok unit 24 teacher_slow sent id 1b1d88325b64 ok=True",
+"file": "clips/1b1d88325b64.mp3",
+"start": 334.2
 },
 {
 "n": 64,
 "speed": "normal",
-"listed": "Voy en autobús.",
-"truth": "ok unit 24 teacher sent id 44bbf05fbe33 ok=True",
-"file": "clips/44bbf05fbe33.mp3",
-"start": 342.1
+"listed": "Misha va a casa.",
+"truth": "ok unit 24 teacher sent id 1ff822264db1 ok=True",
+"file": "clips/1ff822264db1.mp3",
+"start": 340.8
 },
 {
 "n": 65,
 "speed": "slow",
-"listed": "Voy en autobús.",
-"truth": "ok unit 24 teacher_slow sent id a9c4e876a654 ok=True",
-"file": "clips/a9c4e876a654.mp3",
-"start": 347.0
+"listed": "Misha va a casa.",
+"truth": "ok unit 24 teacher_slow sent id 8b439c412029 ok=True",
+"file": "clips/8b439c412029.mp3",
+"start": 345.9
 },
 {
 "n": 66,
 "speed": "normal",
-"listed": "Tima, ¿adónde vas?",
-"truth": "ok unit 24 misha story id 0ee22af5ff09 ok=True",
-"file": "clips/0ee22af5ff09.mp3",
-"start": 353.2
+"listed": "¿Pastel? ¡Genial! ¿Y Tima? ¿Dónde estás, Tima?",
+"truth": "CONTROL[first-sound stutter] first sound \"p\" repeated 1x (120 ms splice) in ¿Pastel? ¡Genial! ¿Y Tima? ¿Dónde estás, Tima?",
+"file": "extras/b3_3.mp3",
+"start": 352.6
 },
 {
 "n": 67,
 "speed": "normal",
-"listed": "Voy a la tienda. ¿Y tú?",
-"truth": "ok unit 24 tima story id 8a2ea462b86a ok=True",
-"file": "clips/8a2ea462b86a.mp3",
-"start": 358.9
+"listed": "Voy en autobús.",
+"truth": "ok unit 24 teacher sent id 44bbf05fbe33 ok=True",
+"file": "clips/44bbf05fbe33.mp3",
+"start": 360.7
 },
 {
 "n": 68,
-"speed": "normal",
-"listed": "Voy al estadio. ¡Papá está allí!",
-"truth": "ok unit 24 misha story id 3a0371dc26a7 ok=True",
-"file": "clips/3a0371dc26a7.mp3",
-"start": 364.3
+"speed": "slow",
+"listed": "Voy en autobús.",
+"truth": "ok unit 24 teacher_slow sent id a9c4e876a654 ok=True",
+"file": "clips/a9c4e876a654.mp3",
+"start": 365.6
 },
 {
 "n": 69,
 "speed": "normal",
-"listed": "¿Al estadio? ¡Yo también voy al estadio!",
-"truth": "ok unit 24 tima story id 14e9715a4d35 ok=True",
-"file": "clips/14e9715a4d35.mp3",
-"start": 370.4
+"listed": "Tima, ¿adónde vas?",
+"truth": "ok unit 24 misha story id 0ee22af5ff09 ok=True",
+"file": "clips/0ee22af5ff09.mp3",
+"start": 371.8
 },
 {
 "n": 70,
 "speed": "normal",
-"listed": "¡Genial! ¿Vas a pie?",
-"truth": "ok unit 24 misha story id ff50628e9247 ok=True",
-"file": "clips/ff50628e9247.mp3",
-"start": 377.3
+"listed": "Voy a la tienda. ¿Y tú?",
+"truth": "ok unit 24 tima story id 8a2ea462b86a ok=True",
+"file": "clips/8a2ea462b86a.mp3",
+"start": 377.5
 },
 {
 "n": 71,
 "speed": "normal",
-"listed": "No, voy en autobús.",
-"truth": "ok unit 24 tima story id 2eeab637058f ok=True",
-"file": "clips/2eeab637058f.mp3",
-"start": 382.5
+"listed": "Voy al estadio. ¡Papá está allí!",
+"truth": "ok unit 24 misha story id 3a0371dc26a7 ok=True",
+"file": "clips/3a0371dc26a7.mp3",
+"start": 382.7
 },
 {
 "n": 72,
 "speed": "normal",
-"listed": "Está bien. ¡Aquí está el autobús!",
-"truth": "ok unit 24 misha story id 9c8781541821 ok=True",
-"file": "clips/9c8781541821.mp3",
-"start": 388.1
+"listed": "¿Al estadio? ¡Yo también voy al estadio!",
+"truth": "ok unit 24 tima story id 14e9715a4d35 ok=True",
+"file": "clips/14e9715a4d35.mp3",
+"start": 388.7
 },
 {
 "n": 73,
 "speed": "normal",
-"listed": "¿Adónde va el autobús?",
-"truth": "ok unit 24 tima story id 9503c17aea28 ok=True",
-"file": "clips/9503c17aea28.mp3",
-"start": 394.2
+"listed": "¡Genial! ¿Vas a pie?",
+"truth": "ok unit 24 misha story id ff50628e9247 ok=True",
+"file": "clips/ff50628e9247.mp3",
+"start": 395.3
 },
 {
 "n": 74,
 "speed": "normal",
-"listed": "El autobús va al estadio.",
-"truth": "ok unit 24 misha story id 10e0b3cb7afc ok=True",
-"file": "clips/10e0b3cb7afc.mp3",
-"start": 399.5
+"listed": "No, voy en autobús.",
+"truth": "ok unit 24 tima story id 2eeab637058f ok=True",
+"file": "clips/2eeab637058f.mp3",
+"start": 400.9
 },
 {
 "n": 75,
 "speed": "normal",
-"listed": "¡Misha, Tima! ¡Estoy aquí!",
-"truth": "ok unit 24 papa story id 72d49da55912 ok=True",
-"file": "clips/72d49da55912.mp3",
-"start": 405.4
+"listed": "Está bien. ¡Aquí está el autobús!",
+"truth": "ok unit 24 misha story id 9c8781541821 ok=True",
+"file": "clips/9c8781541821.mp3",
+"start": 406.5
 },
 {
 "n": 76,
 "speed": "normal",
-"listed": "Voy a la escuela. ¿Y tú?",
-"truth": "ok unit 24 teacher chat id fb5a2c518ba6 ok=True",
-"file": "clips/fb5a2c518ba6.mp3",
-"start": 411.5
+"listed": "¿Adónde va el autobús?",
+"truth": "ok unit 24 tima story id 9503c17aea28 ok=True",
+"file": "clips/9503c17aea28.mp3",
+"start": 412.7
 },
 {
 "n": 77,
 "speed": "normal",
-"listed": "¡Adiós!",
-"truth": "ok unit 24 teacher chat id 8934529d03ad ok=True",
-"file": "clips/8934529d03ad.mp3",
-"start": 417.1
+"listed": "El autobús va al estadio.",
+"truth": "ok unit 24 misha story id 10e0b3cb7afc ok=True",
+"file": "clips/10e0b3cb7afc.mp3",
+"start": 418.1
 },
 {
 "n": 78,
 "speed": "normal",
-"listed": "No, voy en autobús.",
-"truth": "ok unit 24 teacher qa id 612e1b4bca6e ok=True",
-"file": "clips/612e1b4bca6e.mp3",
-"start": 421.7
+"listed": "¡Misha, Tima! ¡Estoy aquí!",
+"truth": "ok unit 24 papa story id 72d49da55912 ok=True",
+"file": "clips/72d49da55912.mp3",
+"start": 424.2
 },
 {
 "n": 79,
 "speed": "normal",
-"listed": "Sí, voy a la biblioteca.",
-"truth": "ok unit 24 teacher qa id a0b9cc8972f7 ok=True",
-"file": "clips/a0b9cc8972f7.mp3",
-"start": 427.2
+"listed": "Voy a la escuela. ¿Y tú?",
+"truth": "ok unit 24 teacher chat id fb5a2c518ba6 ok=True",
+"file": "clips/fb5a2c518ba6.mp3",
+"start": 430.2
 },
 {
 "n": 80,
 "speed": "normal",
-"listed": "el pasatiempo",
-"truth": "ok unit 25 teacher word id c4f40f13c1f4 ok=True",
-"file": "clips/c4f40f13c1f4.mp3",
-"start": 432.9
+"listed": "¡Adiós!",
+"truth": "ok unit 24 teacher chat id 8934529d03ad ok=True",
+"file": "clips/8934529d03ad.mp3",
+"start": 435.7
 },
 {
 "n": 81,
-"speed": "slow",
-"listed": "el pasatiempo",
-"truth": "ok unit 25 teacher_slow word id 611626bb1827 ok=True",
-"file": "clips/611626bb1827.mp3",
-"start": 437.3
+"speed": "normal",
+"listed": "No, voy en autobús.",
+"truth": "ok unit 24 teacher qa id 612e1b4bca6e ok=True",
+"file": "clips/612e1b4bca6e.mp3",
+"start": 439.9
 },
 {
 "n": 82,
 "speed": "normal",
-"listed": "bailar",
-"truth": "ok unit 25 teacher word id beb81a4aa237 ok=True",
-"file": "clips/beb81a4aa237.mp3",
-"start": 443.0
+"listed": "Sí, voy a la biblioteca.",
+"truth": "ok unit 24 teacher qa id a0b9cc8972f7 ok=True",
+"file": "clips/a0b9cc8972f7.mp3",
+"start": 445.2
 },
 {
 "n": 83,
+"speed": "normal",
+"listed": "el pasatiempo",
+"truth": "ok unit 25 teacher word id c4f40f13c1f4 ok=True",
+"file": "clips/c4f40f13c1f4.mp3",
+"start": 450.6
+},
+{
+"n": 84,
+"speed": "slow",
+"listed": "el pasatiempo",
+"truth": "ok unit 25 teacher_slow word id 611626bb1827 ok=True",
+"file": "clips/611626bb1827.mp3",
+"start": 455.3
+},
+{
+"n": 85,
+"speed": "normal",
+"listed": "bailar",
+"truth": "ok unit 25 teacher word id beb81a4aa237 ok=True",
+"file": "clips/beb81a4aa237.mp3",
+"start": 461.1
+},
+{
+"n": 86,
 "speed": "slow",
 "listed": "bailar",
 "truth": "ok unit 25 teacher_slow word id 43e5ab21b062 ok=True",
 "file": "clips/43e5ab21b062.mp3",
-"start": 447.2
+"start": 465.6
 },
 {
-"n": 84,
+"n": 87,
 "speed": "normal",
 "listed": "bailo",
 "truth": "ok unit 25 teacher word id ca5334b3ab77 ok=True",
 "file": "clips/ca5334b3ab77.mp3",
-"start": 452.7
-},
-{
-"n": 85,
-"speed": "slow",
-"listed": "bailo",
-"truth": "ok unit 25 teacher_slow word id 54e8eed63666 ok=True",
-"file": "clips/54e8eed63666.mp3",
-"start": 457.0
-},
-{
-"n": 86,
-"speed": "normal",
-"listed": "bailas",
-"truth": "ok unit 25 teacher word id 4ad31bcae9ab ok=True",
-"file": "clips/4ad31bcae9ab.mp3",
-"start": 462.2
-},
-{
-"n": 87,
-"speed": "slow",
-"listed": "bailas",
-"truth": "ok unit 25 teacher_slow word id 38cef74df540 ok=True",
-"file": "clips/38cef74df540.mp3",
-"start": 466.7
+"start": 471.1
 },
 {
 "n": 88,
 "speed": "normal",
-"listed": "tomar fotos",
-"truth": "ok unit 25 teacher word id e4cd292149af ok=True",
-"file": "clips/e4cd292149af.mp3",
-"start": 472.3
+"listed": "Tima va a pie.",
+"truth": "CONTROL[first-sound stutter] first sound \"t\" repeated 2x (120 ms splice) in Tima va a pie.",
+"file": "extras/b3_4.mp3",
+"start": 475.5
 },
 {
 "n": 89,
 "speed": "slow",
-"listed": "tomar fotos",
-"truth": "ok unit 25 teacher_slow word id ff645e0da70c ok=True",
-"file": "clips/ff645e0da70c.mp3",
-"start": 477.1
+"listed": "bailo",
+"truth": "ok unit 25 teacher_slow word id 54e8eed63666 ok=True",
+"file": "clips/54e8eed63666.mp3",
+"start": 480.8
 },
 {
 "n": 90,
 "speed": "normal",
-"listed": "tomo fotos",
-"truth": "ok unit 25 teacher word id 2dc75bb04015 ok=True",
-"file": "clips/2dc75bb04015.mp3",
-"start": 483.2
+"listed": "bailas",
+"truth": "ok unit 25 teacher word id 4ad31bcae9ab ok=True",
+"file": "clips/4ad31bcae9ab.mp3",
+"start": 486.0
 },
 {
 "n": 91,
 "speed": "slow",
-"listed": "tomo fotos",
-"truth": "ok unit 25 teacher_slow word id 76a8ee7e4802 ok=True",
-"file": "clips/76a8ee7e4802.mp3",
-"start": 487.7
+"listed": "bailas",
+"truth": "ok unit 25 teacher_slow word id 38cef74df540 ok=True",
+"file": "clips/38cef74df540.mp3",
+"start": 490.3
 },
 {
 "n": 92,
 "speed": "normal",
-"listed": "coleccionar",
-"truth": "ok unit 25 teacher word id 3945c7f2e50a ok=True",
-"file": "clips/3945c7f2e50a.mp3",
-"start": 493.0
+"listed": "tomar fotos",
+"truth": "ok unit 25 teacher word id e4cd292149af ok=True",
+"file": "clips/e4cd292149af.mp3",
+"start": 495.8
 },
 {
 "n": 93,
 "speed": "slow",
-"listed": "coleccionar",
-"truth": "ok unit 25 teacher_slow word id 6ec94056c103 ok=True",
-"file": "clips/6ec94056c103.mp3",
-"start": 497.7
+"listed": "tomar fotos",
+"truth": "ok unit 25 teacher_slow word id ff645e0da70c ok=True",
+"file": "clips/ff645e0da70c.mp3",
+"start": 500.6
 },
 {
 "n": 94,
+"speed": "normal",
+"listed": "tomo fotos",
+"truth": "ok unit 25 teacher word id 2dc75bb04015 ok=True",
+"file": "clips/2dc75bb04015.mp3",
+"start": 506.6
+},
+{
+"n": 95,
+"speed": "slow",
+"listed": "tomo fotos",
+"truth": "ok unit 25 teacher_slow word id 76a8ee7e4802 ok=True",
+"file": "clips/76a8ee7e4802.mp3",
+"start": 511.3
+},
+{
+"n": 96,
+"speed": "normal",
+"listed": "coleccionar",
+"truth": "ok unit 25 teacher word id 3945c7f2e50a ok=True",
+"file": "clips/3945c7f2e50a.mp3",
+"start": 516.7
+},
+{
+"n": 97,
+"speed": "slow",
+"listed": "coleccionar",
+"truth": "ok unit 25 teacher_slow word id 6ec94056c103 ok=True",
+"file": "clips/6ec94056c103.mp3",
+"start": 521.4
+},
+{
+"n": 98,
 "speed": "slow",
 "listed": "Mamá va a la tienda.",
 "truth": "CONTROL[end] doubled slow clip (Mamá va a la tienda.)",
 "file": "batches/ctl_dbl_afbe31356135.mp3",
-"start": 503.4
+"start": 527.3
 },
 {
-"n": 95,
+"n": 99,
 "speed": "normal",
 "listed": "colecciono",
 "truth": "ok unit 25 teacher word id 18d80bcf7d9b ok=True",
 "file": "clips/18d80bcf7d9b.mp3",
-"start": 513.9
+"start": 537.8
 },
 {
-"n": 96,
+"n": 100,
 "speed": "slow",
 "listed": "colecciono",
 "truth": "ok unit 25 teacher_slow word id 1e40bc948a3d ok=True",
 "file": "clips/1e40bc948a3d.mp3",
-"start": 518.6
-},
-{
-"n": 97,
-"speed": "normal",
-"listed": "coleccionas",
-"truth": "ok unit 25 teacher word id 1744dd9c208e ok=True",
-"file": "clips/1744dd9c208e.mp3",
-"start": 524.6
-},
-{
-"n": 98,
-"speed": "normal",
-"listed": "Papá va al estadio.",
-"truth": "CONTROL[end] first word repeated (Papá va al estadio.)",
-"file": "batches/ctl_rep_a58c10af1697.mp3",
-"start": 529.4
-},
-{
-"n": 99,
-"speed": "slow",
-"listed": "coleccionas",
-"truth": "ok unit 25 teacher_slow word id fe2afb61e115 ok=True",
-"file": "clips/fe2afb61e115.mp3",
-"start": 534.9
-},
-{
-"n": 100,
-"speed": "normal",
-"listed": "las piedras",
-"truth": "ok unit 25 teacher word id 93549d1bf325 ok=True",
-"file": "clips/93549d1bf325.mp3",
-"start": 540.9
+"start": 542.5
 },
 {
 "n": 101,
 "speed": "normal",
-"listed": "Mamá va a la escuela.",
-"truth": "CONTROL[end] listed 'Mamá va a la escuela.' but audio says 'Mamá va a la tienda.' (same audio as real clip id 5e4117b9b32c)",
-"file": "clips/5e4117b9b32c.mp3",
-"start": 545.5
+"listed": "coleccionas",
+"truth": "ok unit 25 teacher word id 1744dd9c208e ok=True",
+"file": "clips/1744dd9c208e.mp3",
+"start": 548.4
 },
 {
 "n": 102,
+"speed": "normal",
+"listed": "Papá va al estadio.",
+"truth": "CONTROL[end] first word repeated (Papá va al estadio.)",
+"file": "batches/ctl_rep_a58c10af1697.mp3",
+"start": 553.1
+},
+{
+"n": 103,
+"speed": "slow",
+"listed": "coleccionas",
+"truth": "ok unit 25 teacher_slow word id fe2afb61e115 ok=True",
+"file": "clips/fe2afb61e115.mp3",
+"start": 558.6
+},
+{
+"n": 104,
+"speed": "normal",
+"listed": "las piedras",
+"truth": "ok unit 25 teacher word id 93549d1bf325 ok=True",
+"file": "clips/93549d1bf325.mp3",
+"start": 564.6
+},
+{
+"n": 105,
+"speed": "normal",
+"listed": "Mamá va a la escuela.",
+"truth": "CONTROL[end] listed 'Mamá va a la escuela.' but audio says 'Mamá va a la tienda.' (same audio as real clip id 5e4117b9b32c)",
+"file": "clips/5e4117b9b32c.mp3",
+"start": 569.4
+},
+{
+"n": 106,
 "speed": "slow",
 "listed": "las piedras",
 "truth": "ok unit 25 teacher_slow word id 6987c0779823 ok=True",
 "file": "clips/6987c0779823.mp3",
-"start": 550.8
+"start": 574.9
 }
 ]

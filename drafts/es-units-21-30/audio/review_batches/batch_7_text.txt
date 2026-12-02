@@ -1,7 +1,7 @@
 BATCH 7 OF 7 - AUDIO REVIEW (one audio file: batch_7.mp3, plus this text)
 
 HOW THE AUDIO FILE WORKS
-batch_7.mp3 contains 102 clips one after another. Before each clip a man's English voice says "Clip 1", "Clip 2" and so on, then the Spanish clip follows, then a pause. The list at the bottom of this text gives, for each clip number, whether it is normal or slow speed and the exact text it is SUPPOSED to say. Use the announced number to match. If the numbers you hear do not match the list (a number missing, repeated, or out of order), say so at the top of your report. Listen to the whole file. Report every clip; do not stop early. Clips near the end matter as much as the first ones.
+batch_7.mp3 contains 106 clips one after another. Before each clip a man's English voice says "Clip 1", "Clip 2" and so on, then the Spanish clip follows, then a pause. The list at the bottom of this text gives, for each clip number, whether it is normal or slow speed and the exact text it is SUPPOSED to say. Use the announced number to match. If the numbers you hear do not match the list (a number missing, repeated, or out of order), say so at the top of your report. Listen to the whole file. Report every clip; do not stop early. Clips near the end matter as much as the first ones.
 
 Please redo the whole review from scratch, following these steps. Do not reuse your earlier answers.
 
@@ -14,6 +14,7 @@ If you cannot actually hear the audio, say so in one line and stop. Do not guess
 STEP 1 - WRITE WHAT YOU HEARD
 For every clip, first write down exactly what you hear, word by word, as a transcript. Write what is actually said, not what it should say. Rules for the transcript:
 - If a word or phrase is said twice, write it twice ("qué qué hace papá").
+- If the first sound of a word is repeated, write it with hyphens, as heard ("p-papá"). Never write it as the clean word.
 - If a word is wrong, missing, added, or cut off, write it as heard. Do not tidy it, correct it, or fill it in from the text.
 - Do not look at the expected text in the list below until you have written the transcript for that clip.
 
@@ -22,6 +23,7 @@ Compare your transcript with the expected text in the list below. Any difference
 
 CODES
 REPEAT   A word or the whole sentence is said twice, or the clip restarts. This happened often, especially at the START of slow clips and in the first word, so listen to the first second of every clip with extra care.
+STUTTER  The first sound or syllable of a word is repeated, or the voice stammers on a sound at the start of a word (for example "p-papá", "t-t-tengo", "qu-qué"). Listen for this at the start of EVERY clip, normal speed and slow. It is short and easy to miss.
 WORDS    The transcript differs from the expected text (wrong, missing, added word, or a different sentence).
 SOUND    A word is mispronounced (r/rr, ll, j, h, ñ, a swallowed syllable, an English-sounding vowel). Name the word.
 STRESS   Wrong syllable stressed (papá said as PA-pa), or the sentence melody is wrong (a question that sounds like a statement, or the reverse).
@@ -70,84 +72,88 @@ Clip 18 | normal | Buenos días, maestra.
 Clip 19 | slow | Buenos días, maestra.
 Clip 20 | normal | Perdón, maestra.
 Clip 21 | slow | Perdón, maestra.
-Clip 22 | normal | ¡Buenos días, maestra!
-Clip 23 | normal | ¡Buenos días, Misha! Hoy tenemos matemáticas. ¿Escribes?
-Clip 24 | normal | Sí, escribo.
-Clip 25 | normal | Tima, ¿qué haces en clase?
-Clip 26 | normal | Leo.
-Clip 27 | normal | Tima, ¡tenemos matemáticas!
-Clip 28 | normal | Uy... ¡Perdón, maestra!
-Clip 29 | normal | ¡Recreo!
-Clip 30 | normal | ¡Genial! En el recreo juego al fútbol.
-Clip 31 | normal | ¿Qué haces en clase?
-Clip 32 | normal | Escribo. ¿Y tú?
-Clip 33 | normal | Leo.
-Clip 34 | normal | Sí, estoy en el salón.
-Clip 35 | normal | Sí, hoy tenemos matemáticas.
-Clip 36 | normal | No, es el recreo.
-Clip 37 | normal | la primavera
-Clip 38 | slow | la primavera
-Clip 39 | normal | el otoño
-Clip 40 | slow | el otoño
-Clip 41 | normal | la estación
-Clip 42 | slow | la estación
-Clip 43 | normal | el mes
-Clip 44 | slow | el mes
-Clip 45 | normal | el cumpleaños
-Clip 46 | slow | el cumpleaños
-Clip 47 | slow | ¿Qué haces en el recreo?
-Clip 48 | normal | mayo
-Clip 49 | slow | mayo
-Clip 50 | normal | julio
-Clip 51 | normal | Sí, en primavera hace buen tiempo.
-Clip 52 | slow | julio
-Clip 53 | normal | diciembre
-Clip 54 | slow | diciembre
-Clip 55 | normal | Tu cumpleaños es en mayo. ¿Y tú?
-Clip 56 | normal | enero
-Clip 57 | slow | enero
-Clip 58 | normal | en primavera
-Clip 59 | slow | en primavera
-Clip 60 | normal | en otoño
-Clip 61 | slow | en otoño
-Clip 62 | normal | ¿Cuándo es tu cumpleaños?
-Clip 63 | slow | ¿Cuándo es tu cumpleaños?
-Clip 64 | normal | Invierno, primavera, verano, otoño.
-Clip 65 | slow | Invierno, primavera, verano, otoño.
-Clip 66 | normal | En invierno hace frío.
-Clip 67 | slow | En invierno hace frío.
-Clip 68 | normal | En primavera hace buen tiempo.
-Clip 69 | slow | En primavera hace buen tiempo.
-Clip 70 | normal | En verano hace mucho calor.
-Clip 71 | slow | En verano hace mucho calor.
-Clip 72 | normal | En otoño llueve.
-Clip 73 | slow | En otoño llueve.
-Clip 74 | normal | Mi cumpleaños es en mayo.
-Clip 75 | slow | Mi cumpleaños es en mayo.
-Clip 76 | normal | Mi cumpleaños es en julio.
-Clip 77 | slow | Mi cumpleaños es en julio.
-Clip 78 | normal | Mi cumpleaños es en diciembre.
-Clip 79 | slow | Mi cumpleaños es en diciembre.
-Clip 80 | normal | Mi cumpleaños es en enero.
-Clip 81 | slow | Mi cumpleaños es en enero.
-Clip 82 | normal | ¿Qué mes es?
-Clip 83 | slow | ¿Qué mes es?
-Clip 84 | normal | Ahora es otoño.
-Clip 85 | slow | Ahora es otoño.
-Clip 86 | normal | Mamá, ¿cuándo es tu cumpleaños?
-Clip 87 | normal | Mi cumpleaños es en mayo.
-Clip 88 | normal | ¿En mayo? ¡Genial! ¡En primavera hace buen tiempo!
-Clip 89 | normal | Mi cumpleaños es en julio.
-Clip 90 | normal | ¡En verano hace mucho calor!
-Clip 91 | normal | Y mi cumpleaños es en enero.
-Clip 92 | normal | ¡En invierno hace frío!
-Clip 93 | normal | ¿Y cuándo es tu cumpleaños, Misha?
-Clip 94 | slow | el mes
-Clip 95 | normal | Mi cumpleaños es en diciembre. ¡En invierno nieva!
-Clip 96 | normal | Mi cumpleaños es en mayo. ¿Y tú?
-Clip 97 | normal | Sí, en verano hace calor.
-Clip 98 | normal | No, estoy en el salón.
-Clip 99 | normal | Sí, en invierno hace frío.
-Clip 100 | normal | Sí, en primavera hace buen tiempo.
-Clip 101 | normal | Invierno, primavera, verano, otoño.
-Clip 102 | normal | Sí, ahora es invierno.
+Clip 22 | normal | ¿Qué mes es?
+Clip 23 | normal | ¡Buenos días, maestra!
+Clip 24 | normal | ¡Buenos días, Misha! Hoy tenemos matemáticas. ¿Escribes?
+Clip 25 | normal | Sí, escribo.
+Clip 26 | normal | Tima, ¿qué haces en clase?
+Clip 27 | normal | Leo.
+Clip 28 | normal | Tima, ¡tenemos matemáticas!
+Clip 29 | normal | Uy... ¡Perdón, maestra!
+Clip 30 | normal | ¡Recreo!
+Clip 31 | normal | ¡Genial! En el recreo juego al fútbol.
+Clip 32 | normal | ¿Qué haces en clase?
+Clip 33 | normal | Escribo. ¿Y tú?
+Clip 34 | normal | Leo.
+Clip 35 | normal | Sí, estoy en el salón.
+Clip 36 | normal | Sí, hoy tenemos matemáticas.
+Clip 37 | normal | No, es el recreo.
+Clip 38 | normal | la primavera
+Clip 39 | slow | la primavera
+Clip 40 | normal | el otoño
+Clip 41 | slow | el otoño
+Clip 42 | normal | la estación
+Clip 43 | slow | la estación
+Clip 44 | normal | ¿Qué haces en el recreo?
+Clip 45 | normal | el mes
+Clip 46 | slow | el mes
+Clip 47 | normal | el cumpleaños
+Clip 48 | slow | el cumpleaños
+Clip 49 | slow | ¿Qué haces en el recreo?
+Clip 50 | normal | mayo
+Clip 51 | slow | mayo
+Clip 52 | normal | julio
+Clip 53 | normal | Sí, en primavera hace buen tiempo.
+Clip 54 | slow | julio
+Clip 55 | normal | diciembre
+Clip 56 | slow | diciembre
+Clip 57 | normal | Tu cumpleaños es en mayo. ¿Y tú?
+Clip 58 | normal | enero
+Clip 59 | slow | enero
+Clip 60 | normal | en primavera
+Clip 61 | slow | en primavera
+Clip 62 | normal | en otoño
+Clip 63 | slow | en otoño
+Clip 64 | normal | ¿Cuándo es tu cumpleaños?
+Clip 65 | slow | ¿Cuándo es tu cumpleaños?
+Clip 66 | normal | Perdón, maestra.
+Clip 67 | normal | Invierno, primavera, verano, otoño.
+Clip 68 | slow | Invierno, primavera, verano, otoño.
+Clip 69 | normal | En invierno hace frío.
+Clip 70 | slow | En invierno hace frío.
+Clip 71 | normal | En primavera hace buen tiempo.
+Clip 72 | slow | En primavera hace buen tiempo.
+Clip 73 | normal | En verano hace mucho calor.
+Clip 74 | slow | En verano hace mucho calor.
+Clip 75 | normal | En otoño llueve.
+Clip 76 | slow | En otoño llueve.
+Clip 77 | normal | Mi cumpleaños es en mayo.
+Clip 78 | slow | Mi cumpleaños es en mayo.
+Clip 79 | normal | Mi cumpleaños es en julio.
+Clip 80 | slow | Mi cumpleaños es en julio.
+Clip 81 | normal | Mi cumpleaños es en diciembre.
+Clip 82 | slow | Mi cumpleaños es en diciembre.
+Clip 83 | normal | Mi cumpleaños es en enero.
+Clip 84 | slow | Mi cumpleaños es en enero.
+Clip 85 | normal | ¿Qué mes es?
+Clip 86 | slow | ¿Qué mes es?
+Clip 87 | normal | Ahora es otoño.
+Clip 88 | normal | Tima, ¿qué haces en clase?
+Clip 89 | slow | Ahora es otoño.
+Clip 90 | normal | Mamá, ¿cuándo es tu cumpleaños?
+Clip 91 | normal | Mi cumpleaños es en mayo.
+Clip 92 | normal | ¿En mayo? ¡Genial! ¡En primavera hace buen tiempo!
+Clip 93 | normal | Mi cumpleaños es en julio.
+Clip 94 | normal | ¡En verano hace mucho calor!
+Clip 95 | normal | Y mi cumpleaños es en enero.
+Clip 96 | normal | ¡En invierno hace frío!
+Clip 97 | normal | ¿Y cuándo es tu cumpleaños, Misha?
+Clip 98 | slow | el mes
+Clip 99 | normal | Mi cumpleaños es en diciembre. ¡En invierno nieva!
+Clip 100 | normal | Mi cumpleaños es en mayo. ¿Y tú?
+Clip 101 | normal | Sí, en verano hace calor.
+Clip 102 | normal | No, estoy en el salón.
+Clip 103 | normal | Sí, en invierno hace frío.
+Clip 104 | normal | Sí, en primavera hace buen tiempo.
+Clip 105 | normal | Invierno, primavera, verano, otoño.
+Clip 106 | normal | Sí, ahora es invierno.

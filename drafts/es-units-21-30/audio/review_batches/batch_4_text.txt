@@ -1,7 +1,7 @@
 BATCH 4 OF 7 - AUDIO REVIEW (one audio file: batch_4.mp3, plus this text)
 
 HOW THE AUDIO FILE WORKS
-batch_4.mp3 contains 102 clips one after another. Before each clip a man's English voice says "Clip 1", "Clip 2" and so on, then the Spanish clip follows, then a pause. The list at the bottom of this text gives, for each clip number, whether it is normal or slow speed and the exact text it is SUPPOSED to say. Use the announced number to match. If the numbers you hear do not match the list (a number missing, repeated, or out of order), say so at the top of your report. Listen to the whole file. Report every clip; do not stop early. Clips near the end matter as much as the first ones.
+batch_4.mp3 contains 106 clips one after another. Before each clip a man's English voice says "Clip 1", "Clip 2" and so on, then the Spanish clip follows, then a pause. The list at the bottom of this text gives, for each clip number, whether it is normal or slow speed and the exact text it is SUPPOSED to say. Use the announced number to match. If the numbers you hear do not match the list (a number missing, repeated, or out of order), say so at the top of your report. Listen to the whole file. Report every clip; do not stop early. Clips near the end matter as much as the first ones.
 
 Please redo the whole review from scratch, following these steps. Do not reuse your earlier answers.
 
@@ -14,6 +14,7 @@ If you cannot actually hear the audio, say so in one line and stop. Do not guess
 STEP 1 - WRITE WHAT YOU HEARD
 For every clip, first write down exactly what you hear, word by word, as a transcript. Write what is actually said, not what it should say. Rules for the transcript:
 - If a word or phrase is said twice, write it twice ("qué qué hace papá").
+- If the first sound of a word is repeated, write it with hyphens, as heard ("p-papá"). Never write it as the clean word.
 - If a word is wrong, missing, added, or cut off, write it as heard. Do not tidy it, correct it, or fill it in from the text.
 - Do not look at the expected text in the list below until you have written the transcript for that clip.
 
@@ -22,6 +23,7 @@ Compare your transcript with the expected text in the list below. Any difference
 
 CODES
 REPEAT   A word or the whole sentence is said twice, or the clip restarts. This happened often, especially at the START of slow clips and in the first word, so listen to the first second of every clip with extra care.
+STUTTER  The first sound or syllable of a word is repeated, or the voice stammers on a sound at the start of a word (for example "p-papá", "t-t-tengo", "qu-qué"). Listen for this at the start of EVERY clip, normal speed and slow. It is short and easy to miss.
 WORDS    The transcript differs from the expected text (wrong, missing, added word, or a different sentence).
 SOUND    A word is mispronounced (r/rr, ll, j, h, ñ, a swallowed syllable, an English-sounding vowel). Name the word.
 STRESS   Wrong syllable stressed (papá said as PA-pa), or the sentence melody is wrong (a question that sounds like a statement, or the reverse).
@@ -67,84 +69,88 @@ Clip 18 | normal | Tomo fotos en el parque.
 Clip 19 | slow | Tomo fotos en el parque.
 Clip 20 | normal | ¿Coleccionas monedas?
 Clip 21 | slow | ¿Coleccionas monedas?
-Clip 22 | normal | Colecciono piedras.
-Clip 23 | slow | Colecciono piedras.
-Clip 24 | normal | Juego videojuegos.
-Clip 25 | slow | Juego videojuegos.
-Clip 26 | normal | A mamá le gusta bailar.
-Clip 27 | slow | A mamá le gusta bailar.
-Clip 28 | normal | ¿Te gusta tomar fotos?
-Clip 29 | slow | ¿Te gusta tomar fotos?
-Clip 30 | normal | Tengo monedas y piedras.
-Clip 31 | slow | Tengo monedas y piedras.
-Clip 32 | normal | Tima, ¿tienes un pasatiempo?
-Clip 33 | normal | ¡Sí! Tomo fotos.
-Clip 34 | normal | ¡Genial! Y yo colecciono piedras.
-Clip 35 | normal | ¿Piedras? ¿Es un pasatiempo?
-Clip 36 | normal | ¡Sí! Aquí tienes mis piedras.
-Clip 37 | normal | Misha, ¿bailas?
-Clip 38 | normal | ¡Sí! Bailo y juego videojuegos.
-Clip 39 | normal | Misha, ¡me encanta coleccionar monedas!
-Clip 40 | normal | ¿Coleccionas monedas?
-Clip 41 | normal | No. Colecciono piedras.
-Clip 42 | normal | Sí, bailo. ¿Y tú?
-Clip 43 | normal | Sí, bailo.
-Clip 44 | normal | Sí, me gusta tomar fotos.
-Clip 45 | normal | Sí, juego videojuegos.
-Clip 46 | normal | No, colecciono piedras.
-Clip 47 | normal | Papá leyó ayer.
-Clip 48 | normal | Sí, me encanta bailar.
-Clip 49 | normal | ayer
-Clip 50 | slow | ayer
-Clip 51 | normal | Vi la tele.
-Clip 52 | normal | estuve
-Clip 53 | slow | estuve
-Clip 54 | normal | estuviste
-Clip 55 | slow | ¿Bailas?
-Clip 56 | slow | estuviste
-Clip 57 | normal | estuvo
-Clip 58 | slow | estuvo
-Clip 59 | normal | leí
-Clip 60 | slow | leí
-Clip 61 | normal | leyó
-Clip 62 | slow | leyó
-Clip 63 | normal | vi
-Clip 64 | slow | vi
-Clip 65 | normal | vio
-Clip 66 | slow | vio
-Clip 67 | normal | jugué
-Clip 68 | slow | jugué
-Clip 69 | normal | jugó
-Clip 70 | slow | jugó
-Clip 71 | normal | caminé
-Clip 72 | slow | caminé
-Clip 73 | normal | caminó
-Clip 74 | slow | caminó
-Clip 75 | normal | fui
-Clip 76 | slow | fui
-Clip 77 | normal | por el parque
-Clip 78 | slow | por el parque
-Clip 79 | normal | Ayer estuve en casa.
-Clip 80 | slow | Ayer estuve en casa.
-Clip 81 | normal | Ayer mamá estuvo en la tienda.
-Clip 82 | slow | Ayer mamá estuvo en la tienda.
-Clip 83 | normal | ¿Dónde estuviste ayer?
-Clip 84 | slow | ¿Dónde estuviste ayer?
-Clip 85 | normal | Caminé por el parque.
-Clip 86 | slow | Caminé por el parque.
-Clip 87 | normal | Ayer leí un libro.
-Clip 88 | slow | Ayer leí un libro.
-Clip 89 | normal | Mamá leyó ayer.
-Clip 90 | slow | Mamá leyó ayer.
-Clip 91 | normal | Vi la tele.
-Clip 92 | slow | Vi la tele.
-Clip 93 | normal | La abuela vio la tele.
-Clip 94 | normal | No, bailo. ¿Y tú?
-Clip 95 | slow | La abuela vio la tele.
-Clip 96 | normal | Tima jugó al ajedrez.
-Clip 97 | slow | Tima jugó al ajedrez.
-Clip 98 | normal | Sí, es mi pasatiempo.
-Clip 99 | normal | Ayer papá estuvo en casa.
-Clip 100 | slow | Ayer papá estuvo en casa.
-Clip 101 | slow | Bailo en casa.
-Clip 102 | normal | Jugué al fútbol.
+Clip 22 | normal | por el parque
+Clip 23 | normal | Colecciono piedras.
+Clip 24 | slow | Colecciono piedras.
+Clip 25 | normal | Juego videojuegos.
+Clip 26 | slow | Juego videojuegos.
+Clip 27 | normal | A mamá le gusta bailar.
+Clip 28 | slow | A mamá le gusta bailar.
+Clip 29 | normal | ¿Te gusta tomar fotos?
+Clip 30 | slow | ¿Te gusta tomar fotos?
+Clip 31 | normal | Tengo monedas y piedras.
+Clip 32 | slow | Tengo monedas y piedras.
+Clip 33 | normal | Tima, ¿tienes un pasatiempo?
+Clip 34 | normal | ¡Sí! Tomo fotos.
+Clip 35 | normal | ¡Genial! Y yo colecciono piedras.
+Clip 36 | normal | ¿Piedras? ¿Es un pasatiempo?
+Clip 37 | normal | ¡Sí! Aquí tienes mis piedras.
+Clip 38 | normal | Misha, ¿bailas?
+Clip 39 | normal | ¡Sí! Bailo y juego videojuegos.
+Clip 40 | normal | Misha, ¡me encanta coleccionar monedas!
+Clip 41 | normal | ¿Coleccionas monedas?
+Clip 42 | normal | No. Colecciono piedras.
+Clip 43 | normal | Sí, bailo. ¿Y tú?
+Clip 44 | normal | Tima jugó al ajedrez.
+Clip 45 | normal | Sí, bailo.
+Clip 46 | normal | Sí, me gusta tomar fotos.
+Clip 47 | normal | Sí, juego videojuegos.
+Clip 48 | normal | No, colecciono piedras.
+Clip 49 | normal | Papá leyó ayer.
+Clip 50 | normal | Sí, me encanta bailar.
+Clip 51 | normal | ayer
+Clip 52 | slow | ayer
+Clip 53 | normal | Vi la tele.
+Clip 54 | normal | estuve
+Clip 55 | slow | estuve
+Clip 56 | normal | estuviste
+Clip 57 | slow | ¿Bailas?
+Clip 58 | slow | estuviste
+Clip 59 | normal | estuvo
+Clip 60 | slow | estuvo
+Clip 61 | normal | leí
+Clip 62 | slow | leí
+Clip 63 | normal | leyó
+Clip 64 | slow | leyó
+Clip 65 | normal | vi
+Clip 66 | normal | ¿Piedras? ¿Es un pasatiempo?
+Clip 67 | slow | vi
+Clip 68 | normal | vio
+Clip 69 | slow | vio
+Clip 70 | normal | jugué
+Clip 71 | slow | jugué
+Clip 72 | normal | jugó
+Clip 73 | slow | jugó
+Clip 74 | normal | caminé
+Clip 75 | slow | caminé
+Clip 76 | normal | caminó
+Clip 77 | slow | caminó
+Clip 78 | normal | fui
+Clip 79 | slow | fui
+Clip 80 | normal | por el parque
+Clip 81 | slow | por el parque
+Clip 82 | normal | Ayer estuve en casa.
+Clip 83 | slow | Ayer estuve en casa.
+Clip 84 | normal | Ayer mamá estuvo en la tienda.
+Clip 85 | slow | Ayer mamá estuvo en la tienda.
+Clip 86 | normal | ¿Dónde estuviste ayer?
+Clip 87 | slow | ¿Dónde estuviste ayer?
+Clip 88 | normal | ¿Tienes un pasatiempo?
+Clip 89 | normal | Caminé por el parque.
+Clip 90 | slow | Caminé por el parque.
+Clip 91 | normal | Ayer leí un libro.
+Clip 92 | slow | Ayer leí un libro.
+Clip 93 | normal | Mamá leyó ayer.
+Clip 94 | slow | Mamá leyó ayer.
+Clip 95 | normal | Vi la tele.
+Clip 96 | slow | Vi la tele.
+Clip 97 | normal | La abuela vio la tele.
+Clip 98 | normal | No, bailo. ¿Y tú?
+Clip 99 | slow | La abuela vio la tele.
+Clip 100 | normal | Tima jugó al ajedrez.
+Clip 101 | slow | Tima jugó al ajedrez.
+Clip 102 | normal | Sí, es mi pasatiempo.
+Clip 103 | normal | Ayer papá estuvo en casa.
+Clip 104 | slow | Ayer papá estuvo en casa.
+Clip 105 | slow | Bailo en casa.
+Clip 106 | normal | Jugué al fútbol.
