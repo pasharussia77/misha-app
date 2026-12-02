@@ -78,7 +78,9 @@ ins=open('/tmp/w/audio_b/INSTRUCTIONS_v2.txt',encoding='utf8').read().split('\n'
 ins=ins.replace('in the order of clip_list.txt:','in clip-number order:').replace('file name | OK','Clip N | OK').replace('clip_list.txt','the list below')
 key_all={}
 ONLY=[int(x) for x in os.environ.get('ONLY_BATCH','').split(',') if x]
+INS_BASE=ins
 for b in range(NB):
+    ins=INS_BASE
     if ONLY and (b+1) not in ONLY: continue
     chunk=items[offs[b]:offs[b]+SIZES[b]]
     if not chunk: continue
