@@ -1,0 +1,50 @@
+[
+ {
+  "unit": 12,
+  "es": "Vivo aquí, en Estados Unidos.",
+  "en": "I live here, in the United States.",
+  "decision": "adopt"
+ },
+ {
+  "unit": 12,
+  "es": "Hablo español.",
+  "en": "I speak Spanish.",
+  "decision": "adopt"
+ },
+ {
+  "unit": 13,
+  "es": "¿Qué hace papá?",
+  "en": "What is Dad doing?",
+  "decision": "adopt"
+ },
+ {
+  "unit": 15,
+  "es": "¿No tienes frío?",
+  "en": "Aren’t you cold?",
+  "decision": "adopt"
+ },
+ {
+  "unit": 17,
+  "es": "¿Qué te duele?",
+  "en": "What hurts?",
+  "decision": "adopt"
+ },
+ {
+  "unit": 18,
+  "es": "¡Aquí estoy!",
+  "en": "Here I am!",
+  "decision": "adopt"
+ },
+ {
+  "unit": 19,
+  "es": "¿Qué hay para el desayuno?",
+  "en": "What’s for breakfast?",
+  "decision": "adopt"
+ },
+ {
+  "unit": 20,
+  "es": "Está bien.",
+  "en": "It’s OK.",
+  "decision": "adopt"
+ }
+]

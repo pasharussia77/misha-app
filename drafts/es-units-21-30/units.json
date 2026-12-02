@@ -1,0 +1,2825 @@
+{
+ "21": {
+  "title": "Music",
+  "storyTitle": "The forest concert",
+  "doneLine": "You can talk about music and say who plays and sings!",
+  "words": [
+   {
+    "es": "la canción",
+    "en": "song",
+    "tr": "lah kahn-SYOHN"
+   },
+   {
+    "es": "cantar",
+    "en": "to sing",
+    "tr": "kahn-TAHR"
+   },
+   {
+    "es": "canto",
+    "en": "I sing",
+    "tr": "KAHN-toh"
+   },
+   {
+    "es": "cantas",
+    "en": "you sing",
+    "tr": "KAHN-tahs"
+   },
+   {
+    "es": "canta",
+    "en": "he / she sings",
+    "tr": "KAHN-tah"
+   },
+   {
+    "es": "la guitarra",
+    "en": "guitar",
+    "tr": "lah ghee-TAH-rrah"
+   },
+   {
+    "es": "el piano",
+    "en": "piano",
+    "tr": "ehl PYAH-noh"
+   },
+   {
+    "es": "tocar",
+    "en": "to play (an instrument)",
+    "tr": "toh-KAHR"
+   },
+   {
+    "es": "toco",
+    "en": "I play (an instrument)",
+    "tr": "TOH-koh"
+   },
+   {
+    "es": "tocas",
+    "en": "you play (an instrument)",
+    "tr": "TOH-kahs"
+   },
+   {
+    "es": "toca",
+    "en": "he / she plays (an instrument)",
+    "tr": "TOH-kah"
+   },
+   {
+    "es": "fuerte",
+    "en": "loud, loudly",
+    "tr": "FWEHR-teh"
+   },
+   {
+    "es": "bajito",
+    "en": "softly, quietly",
+    "tr": "bah-HEE-toh"
+   },
+   {
+    "es": "el concierto",
+    "en": "concert",
+    "tr": "ehl kohn-SYEHR-toh"
+   }
+  ],
+  "sentences": [
+   {
+    "es": "Me gusta la música.",
+    "en": "I like music.",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "Esta es mi canción.",
+    "en": "This is my song.",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "¿Te gusta cantar?",
+    "en": "Do you like to sing?",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "Canto en casa.",
+    "en": "I sing at home.",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "¿Cantas en la escuela?",
+    "en": "Do you sing at school?",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "Mi papá toca la guitarra.",
+    "en": "My dad plays the guitar.",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "Yo toco el piano.",
+    "en": "I play the piano.",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "Tima canta muy fuerte.",
+    "en": "Tima sings very loudly.",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "Mamá canta bajito.",
+    "en": "Mom sings softly.",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "Hoy es el concierto.",
+    "en": "The concert is today.",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "Toco la guitarra y canto.",
+    "en": "I play the guitar and sing.",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "¡Bajito! Misha toca el piano.",
+    "en": "Quiet! Misha is playing the piano.",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "No sé cantar.",
+    "en": "I can’t sing.",
+    "phraseRule": true,
+    "src": "C"
+   },
+   {
+    "es": "¡No te preocupes!",
+    "en": "Don’t worry!",
+    "phraseRule": true,
+    "src": "C"
+   }
+  ],
+  "story": [
+   {
+    "who": "misha",
+    "es": "Tima, ¡hoy es el concierto!",
+    "en": "Tima, the concert is today!"
+   },
+   {
+    "who": "tima",
+    "es": "¿El concierto? No sé cantar.",
+    "en": "The concert? I can’t sing."
+   },
+   {
+    "who": "misha",
+    "es": "Yo toco la guitarra y tú tocas el piano.",
+    "en": "I play the guitar, and you play the piano."
+   },
+   {
+    "q": "What does Misha play?",
+    "options": [
+     "the guitar",
+     "the piano",
+     "nothing"
+    ],
+    "answer": 0
+   },
+   {
+    "who": "tima",
+    "es": "¿El piano? Está bien.",
+    "en": "The piano? OK."
+   },
+   {
+    "who": "misha",
+    "es": "¿Y quién canta?",
+    "en": "And who sings?"
+   },
+   {
+    "who": "mama",
+    "es": "Yo canto. ¡Esta es mi canción!",
+    "en": "I sing. This is my song!"
+   },
+   {
+    "q": "Who sings at the concert?",
+    "options": [
+     "Mom",
+     "Tima",
+     "Misha"
+    ],
+    "answer": 0
+   },
+   {
+    "who": "tima",
+    "es": "Misha, ¡bajito! Mamá canta.",
+    "en": "Misha, quiet! Mom is singing."
+   },
+   {
+    "who": "misha",
+    "es": "¡Mamá, cantas muy bien!",
+    "en": "Mom, you sing very well!"
+   },
+   {
+    "who": "mama",
+    "es": "¡Gracias, Misha! Tima, ¡no te preocupes! Yo canto fuerte.",
+    "en": "Thank you, Misha! Tima, don’t worry! I sing loudly."
+   },
+   {
+    "q": "How do you say “I play the guitar”?",
+    "options": [
+     "Toco la guitarra.",
+     "Canto la guitarra.",
+     "Mi papá toca la guitarra."
+    ],
+    "answer": 0
+   }
+  ],
+  "chat": [
+   {
+    "side": "l",
+    "es": "¿Te gusta la música?",
+    "en": "Do you like music?"
+   },
+   {
+    "side": "r",
+    "es": "¡Sí! Toco la guitarra. ¿Y tú?",
+    "en": "Yes! I play the guitar. And you?"
+   },
+   {
+    "side": "l",
+    "es": "Yo canto en casa.",
+    "en": "I sing at home."
+   },
+   {
+    "side": "r",
+    "es": "¡Genial!",
+    "en": "Great!"
+   }
+  ],
+  "tips": [
+   "«Tocar» = to play an instrument: toco la guitarra. For games and sports Spanish uses «jugar»: juego al fútbol.",
+   "Verb endings: yo canto, tú cantas, él canta; yo toco, tú tocas, él toca.",
+   "«¡No te preocupes!» = Don’t worry! You say it to a friend or a kid (tú). To an adult you say «No se preocupe».",
+   "«Bajito» (softly) is common in Latin America. «Fuerte» means loud (and also strong)."
+  ],
+  "qa": [
+   {
+    "q": "¿Te gusta la música?",
+    "hint": "Say: yes, I like music",
+    "a": "Sí, me gusta la música."
+   },
+   {
+    "q": "¿Cantas en casa?",
+    "hint": "Say: yes, I sing at home",
+    "a": "Sí, canto en casa."
+   },
+   {
+    "q": "¿Tu papá toca la guitarra?",
+    "hint": "Say: yes, my dad plays the guitar",
+    "a": "Sí, mi papá toca la guitarra."
+   },
+   {
+    "q": "¿Tocas el piano?",
+    "hint": "Say: no, I play the guitar",
+    "a": "No, toco la guitarra."
+   },
+   {
+    "q": "¿Mamá canta fuerte?",
+    "hint": "Say: no, Mom sings softly",
+    "a": "No, mamá canta bajito."
+   },
+   {
+    "q": "¿Hoy es el concierto?",
+    "hint": "Say: yes, the concert is today",
+    "a": "Sí, hoy es el concierto."
+   }
+  ]
+ },
+ "22": {
+  "title": "Questions",
+  "storyTitle": "Whose backpack is this?",
+  "doneLine": "You can ask «¿Cuándo?», «¿Por qué?» and «¿De quién es?»!",
+  "words": [
+   {
+    "es": "¿cuándo?",
+    "en": "when",
+    "tr": "KWAHN-doh"
+   },
+   {
+    "es": "¿por qué?",
+    "en": "why",
+    "tr": "pohr KEH"
+   },
+   {
+    "es": "porque",
+    "en": "because",
+    "tr": "POHR-keh"
+   },
+   {
+    "es": "¿cómo?",
+    "en": "how",
+    "tr": "KOH-moh"
+   },
+   {
+    "es": "¿De quién es?",
+    "en": "Whose is it?",
+    "tr": "deh KYEHN ehs"
+   },
+   {
+    "es": "la pregunta",
+    "en": "question",
+    "tr": "lah preh-GOON-tah"
+   },
+   {
+    "es": "la respuesta",
+    "en": "answer",
+    "tr": "lah rrehs-PWEHS-tah"
+   },
+   {
+    "es": "sé",
+    "en": "I know",
+    "tr": "seh"
+   },
+   {
+    "es": "sabes",
+    "en": "you know",
+    "tr": "SAH-behs"
+   },
+   {
+    "es": "no sé",
+    "en": "I don’t know",
+    "tr": "noh SEH"
+   }
+  ],
+  "sentences": [
+   {
+    "es": "¿Cuándo es el concierto?",
+    "en": "When is the concert?",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "¿Por qué no tocas?",
+    "en": "Why aren’t you playing?",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "Porque estoy cansado.",
+    "en": "Because I’m tired.",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "¿De quién es este teléfono?",
+    "en": "Whose phone is this?",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "Es mi teléfono.",
+    "en": "It’s my phone.",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "¿De quién es esta mochila?",
+    "en": "Whose backpack is this?",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "Es mi mochila.",
+    "en": "It’s my backpack.",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "¿De quién es el pastel?",
+    "en": "Whose cake is it?",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "Es el pastel de Misha.",
+    "en": "It’s Misha’s cake.",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "¿Sabes dónde está papá?",
+    "en": "Do you know where Dad is?",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "No sé. ¿Y tú?",
+    "en": "I don’t know. And you?",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "Es una pregunta. ¿Dónde está la respuesta?",
+    "en": "It’s a question. Where is the answer?",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "Tengo una pregunta.",
+    "en": "I have a question.",
+    "phraseRule": true,
+    "src": "C"
+   }
+  ],
+  "story": [
+   {
+    "who": "misha",
+    "es": "Tima, ¿de quién es esta mochila?",
+    "en": "Tima, whose backpack is this?"
+   },
+   {
+    "who": "tima",
+    "es": "No es mi mochila. No sé.",
+    "en": "It’s not my backpack. I don’t know."
+   },
+   {
+    "q": "Is the backpack Tima’s?",
+    "options": [
+     "No",
+     "Yes",
+     "It’s Misha’s"
+    ],
+    "answer": 0
+   },
+   {
+    "who": "misha",
+    "es": "Papá, ¿es tu mochila?",
+    "en": "Dad, is this your backpack?"
+   },
+   {
+    "who": "papa",
+    "es": "Sí, es mi mochila.",
+    "en": "Yes, it’s my backpack."
+   },
+   {
+    "who": "tima",
+    "es": "¿Por qué está aquí?",
+    "en": "Why is it here?"
+   },
+   {
+    "who": "papa",
+    "es": "Porque estoy en casa.",
+    "en": "Because I’m home."
+   },
+   {
+    "q": "Whose backpack is it?",
+    "options": [
+     "Dad’s",
+     "Tima’s",
+     "Mom’s"
+    ],
+    "answer": 0
+   },
+   {
+    "who": "mama",
+    "es": "Misha, tengo una pregunta. ¿De quién es este teléfono?",
+    "en": "Misha, I have a question. Whose phone is this?"
+   },
+   {
+    "who": "misha",
+    "es": "¡Es mi teléfono!",
+    "en": "It’s my phone!"
+   },
+   {
+    "who": "mama",
+    "es": "Aquí está tu teléfono, Misha.",
+    "en": "Here is your phone, Misha."
+   },
+   {
+    "q": "How do you say “I don’t know”?",
+    "options": [
+     "No sé.",
+     "Sé.",
+     "¿Sabes?"
+    ],
+    "answer": 0
+   }
+  ],
+  "chat": [
+   {
+    "side": "l",
+    "es": "¿De quién es esta mochila?",
+    "en": "Whose backpack is this?"
+   },
+   {
+    "side": "r",
+    "es": "Es mi mochila. ¿Sabes dónde está papá?",
+    "en": "It’s my backpack. Do you know where Dad is?"
+   },
+   {
+    "side": "l",
+    "es": "No sé.",
+    "en": "I don’t know."
+   },
+   {
+    "side": "r",
+    "es": "Está bien.",
+    "en": "OK."
+   }
+  ],
+  "tips": [
+   "«¿De quién es?» works for everything: ¿De quién es el teléfono? ¿De quién es la mochila? The words don’t change. The answer can be «Es de Misha» (It’s Misha’s).",
+   "«¿Por qué?» (two words, accent on «qué») asks why. «Porque» (one word) answers: ¿Por qué…? Porque…",
+   "«Sé» with an accent = I know. «Sabes» = you know. You already met «sé nadar» (I can swim, I know how)."
+  ],
+  "qa": [
+   {
+    "q": "¿De quién es este teléfono?",
+    "hint": "Say: it’s my phone",
+    "a": "Es mi teléfono."
+   },
+   {
+    "q": "¿De quién es esta mochila?",
+    "hint": "Say: it’s my backpack",
+    "a": "Es mi mochila."
+   },
+   {
+    "q": "¿De quién es el pastel?",
+    "hint": "Say: it’s Misha’s cake",
+    "a": "Es el pastel de Misha."
+   },
+   {
+    "q": "¿Sabes dónde está papá?",
+    "hint": "Say: no, I don’t know",
+    "a": "No, no sé."
+   },
+   {
+    "q": "¿Cuándo es el concierto?",
+    "hint": "Say: the concert is today",
+    "a": "El concierto es hoy."
+   },
+   {
+    "q": "¿Por qué no tocas?",
+    "hint": "Say: because I’m tired",
+    "a": "Porque estoy cansado."
+   }
+  ]
+ },
+ "23": {
+  "title": "In town",
+  "storyTitle": "Where is everyone?",
+  "doneLine": "You can say where you are in town!",
+  "words": [
+   {
+    "es": "la tienda",
+    "en": "store",
+    "tr": "lah TYEHN-dah"
+   },
+   {
+    "es": "la calle",
+    "en": "street",
+    "tr": "lah KAH-yeh"
+   },
+   {
+    "es": "afuera",
+    "en": "outside",
+    "tr": "ah-FWEH-rah"
+   },
+   {
+    "es": "el café",
+    "en": "café",
+    "tr": "ehl kah-FEH"
+   },
+   {
+    "es": "el museo",
+    "en": "museum",
+    "tr": "ehl moo-SEH-oh"
+   },
+   {
+    "es": "el cine",
+    "en": "movie theater",
+    "tr": "ehl SEE-neh"
+   },
+   {
+    "es": "la biblioteca",
+    "en": "library",
+    "tr": "lah bee-blyoh-TEH-kah"
+   },
+   {
+    "es": "en la tienda",
+    "en": "at the store",
+    "tr": "ehn lah TYEHN-dah"
+   },
+   {
+    "es": "en el café",
+    "en": "at the café",
+    "tr": "ehn ehl kah-FEH"
+   },
+   {
+    "es": "en el museo",
+    "en": "at the museum",
+    "tr": "ehn ehl moo-SEH-oh"
+   },
+   {
+    "es": "en el cine",
+    "en": "at the movies",
+    "tr": "ehn ehl SEE-neh"
+   },
+   {
+    "es": "en la biblioteca",
+    "en": "at the library",
+    "tr": "ehn lah bee-blyoh-TEH-kah"
+   }
+  ],
+  "sentences": [
+   {
+    "es": "Esto es una tienda.",
+    "en": "This is a store.",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "Mamá está en la tienda.",
+    "en": "Mom is at the store.",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "¿Dónde estás? Estoy en el café.",
+    "en": "Where are you? I’m at the café.",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "Tima está afuera.",
+    "en": "Tima is outside.",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "¿Estás en el cine?",
+    "en": "Are you at the movies?",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "Estoy en la biblioteca.",
+    "en": "I’m at the library.",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "Papá está en el museo.",
+    "en": "Dad is at the museum.",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "Leo en la biblioteca.",
+    "en": "I read at the library.",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "Mi abuela está en la tienda.",
+    "en": "My grandma is at the store.",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "Misha está en el cine con Tima.",
+    "en": "Misha is at the movies with Tima.",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "Allí está la calle y aquí está el café.",
+    "en": "There’s the street, and here’s the café.",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "Hace frío afuera.",
+    "en": "It’s cold outside.",
+    "phraseRule": false,
+    "src": "C"
+   }
+  ],
+  "story": [
+   {
+    "who": "misha",
+    "es": "Mamá, ¿dónde estás?",
+    "en": "Mom, where are you?"
+   },
+   {
+    "who": "mama",
+    "es": "Estoy en la tienda.",
+    "en": "I’m at the store."
+   },
+   {
+    "who": "misha",
+    "es": "¿Y papá? ¿Dónde está papá?",
+    "en": "And Dad? Where is Dad?"
+   },
+   {
+    "who": "mama",
+    "es": "Papá no está en el museo. Está en el café.",
+    "en": "Dad isn’t at the museum. He’s at the café."
+   },
+   {
+    "q": "Where is Mom?",
+    "options": [
+     "at the store",
+     "at the museum",
+     "at the café"
+    ],
+    "answer": 0
+   },
+   {
+    "who": "papa",
+    "es": "¡Misha, estoy en el café! ¡Como pastel!",
+    "en": "Misha, I’m at the café! I’m eating cake!"
+   },
+   {
+    "who": "misha",
+    "es": "¿Pastel? ¡Genial! ¿Y Tima? ¿Dónde estás, Tima?",
+    "en": "Cake? Great! And Tima? Where are you, Tima?"
+   },
+   {
+    "who": "tima",
+    "es": "Estoy afuera. ¡Hace frío aquí!",
+    "en": "I’m outside. It’s cold here!"
+   },
+   {
+    "q": "Where is Tima?",
+    "options": [
+     "outside",
+     "at the café",
+     "at the library"
+    ],
+    "answer": 0
+   },
+   {
+    "who": "papa",
+    "es": "Misha, ¿estás en la biblioteca?",
+    "en": "Misha, are you at the library?"
+   },
+   {
+    "who": "misha",
+    "es": "¡No! Estoy afuera con Tima.",
+    "en": "No! I’m outside with Tima."
+   },
+   {
+    "q": "How do you say “I’m at the library”?",
+    "options": [
+     "Estoy en la biblioteca.",
+     "Estoy en el cine.",
+     "Estoy afuera."
+    ],
+    "answer": 0
+   }
+  ],
+  "chat": [
+   {
+    "side": "l",
+    "es": "¿Dónde estás?",
+    "en": "Where are you?"
+   },
+   {
+    "side": "r",
+    "es": "Estoy en la biblioteca. ¿Y tú?",
+    "en": "I’m at the library. And you?"
+   },
+   {
+    "side": "l",
+    "es": "Estoy en el café. ¡Como pastel!",
+    "en": "I’m at the café. I’m eating cake!"
+   },
+   {
+    "side": "r",
+    "es": "¡Genial!",
+    "en": "Great!"
+   }
+  ],
+  "tips": [
+   "«En» + the place: en la tienda, en el museo. The place word doesn’t change.",
+   "«El cine» = the movie theater. «Voy al cine» = I’m going to the movies.",
+   "To say where someone is, use «estar»: estoy, estás, está."
+  ],
+  "qa": [
+   {
+    "q": "¿Dónde está mamá?",
+    "hint": "Say: Mom is at the store",
+    "a": "Mamá está en la tienda."
+   },
+   {
+    "q": "¿Dónde está papá?",
+    "hint": "Say: Dad is at the museum",
+    "a": "Papá está en el museo."
+   },
+   {
+    "q": "¿Estás en el cine?",
+    "hint": "Say: no, I’m at the library",
+    "a": "No, estoy en la biblioteca."
+   },
+   {
+    "q": "¿Dónde estás?",
+    "hint": "Say: I’m at the café",
+    "a": "Estoy en el café."
+   },
+   {
+    "q": "¿Dónde está Tima?",
+    "hint": "Say: Tima is outside",
+    "a": "Tima está afuera."
+   },
+   {
+    "q": "¿Dónde está la abuela?",
+    "hint": "Say: Grandma is at the store",
+    "a": "La abuela está en la tienda."
+   }
+  ]
+ },
+ "24": {
+  "title": "Where are you going?",
+  "storyTitle": "To the stadium",
+  "doneLine": "You can say where you are going!",
+  "words": [
+   {
+    "es": "¿adónde?",
+    "en": "where to",
+    "tr": "ah-DOHN-deh"
+   },
+   {
+    "es": "ir",
+    "en": "to go",
+    "tr": "eer"
+   },
+   {
+    "es": "voy",
+    "en": "I go, I’m going",
+    "tr": "boy"
+   },
+   {
+    "es": "vas",
+    "en": "you go, you’re going",
+    "tr": "bahs"
+   },
+   {
+    "es": "va",
+    "en": "he / she goes, is going",
+    "tr": "bah"
+   },
+   {
+    "es": "a",
+    "en": "to",
+    "tr": "ah"
+   },
+   {
+    "es": "el estadio",
+    "en": "stadium",
+    "tr": "ehl ehs-TAH-dyoh"
+   },
+   {
+    "es": "a casa",
+    "en": "(go) home",
+    "tr": "ah KAH-sah"
+   },
+   {
+    "es": "a pie",
+    "en": "on foot",
+    "tr": "ah PYEH"
+   },
+   {
+    "es": "el autobús",
+    "en": "bus",
+    "tr": "ehl ow-toh-BOOS"
+   },
+   {
+    "es": "en autobús",
+    "en": "by bus",
+    "tr": "ehn ow-toh-BOOS"
+   }
+  ],
+  "sentences": [
+   {
+    "es": "¿Adónde vas?",
+    "en": "Where are you going?",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "Voy a la escuela.",
+    "en": "I’m going to school.",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "Voy a la tienda.",
+    "en": "I’m going to the store.",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "¿Vas al parque?",
+    "en": "Are you going to the park?",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "Voy a casa.",
+    "en": "I’m going home.",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "Mamá va a la tienda.",
+    "en": "Mom is going to the store.",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "Papá va al estadio.",
+    "en": "Dad is going to the stadium.",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "Voy a la biblioteca.",
+    "en": "I’m going to the library.",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "Tima va a pie.",
+    "en": "Tima is walking.",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "El autobús va a la escuela.",
+    "en": "The bus goes to school.",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "¿Adónde va el autobús?",
+    "en": "Where is the bus going?",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "Misha va a casa.",
+    "en": "Misha is going home.",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "Voy en autobús.",
+    "en": "I’m going by bus.",
+    "phraseRule": true,
+    "src": "C"
+   }
+  ],
+  "story": [
+   {
+    "who": "misha",
+    "es": "Tima, ¿adónde vas?",
+    "en": "Tima, where are you going?"
+   },
+   {
+    "who": "tima",
+    "es": "Voy a la tienda. ¿Y tú?",
+    "en": "I’m going to the store. And you?"
+   },
+   {
+    "who": "misha",
+    "es": "Voy al estadio. ¡Papá está allí!",
+    "en": "I’m going to the stadium. Dad is there!"
+   },
+   {
+    "q": "Where is Misha going?",
+    "options": [
+     "to the stadium",
+     "to the store",
+     "home"
+    ],
+    "answer": 0
+   },
+   {
+    "who": "tima",
+    "es": "¿Al estadio? ¡Yo también voy al estadio!",
+    "en": "To the stadium? I’m going to the stadium too!"
+   },
+   {
+    "who": "misha",
+    "es": "¡Genial! ¿Vas a pie?",
+    "en": "Great! Are you walking?"
+   },
+   {
+    "who": "tima",
+    "es": "No, voy en autobús.",
+    "en": "No, I’m taking the bus."
+   },
+   {
+    "who": "misha",
+    "es": "Está bien. ¡Aquí está el autobús!",
+    "en": "OK. Here’s the bus!"
+   },
+   {
+    "who": "tima",
+    "es": "¿Adónde va el autobús?",
+    "en": "Where is the bus going?"
+   },
+   {
+    "who": "misha",
+    "es": "El autobús va al estadio.",
+    "en": "The bus is going to the stadium."
+   },
+   {
+    "q": "How does Tima go?",
+    "options": [
+     "by bus",
+     "on foot",
+     "by car"
+    ],
+    "answer": 0
+   },
+   {
+    "who": "papa",
+    "es": "¡Misha, Tima! ¡Estoy aquí!",
+    "en": "Misha, Tima! I’m here!"
+   },
+   {
+    "q": "How do you say “I’m going home”?",
+    "options": [
+     "Voy a casa.",
+     "Va a casa.",
+     "¿Vas a casa?"
+    ],
+    "answer": 0
+   }
+  ],
+  "chat": [
+   {
+    "side": "l",
+    "es": "¿Adónde vas?",
+    "en": "Where are you going?"
+   },
+   {
+    "side": "r",
+    "es": "Voy a la escuela. ¿Y tú?",
+    "en": "I’m going to school. And you?"
+   },
+   {
+    "side": "l",
+    "es": "Voy a casa.",
+    "en": "I’m going home."
+   },
+   {
+    "side": "r",
+    "es": "¡Adiós!",
+    "en": "Bye!"
+   }
+  ],
+  "tips": [
+   "«Ir» (to go) is irregular: yo voy, tú vas, él / ella va.",
+   "«¿Adónde vas?» asks about a direction (to where). «¿Dónde estás?» asks about a place. Going: «Voy a la escuela». Being there: «Estoy en la escuela».",
+   "«A + el» becomes «al»: voy al parque, voy al estadio. With «la» it stays «a la»: voy a la escuela.",
+   "«A casa» = (going) home. «En casa» = (being) at home. In Mexico many people say «camión» for bus; «autobús» is understood everywhere."
+  ],
+  "qa": [
+   {
+    "q": "¿Adónde vas?",
+    "hint": "Say: I’m going to school",
+    "a": "Voy a la escuela."
+   },
+   {
+    "q": "¿Adónde va mamá?",
+    "hint": "Say: Mom is going to the store",
+    "a": "Mamá va a la tienda."
+   },
+   {
+    "q": "¿Vas a pie?",
+    "hint": "Say: no, I’m going by bus",
+    "a": "No, voy en autobús."
+   },
+   {
+    "q": "¿Adónde va papá?",
+    "hint": "Say: Dad is going to the stadium",
+    "a": "Papá va al estadio."
+   },
+   {
+    "q": "¿Vas a la biblioteca?",
+    "hint": "Say: yes, I’m going to the library",
+    "a": "Sí, voy a la biblioteca."
+   },
+   {
+    "q": "¿Adónde va Misha?",
+    "hint": "Say: Misha is going home",
+    "a": "Misha va a casa."
+   }
+  ]
+ },
+ "25": {
+  "title": "Hobbies",
+  "storyTitle": "Hobby day",
+  "doneLine": "You can talk about your hobbies!",
+  "words": [
+   {
+    "es": "el pasatiempo",
+    "en": "hobby",
+    "tr": "ehl pah-sah-TYEHM-poh"
+   },
+   {
+    "es": "bailar",
+    "en": "to dance",
+    "tr": "bye-LAHR"
+   },
+   {
+    "es": "bailo",
+    "en": "I dance",
+    "tr": "BYE-loh"
+   },
+   {
+    "es": "bailas",
+    "en": "you dance",
+    "tr": "BYE-lahs"
+   },
+   {
+    "es": "tomar fotos",
+    "en": "to take photos",
+    "tr": "toh-MAHR FOH-tohs"
+   },
+   {
+    "es": "tomo fotos",
+    "en": "I take photos",
+    "tr": "TOH-moh FOH-tohs"
+   },
+   {
+    "es": "coleccionar",
+    "en": "to collect",
+    "tr": "koh-lehk-syoh-NAHR"
+   },
+   {
+    "es": "colecciono",
+    "en": "I collect",
+    "tr": "koh-lehk-SYOH-noh"
+   },
+   {
+    "es": "coleccionas",
+    "en": "you collect",
+    "tr": "koh-lehk-SYOH-nahs"
+   },
+   {
+    "es": "las piedras",
+    "en": "rocks",
+    "tr": "lahs PYEH-drahs"
+   },
+   {
+    "es": "las monedas",
+    "en": "coins",
+    "tr": "lahs moh-NEH-dahs"
+   },
+   {
+    "es": "los videojuegos",
+    "en": "video games",
+    "tr": "lohs bee-deh-oh-HWEH-gohs"
+   }
+  ],
+  "sentences": [
+   {
+    "es": "¿Tienes un pasatiempo?",
+    "en": "Do you have a hobby?",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "Sí, es mi pasatiempo.",
+    "en": "Yes, it’s my hobby.",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "Bailo en casa.",
+    "en": "I dance at home.",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "¿Bailas?",
+    "en": "Do you dance?",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "Me encanta bailar.",
+    "en": "I love to dance.",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "Tomo fotos en el parque.",
+    "en": "I take photos in the park.",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "¿Coleccionas monedas?",
+    "en": "Do you collect coins?",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "Colecciono piedras.",
+    "en": "I collect rocks.",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "Juego videojuegos.",
+    "en": "I play video games.",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "A mamá le gusta bailar.",
+    "en": "Mom likes to dance.",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "¿Te gusta tomar fotos?",
+    "en": "Do you like taking photos?",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "Tengo monedas y piedras.",
+    "en": "I have coins and rocks.",
+    "phraseRule": false,
+    "src": "C"
+   }
+  ],
+  "story": [
+   {
+    "who": "misha",
+    "es": "Tima, ¿tienes un pasatiempo?",
+    "en": "Tima, do you have a hobby?"
+   },
+   {
+    "who": "tima",
+    "es": "¡Sí! Tomo fotos.",
+    "en": "Yes! I take photos."
+   },
+   {
+    "who": "misha",
+    "es": "¡Genial! Y yo colecciono piedras.",
+    "en": "Great! And I collect rocks."
+   },
+   {
+    "q": "What does Tima do?",
+    "options": [
+     "takes photos",
+     "collects rocks",
+     "dances"
+    ],
+    "answer": 0
+   },
+   {
+    "who": "tima",
+    "es": "¿Piedras? ¿Es un pasatiempo?",
+    "en": "Rocks? Is that a hobby?"
+   },
+   {
+    "who": "misha",
+    "es": "¡Sí! Aquí tienes mis piedras.",
+    "en": "Yes! Here are my rocks."
+   },
+   {
+    "who": "mama",
+    "es": "Misha, ¿bailas?",
+    "en": "Misha, do you dance?"
+   },
+   {
+    "who": "misha",
+    "es": "¡Sí! Bailo y juego videojuegos.",
+    "en": "Yes! I dance and play video games."
+   },
+   {
+    "q": "What does Mom ask?",
+    "options": [
+     "Do you dance?",
+     "Do you collect rocks?",
+     "Do you play video games?"
+    ],
+    "answer": 0
+   },
+   {
+    "who": "papa",
+    "es": "Misha, ¡me encanta coleccionar monedas!",
+    "en": "Misha, I love collecting coins!"
+   },
+   {
+    "who": "papa",
+    "es": "¿Coleccionas monedas?",
+    "en": "Do you collect coins?"
+   },
+   {
+    "who": "misha",
+    "es": "No. Colecciono piedras.",
+    "en": "No. I collect rocks."
+   },
+   {
+    "q": "How do you say “I collect coins”?",
+    "options": [
+     "Colecciono monedas.",
+     "Coleccionas monedas.",
+     "Tomo monedas."
+    ],
+    "answer": 0
+   }
+  ],
+  "chat": [
+   {
+    "side": "l",
+    "es": "¿Tienes un pasatiempo?",
+    "en": "Do you have a hobby?"
+   },
+   {
+    "side": "r",
+    "es": "Sí, bailo. ¿Y tú?",
+    "en": "Yes, I dance. And you?"
+   },
+   {
+    "side": "l",
+    "es": "Tomo fotos.",
+    "en": "I take photos."
+   },
+   {
+    "side": "r",
+    "es": "¡Genial!",
+    "en": "Great!"
+   }
+  ],
+  "tips": [
+   "Verbs that end in -ar: yo bailo, tú bailas; yo colecciono, tú coleccionas; yo tomo.",
+   "Plural words: el → los, la → las, and the word gets an -s: las piedras, las monedas, los videojuegos.",
+   "«Tomar fotos» is common in Latin America. You may also hear «sacar fotos». In Spain people say «hacer fotos».",
+   "Many people say «juego videojuegos»; others say «juego a los videojuegos». Both are fine."
+  ],
+  "qa": [
+   {
+    "q": "¿Tienes un pasatiempo?",
+    "hint": "Say: yes, I dance",
+    "a": "Sí, bailo."
+   },
+   {
+    "q": "¿Qué coleccionas?",
+    "hint": "Say: I collect rocks",
+    "a": "Colecciono piedras."
+   },
+   {
+    "q": "¿Te gusta tomar fotos?",
+    "hint": "Say: yes, I like taking photos",
+    "a": "Sí, me gusta tomar fotos."
+   },
+   {
+    "q": "¿Juegas videojuegos?",
+    "hint": "Say: yes, I play video games",
+    "a": "Sí, juego videojuegos."
+   },
+   {
+    "q": "¿Coleccionas monedas?",
+    "hint": "Say: no, I collect rocks",
+    "a": "No, colecciono piedras."
+   },
+   {
+    "q": "¿Te gusta bailar?",
+    "hint": "Say: yes, I love dancing",
+    "a": "Sí, me encanta bailar."
+   }
+  ]
+ },
+ "26": {
+  "title": "Yesterday",
+  "storyTitle": "Who did what yesterday?",
+  "doneLine": "You can say what you did yesterday!",
+  "words": [
+   {
+    "es": "ayer",
+    "en": "yesterday",
+    "tr": "ah-YEHR"
+   },
+   {
+    "es": "estuve",
+    "en": "I was (somewhere)",
+    "tr": "ehs-TOO-beh"
+   },
+   {
+    "es": "estuviste",
+    "en": "you were (somewhere)",
+    "tr": "ehs-too-BEES-teh"
+   },
+   {
+    "es": "estuvo",
+    "en": "he / she was (somewhere)",
+    "tr": "ehs-TOO-boh"
+   },
+   {
+    "es": "leí",
+    "en": "I read",
+    "tr": "leh-EE"
+   },
+   {
+    "es": "leyó",
+    "en": "he / she read",
+    "tr": "leh-YOH"
+   },
+   {
+    "es": "vi",
+    "en": "I watched, I saw",
+    "tr": "bee"
+   },
+   {
+    "es": "vio",
+    "en": "he / she watched",
+    "tr": "byoh"
+   },
+   {
+    "es": "jugué",
+    "en": "I played",
+    "tr": "hoo-GEH"
+   },
+   {
+    "es": "jugó",
+    "en": "he / she played",
+    "tr": "hoo-GOH"
+   },
+   {
+    "es": "caminé",
+    "en": "I walked",
+    "tr": "kah-mee-NEH"
+   },
+   {
+    "es": "caminó",
+    "en": "he / she walked",
+    "tr": "kah-mee-NOH"
+   },
+   {
+    "es": "fui",
+    "en": "I went",
+    "tr": "fwee"
+   },
+   {
+    "es": "por el parque",
+    "en": "around the park, in the park",
+    "tr": "pohr ehl PAHR-keh"
+   }
+  ],
+  "sentences": [
+   {
+    "es": "Ayer estuve en casa.",
+    "en": "Yesterday I was at home.",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "Ayer mamá estuvo en la tienda.",
+    "en": "Yesterday Mom was at the store.",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "¿Dónde estuviste ayer?",
+    "en": "Where were you yesterday?",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "Caminé por el parque.",
+    "en": "I walked in the park.",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "Ayer leí un libro.",
+    "en": "Yesterday I read a book.",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "Mamá leyó ayer.",
+    "en": "Mom read yesterday.",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "Vi la tele.",
+    "en": "I watched TV.",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "La abuela vio la tele.",
+    "en": "Grandma watched TV.",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "Tima jugó al ajedrez.",
+    "en": "Tima played chess.",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "Ayer papá estuvo en casa.",
+    "en": "Yesterday Dad was at home.",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "Jugué al fútbol.",
+    "en": "I played soccer.",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "Tima caminó por el parque y leyó.",
+    "en": "Tima walked in the park and read.",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "Fui a la tienda.",
+    "en": "I went to the store.",
+    "phraseRule": false,
+    "src": "C"
+   }
+  ],
+  "story": [
+   {
+    "who": "mama",
+    "es": "Misha, ¿dónde estuviste ayer?",
+    "en": "Misha, where were you yesterday?"
+   },
+   {
+    "who": "misha",
+    "es": "Estuve en casa. Leí.",
+    "en": "I was at home. I read."
+   },
+   {
+    "who": "mama",
+    "es": "¿Y Tima?",
+    "en": "And Tima?"
+   },
+   {
+    "who": "misha",
+    "es": "Tima caminó por el parque.",
+    "en": "Tima walked in the park."
+   },
+   {
+    "q": "Where was Misha yesterday?",
+    "options": [
+     "at home",
+     "at the park",
+     "at the store"
+    ],
+    "answer": 0
+   },
+   {
+    "who": "tima",
+    "es": "¡Yo no caminé! Vi la tele.",
+    "en": "I didn’t go for a walk! I watched TV."
+   },
+   {
+    "who": "misha",
+    "es": "¿La tele? ¡Genial!",
+    "en": "TV? Great!"
+   },
+   {
+    "who": "tima",
+    "es": "Sí. Y la abuela leyó.",
+    "en": "Yes. And Grandma read."
+   },
+   {
+    "q": "What did Tima do?",
+    "options": [
+     "watched TV",
+     "went for a walk",
+     "read"
+    ],
+    "answer": 0
+   },
+   {
+    "who": "papa",
+    "es": "Yo jugué al fútbol.",
+    "en": "I played soccer."
+   },
+   {
+    "who": "mama",
+    "es": "Y yo fui a la tienda.",
+    "en": "And I went to the store."
+   },
+   {
+    "q": "How do you say “Yesterday I was at home”?",
+    "options": [
+     "Ayer estuve en casa.",
+     "Ayer estuvo en casa.",
+     "Ayer fui a casa."
+    ],
+    "answer": 0
+   }
+  ],
+  "chat": [
+   {
+    "side": "l",
+    "es": "¿Dónde estuviste ayer?",
+    "en": "Where were you yesterday?"
+   },
+   {
+    "side": "r",
+    "es": "Estuve en casa. Vi la tele. ¿Y tú?",
+    "en": "I was at home. I watched TV. And you?"
+   },
+   {
+    "side": "l",
+    "es": "Caminé por el parque.",
+    "en": "I walked in the park."
+   },
+   {
+    "side": "r",
+    "es": "¡Genial!",
+    "en": "Great!"
+   }
+  ],
+  "tips": [
+   "Past tense, one-word endings: yo -é (caminé, jugué), él / ella -ó (caminó, jugó). Boys and girls use the same words.",
+   "«Estuve, estuviste, estuvo» = I was, you were, he / she was (in a place).",
+   "«Por el parque» = around the park (walking through it). «Por» can mean through or around.",
+   "«Jugar» → «jugué»: the «u» stays so the «g» keeps its hard sound.",
+   "«Vi» and «vio» have no accent mark (one syllable). «Leí» and «leyó» do have one."
+  ],
+  "qa": [
+   {
+    "q": "¿Dónde estuviste ayer?",
+    "hint": "Say: yesterday I was at home",
+    "a": "Ayer estuve en casa."
+   },
+   {
+    "q": "¿Mamá leyó ayer?",
+    "hint": "Say: yes, Mom read yesterday",
+    "a": "Sí, mamá leyó ayer."
+   },
+   {
+    "q": "¿Dónde caminó Tima?",
+    "hint": "Say: Tima walked in the park",
+    "a": "Tima caminó por el parque."
+   },
+   {
+    "q": "¿Mamá vio la tele?",
+    "hint": "Say: no, Grandma watched TV",
+    "a": "No, la abuela vio la tele."
+   },
+   {
+    "q": "¿Papá jugó al fútbol?",
+    "hint": "Say: yes, Dad played soccer",
+    "a": "Sí, papá jugó al fútbol."
+   },
+   {
+    "q": "¿Dónde estuvo la abuela?",
+    "hint": "Say: Grandma was at home",
+    "a": "La abuela estuvo en casa."
+   }
+  ]
+ },
+ "27": {
+  "title": "A trip",
+  "storyTitle": "A trip to the sea",
+  "doneLine": "You can say how you travel!",
+  "words": [
+   {
+    "es": "el viaje",
+    "en": "trip",
+    "tr": "ehl BYAH-heh"
+   },
+   {
+    "es": "el tren",
+    "en": "train",
+    "tr": "ehl trehn"
+   },
+   {
+    "es": "el carro",
+    "en": "car",
+    "tr": "ehl KAH-rroh"
+   },
+   {
+    "es": "el avión",
+    "en": "airplane",
+    "tr": "ehl ah-BYOHN"
+   },
+   {
+    "es": "en tren",
+    "en": "by train",
+    "tr": "ehn trehn"
+   },
+   {
+    "es": "en carro",
+    "en": "by car",
+    "tr": "ehn KAH-rroh"
+   },
+   {
+    "es": "en avión",
+    "en": "by plane",
+    "tr": "ehn ah-BYOHN"
+   },
+   {
+    "es": "viajo",
+    "en": "I travel",
+    "tr": "BYAH-hoh"
+   },
+   {
+    "es": "viajas",
+    "en": "you travel",
+    "tr": "BYAH-hahs"
+   },
+   {
+    "es": "viaja",
+    "en": "he / she travels",
+    "tr": "BYAH-hah"
+   },
+   {
+    "es": "el mar",
+    "en": "sea",
+    "tr": "ehl mahr"
+   },
+   {
+    "es": "al mar",
+    "en": "to the sea",
+    "tr": "ahl mahr"
+   }
+  ],
+  "sentences": [
+   {
+    "es": "Esto es un tren.",
+    "en": "This is a train.",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "Esto es un carro.",
+    "en": "This is a car.",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "Esto es un avión.",
+    "en": "This is an airplane.",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "¿Cómo viajas?",
+    "en": "How do you travel?",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "Voy en tren.",
+    "en": "I’m going by train.",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "Este es mi viaje.",
+    "en": "This is my trip.",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "Voy al mar.",
+    "en": "I’m going to the sea.",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "Papá va en carro.",
+    "en": "Dad is going by car.",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "Misha viaja en tren.",
+    "en": "Misha is traveling by train.",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "¿Viajas en tren?",
+    "en": "Are you going by train?",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "¡El mar! Me encanta el mar.",
+    "en": "The sea! I love the sea.",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "La abuela va en autobús.",
+    "en": "Grandma is going by bus.",
+    "phraseRule": false,
+    "src": "C"
+   }
+  ],
+  "story": [
+   {
+    "who": "tima",
+    "es": "Misha, ¿adónde vas mañana?",
+    "en": "Misha, where are you going tomorrow?"
+   },
+   {
+    "who": "misha",
+    "es": "¡Voy al mar!",
+    "en": "I’m going to the sea!"
+   },
+   {
+    "who": "tima",
+    "es": "¿Al mar? ¿Viajas en tren?",
+    "en": "To the sea? Are you going by train?"
+   },
+   {
+    "who": "misha",
+    "es": "Sí, en tren.",
+    "en": "Yes, by train."
+   },
+   {
+    "q": "Where is Misha going?",
+    "options": [
+     "to the sea",
+     "to the stadium",
+     "to school"
+    ],
+    "answer": 0
+   },
+   {
+    "who": "tima",
+    "es": "¿Y papá? ¿Va en carro?",
+    "en": "And Dad? Is he going by car?"
+   },
+   {
+    "who": "misha",
+    "es": "¡Sí! Papá va en carro.",
+    "en": "Yes! Dad is going by car."
+   },
+   {
+    "q": "How does Misha go?",
+    "options": [
+     "by train",
+     "by car",
+     "by plane"
+    ],
+    "answer": 0
+   },
+   {
+    "who": "tima",
+    "es": "¡El mar! ¡Quiero ir al mar!",
+    "en": "The sea! I want to go to the sea!"
+   },
+   {
+    "who": "misha",
+    "es": "¿Quieres ir?",
+    "en": "Do you want to come?"
+   },
+   {
+    "who": "tima",
+    "es": "¡Sí, voy!",
+    "en": "Yes, I’m coming!"
+   },
+   {
+    "q": "How do you say “I’m going by train”?",
+    "options": [
+     "Voy en tren.",
+     "Voy en carro.",
+     "Papá va en tren."
+    ],
+    "answer": 0
+   }
+  ],
+  "chat": [
+   {
+    "side": "l",
+    "es": "¿Adónde vas?",
+    "en": "Where are you going?"
+   },
+   {
+    "side": "r",
+    "es": "Voy al mar. ¿Y tú?",
+    "en": "I’m going to the sea. And you?"
+   },
+   {
+    "side": "l",
+    "es": "Voy en tren.",
+    "en": "I’m going by train."
+   },
+   {
+    "side": "r",
+    "es": "¡Genial!",
+    "en": "Great!"
+   }
+  ],
+  "tips": [
+   "«En» + vehicle: en tren, en carro, en avión, en autobús. On foot is «a pie».",
+   "«Carro» is used in Mexico, Central America, the Caribbean and U.S. Spanish. In Spain people say «coche», and «coche» is also common in Mexico.",
+   "«Viajar» = to travel: yo viajo, tú viajas, él / ella viaja. «Ir» also means to go: voy, vas, va.",
+   "«Al mar» = to the sea. Many people also say «a la playa» (to the beach)."
+  ],
+  "qa": [
+   {
+    "q": "¿Adónde vas?",
+    "hint": "Say: I’m going to the sea",
+    "a": "Voy al mar."
+   },
+   {
+    "q": "¿Viajas en tren?",
+    "hint": "Say: yes, I’m going by train",
+    "a": "Sí, viajo en tren."
+   },
+   {
+    "q": "¿Cómo va papá?",
+    "hint": "Say: Dad is going by car",
+    "a": "Papá va en carro."
+   },
+   {
+    "q": "¿Cómo va mamá?",
+    "hint": "Say: Mom is going by train",
+    "a": "Mamá va en tren."
+   },
+   {
+    "q": "¿Vas en autobús?",
+    "hint": "Say: no, I’m going by train",
+    "a": "No, voy en tren."
+   },
+   {
+    "q": "¿Te gusta el mar?",
+    "hint": "Say: yes, I love the sea",
+    "a": "Sí, me encanta el mar."
+   }
+  ]
+ },
+ "28": {
+  "title": "Describing things",
+  "storyTitle": "My family and my things",
+  "doneLine": "You can describe people and things!",
+  "words": [
+   {
+    "es": "viejo",
+    "en": "old (he-words)",
+    "tr": "BYEH-hoh"
+   },
+   {
+    "es": "vieja",
+    "en": "old (she-words)",
+    "tr": "BYEH-hah"
+   },
+   {
+    "es": "bonito",
+    "en": "pretty, nice (he-words)",
+    "tr": "boh-NEE-toh"
+   },
+   {
+    "es": "bonita",
+    "en": "pretty, nice (she-words)",
+    "tr": "boh-NEE-tah"
+   },
+   {
+    "es": "amable",
+    "en": "kind",
+    "tr": "ah-MAH-bleh"
+   },
+   {
+    "es": "inteligente",
+    "en": "smart",
+    "tr": "een-teh-lee-HEHN-teh"
+   },
+   {
+    "es": "alegre",
+    "en": "cheerful",
+    "tr": "ah-LEH-greh"
+   },
+   {
+    "es": "rápido",
+    "en": "fast (he-words)",
+    "tr": "RAH-pee-doh"
+   },
+   {
+    "es": "rápida",
+    "en": "fast (she-words)",
+    "tr": "RAH-pee-dah"
+   },
+   {
+    "es": "divertido",
+    "en": "fun (he-words)",
+    "tr": "dee-behr-TEE-doh"
+   },
+   {
+    "es": "divertida",
+    "en": "fun (she-words)",
+    "tr": "dee-behr-TEE-dah"
+   },
+   {
+    "es": "¿Cómo es?",
+    "en": "What is he / she / it like?",
+    "tr": "KOH-moh ehs"
+   },
+   {
+    "es": "eres",
+    "en": "you are",
+    "tr": "EH-rehs"
+   }
+  ],
+  "sentences": [
+   {
+    "es": "Es una casa vieja.",
+    "en": "It’s an old house.",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "Es una mochila bonita.",
+    "en": "It’s a pretty backpack.",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "Mamá es amable.",
+    "en": "Mom is kind.",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "Papá es inteligente.",
+    "en": "Dad is smart.",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "Tima es alegre.",
+    "en": "Tima is cheerful.",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "Mi bicicleta es rápida.",
+    "en": "My bike is fast.",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "Es un libro viejo.",
+    "en": "It’s an old book.",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "Ella tiene un gorro bonito.",
+    "en": "She has a pretty hat.",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "Misha es rápido y alegre.",
+    "en": "Misha is fast and cheerful.",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "Mi abuela es amable y muy inteligente.",
+    "en": "My grandma is kind and very smart.",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "Mi abuelo es inteligente y divertido.",
+    "en": "My grandpa is smart and fun.",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "Tengo un teléfono viejo.",
+    "en": "I have an old phone.",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "Tú eres amable.",
+    "en": "You are kind.",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "¿Cómo es tu abuelo?",
+    "en": "What is your grandpa like?",
+    "phraseRule": true,
+    "src": "C"
+   }
+  ],
+  "story": [
+   {
+    "who": "misha",
+    "es": "Esta es mi abuela. Mi abuela es amable.",
+    "en": "This is my grandma. Grandma is kind."
+   },
+   {
+    "who": "tima",
+    "es": "¿Y este es tu abuelo?",
+    "en": "And is this your grandpa?"
+   },
+   {
+    "who": "misha",
+    "es": "Sí. Mi abuelo es inteligente y divertido.",
+    "en": "Yes. Grandpa is smart and fun."
+   },
+   {
+    "q": "What is Grandpa like?",
+    "options": [
+     "smart and fun",
+     "kind and fast",
+     "cheerful"
+    ],
+    "answer": 0
+   },
+   {
+    "who": "tima",
+    "es": "¿Y esta es tu bicicleta?",
+    "en": "And is this your bike?"
+   },
+   {
+    "who": "misha",
+    "es": "Sí, es mi bicicleta nueva. ¡Rápida!",
+    "en": "Yes, it’s my new bike. Fast!"
+   },
+   {
+    "who": "tima",
+    "es": "¡Misha, eres inteligente!",
+    "en": "Misha, you’re smart!"
+   },
+   {
+    "who": "misha",
+    "es": "¡Gracias! ¡Y tú eres alegre!",
+    "en": "Thanks! And you’re cheerful!"
+   },
+   {
+    "q": "Is Misha’s bike old?",
+    "options": [
+     "No, it’s new.",
+     "Yes, it’s old.",
+     "It’s Tima’s."
+    ],
+    "answer": 0
+   },
+   {
+    "who": "mama",
+    "es": "Misha, ¡qué bonita es tu bicicleta!",
+    "en": "Misha, what a beautiful bike!"
+   },
+   {
+    "who": "misha",
+    "es": "¡Gracias, mamá!",
+    "en": "Thank you, Mom!"
+   },
+   {
+    "q": "How do you say “Grandma is kind”?",
+    "options": [
+     "Mi abuela es amable.",
+     "Mi abuela es vieja.",
+     "Mi abuelo es amable."
+    ],
+    "answer": 0
+   }
+  ],
+  "chat": [
+   {
+    "side": "l",
+    "es": "¿Cómo es tu abuelo?",
+    "en": "What is your grandpa like?"
+   },
+   {
+    "side": "r",
+    "es": "Es inteligente y divertido. ¿Y tu abuela?",
+    "en": "He’s smart and fun. And your grandma?"
+   },
+   {
+    "side": "l",
+    "es": "Mi abuela es amable y muy inteligente.",
+    "en": "My grandma is kind and very smart."
+   },
+   {
+    "side": "r",
+    "es": "¡Genial!",
+    "en": "Great!"
+   }
+  ],
+  "tips": [
+   "Describing words match the thing: «-o» for he-words, «-a» for she-words. Un libro viejo, una casa vieja; el gato rápido, la bicicleta rápida.",
+   "Words that end in «-e» (amable, inteligente, alegre) stay the same for both: papá es amable, mamá es amable.",
+   "The describing word usually comes after the thing: una mochila bonita, un teléfono viejo. «Viejo» (old) is the opposite of «nuevo» (new).",
+   "«Eres» = you are (to one friend). You already know «soy» (I am) and «es» (he / she is)."
+  ],
+  "qa": [
+   {
+    "q": "¿Tu mamá es amable?",
+    "hint": "Say: yes, my mom is kind",
+    "a": "Sí, mi mamá es amable."
+   },
+   {
+    "q": "¿Tu papá es inteligente?",
+    "hint": "Say: yes, my dad is smart",
+    "a": "Sí, mi papá es inteligente."
+   },
+   {
+    "q": "¿Cómo es tu teléfono?",
+    "hint": "Say: my phone is old",
+    "a": "Mi teléfono es viejo."
+   },
+   {
+    "q": "¿Misha es rápido?",
+    "hint": "Say: yes, Misha is fast",
+    "a": "Sí, Misha es rápido."
+   },
+   {
+    "q": "¿Tu abuela es alegre?",
+    "hint": "Say: yes, my grandma is cheerful",
+    "a": "Sí, mi abuela es alegre."
+   },
+   {
+    "q": "¿Es una mochila bonita?",
+    "hint": "Say: yes, it’s a pretty backpack",
+    "a": "Sí, es una mochila bonita."
+   }
+  ]
+ },
+ "29": {
+  "title": "At school",
+  "storyTitle": "Class and recess",
+  "doneLine": "You can talk about your school day!",
+  "words": [
+   {
+    "es": "la clase",
+    "en": "class, lesson",
+    "tr": "lah KLAH-seh"
+   },
+   {
+    "es": "en clase",
+    "en": "in class",
+    "tr": "ehn KLAH-seh"
+   },
+   {
+    "es": "el salón",
+    "en": "classroom",
+    "tr": "ehl sah-LOHN"
+   },
+   {
+    "es": "el maestro",
+    "en": "teacher (man)",
+    "tr": "ehl mah-EHS-troh"
+   },
+   {
+    "es": "la maestra",
+    "en": "teacher (woman)",
+    "tr": "lah mah-EHS-trah"
+   },
+   {
+    "es": "las matemáticas",
+    "en": "math",
+    "tr": "lahs mah-teh-MAH-tee-kahs"
+   },
+   {
+    "es": "el recreo",
+    "en": "recess",
+    "tr": "ehl rreh-KREH-oh"
+   },
+   {
+    "es": "en el recreo",
+    "en": "at recess",
+    "tr": "ehn ehl rreh-KREH-oh"
+   },
+   {
+    "es": "escribo",
+    "en": "I write",
+    "tr": "ehs-KREE-boh"
+   },
+   {
+    "es": "escribes",
+    "en": "you write",
+    "tr": "ehs-KREE-behs"
+   },
+   {
+    "es": "escribe",
+    "en": "he / she writes",
+    "tr": "ehs-KREE-beh"
+   },
+   {
+    "es": "tenemos",
+    "en": "we have",
+    "tr": "teh-NEH-mohs"
+   }
+  ],
+  "sentences": [
+   {
+    "es": "Este es mi salón.",
+    "en": "This is my classroom.",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "Estoy en el salón.",
+    "en": "I’m in the classroom.",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "Este es el maestro.",
+    "en": "This is the teacher (a man).",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "Esta es la maestra.",
+    "en": "This is the teacher (a woman).",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "Hoy tenemos matemáticas.",
+    "en": "We have math today.",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "En clase escribo.",
+    "en": "In class I write.",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "¿Escribes en clase?",
+    "en": "Do you write in class?",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "La maestra escribe.",
+    "en": "The teacher is writing.",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "La maestra está en el salón.",
+    "en": "The teacher is in the classroom.",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "¿Qué haces en el recreo?",
+    "en": "What do you do at recess?",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "En el recreo juego al fútbol.",
+    "en": "At recess I play soccer.",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "Ahora no es clase. Ahora es el recreo.",
+    "en": "It’s not class now. It’s recess now.",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "Buenos días, maestra.",
+    "en": "Good morning, teacher.",
+    "phraseRule": true,
+    "src": "C"
+   },
+   {
+    "es": "Perdón, maestra.",
+    "en": "Sorry, teacher.",
+    "phraseRule": true,
+    "src": "C"
+   }
+  ],
+  "story": [
+   {
+    "who": "misha",
+    "es": "¡Buenos días, maestra!",
+    "en": "Good morning, teacher!"
+   },
+   {
+    "who": "maestra",
+    "es": "¡Buenos días, Misha! Hoy tenemos matemáticas. ¿Escribes?",
+    "en": "Good morning, Misha! We have math today. Are you writing?"
+   },
+   {
+    "who": "misha",
+    "es": "Sí, escribo.",
+    "en": "Yes, I’m writing."
+   },
+   {
+    "q": "What class is it today?",
+    "options": [
+     "math",
+     "soccer",
+     "music"
+    ],
+    "answer": 0
+   },
+   {
+    "who": "misha",
+    "es": "Tima, ¿qué haces en clase?",
+    "en": "Tima, what are you doing in class?"
+   },
+   {
+    "who": "tima",
+    "es": "Leo.",
+    "en": "I’m reading."
+   },
+   {
+    "who": "maestra",
+    "es": "Tima, ¡tenemos matemáticas!",
+    "en": "Tima, we’re doing math now!"
+   },
+   {
+    "who": "tima",
+    "es": "Uy... ¡Perdón, maestra!",
+    "en": "Oops… Sorry, teacher!"
+   },
+   {
+    "q": "Who is writing?",
+    "options": [
+     "Misha",
+     "Tima",
+     "the teacher’s dog"
+    ],
+    "answer": 0
+   },
+   {
+    "who": "misha",
+    "es": "¡Recreo!",
+    "en": "Recess!"
+   },
+   {
+    "who": "tima",
+    "es": "¡Genial! En el recreo juego al fútbol.",
+    "en": "Great! At recess I play soccer."
+   },
+   {
+    "q": "How do you say “I write”?",
+    "options": [
+     "Escribo.",
+     "Escribes.",
+     "Escribe."
+    ],
+    "answer": 0
+   }
+  ],
+  "chat": [
+   {
+    "side": "l",
+    "es": "¿Qué haces en clase?",
+    "en": "What do you do in class?"
+   },
+   {
+    "side": "r",
+    "es": "Escribo. ¿Y tú?",
+    "en": "I write. And you?"
+   },
+   {
+    "side": "l",
+    "es": "Leo.",
+    "en": "I read."
+   },
+   {
+    "side": "r",
+    "es": "¡Genial!",
+    "en": "Great!"
+   }
+  ],
+  "tips": [
+   "«Maestro» (man) and «maestra» (woman) = teacher, the usual words in Mexico and in U.S. schools. «Profesor» and «profesora» are also common.",
+   "To a teacher you say «Buenos días, maestra» and «Perdón, maestra». In many places children also use «usted» with teachers, while the teacher says «tú» to the child.",
+   "«Las matemáticas» (math) is plural: hoy tenemos matemáticas. «El salón» = the classroom in Mexico.",
+   "Verb: yo escribo, tú escribes, él / ella escribe."
+  ],
+  "qa": [
+   {
+    "q": "¿Qué haces en clase?",
+    "hint": "Say: I write",
+    "a": "Escribo."
+   },
+   {
+    "q": "¿Estás en el salón?",
+    "hint": "Say: yes, I’m in the classroom",
+    "a": "Sí, estoy en el salón."
+   },
+   {
+    "q": "¿Hoy tenemos matemáticas?",
+    "hint": "Say: yes, we have math today",
+    "a": "Sí, hoy tenemos matemáticas."
+   },
+   {
+    "q": "¿Qué hace la maestra?",
+    "hint": "Say: the teacher is writing",
+    "a": "La maestra escribe."
+   },
+   {
+    "q": "¿Qué haces en el recreo?",
+    "hint": "Say: at recess I play soccer",
+    "a": "En el recreo juego al fútbol."
+   },
+   {
+    "q": "¿Es clase?",
+    "hint": "Say: no, it’s recess",
+    "a": "No, es el recreo."
+   }
+  ]
+ },
+ "30": {
+  "title": "Seasons and birthdays",
+  "storyTitle": "When is your birthday?",
+  "doneLine": "You can say your birthday month and talk about seasons!",
+  "words": [
+   {
+    "es": "la primavera",
+    "en": "spring",
+    "tr": "lah pree-mah-BEH-rah"
+   },
+   {
+    "es": "el otoño",
+    "en": "fall",
+    "tr": "ehl oh-TOH-nyoh"
+   },
+   {
+    "es": "la estación",
+    "en": "season",
+    "tr": "lah ehs-tah-SYOHN"
+   },
+   {
+    "es": "el mes",
+    "en": "month",
+    "tr": "ehl mehs"
+   },
+   {
+    "es": "el cumpleaños",
+    "en": "birthday",
+    "tr": "ehl koom-pleh-AH-nyohs"
+   },
+   {
+    "es": "mayo",
+    "en": "May",
+    "tr": "MAH-yoh"
+   },
+   {
+    "es": "julio",
+    "en": "July",
+    "tr": "HOO-lyoh"
+   },
+   {
+    "es": "diciembre",
+    "en": "December",
+    "tr": "dee-SYEHM-breh"
+   },
+   {
+    "es": "enero",
+    "en": "January",
+    "tr": "eh-NEH-roh"
+   },
+   {
+    "es": "en primavera",
+    "en": "in spring",
+    "tr": "ehn pree-mah-BEH-rah"
+   },
+   {
+    "es": "en otoño",
+    "en": "in fall",
+    "tr": "ehn oh-TOH-nyoh"
+   },
+   {
+    "es": "¿Cuándo es tu cumpleaños?",
+    "en": "When is your birthday?",
+    "tr": "KWAHN-doh ehs too koom-pleh-AH-nyohs"
+   }
+  ],
+  "sentences": [
+   {
+    "es": "Invierno, primavera, verano, otoño.",
+    "en": "Winter, spring, summer, fall.",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "En invierno hace frío.",
+    "en": "It’s cold in winter.",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "En primavera hace buen tiempo.",
+    "en": "The weather is nice in spring.",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "En verano hace mucho calor.",
+    "en": "It’s very hot in summer.",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "En otoño llueve.",
+    "en": "It rains in fall.",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "¿Cuándo es tu cumpleaños?",
+    "en": "When is your birthday?",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "Mi cumpleaños es en mayo.",
+    "en": "My birthday is in May.",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "Mi cumpleaños es en julio.",
+    "en": "My birthday is in July.",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "Mi cumpleaños es en diciembre.",
+    "en": "My birthday is in December.",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "Mi cumpleaños es en enero.",
+    "en": "My birthday is in January.",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "¿Qué mes es?",
+    "en": "What month is it?",
+    "phraseRule": false,
+    "src": "C"
+   },
+   {
+    "es": "Ahora es otoño.",
+    "en": "It’s fall now.",
+    "phraseRule": false,
+    "src": "C"
+   }
+  ],
+  "story": [
+   {
+    "who": "misha",
+    "es": "Mamá, ¿cuándo es tu cumpleaños?",
+    "en": "Mom, when is your birthday?"
+   },
+   {
+    "who": "mama",
+    "es": "Mi cumpleaños es en mayo.",
+    "en": "My birthday is in May."
+   },
+   {
+    "who": "misha",
+    "es": "¿En mayo? ¡Genial! ¡En primavera hace buen tiempo!",
+    "en": "In May? Great! The weather is nice in spring!"
+   },
+   {
+    "q": "When is Mom’s birthday?",
+    "options": [
+     "in May",
+     "in July",
+     "in January"
+    ],
+    "answer": 0
+   },
+   {
+    "who": "papa",
+    "es": "Mi cumpleaños es en julio.",
+    "en": "My birthday is in July."
+   },
+   {
+    "who": "misha",
+    "es": "¡En verano hace mucho calor!",
+    "en": "It’s very hot in summer!"
+   },
+   {
+    "who": "tima",
+    "es": "Y mi cumpleaños es en enero.",
+    "en": "And my birthday is in January."
+   },
+   {
+    "who": "misha",
+    "es": "¡En invierno hace frío!",
+    "en": "It’s cold in winter!"
+   },
+   {
+    "q": "Who has a birthday in July?",
+    "options": [
+     "Dad",
+     "Tima",
+     "Misha"
+    ],
+    "answer": 0
+   },
+   {
+    "who": "tima",
+    "es": "¿Y cuándo es tu cumpleaños, Misha?",
+    "en": "And when is your birthday, Misha?"
+   },
+   {
+    "who": "misha",
+    "es": "Mi cumpleaños es en diciembre. ¡En invierno nieva!",
+    "en": "My birthday is in December. It snows in winter!"
+   },
+   {
+    "q": "How do you say “My birthday is in May”?",
+    "options": [
+     "Mi cumpleaños es en mayo.",
+     "¿Cuándo es tu cumpleaños?",
+     "Mi cumpleaños es en julio."
+    ],
+    "answer": 0
+   }
+  ],
+  "chat": [
+   {
+    "side": "l",
+    "es": "¿Cuándo es tu cumpleaños?",
+    "en": "When is your birthday?"
+   },
+   {
+    "side": "r",
+    "es": "Mi cumpleaños es en mayo. ¿Y tú?",
+    "en": "My birthday is in May. And you?"
+   },
+   {
+    "side": "l",
+    "es": "Mi cumpleaños es en diciembre.",
+    "en": "My birthday is in December."
+   },
+   {
+    "side": "r",
+    "es": "¡Genial!",
+    "en": "Great!"
+   }
+  ],
+  "tips": [
+   "Months and seasons are written with small letters in Spanish: mayo, julio, enero; primavera, otoño.",
+   "«En» + month, with no article: en mayo, en julio, en diciembre. The same for seasons: en primavera, en verano, en otoño, en invierno.",
+   "«Cumpleaños» is the same word for one birthday or many: el cumpleaños, los cumpleaños.",
+   "«En primavera hace buen tiempo» = the weather is nice in spring."
+  ],
+  "qa": [
+   {
+    "q": "¿Cuándo es tu cumpleaños?",
+    "hint": "Say: my birthday is in May",
+    "a": "Mi cumpleaños es en mayo."
+   },
+   {
+    "q": "¿En verano hace calor?",
+    "hint": "Say: yes, it’s hot in summer",
+    "a": "Sí, en verano hace calor."
+   },
+   {
+    "q": "¿En invierno hace frío?",
+    "hint": "Say: yes, it’s cold in winter",
+    "a": "Sí, en invierno hace frío."
+   },
+   {
+    "q": "¿En primavera hace buen tiempo?",
+    "hint": "Say: yes, the weather is nice in spring",
+    "a": "Sí, en primavera hace buen tiempo."
+   },
+   {
+    "q": "¿Cuándo es tu cumpleaños, Misha?",
+    "hint": "Say: my birthday is in December",
+    "a": "Mi cumpleaños es en diciembre."
+   },
+   {
+    "q": "¿Ahora es invierno?",
+    "hint": "Say: yes, it’s winter now",
+    "a": "Sí, ahora es invierno."
+   }
+  ]
+ }
+}
