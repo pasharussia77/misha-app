@@ -57,6 +57,10 @@ Started Dec 2 2026. After every batch report I add the clips a reviewer flagged 
 
 **Cleared by ear:** slow «Mamá canta bajito.», slow «Tengo una pregunta.», «en el cine», slow «Leo en la biblioteca.», all three «Tima» lines.
 
+## H. Galina's voice check (Dec 2 2026, 4:15 PM EST)
+
+She marked all 12 "Sounds right": the 9 papá lines (Julián voice), the 2 teacher lines in unit 29, and normal «porque». Normal «porque» is cleared. Sent to AI Studio as a final check (12 clips, no planted clips).
+
 ## D. Other things to check by ear
 
 - Papa lines use a new voice (Julián); no earlier Spanish clip used it. Galina listens.
