@@ -10,6 +10,15 @@ Started Dec 2 2026. After every batch report I add the clips a reviewer flagged 
 | sé | normal + slow | 22 | Grok heard «sí»; Whisper heard "C."; Gemini heard «sé». | disagreement |
 | Mamá canta bajito. | slow | 21 | Grok: "cut / incomplete"; the last syllable is very short (0.29 s). Gemini and Whisper heard the full sentence. | disagreement |
 
+## B. Flagged by one reviewer on a real clip (batch 2)
+
+| Clip text | Speed | Unit | Flag | Who |
+|---|---|---|---|---|
+| Tengo una pregunta. | slow | 22 | Gemini: stutter "Tengo un- pregunta" (this clip was trimmed locally from a doubled take; Grok heard it clean) | Gemini only |
+| en el cine | normal | 23 | Gemini: "el" clipped or muffled (Grok heard it fine) | Gemini only |
+| Tima, ¿de quién es esta mochila? | normal (Misha story line) | 22 | Grok heard "Dima" for "Tima" (t/d confusion; Gemini heard "Tima") | Grok only |
+| Leo en la biblioteca. | slow | 23 | Grok: start cut or incomplete (this clip is a slowed copy of the normal clip; Gemini heard it fine) | Grok only |
+
 ## D. Other things to check by ear
 
 - Papa lines use a new voice (Julián); no earlier Spanish clip used it. Galina listens.
