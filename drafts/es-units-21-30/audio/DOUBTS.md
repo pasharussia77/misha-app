@@ -34,6 +34,21 @@ Started Dec 2 2026. After every batch report I add the clips a reviewer flagged 
 | vi | normal | 26 | Grok heard "seis" (Gemini heard "vi") | Grok only |
 | vi | slow | 26 | Grok heard "seis" (Gemini heard "vi") | Grok only |
 
+## F. AI Studio re-check of all doubtful clips (Dec 2 2026, 8 of 8 planted clips caught)
+
+**Heard clean by AI Studio (cleared for now):** porque (normal), sé (normal and slow), en el cine, Leo en la biblioteca (slow), and all three «Tima» story lines (the "Dima" flags).
+
+**Still flagged (needs Galina's ear):**
+
+| Clip | AI Studio heard | Earlier flags |
+|---|---|---|
+| vi (normal) | "seis" | Grok "seis"; Whisper "6" |
+| vi (slow) | "seis" | Grok "seis" |
+| porque (slow) | stressed on 2nd syllable ("por-qué") | Grok «¿por qué?» (batch 1) |
+| Mamá canta bajito. (slow) | UNSURE: words separated, "bajito" trails into a breathy whisper | Grok "cut/incomplete" |
+| Papá va al estadio. (slow) | stutter "pa-papá" | Gemini app stutter; Grok heard clean |
+| Tengo una pregunta. (slow) | breath/exhale after "pregunta" (no stutter) | Gemini app "un-" stutter; Grok clean |
+
 ## D. Other things to check by ear
 
 - Papa lines use a new voice (Julián); no earlier Spanish clip used it. Galina listens.
