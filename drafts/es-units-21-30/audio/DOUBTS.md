@@ -49,6 +49,14 @@ Started Dec 2 2026. After every batch report I add the clips a reviewer flagged 
 | Papá va al estadio. (slow) | stutter "pa-papá" | Gemini app stutter; Grok heard clean |
 | Tengo una pregunta. (slow) | breath/exhale after "pregunta" (no stutter) | Gemini app "un-" stutter; Grok clean |
 
+## G. Galina's listening check (Dec 2 2026, 3:34 PM EST)
+
+**Confirmed by ear, to regenerate:** «vi» normal ("seis"), «vi» slow ("seis"), slow «Papá va al estadio.» (stutter).
+
+**Not sure:** slow «porque» (she hears "orke", the start sounds weak), normal «porque» (no note). «sé» normal and slow: she hears "se", which is the same sound as «sé», so no fix needed.
+
+**Cleared by ear:** slow «Mamá canta bajito.», slow «Tengo una pregunta.», «en el cine», slow «Leo en la biblioteca.», all three «Tima» lines.
+
 ## D. Other things to check by ear
 
 - Papa lines use a new voice (Julián); no earlier Spanish clip used it. Galina listens.
