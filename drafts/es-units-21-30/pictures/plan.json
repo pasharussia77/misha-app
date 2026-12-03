@@ -1,0 +1,1059 @@
+[
+ {
+  "id": "w001",
+  "unit": 21,
+  "es": "la canción",
+  "en": "song",
+  "final": "reuse",
+  "pic": "pyesnya",
+  "source": "Russian units 21-30 picture pyesnya"
+ },
+ {
+  "id": "w002",
+  "unit": 21,
+  "es": "cantar",
+  "en": "to sing",
+  "final": "reuse",
+  "pic": "pyet",
+  "source": "Russian units 21-30 picture pyet"
+ },
+ {
+  "id": "w003",
+  "unit": 21,
+  "es": "canto",
+  "en": "I sing",
+  "final": "reuse",
+  "pic": "payu",
+  "source": "Russian units 21-30 picture payu"
+ },
+ {
+  "id": "w004",
+  "unit": 21,
+  "es": "cantas",
+  "en": "you sing",
+  "final": "reuse",
+  "pic": "payosh",
+  "source": "Russian units 21-30 picture payosh"
+ },
+ {
+  "id": "w005",
+  "unit": 21,
+  "es": "canta",
+  "en": "he / she sings",
+  "final": "reuse",
+  "pic": "payot",
+  "source": "Russian units 21-30 picture payot"
+ },
+ {
+  "id": "w006",
+  "unit": 21,
+  "es": "la guitarra",
+  "en": "guitar",
+  "final": "reuse",
+  "pic": "gitara",
+  "source": "Russian units 21-30 picture gitara"
+ },
+ {
+  "id": "w007",
+  "unit": 21,
+  "es": "el piano",
+  "en": "piano",
+  "final": "reuse",
+  "pic": "pianino",
+  "source": "Russian units 21-30 picture pianino"
+ },
+ {
+  "id": "w008",
+  "unit": 21,
+  "es": "tocar",
+  "en": "to play (an instrument)",
+  "final": "draw",
+  "idea": "Faceless outline person playing a guitar."
+ },
+ {
+  "id": "w009",
+  "unit": 21,
+  "es": "toco",
+  "en": "I play (an instrument)",
+  "final": "reuse",
+  "pic": "na_gitarye",
+  "source": "Russian units 21-30 picture na_gitarye"
+ },
+ {
+  "id": "w010",
+  "unit": 21,
+  "es": "tocas",
+  "en": "you play (an instrument)",
+  "final": "draw",
+  "idea": "Pointing hand at the viewer with a guitar."
+ },
+ {
+  "id": "w011",
+  "unit": 21,
+  "es": "toca",
+  "en": "he / she plays (an instrument)",
+  "final": "draw",
+  "idea": "Tima (upright on hind legs) playing a guitar.",
+  "note": "Galina had not decided; treated as draw to match tocar/tocas, ask to confirm"
+ },
+ {
+  "id": "w012",
+  "unit": 21,
+  "es": "fuerte",
+  "en": "loud, loudly",
+  "final": "reuse",
+  "pic": "gromko",
+  "source": "Russian units 21-30 picture gromko"
+ },
+ {
+  "id": "w013",
+  "unit": 21,
+  "es": "bajito",
+  "en": "softly, quietly",
+  "final": "reuse",
+  "pic": "tikho",
+  "source": "Russian units 21-30 picture tikho"
+ },
+ {
+  "id": "w014",
+  "unit": 21,
+  "es": "el concierto",
+  "en": "concert",
+  "final": "reuse",
+  "pic": "kontsert",
+  "source": "Russian units 21-30 picture kontsert"
+ },
+ {
+  "id": "w015",
+  "unit": 22,
+  "es": "¿cuándo?",
+  "en": "when",
+  "final": "none",
+  "note": "confirmed by Galina"
+ },
+ {
+  "id": "w016",
+  "unit": 22,
+  "es": "¿por qué?",
+  "en": "why",
+  "final": "none",
+  "note": "confirmed by Galina"
+ },
+ {
+  "id": "w017",
+  "unit": 22,
+  "es": "porque",
+  "en": "because",
+  "final": "none",
+  "note": "confirmed by Galina"
+ },
+ {
+  "id": "w018",
+  "unit": 22,
+  "es": "¿cómo?",
+  "en": "how",
+  "final": "none",
+  "note": "confirmed by Galina"
+ },
+ {
+  "id": "w019",
+  "unit": 22,
+  "es": "¿De quién es?",
+  "en": "Whose is it?",
+  "final": "none",
+  "note": "confirmed by Galina"
+ },
+ {
+  "id": "w020",
+  "unit": 22,
+  "es": "la pregunta",
+  "en": "question",
+  "final": "reuse",
+  "pic": "vapros",
+  "source": "Russian units 21-30 picture vapros"
+ },
+ {
+  "id": "w021",
+  "unit": 22,
+  "es": "la respuesta",
+  "en": "answer",
+  "final": "none",
+  "note": "Galina chose no picture"
+ },
+ {
+  "id": "w022",
+  "unit": 22,
+  "es": "sé",
+  "en": "I know",
+  "final": "reuse",
+  "pic": "znayu",
+  "source": "Russian units 21-30 picture znayu"
+ },
+ {
+  "id": "w023",
+  "unit": 22,
+  "es": "sabes",
+  "en": "you know",
+  "final": "reuse",
+  "pic": "znayesh",
+  "source": "Russian units 21-30 picture znayesh"
+ },
+ {
+  "id": "w024",
+  "unit": 22,
+  "es": "no sé",
+  "en": "I don’t know",
+  "final": "reuse",
+  "pic": "nye_znayu",
+  "source": "Russian units 21-30 picture nye_znayu"
+ },
+ {
+  "id": "w025",
+  "unit": 23,
+  "es": "la tienda",
+  "en": "store",
+  "final": "reuse",
+  "pic": "magazin",
+  "source": "Russian units 21-30 picture magazin"
+ },
+ {
+  "id": "w026",
+  "unit": 23,
+  "es": "la calle",
+  "en": "street",
+  "final": "reuse",
+  "pic": "ulitsa",
+  "source": "Russian units 21-30 picture ulitsa"
+ },
+ {
+  "id": "w027",
+  "unit": 23,
+  "es": "afuera",
+  "en": "outside",
+  "final": "reuse",
+  "pic": "na_ulitsye",
+  "source": "Russian units 21-30 picture na_ulitsye"
+ },
+ {
+  "id": "w028",
+  "unit": 23,
+  "es": "el café",
+  "en": "café",
+  "final": "reuse",
+  "pic": "kafye",
+  "source": "Russian units 21-30 picture kafye"
+ },
+ {
+  "id": "w029",
+  "unit": 23,
+  "es": "el museo",
+  "en": "museum",
+  "final": "reuse",
+  "pic": "muzyey",
+  "source": "Russian units 21-30 picture muzyey"
+ },
+ {
+  "id": "w030",
+  "unit": 23,
+  "es": "el cine",
+  "en": "movie theater",
+  "final": "reuse",
+  "pic": "kino",
+  "source": "Russian units 21-30 picture kino"
+ },
+ {
+  "id": "w031",
+  "unit": 23,
+  "es": "la biblioteca",
+  "en": "library",
+  "final": "reuse",
+  "pic": "biblioteka",
+  "source": "Russian units 21-30 picture biblioteka"
+ },
+ {
+  "id": "w032",
+  "unit": 23,
+  "es": "en la tienda",
+  "en": "at the store",
+  "final": "reuse",
+  "pic": "v_magazinye",
+  "source": "Russian units 21-30 picture v_magazinye"
+ },
+ {
+  "id": "w033",
+  "unit": 23,
+  "es": "en el café",
+  "en": "at the café",
+  "final": "reuse",
+  "pic": "v_kafye",
+  "source": "Russian units 21-30 picture v_kafye"
+ },
+ {
+  "id": "w034",
+  "unit": 23,
+  "es": "en el museo",
+  "en": "at the museum",
+  "final": "reuse",
+  "pic": "v_muzyeye",
+  "source": "Russian units 21-30 picture v_muzyeye"
+ },
+ {
+  "id": "w035",
+  "unit": 23,
+  "es": "en el cine",
+  "en": "at the movies",
+  "final": "reuse",
+  "pic": "v_kino",
+  "source": "Russian units 21-30 picture v_kino"
+ },
+ {
+  "id": "w036",
+  "unit": 23,
+  "es": "en la biblioteca",
+  "en": "at the library",
+  "final": "reuse",
+  "pic": "v_bibliotyekye",
+  "source": "Russian units 21-30 picture v_bibliotyekye"
+ },
+ {
+  "id": "w037",
+  "unit": 24,
+  "es": "¿adónde?",
+  "en": "where to",
+  "final": "none",
+  "note": "confirmed by Galina"
+ },
+ {
+  "id": "w038",
+  "unit": 24,
+  "es": "ir",
+  "en": "to go",
+  "final": "draw",
+  "idea": "Faceless outline person walking."
+ },
+ {
+  "id": "w039",
+  "unit": 24,
+  "es": "voy",
+  "en": "I go, I’m going",
+  "final": "reuse",
+  "pic": "idu",
+  "source": "Russian units 21-30 picture idu"
+ },
+ {
+  "id": "w040",
+  "unit": 24,
+  "es": "vas",
+  "en": "you go, you’re going",
+  "final": "reuse",
+  "pic": "idyosh",
+  "source": "Russian units 21-30 picture idyosh"
+ },
+ {
+  "id": "w041",
+  "unit": 24,
+  "es": "va",
+  "en": "he / she goes, is going",
+  "final": "reuse",
+  "pic": "idyot",
+  "source": "Russian units 21-30 picture idyot"
+ },
+ {
+  "id": "w042",
+  "unit": 24,
+  "es": "a",
+  "en": "to",
+  "final": "none",
+  "note": "confirmed by Galina"
+ },
+ {
+  "id": "w043",
+  "unit": 24,
+  "es": "el estadio",
+  "en": "stadium",
+  "final": "draw",
+  "idea": "Stadium alone."
+ },
+ {
+  "id": "w044",
+  "unit": 24,
+  "es": "a casa",
+  "en": "(go) home",
+  "final": "reuse",
+  "pic": "damoy",
+  "source": "Russian units 21-30 picture damoy"
+ },
+ {
+  "id": "w045",
+  "unit": 24,
+  "es": "a pie",
+  "en": "on foot",
+  "final": "reuse",
+  "pic": "pyeshkom",
+  "source": "Russian units 21-30 picture pyeshkom"
+ },
+ {
+  "id": "w046",
+  "unit": 24,
+  "es": "el autobús",
+  "en": "bus",
+  "final": "reuse",
+  "pic": "avtobus",
+  "source": "Russian units 21-30 picture avtobus"
+ },
+ {
+  "id": "w047",
+  "unit": 24,
+  "es": "en autobús",
+  "en": "by bus",
+  "final": "reuse",
+  "pic": "na_avtobusye",
+  "source": "Russian units 21-30 picture na_avtobusye"
+ },
+ {
+  "id": "w048",
+  "unit": 25,
+  "es": "el pasatiempo",
+  "en": "hobby",
+  "final": "reuse",
+  "pic": "khobbi",
+  "source": "Russian units 21-30 picture khobbi"
+ },
+ {
+  "id": "w049",
+  "unit": 25,
+  "es": "bailar",
+  "en": "to dance",
+  "final": "reuse",
+  "pic": "tantsevat",
+  "source": "Russian units 21-30 picture tantsevat"
+ },
+ {
+  "id": "w050",
+  "unit": 25,
+  "es": "bailo",
+  "en": "I dance",
+  "final": "reuse",
+  "pic": "tantsuyu",
+  "source": "Russian units 21-30 picture tantsuyu"
+ },
+ {
+  "id": "w051",
+  "unit": 25,
+  "es": "bailas",
+  "en": "you dance",
+  "final": "reuse",
+  "pic": "tantsuyesh",
+  "source": "Russian units 21-30 picture tantsuyesh"
+ },
+ {
+  "id": "w052",
+  "unit": 25,
+  "es": "tomar fotos",
+  "en": "to take photos",
+  "final": "reuse",
+  "pic": "fotografirovat",
+  "source": "Russian units 21-30 picture fotografirovat"
+ },
+ {
+  "id": "w053",
+  "unit": 25,
+  "es": "tomo fotos",
+  "en": "I take photos",
+  "final": "reuse",
+  "pic": "fotografiruyu",
+  "source": "Russian units 21-30 picture fotografiruyu"
+ },
+ {
+  "id": "w054",
+  "unit": 25,
+  "es": "coleccionar",
+  "en": "to collect",
+  "final": "none",
+  "note": "Galina chose no picture"
+ },
+ {
+  "id": "w055",
+  "unit": 25,
+  "es": "colecciono",
+  "en": "I collect",
+  "final": "reuse",
+  "pic": "sabirayu",
+  "source": "Russian units 21-30 picture sabirayu"
+ },
+ {
+  "id": "w056",
+  "unit": 25,
+  "es": "coleccionas",
+  "en": "you collect",
+  "final": "reuse",
+  "pic": "sabirayesh",
+  "source": "Russian units 21-30 picture sabirayesh"
+ },
+ {
+  "id": "w057",
+  "unit": 25,
+  "es": "las piedras",
+  "en": "rocks",
+  "final": "reuse",
+  "pic": "kamni",
+  "source": "Russian units 21-30 picture kamni"
+ },
+ {
+  "id": "w058",
+  "unit": 25,
+  "es": "las monedas",
+  "en": "coins",
+  "final": "draw",
+  "idea": "Pile of coins."
+ },
+ {
+  "id": "w059",
+  "unit": 25,
+  "es": "los videojuegos",
+  "en": "video games",
+  "final": "reuse",
+  "pic": "videoigry",
+  "source": "Russian units 21-30 picture videoigry"
+ },
+ {
+  "id": "w060",
+  "unit": 26,
+  "es": "ayer",
+  "en": "yesterday",
+  "final": "reuse",
+  "pic": "vchyera",
+  "source": "Russian units 21-30 picture vchyera"
+ },
+ {
+  "id": "w061",
+  "unit": 26,
+  "es": "estuve",
+  "en": "I was (somewhere)",
+  "final": "none",
+  "note": "confirmed by Galina"
+ },
+ {
+  "id": "w062",
+  "unit": 26,
+  "es": "estuviste",
+  "en": "you were (somewhere)",
+  "final": "none",
+  "note": "confirmed by Galina"
+ },
+ {
+  "id": "w063",
+  "unit": 26,
+  "es": "estuvo",
+  "en": "he / she was (somewhere)",
+  "final": "none",
+  "note": "confirmed by Galina"
+ },
+ {
+  "id": "w064",
+  "unit": 26,
+  "es": "leí",
+  "en": "I read",
+  "final": "none",
+  "note": "confirmed by Galina"
+ },
+ {
+  "id": "w065",
+  "unit": 26,
+  "es": "leyó",
+  "en": "he / she read",
+  "final": "none",
+  "note": "confirmed by Galina"
+ },
+ {
+  "id": "w066",
+  "unit": 26,
+  "es": "vi",
+  "en": "I watched, I saw",
+  "final": "none",
+  "note": "confirmed by Galina"
+ },
+ {
+  "id": "w067",
+  "unit": 26,
+  "es": "vio",
+  "en": "he / she watched",
+  "final": "none",
+  "note": "confirmed by Galina"
+ },
+ {
+  "id": "w068",
+  "unit": 26,
+  "es": "jugué",
+  "en": "I played",
+  "final": "none",
+  "note": "confirmed by Galina"
+ },
+ {
+  "id": "w069",
+  "unit": 26,
+  "es": "jugó",
+  "en": "he / she played",
+  "final": "none",
+  "note": "confirmed by Galina"
+ },
+ {
+  "id": "w070",
+  "unit": 26,
+  "es": "caminé",
+  "en": "I walked",
+  "final": "none",
+  "note": "confirmed by Galina"
+ },
+ {
+  "id": "w071",
+  "unit": 26,
+  "es": "caminó",
+  "en": "he / she walked",
+  "final": "none",
+  "note": "confirmed by Galina"
+ },
+ {
+  "id": "w072",
+  "unit": 26,
+  "es": "fui",
+  "en": "I went",
+  "final": "none",
+  "note": "confirmed by Galina"
+ },
+ {
+  "id": "w073",
+  "unit": 26,
+  "es": "por el parque",
+  "en": "around the park, in the park",
+  "final": "none",
+  "note": "confirmed by Galina"
+ },
+ {
+  "id": "w074",
+  "unit": 27,
+  "es": "el viaje",
+  "en": "trip",
+  "final": "reuse",
+  "pic": "payezdka",
+  "source": "Russian units 21-30 picture payezdka"
+ },
+ {
+  "id": "w075",
+  "unit": 27,
+  "es": "el tren",
+  "en": "train",
+  "final": "reuse",
+  "pic": "poyezd",
+  "source": "Russian units 21-30 picture poyezd"
+ },
+ {
+  "id": "w076",
+  "unit": 27,
+  "es": "el carro",
+  "en": "car",
+  "final": "reuse",
+  "pic": "mashina",
+  "source": "Russian units 21-30 picture mashina"
+ },
+ {
+  "id": "w077",
+  "unit": 27,
+  "es": "el avión",
+  "en": "airplane",
+  "final": "reuse",
+  "pic": "samalyot",
+  "source": "Russian units 21-30 picture samalyot"
+ },
+ {
+  "id": "w078",
+  "unit": 27,
+  "es": "en tren",
+  "en": "by train",
+  "final": "reuse",
+  "pic": "na_poyezdye",
+  "source": "Russian units 21-30 picture na_poyezdye"
+ },
+ {
+  "id": "w079",
+  "unit": 27,
+  "es": "en carro",
+  "en": "by car",
+  "final": "reuse",
+  "pic": "na_mashinye",
+  "source": "Russian units 21-30 picture na_mashinye"
+ },
+ {
+  "id": "w080",
+  "unit": 27,
+  "es": "en avión",
+  "en": "by plane",
+  "final": "reuse",
+  "pic": "na_samalyotye",
+  "source": "Russian units 21-30 picture na_samalyotye"
+ },
+ {
+  "id": "w081",
+  "unit": 27,
+  "es": "viajo",
+  "en": "I travel",
+  "final": "none",
+  "note": "confirmed by Galina"
+ },
+ {
+  "id": "w082",
+  "unit": 27,
+  "es": "viajas",
+  "en": "you travel",
+  "final": "none",
+  "note": "confirmed by Galina"
+ },
+ {
+  "id": "w083",
+  "unit": 27,
+  "es": "viaja",
+  "en": "he / she travels",
+  "final": "none",
+  "note": "confirmed by Galina"
+ },
+ {
+  "id": "w084",
+  "unit": 27,
+  "es": "el mar",
+  "en": "sea",
+  "final": "reuse",
+  "pic": "morye",
+  "source": "Russian units 21-30 picture morye"
+ },
+ {
+  "id": "w085",
+  "unit": 27,
+  "es": "al mar",
+  "en": "to the sea",
+  "final": "reuse",
+  "pic": "na_morye",
+  "source": "Russian units 21-30 picture na_morye"
+ },
+ {
+  "id": "w086",
+  "unit": 28,
+  "es": "viejo",
+  "en": "old (he-words)",
+  "final": "reuse",
+  "pic": "staryy",
+  "source": "Russian units 21-30 picture staryy"
+ },
+ {
+  "id": "w087",
+  "unit": 28,
+  "es": "vieja",
+  "en": "old (she-words)",
+  "final": "reuse",
+  "pic": "staraya",
+  "source": "Russian units 21-30 picture staraya"
+ },
+ {
+  "id": "w088",
+  "unit": 28,
+  "es": "bonito",
+  "en": "pretty, nice (he-words)",
+  "final": "reuse",
+  "pic": "krasivyy",
+  "source": "Russian units 21-30 picture krasivyy"
+ },
+ {
+  "id": "w089",
+  "unit": 28,
+  "es": "bonita",
+  "en": "pretty, nice (she-words)",
+  "final": "reuse",
+  "pic": "krasivaya",
+  "source": "Russian units 21-30 picture krasivaya"
+ },
+ {
+  "id": "w090",
+  "unit": 28,
+  "es": "amable",
+  "en": "kind",
+  "final": "reuse",
+  "pic": "dobryy",
+  "source": "Russian units 21-30 picture dobryy"
+ },
+ {
+  "id": "w091",
+  "unit": 28,
+  "es": "inteligente",
+  "en": "smart",
+  "final": "reuse",
+  "pic": "umnyy",
+  "source": "Russian units 21-30 picture umnyy"
+ },
+ {
+  "id": "w092",
+  "unit": 28,
+  "es": "alegre",
+  "en": "cheerful",
+  "final": "reuse",
+  "pic": "vesyolyy",
+  "source": "Russian units 21-30 picture vesyolyy"
+ },
+ {
+  "id": "w093",
+  "unit": 28,
+  "es": "rápido",
+  "en": "fast (he-words)",
+  "final": "draw",
+  "idea": "Cheetah running, speed lines (el guepardo, a he-word)",
+  "note": "Galina Dec 2: do not swap bike and horse (confuses students who learn both courses); two different words and new pictures"
+ },
+ {
+  "id": "w094",
+  "unit": 28,
+  "es": "rápida",
+  "en": "fast (she-words)",
+  "final": "draw",
+  "idea": "Gazelle running, speed lines (la gazela, a she-word)",
+  "note": "Galina Dec 2: do not swap bike and horse (confuses students who learn both courses); two different words and new pictures"
+ },
+ {
+  "id": "w095",
+  "unit": 28,
+  "es": "divertido",
+  "en": "fun (he-words)",
+  "final": "draw",
+  "idea": "Misha juggling colored balls, with a clown nose."
+ },
+ {
+  "id": "w096",
+  "unit": 28,
+  "es": "divertida",
+  "en": "fun (she-words)",
+  "final": "draw",
+  "idea": "Mom juggling colored balls, with a clown nose."
+ },
+ {
+  "id": "w097",
+  "unit": 28,
+  "es": "¿Cómo es?",
+  "en": "What is he / she / it like?",
+  "final": "none",
+  "note": "confirmed by Galina"
+ },
+ {
+  "id": "w098",
+  "unit": 28,
+  "es": "eres",
+  "en": "you are",
+  "final": "none",
+  "note": "confirmed by Galina"
+ },
+ {
+  "id": "w099",
+  "unit": 29,
+  "es": "la clase",
+  "en": "class, lesson",
+  "final": "reuse",
+  "pic": "urok",
+  "source": "Russian units 21-30 picture urok"
+ },
+ {
+  "id": "w100",
+  "unit": 29,
+  "es": "en clase",
+  "en": "in class",
+  "final": "reuse",
+  "pic": "v_klassye",
+  "source": "Russian units 21-30 picture v_klassye"
+ },
+ {
+  "id": "w101",
+  "unit": 29,
+  "es": "el salón",
+  "en": "classroom",
+  "final": "reuse",
+  "pic": "klass",
+  "source": "Russian units 21-30 picture klass"
+ },
+ {
+  "id": "w102",
+  "unit": 29,
+  "es": "el maestro",
+  "en": "teacher (man)",
+  "final": "reuse",
+  "pic": "uchityel",
+  "source": "Russian units 21-30 picture uchityel"
+ },
+ {
+  "id": "w103",
+  "unit": 29,
+  "es": "la maestra",
+  "en": "teacher (woman)",
+  "final": "reuse",
+  "pic": "uchityelnitsa",
+  "source": "Russian units 21-30 picture uchityelnitsa"
+ },
+ {
+  "id": "w104",
+  "unit": 29,
+  "es": "las matemáticas",
+  "en": "math",
+  "final": "reuse",
+  "pic": "matyematika",
+  "source": "Russian units 21-30 picture matyematika"
+ },
+ {
+  "id": "w105",
+  "unit": 29,
+  "es": "el recreo",
+  "en": "recess",
+  "final": "reuse",
+  "pic": "pyeryemyena",
+  "source": "Russian units 21-30 picture pyeryemyena"
+ },
+ {
+  "id": "w106",
+  "unit": 29,
+  "es": "en el recreo",
+  "en": "at recess",
+  "final": "reuse",
+  "pic": "na_pyeryemyenye",
+  "source": "Russian units 21-30 picture na_pyeryemyenye"
+ },
+ {
+  "id": "w107",
+  "unit": 29,
+  "es": "escribo",
+  "en": "I write",
+  "final": "reuse",
+  "pic": "pishu",
+  "source": "Russian units 21-30 picture pishu"
+ },
+ {
+  "id": "w108",
+  "unit": 29,
+  "es": "escribes",
+  "en": "you write",
+  "final": "reuse",
+  "pic": "pishyesh",
+  "source": "Russian units 21-30 picture pishyesh"
+ },
+ {
+  "id": "w109",
+  "unit": 29,
+  "es": "escribe",
+  "en": "he / she writes",
+  "final": "reuse",
+  "pic": "pishyet",
+  "source": "Russian units 21-30 picture pishyet"
+ },
+ {
+  "id": "w110",
+  "unit": 29,
+  "es": "tenemos",
+  "en": "we have",
+  "final": "none",
+  "note": "confirmed by Galina"
+ },
+ {
+  "id": "w111",
+  "unit": 30,
+  "es": "la primavera",
+  "en": "spring",
+  "final": "reuse",
+  "pic": "vyesna",
+  "source": "Russian units 21-30 picture vyesna"
+ },
+ {
+  "id": "w112",
+  "unit": 30,
+  "es": "el otoño",
+  "en": "fall",
+  "final": "reuse",
+  "pic": "osyen",
+  "source": "Russian units 21-30 picture osyen"
+ },
+ {
+  "id": "w113",
+  "unit": 30,
+  "es": "la estación",
+  "en": "season",
+  "final": "local-collage",
+  "idea": "Four small panels made from the existing winter, spring, summer and fall pictures. No AI drawing needed."
+ },
+ {
+  "id": "w114",
+  "unit": 30,
+  "es": "el mes",
+  "en": "month",
+  "final": "reuse",
+  "pic": "myesyats",
+  "source": "Russian units 21-30 picture myesyats"
+ },
+ {
+  "id": "w115",
+  "unit": 30,
+  "es": "el cumpleaños",
+  "en": "birthday",
+  "final": "reuse",
+  "pic": "dyen_razhdyeniya",
+  "source": "Russian units 21-30 picture dyen_razhdyeniya"
+ },
+ {
+  "id": "w116",
+  "unit": 30,
+  "es": "mayo",
+  "en": "May",
+  "final": "none",
+  "note": "confirmed by Galina"
+ },
+ {
+  "id": "w117",
+  "unit": 30,
+  "es": "julio",
+  "en": "July",
+  "final": "none",
+  "note": "confirmed by Galina"
+ },
+ {
+  "id": "w118",
+  "unit": 30,
+  "es": "diciembre",
+  "en": "December",
+  "final": "none",
+  "note": "confirmed by Galina"
+ },
+ {
+  "id": "w119",
+  "unit": 30,
+  "es": "enero",
+  "en": "January",
+  "final": "none",
+  "note": "confirmed by Galina"
+ },
+ {
+  "id": "w120",
+  "unit": 30,
+  "es": "en primavera",
+  "en": "in spring",
+  "final": "reuse",
+  "pic": "vyesna",
+  "source": "Russian units 21-30 picture vyesna"
+ },
+ {
+  "id": "w121",
+  "unit": 30,
+  "es": "en otoño",
+  "en": "in fall",
+  "final": "reuse",
+  "pic": "osyen",
+  "source": "Russian units 21-30 picture osyen"
+ },
+ {
+  "id": "w122",
+  "unit": 30,
+  "es": "¿Cuándo es tu cumpleaños?",
+  "en": "When is your birthday?",
+  "final": "none",
+  "note": "confirmed by Galina"
+ }
+]
