@@ -470,10 +470,9 @@
   "unit": 25,
   "es": "coleccionar",
   "en": "to collect",
-  "final": "reuse",
-  "note": "Galina Dec 2: use the Russian picture for to collect",
-  "pic": "sabirayu",
-  "source": "Russian units 21-30 picture sabirayu (the Russian plan reuses it for «собирать» too)"
+  "final": "draw",
+  "note": "Galina Dec 2: the infinitive must be a silhouette of a person, not Misha (Misha is «colecciono»)",
+  "idea": "Faceless outline person (blank head, no eyes, nose or mouth) holding a jar of collected things"
  },
  {
   "id": "w055",
