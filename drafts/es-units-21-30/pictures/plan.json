@@ -177,8 +177,9 @@
   "unit": 22,
   "es": "la respuesta",
   "en": "answer",
-  "final": "none",
-  "note": "Galina chose no picture"
+  "final": "draw",
+  "note": "Galina Dec 2: asked why the Russian picture was not used; none exists in the drafts, so draw it",
+  "idea": "Speech bubble with a big «!» (the Russian plan had it but no file was drawn)"
  },
  {
   "id": "w022",
@@ -469,8 +470,10 @@
   "unit": 25,
   "es": "coleccionar",
   "en": "to collect",
-  "final": "none",
-  "note": "Galina chose no picture"
+  "final": "reuse",
+  "note": "Galina Dec 2: use the Russian picture for to collect",
+  "pic": "sabirayu",
+  "source": "Russian units 21-30 picture sabirayu (the Russian plan reuses it for «собирать» too)"
  },
  {
   "id": "w055",
