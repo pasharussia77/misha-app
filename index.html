@@ -9327,7 +9327,7 @@ new MutationObserver(stripHostBadges).observe(document.documentElement, {childLi
 new MutationObserver(stripHostBadges).observe(document.body, {childList:true});
 setTimeout(stripHostBadges, 500); setTimeout(stripHostBadges, 2500);
 
-const APP_VERSION = "16.13.1 (December 2, 2026, 12:03 AM EST)";
+const APP_VERSION = "16.14.0 (December 2, 2026, 11:25 PM EST)";
 /* ---------- Full screen in the installed app: hides the phone’s bars after the first tap ---------- */
 function goFull(force){
   if (matchMedia("(display-mode: fullscreen)").matches) return;   /* Android opened it full screen: nothing to do, no message */
@@ -10568,6 +10568,3467 @@ ESU[20] = {title:"Sports", cls:"u20", icon:"⚽", storyTitle:"Is chess a sport?"
     {q:"¿Te gusta correr?", hint:"Say: yes, I love running", pic:"🏃", a:"Sí, me encanta correr."},
     {q:"¿Sabes patinar?", hint:"Say: no, I can’t", pic:"⛸️", a:"No, no sé."}
   ]};
+ESU[21] = {
+ "title": "Music",
+ "cls": "u21",
+ "icon": "<img class='wp' src='img/8f6c7413b8f4.webp' alt=''>",
+ "storyTitle": "The forest concert",
+ "doneLine": "You can talk about music and say who plays and sings!",
+ "words": [
+  {
+   "id": "es_la_cancion",
+   "ru": "la canción",
+   "en": "song",
+   "tr": "lah kahn-SYOHN",
+   "pic": "<img class='wp' src='img/0bb1e816e5b6.webp' alt=''>"
+  },
+  {
+   "id": "es_cantar",
+   "ru": "cantar",
+   "en": "to sing",
+   "tr": "kahn-TAHR",
+   "pic": "<img class='wp' src='img/318fe861b693.webp' alt=''>"
+  },
+  {
+   "id": "es_canto",
+   "ru": "canto",
+   "en": "I sing",
+   "tr": "KAHN-toh",
+   "pic": "<img class='wp' src='img/d196a97d8b8d.webp' alt=''>"
+  },
+  {
+   "id": "es_cantas",
+   "ru": "cantas",
+   "en": "you sing",
+   "tr": "KAHN-tahs",
+   "pic": "<img class='wp' src='img/504dad9264bc.webp' alt=''>"
+  },
+  {
+   "id": "es_canta",
+   "ru": "canta",
+   "en": "he / she sings",
+   "tr": "KAHN-tah",
+   "pic": "<img class='wp' src='img/cb7f836f4752.webp' alt=''>"
+  },
+  {
+   "id": "es_la_guitarra",
+   "ru": "la guitarra",
+   "en": "guitar",
+   "tr": "lah ghee-TAH-rrah",
+   "pic": "<img class='wp' src='img/8f6c7413b8f4.webp' alt=''>"
+  },
+  {
+   "id": "es_el_piano",
+   "ru": "el piano",
+   "en": "piano",
+   "tr": "ehl PYAH-noh",
+   "pic": "<img class='wp' src='img/280e35acd31d.webp' alt=''>"
+  },
+  {
+   "id": "es_tocar",
+   "ru": "tocar",
+   "en": "to play (an instrument)",
+   "tr": "toh-KAHR",
+   "pic": "<img class='wp' src='img/7bee5d6c9ea2.webp' alt=''>"
+  },
+  {
+   "id": "es_toco",
+   "ru": "toco",
+   "en": "I play (an instrument)",
+   "tr": "TOH-koh",
+   "pic": "<img class='wp' src='img/50d0ebc0fbc2.webp' alt=''>"
+  },
+  {
+   "id": "es_tocas",
+   "ru": "tocas",
+   "en": "you play (an instrument)",
+   "tr": "TOH-kahs",
+   "pic": "<img class='wp' src='img/70f40efd8ad0.webp' alt=''>"
+  },
+  {
+   "id": "es_toca",
+   "ru": "toca",
+   "en": "he / she plays (an instrument)",
+   "tr": "TOH-kah",
+   "pic": "<img class='wp' src='img/62b2015b4831.webp' alt=''>"
+  },
+  {
+   "id": "es_fuerte",
+   "ru": "fuerte",
+   "en": "loud, loudly",
+   "tr": "FWEHR-teh",
+   "pic": "<img class='wp' src='img/5048fa169982.webp' alt=''>"
+  },
+  {
+   "id": "es_bajito",
+   "ru": "bajito",
+   "en": "softly, quietly",
+   "tr": "bah-HEE-toh",
+   "pic": "<img class='wp' src='img/df595bd23a51.webp' alt=''>"
+  },
+  {
+   "id": "es_el_concierto",
+   "ru": "el concierto",
+   "en": "concert",
+   "tr": "ehl kohn-SYEHR-toh",
+   "pic": "<img class='wp' src='img/6ca0a8c91cf2.webp' alt=''>"
+  }
+ ],
+ "groups": [
+  [
+   "es_la_cancion",
+   "es_cantar",
+   "es_canto",
+   "es_cantas",
+   "es_canta"
+  ],
+  [
+   "es_la_guitarra",
+   "es_el_piano",
+   "es_tocar",
+   "es_toco",
+   "es_tocas"
+  ],
+  [
+   "es_toca",
+   "es_fuerte",
+   "es_bajito",
+   "es_el_concierto"
+  ]
+ ],
+ "sentences": [
+  {
+   "ru": "Me gusta la música.",
+   "en": "I like music.",
+   "set": 0,
+   "src": "C"
+  },
+  {
+   "ru": "Esta es mi canción.",
+   "en": "This is my song.",
+   "set": 0,
+   "src": "C"
+  },
+  {
+   "ru": "¿Te gusta cantar?",
+   "en": "Do you like to sing?",
+   "set": 0,
+   "src": "C"
+  },
+  {
+   "ru": "Canto en casa.",
+   "en": "I sing at home.",
+   "set": 0,
+   "src": "C"
+  },
+  {
+   "ru": "¿Cantas en la escuela?",
+   "en": "Do you sing at school?",
+   "set": 0,
+   "src": "C"
+  },
+  {
+   "ru": "Mi papá toca la guitarra.",
+   "en": "My dad plays the guitar.",
+   "set": 0,
+   "src": "C"
+  },
+  {
+   "ru": "Yo toco el piano.",
+   "en": "I play the piano.",
+   "set": 1,
+   "src": "C"
+  },
+  {
+   "ru": "Tima canta muy fuerte.",
+   "en": "Tima sings very loudly.",
+   "set": 1,
+   "src": "C"
+  },
+  {
+   "ru": "Mamá canta bajito.",
+   "en": "Mom sings softly.",
+   "set": 1,
+   "src": "C"
+  },
+  {
+   "ru": "Hoy es el concierto.",
+   "en": "The concert is today.",
+   "set": 1,
+   "src": "C"
+  },
+  {
+   "ru": "Toco la guitarra y canto.",
+   "en": "I play the guitar and sing.",
+   "set": 1,
+   "src": "C"
+  },
+  {
+   "ru": "¡Bajito! Misha toca el piano.",
+   "en": "Quiet! Misha is playing the piano.",
+   "set": 1,
+   "src": "C"
+  },
+  {
+   "ru": "No sé cantar.",
+   "en": "I can’t sing.",
+   "set": 1,
+   "src": "C"
+  },
+  {
+   "ru": "¡No te preocupes!",
+   "en": "Don’t worry!",
+   "set": 1,
+   "src": "C"
+  }
+ ],
+ "blankable": [
+  "canción",
+  "cantar",
+  "Canto",
+  "Cantas",
+  "canta",
+  "guitarra",
+  "piano",
+  "toco",
+  "toca",
+  "fuerte",
+  "bajito",
+  "concierto"
+ ],
+ "story": [
+  {
+   "who": "misha",
+   "ru": "Tima, ¡hoy es el concierto!",
+   "en": "Tima, the concert is today!"
+  },
+  {
+   "who": "tima",
+   "ru": "¿El concierto? No sé cantar.",
+   "en": "The concert? I can’t sing."
+  },
+  {
+   "who": "misha",
+   "ru": "Yo toco la guitarra y tú tocas el piano.",
+   "en": "I play the guitar, and you play the piano."
+  },
+  {
+   "q": "What does Misha play?",
+   "options": [
+    "the guitar",
+    "the piano",
+    "nothing"
+   ],
+   "answer": 0
+  },
+  {
+   "who": "tima",
+   "ru": "¿El piano? Está bien.",
+   "en": "The piano? OK."
+  },
+  {
+   "who": "misha",
+   "ru": "¿Y quién canta?",
+   "en": "And who sings?"
+  },
+  {
+   "who": "mama",
+   "ru": "Yo canto. ¡Esta es mi canción!",
+   "en": "I sing. This is my song!"
+  },
+  {
+   "q": "Who sings at the concert?",
+   "options": [
+    "Mom",
+    "Tima",
+    "Misha"
+   ],
+   "answer": 0
+  },
+  {
+   "who": "tima",
+   "ru": "Misha, ¡bajito! Mamá canta.",
+   "en": "Misha, quiet! Mom is singing."
+  },
+  {
+   "who": "misha",
+   "ru": "¡Mamá, cantas muy bien!",
+   "en": "Mom, you sing very well!"
+  },
+  {
+   "who": "mama",
+   "ru": "¡Gracias, Misha! Tima, ¡no te preocupes! Yo canto fuerte.",
+   "en": "Thank you, Misha! Tima, don’t worry! I sing loudly."
+  },
+  {
+   "q": "How do you say “I play the guitar”?",
+   "options": [
+    "Toco la guitarra.",
+    "Canto la guitarra.",
+    "Mi papá toca la guitarra."
+   ],
+   "answer": 0
+  }
+ ],
+ "chat": [
+  [
+   "l",
+   "¿Te gusta la música?",
+   "Do you like music?"
+  ],
+  [
+   "r",
+   "¡Sí! Toco la guitarra. ¿Y tú?",
+   "Yes! I play the guitar. And you?"
+  ],
+  [
+   "l",
+   "Yo canto en casa.",
+   "I sing at home."
+  ],
+  [
+   "r",
+   "¡Genial!",
+   "Great!"
+  ]
+ ],
+ "tips": [
+  "«Tocar» = to play an instrument: toco la guitarra. For games and sports Spanish uses «jugar»: juego al fútbol.",
+  "Verb endings: yo canto, tú cantas, él canta; yo toco, tú tocas, él toca.",
+  "«¡No te preocupes!» = Don’t worry! You say it to a friend or a kid (tú). To an adult you say «No se preocupe».",
+  "«Bajito» (softly) is common in Latin America. «Fuerte» means loud (and also strong)."
+ ],
+ "qa": [
+  {
+   "q": "¿Te gusta la música?",
+   "hint": "Say: yes, I like music",
+   "pic": "<img class='wp' src='img/8f6c7413b8f4.webp' alt=''>",
+   "a": "Sí, me gusta la música."
+  },
+  {
+   "q": "¿Cantas en casa?",
+   "hint": "Say: yes, I sing at home",
+   "pic": "<img class='wp' src='img/504dad9264bc.webp' alt=''>",
+   "a": "Sí, canto en casa."
+  },
+  {
+   "q": "¿Tu papá toca la guitarra?",
+   "hint": "Say: yes, my dad plays the guitar",
+   "pic": "<img class='wp' src='img/62b2015b4831.webp' alt=''>",
+   "a": "Sí, mi papá toca la guitarra."
+  },
+  {
+   "q": "¿Tocas el piano?",
+   "hint": "Say: no, I play the guitar",
+   "pic": "<img class='wp' src='img/70f40efd8ad0.webp' alt=''>",
+   "a": "No, toco la guitarra."
+  },
+  {
+   "q": "¿Mamá canta fuerte?",
+   "hint": "Say: no, Mom sings softly",
+   "pic": "<img class='wp' src='img/df595bd23a51.webp' alt=''>",
+   "a": "No, mamá canta bajito."
+  },
+  {
+   "q": "¿Hoy es el concierto?",
+   "hint": "Say: yes, the concert is today",
+   "pic": "<img class='wp' src='img/6ca0a8c91cf2.webp' alt=''>",
+   "a": "Sí, hoy es el concierto."
+  }
+ ]
+};
+ESU[22] = {
+ "title": "Questions",
+ "cls": "u22",
+ "icon": "<img class='wp' src='img/307d9af4193c.webp' alt=''>",
+ "storyTitle": "Whose backpack is this?",
+ "doneLine": "You can ask «¿Cuándo?», «¿Por qué?» and «¿De quién es?»!",
+ "words": [
+  {
+   "id": "es_cuando",
+   "ru": "¿cuándo?",
+   "en": "when",
+   "tr": "KWAHN-doh",
+   "pic": ""
+  },
+  {
+   "id": "es_por_que",
+   "ru": "¿por qué?",
+   "en": "why",
+   "tr": "pohr KEH",
+   "pic": ""
+  },
+  {
+   "id": "es_porque",
+   "ru": "porque",
+   "en": "because",
+   "tr": "POHR-keh",
+   "pic": ""
+  },
+  {
+   "id": "es_como_22",
+   "ru": "¿cómo?",
+   "en": "how",
+   "tr": "KOH-moh",
+   "pic": ""
+  },
+  {
+   "id": "es_de_quien_es",
+   "ru": "¿De quién es?",
+   "en": "Whose is it?",
+   "tr": "deh KYEHN ehs",
+   "pic": ""
+  },
+  {
+   "id": "es_la_pregunta",
+   "ru": "la pregunta",
+   "en": "question",
+   "tr": "lah preh-GOON-tah",
+   "pic": "<img class='wp' src='img/307d9af4193c.webp' alt=''>"
+  },
+  {
+   "id": "es_la_respuesta",
+   "ru": "la respuesta",
+   "en": "answer",
+   "tr": "lah rrehs-PWEHS-tah",
+   "pic": "<img class='wp' src='img/4e0689f0f7f4.webp' alt=''>"
+  },
+  {
+   "id": "es_se_22",
+   "ru": "sé",
+   "en": "I know",
+   "tr": "seh",
+   "pic": "<img class='wp' src='img/2fa06e03934c.webp' alt=''>"
+  },
+  {
+   "id": "es_sabes_22",
+   "ru": "sabes",
+   "en": "you know",
+   "tr": "SAH-behs",
+   "pic": "<img class='wp' src='img/0354fe619120.webp' alt=''>"
+  },
+  {
+   "id": "es_no_se",
+   "ru": "no sé",
+   "en": "I don’t know",
+   "tr": "noh SEH",
+   "pic": "<img class='wp' src='img/3bbc49966e60.webp' alt=''>"
+  }
+ ],
+ "groups": [
+  [
+   "es_cuando",
+   "es_por_que",
+   "es_porque",
+   "es_como_22"
+  ],
+  [
+   "es_de_quien_es",
+   "es_la_pregunta",
+   "es_la_respuesta"
+  ],
+  [
+   "es_se_22",
+   "es_sabes_22",
+   "es_no_se"
+  ]
+ ],
+ "sentences": [
+  {
+   "ru": "¿Cuándo es el concierto?",
+   "en": "When is the concert?",
+   "set": 0,
+   "src": "C"
+  },
+  {
+   "ru": "¿Por qué no tocas?",
+   "en": "Why aren’t you playing?",
+   "set": 0,
+   "src": "C"
+  },
+  {
+   "ru": "Porque estoy cansado.",
+   "en": "Because I’m tired.",
+   "set": 0,
+   "src": "C"
+  },
+  {
+   "ru": "¿De quién es este teléfono?",
+   "en": "Whose phone is this?",
+   "set": 0,
+   "src": "C"
+  },
+  {
+   "ru": "Es mi teléfono.",
+   "en": "It’s my phone.",
+   "set": 0,
+   "src": "C"
+  },
+  {
+   "ru": "¿De quién es esta mochila?",
+   "en": "Whose backpack is this?",
+   "set": 0,
+   "src": "C"
+  },
+  {
+   "ru": "Es mi mochila.",
+   "en": "It’s my backpack.",
+   "set": 1,
+   "src": "C"
+  },
+  {
+   "ru": "¿De quién es el pastel?",
+   "en": "Whose cake is it?",
+   "set": 1,
+   "src": "C"
+  },
+  {
+   "ru": "Es el pastel de Misha.",
+   "en": "It’s Misha’s cake.",
+   "set": 1,
+   "src": "C"
+  },
+  {
+   "ru": "¿Sabes dónde está papá?",
+   "en": "Do you know where Dad is?",
+   "set": 1,
+   "src": "C"
+  },
+  {
+   "ru": "No sé. ¿Y tú?",
+   "en": "I don’t know. And you?",
+   "set": 1,
+   "src": "C"
+  },
+  {
+   "ru": "Es una pregunta. ¿Dónde está la respuesta?",
+   "en": "It’s a question. Where is the answer?",
+   "set": 1,
+   "src": "C"
+  },
+  {
+   "ru": "Tengo una pregunta.",
+   "en": "I have a question.",
+   "set": 1,
+   "src": "C"
+  }
+ ],
+ "blankable": [
+  "Porque",
+  "pregunta",
+  "respuesta",
+  "sé",
+  "Sabes"
+ ],
+ "story": [
+  {
+   "who": "misha",
+   "ru": "Tima, ¿de quién es esta mochila?",
+   "en": "Tima, whose backpack is this?"
+  },
+  {
+   "who": "tima",
+   "ru": "No es mi mochila. No sé.",
+   "en": "It’s not my backpack. I don’t know."
+  },
+  {
+   "q": "Is the backpack Tima’s?",
+   "options": [
+    "No",
+    "Yes",
+    "It’s Misha’s"
+   ],
+   "answer": 0
+  },
+  {
+   "who": "misha",
+   "ru": "Papá, ¿es tu mochila?",
+   "en": "Dad, is this your backpack?"
+  },
+  {
+   "who": "papa",
+   "ru": "Sí, es mi mochila.",
+   "en": "Yes, it’s my backpack."
+  },
+  {
+   "who": "tima",
+   "ru": "¿Por qué está aquí?",
+   "en": "Why is it here?"
+  },
+  {
+   "who": "papa",
+   "ru": "Porque estoy en casa.",
+   "en": "Because I’m home."
+  },
+  {
+   "q": "Whose backpack is it?",
+   "options": [
+    "Dad’s",
+    "Tima’s",
+    "Mom’s"
+   ],
+   "answer": 0
+  },
+  {
+   "who": "mama",
+   "ru": "Misha, tengo una pregunta. ¿De quién es este teléfono?",
+   "en": "Misha, I have a question. Whose phone is this?"
+  },
+  {
+   "who": "misha",
+   "ru": "¡Es mi teléfono!",
+   "en": "It’s my phone!"
+  },
+  {
+   "who": "mama",
+   "ru": "Aquí está tu teléfono, Misha.",
+   "en": "Here is your phone, Misha."
+  },
+  {
+   "q": "How do you say “I don’t know”?",
+   "options": [
+    "No sé.",
+    "Sé.",
+    "¿Sabes?"
+   ],
+   "answer": 0
+  }
+ ],
+ "chat": [
+  [
+   "l",
+   "¿De quién es esta mochila?",
+   "Whose backpack is this?"
+  ],
+  [
+   "r",
+   "Es mi mochila. ¿Sabes dónde está papá?",
+   "It’s my backpack. Do you know where Dad is?"
+  ],
+  [
+   "l",
+   "No sé.",
+   "I don’t know."
+  ],
+  [
+   "r",
+   "Está bien.",
+   "OK."
+  ]
+ ],
+ "tips": [
+  "«¿De quién es?» works for everything: ¿De quién es el teléfono? ¿De quién es la mochila? The words don’t change. The answer can be «Es de Misha» (It’s Misha’s).",
+  "«¿Por qué?» (two words, accent on «qué») asks why. «Porque» (one word) answers: ¿Por qué…? Porque…",
+  "«Sé» with an accent = I know. «Sabes» = you know. You already met «sé nadar» (I can swim, I know how)."
+ ],
+ "qa": [
+  {
+   "q": "¿De quién es este teléfono?",
+   "hint": "Say: it’s my phone",
+   "pic": "<img class='wp' src='img/307d9af4193c.webp' alt=''>",
+   "a": "Es mi teléfono."
+  },
+  {
+   "q": "¿De quién es esta mochila?",
+   "hint": "Say: it’s my backpack",
+   "pic": "<img class='wp' src='img/307d9af4193c.webp' alt=''>",
+   "a": "Es mi mochila."
+  },
+  {
+   "q": "¿De quién es el pastel?",
+   "hint": "Say: it’s Misha’s cake",
+   "pic": "<img class='wp' src='img/307d9af4193c.webp' alt=''>",
+   "a": "Es el pastel de Misha."
+  },
+  {
+   "q": "¿Sabes dónde está papá?",
+   "hint": "Say: no, I don’t know",
+   "pic": "<img class='wp' src='img/3bbc49966e60.webp' alt=''>",
+   "a": "No, no sé."
+  },
+  {
+   "q": "¿Cuándo es el concierto?",
+   "hint": "Say: the concert is today",
+   "pic": "<img class='wp' src='img/307d9af4193c.webp' alt=''>",
+   "a": "El concierto es hoy."
+  },
+  {
+   "q": "¿Por qué no tocas?",
+   "hint": "Say: because I’m tired",
+   "pic": "<img class='wp' src='img/307d9af4193c.webp' alt=''>",
+   "a": "Porque estoy cansado."
+  }
+ ]
+};
+ESU[23] = {
+ "title": "In town",
+ "cls": "u23",
+ "icon": "<img class='wp' src='img/28ff4b268c5e.webp' alt=''>",
+ "storyTitle": "Where is everyone?",
+ "doneLine": "You can say where you are in town!",
+ "words": [
+  {
+   "id": "es_la_tienda",
+   "ru": "la tienda",
+   "en": "store",
+   "tr": "lah TYEHN-dah",
+   "pic": "<img class='wp' src='img/28ff4b268c5e.webp' alt=''>"
+  },
+  {
+   "id": "es_la_calle",
+   "ru": "la calle",
+   "en": "street",
+   "tr": "lah KAH-yeh",
+   "pic": "<img class='wp' src='img/3d55bd7c0e4d.webp' alt=''>"
+  },
+  {
+   "id": "es_afuera",
+   "ru": "afuera",
+   "en": "outside",
+   "tr": "ah-FWEH-rah",
+   "pic": "<img class='wp' src='img/69b468b98ee4.webp' alt=''>"
+  },
+  {
+   "id": "es_el_cafe",
+   "ru": "el café",
+   "en": "café",
+   "tr": "ehl kah-FEH",
+   "pic": "<img class='wp' src='img/949eae6363d2.webp' alt=''>"
+  },
+  {
+   "id": "es_el_museo",
+   "ru": "el museo",
+   "en": "museum",
+   "tr": "ehl moo-SEH-oh",
+   "pic": "<img class='wp' src='img/7f21d7423283.webp' alt=''>"
+  },
+  {
+   "id": "es_el_cine",
+   "ru": "el cine",
+   "en": "movie theater",
+   "tr": "ehl SEE-neh",
+   "pic": "<img class='wp' src='img/d83e829c67fe.webp' alt=''>"
+  },
+  {
+   "id": "es_la_biblioteca",
+   "ru": "la biblioteca",
+   "en": "library",
+   "tr": "lah bee-blyoh-TEH-kah",
+   "pic": "<img class='wp' src='img/59b3555f803a.webp' alt=''>"
+  },
+  {
+   "id": "es_en_la_tienda",
+   "ru": "en la tienda",
+   "en": "at the store",
+   "tr": "ehn lah TYEHN-dah",
+   "pic": "<img class='wp' src='img/5fcc3ad8c917.webp' alt=''>"
+  },
+  {
+   "id": "es_en_el_cafe",
+   "ru": "en el café",
+   "en": "at the café",
+   "tr": "ehn ehl kah-FEH",
+   "pic": "<img class='wp' src='img/78203e8efeca.webp' alt=''>"
+  },
+  {
+   "id": "es_en_el_museo",
+   "ru": "en el museo",
+   "en": "at the museum",
+   "tr": "ehn ehl moo-SEH-oh",
+   "pic": "<img class='wp' src='img/42578ecec8bd.webp' alt=''>"
+  },
+  {
+   "id": "es_en_el_cine",
+   "ru": "en el cine",
+   "en": "at the movies",
+   "tr": "ehn ehl SEE-neh",
+   "pic": "<img class='wp' src='img/f56b2da42c9f.webp' alt=''>"
+  },
+  {
+   "id": "es_en_la_biblioteca",
+   "ru": "en la biblioteca",
+   "en": "at the library",
+   "tr": "ehn lah bee-blyoh-TEH-kah",
+   "pic": "<img class='wp' src='img/ef07ab6a064c.webp' alt=''>"
+  }
+ ],
+ "groups": [
+  [
+   "es_la_tienda",
+   "es_la_calle",
+   "es_afuera",
+   "es_el_cafe"
+  ],
+  [
+   "es_el_museo",
+   "es_el_cine",
+   "es_la_biblioteca",
+   "es_en_la_tienda"
+  ],
+  [
+   "es_en_el_cafe",
+   "es_en_el_museo",
+   "es_en_el_cine",
+   "es_en_la_biblioteca"
+  ]
+ ],
+ "sentences": [
+  {
+   "ru": "Esto es una tienda.",
+   "en": "This is a store.",
+   "set": 0,
+   "src": "C"
+  },
+  {
+   "ru": "Mamá está en la tienda.",
+   "en": "Mom is at the store.",
+   "set": 0,
+   "src": "C"
+  },
+  {
+   "ru": "¿Dónde estás? Estoy en el café.",
+   "en": "Where are you? I’m at the café.",
+   "set": 0,
+   "src": "C"
+  },
+  {
+   "ru": "Tima está afuera.",
+   "en": "Tima is outside.",
+   "set": 0,
+   "src": "C"
+  },
+  {
+   "ru": "¿Estás en el cine?",
+   "en": "Are you at the movies?",
+   "set": 0,
+   "src": "C"
+  },
+  {
+   "ru": "Estoy en la biblioteca.",
+   "en": "I’m at the library.",
+   "set": 0,
+   "src": "C"
+  },
+  {
+   "ru": "Papá está en el museo.",
+   "en": "Dad is at the museum.",
+   "set": 1,
+   "src": "C"
+  },
+  {
+   "ru": "Leo en la biblioteca.",
+   "en": "I read at the library.",
+   "set": 1,
+   "src": "C"
+  },
+  {
+   "ru": "Mi abuela está en la tienda.",
+   "en": "My grandma is at the store.",
+   "set": 1,
+   "src": "C"
+  },
+  {
+   "ru": "Misha está en el cine con Tima.",
+   "en": "Misha is at the movies with Tima.",
+   "set": 1,
+   "src": "C"
+  },
+  {
+   "ru": "Allí está la calle y aquí está el café.",
+   "en": "There’s the street, and here’s the café.",
+   "set": 1,
+   "src": "C"
+  },
+  {
+   "ru": "Hace frío afuera.",
+   "en": "It’s cold outside.",
+   "set": 1,
+   "src": "C"
+  }
+ ],
+ "blankable": [
+  "tienda",
+  "calle",
+  "afuera",
+  "café",
+  "museo",
+  "cine",
+  "biblioteca"
+ ],
+ "story": [
+  {
+   "who": "misha",
+   "ru": "Mamá, ¿dónde estás?",
+   "en": "Mom, where are you?"
+  },
+  {
+   "who": "mama",
+   "ru": "Estoy en la tienda.",
+   "en": "I’m at the store."
+  },
+  {
+   "who": "misha",
+   "ru": "¿Y papá? ¿Dónde está papá?",
+   "en": "And Dad? Where is Dad?"
+  },
+  {
+   "who": "mama",
+   "ru": "Papá no está en el museo. Está en el café.",
+   "en": "Dad isn’t at the museum. He’s at the café."
+  },
+  {
+   "q": "Where is Mom?",
+   "options": [
+    "at the store",
+    "at the museum",
+    "at the café"
+   ],
+   "answer": 0
+  },
+  {
+   "who": "papa",
+   "ru": "¡Misha, estoy en el café! ¡Como pastel!",
+   "en": "Misha, I’m at the café! I’m eating cake!"
+  },
+  {
+   "who": "misha",
+   "ru": "¿Pastel? ¡Genial! ¿Y Tima? ¿Dónde estás, Tima?",
+   "en": "Cake? Great! And Tima? Where are you, Tima?"
+  },
+  {
+   "who": "tima",
+   "ru": "Estoy afuera. ¡Hace frío aquí!",
+   "en": "I’m outside. It’s cold here!"
+  },
+  {
+   "q": "Where is Tima?",
+   "options": [
+    "outside",
+    "at the café",
+    "at the library"
+   ],
+   "answer": 0
+  },
+  {
+   "who": "papa",
+   "ru": "Misha, ¿estás en la biblioteca?",
+   "en": "Misha, are you at the library?"
+  },
+  {
+   "who": "misha",
+   "ru": "¡No! Estoy afuera con Tima.",
+   "en": "No! I’m outside with Tima."
+  },
+  {
+   "q": "How do you say “I’m at the library”?",
+   "options": [
+    "Estoy en la biblioteca.",
+    "Estoy en el cine.",
+    "Estoy afuera."
+   ],
+   "answer": 0
+  }
+ ],
+ "chat": [
+  [
+   "l",
+   "¿Dónde estás?",
+   "Where are you?"
+  ],
+  [
+   "r",
+   "Estoy en la biblioteca. ¿Y tú?",
+   "I’m at the library. And you?"
+  ],
+  [
+   "l",
+   "Estoy en el café. ¡Como pastel!",
+   "I’m at the café. I’m eating cake!"
+  ],
+  [
+   "r",
+   "¡Genial!",
+   "Great!"
+  ]
+ ],
+ "tips": [
+  "«En» + the place: en la tienda, en el museo. The place word doesn’t change.",
+  "«El cine» = the movie theater. «Voy al cine» = I’m going to the movies.",
+  "To say where someone is, use «estar»: estoy, estás, está."
+ ],
+ "qa": [
+  {
+   "q": "¿Dónde está mamá?",
+   "hint": "Say: Mom is at the store",
+   "pic": "<img class='wp' src='img/5fcc3ad8c917.webp' alt=''>",
+   "a": "Mamá está en la tienda."
+  },
+  {
+   "q": "¿Dónde está papá?",
+   "hint": "Say: Dad is at the museum",
+   "pic": "<img class='wp' src='img/42578ecec8bd.webp' alt=''>",
+   "a": "Papá está en el museo."
+  },
+  {
+   "q": "¿Estás en el cine?",
+   "hint": "Say: no, I’m at the library",
+   "pic": "<img class='wp' src='img/ef07ab6a064c.webp' alt=''>",
+   "a": "No, estoy en la biblioteca."
+  },
+  {
+   "q": "¿Dónde estás?",
+   "hint": "Say: I’m at the café",
+   "pic": "<img class='wp' src='img/78203e8efeca.webp' alt=''>",
+   "a": "Estoy en el café."
+  },
+  {
+   "q": "¿Dónde está Tima?",
+   "hint": "Say: Tima is outside",
+   "pic": "<img class='wp' src='img/69b468b98ee4.webp' alt=''>",
+   "a": "Tima está afuera."
+  },
+  {
+   "q": "¿Dónde está la abuela?",
+   "hint": "Say: Grandma is at the store",
+   "pic": "<img class='wp' src='img/5fcc3ad8c917.webp' alt=''>",
+   "a": "La abuela está en la tienda."
+  }
+ ]
+};
+ESU[24] = {
+ "title": "Where are you going?",
+ "cls": "u24",
+ "icon": "<img class='wp' src='img/2526e2648cd4.webp' alt=''>",
+ "storyTitle": "To the stadium",
+ "doneLine": "You can say where you are going!",
+ "words": [
+  {
+   "id": "es_adonde",
+   "ru": "¿adónde?",
+   "en": "where to",
+   "tr": "ah-DOHN-deh",
+   "pic": ""
+  },
+  {
+   "id": "es_ir",
+   "ru": "ir",
+   "en": "to go",
+   "tr": "eer",
+   "pic": "<img class='wp' src='img/17d9b9f647f8.webp' alt=''>"
+  },
+  {
+   "id": "es_voy",
+   "ru": "voy",
+   "en": "I go, I’m going",
+   "tr": "boy",
+   "pic": "<img class='wp' src='img/e5f77c8ef7e6.webp' alt=''>"
+  },
+  {
+   "id": "es_vas",
+   "ru": "vas",
+   "en": "you go, you’re going",
+   "tr": "bahs",
+   "pic": "<img class='wp' src='img/5606f8bb76c6.webp' alt=''>"
+  },
+  {
+   "id": "es_va",
+   "ru": "va",
+   "en": "he / she goes, is going",
+   "tr": "bah",
+   "pic": "<img class='wp' src='img/27bde3829f6e.webp' alt=''>"
+  },
+  {
+   "id": "es_a",
+   "ru": "a",
+   "en": "to",
+   "tr": "ah",
+   "pic": ""
+  },
+  {
+   "id": "es_el_estadio",
+   "ru": "el estadio",
+   "en": "stadium",
+   "tr": "ehl ehs-TAH-dyoh",
+   "pic": "<img class='wp' src='img/6260f9697079.webp' alt=''>"
+  },
+  {
+   "id": "es_a_casa",
+   "ru": "a casa",
+   "en": "(go) home",
+   "tr": "ah KAH-sah",
+   "pic": "<img class='wp' src='img/96b3a34be67b.webp' alt=''>"
+  },
+  {
+   "id": "es_a_pie",
+   "ru": "a pie",
+   "en": "on foot",
+   "tr": "ah PYEH",
+   "pic": "<img class='wp' src='img/185d305f31f4.webp' alt=''>"
+  },
+  {
+   "id": "es_el_autobus",
+   "ru": "el autobús",
+   "en": "bus",
+   "tr": "ehl ow-toh-BOOS",
+   "pic": "<img class='wp' src='img/2526e2648cd4.webp' alt=''>"
+  },
+  {
+   "id": "es_en_autobus",
+   "ru": "en autobús",
+   "en": "by bus",
+   "tr": "ehn ow-toh-BOOS",
+   "pic": "<img class='wp' src='img/3b3ef330e431.webp' alt=''>"
+  }
+ ],
+ "groups": [
+  [
+   "es_adonde",
+   "es_ir",
+   "es_voy",
+   "es_vas"
+  ],
+  [
+   "es_va",
+   "es_a",
+   "es_el_estadio",
+   "es_a_casa"
+  ],
+  [
+   "es_a_pie",
+   "es_el_autobus",
+   "es_en_autobus"
+  ]
+ ],
+ "sentences": [
+  {
+   "ru": "¿Adónde vas?",
+   "en": "Where are you going?",
+   "set": 0,
+   "src": "C"
+  },
+  {
+   "ru": "Voy a la escuela.",
+   "en": "I’m going to school.",
+   "set": 0,
+   "src": "C"
+  },
+  {
+   "ru": "Voy a la tienda.",
+   "en": "I’m going to the store.",
+   "set": 0,
+   "src": "C"
+  },
+  {
+   "ru": "¿Vas al parque?",
+   "en": "Are you going to the park?",
+   "set": 0,
+   "src": "C"
+  },
+  {
+   "ru": "Voy a casa.",
+   "en": "I’m going home.",
+   "set": 0,
+   "src": "C"
+  },
+  {
+   "ru": "Mamá va a la tienda.",
+   "en": "Mom is going to the store.",
+   "set": 0,
+   "src": "C"
+  },
+  {
+   "ru": "Papá va al estadio.",
+   "en": "Dad is going to the stadium.",
+   "set": 1,
+   "src": "C"
+  },
+  {
+   "ru": "Voy a la biblioteca.",
+   "en": "I’m going to the library.",
+   "set": 1,
+   "src": "C"
+  },
+  {
+   "ru": "Tima va a pie.",
+   "en": "Tima is walking.",
+   "set": 1,
+   "src": "C"
+  },
+  {
+   "ru": "El autobús va a la escuela.",
+   "en": "The bus goes to school.",
+   "set": 1,
+   "src": "C"
+  },
+  {
+   "ru": "¿Adónde va el autobús?",
+   "en": "Where is the bus going?",
+   "set": 1,
+   "src": "C"
+  },
+  {
+   "ru": "Misha va a casa.",
+   "en": "Misha is going home.",
+   "set": 1,
+   "src": "C"
+  },
+  {
+   "ru": "Voy en autobús.",
+   "en": "I’m going by bus.",
+   "set": 1,
+   "src": "C"
+  }
+ ],
+ "blankable": [
+  "Voy",
+  "vas",
+  "va",
+  "a",
+  "estadio",
+  "casa",
+  "pie",
+  "autobús"
+ ],
+ "story": [
+  {
+   "who": "misha",
+   "ru": "Tima, ¿adónde vas?",
+   "en": "Tima, where are you going?"
+  },
+  {
+   "who": "tima",
+   "ru": "Voy a la tienda. ¿Y tú?",
+   "en": "I’m going to the store. And you?"
+  },
+  {
+   "who": "misha",
+   "ru": "Voy al estadio. ¡Papá está allí!",
+   "en": "I’m going to the stadium. Dad is there!"
+  },
+  {
+   "q": "Where is Misha going?",
+   "options": [
+    "to the stadium",
+    "to the store",
+    "home"
+   ],
+   "answer": 0
+  },
+  {
+   "who": "tima",
+   "ru": "¿Al estadio? ¡Yo también voy al estadio!",
+   "en": "To the stadium? I’m going to the stadium too!"
+  },
+  {
+   "who": "misha",
+   "ru": "¡Genial! ¿Vas a pie?",
+   "en": "Great! Are you walking?"
+  },
+  {
+   "who": "tima",
+   "ru": "No, voy en autobús.",
+   "en": "No, I’m taking the bus."
+  },
+  {
+   "who": "misha",
+   "ru": "Está bien. ¡Aquí está el autobús!",
+   "en": "OK. Here’s the bus!"
+  },
+  {
+   "who": "tima",
+   "ru": "¿Adónde va el autobús?",
+   "en": "Where is the bus going?"
+  },
+  {
+   "who": "misha",
+   "ru": "El autobús va al estadio.",
+   "en": "The bus is going to the stadium."
+  },
+  {
+   "q": "How does Tima go?",
+   "options": [
+    "by bus",
+    "on foot",
+    "by car"
+   ],
+   "answer": 0
+  },
+  {
+   "who": "papa",
+   "ru": "¡Misha, Tima! ¡Estoy aquí!",
+   "en": "Misha, Tima! I’m here!"
+  },
+  {
+   "q": "How do you say “I’m going home”?",
+   "options": [
+    "Voy a casa.",
+    "Va a casa.",
+    "¿Vas a casa?"
+   ],
+   "answer": 0
+  }
+ ],
+ "chat": [
+  [
+   "l",
+   "¿Adónde vas?",
+   "Where are you going?"
+  ],
+  [
+   "r",
+   "Voy a la escuela. ¿Y tú?",
+   "I’m going to school. And you?"
+  ],
+  [
+   "l",
+   "Voy a casa.",
+   "I’m going home."
+  ],
+  [
+   "r",
+   "¡Adiós!",
+   "Bye!"
+  ]
+ ],
+ "tips": [
+  "«Ir» (to go) is irregular: yo voy, tú vas, él / ella va.",
+  "«¿Adónde vas?» asks about a direction (to where). «¿Dónde estás?» asks about a place. Going: «Voy a la escuela». Being there: «Estoy en la escuela».",
+  "«A + el» becomes «al»: voy al parque, voy al estadio. With «la» it stays «a la»: voy a la escuela.",
+  "«A casa» = (going) home. «En casa» = (being) at home. In Mexico many people say «camión» for bus; «autobús» is understood everywhere."
+ ],
+ "qa": [
+  {
+   "q": "¿Adónde vas?",
+   "hint": "Say: I’m going to school",
+   "pic": "<img class='wp' src='img/5606f8bb76c6.webp' alt=''>",
+   "a": "Voy a la escuela."
+  },
+  {
+   "q": "¿Adónde va mamá?",
+   "hint": "Say: Mom is going to the store",
+   "pic": "<img class='wp' src='img/27bde3829f6e.webp' alt=''>",
+   "a": "Mamá va a la tienda."
+  },
+  {
+   "q": "¿Vas a pie?",
+   "hint": "Say: no, I’m going by bus",
+   "pic": "<img class='wp' src='img/3b3ef330e431.webp' alt=''>",
+   "a": "No, voy en autobús."
+  },
+  {
+   "q": "¿Adónde va papá?",
+   "hint": "Say: Dad is going to the stadium",
+   "pic": "<img class='wp' src='img/6260f9697079.webp' alt=''>",
+   "a": "Papá va al estadio."
+  },
+  {
+   "q": "¿Vas a la biblioteca?",
+   "hint": "Say: yes, I’m going to the library",
+   "pic": "<img class='wp' src='img/5606f8bb76c6.webp' alt=''>",
+   "a": "Sí, voy a la biblioteca."
+  },
+  {
+   "q": "¿Adónde va Misha?",
+   "hint": "Say: Misha is going home",
+   "pic": "<img class='wp' src='img/96b3a34be67b.webp' alt=''>",
+   "a": "Misha va a casa."
+  }
+ ]
+};
+ESU[25] = {
+ "title": "Hobbies",
+ "cls": "u25",
+ "icon": "<img class='wp' src='img/b771d2787465.webp' alt=''>",
+ "storyTitle": "Hobby day",
+ "doneLine": "You can talk about your hobbies!",
+ "words": [
+  {
+   "id": "es_el_pasatiempo",
+   "ru": "el pasatiempo",
+   "en": "hobby",
+   "tr": "ehl pah-sah-TYEHM-poh",
+   "pic": "<img class='wp' src='img/b771d2787465.webp' alt=''>"
+  },
+  {
+   "id": "es_bailar",
+   "ru": "bailar",
+   "en": "to dance",
+   "tr": "bye-LAHR",
+   "pic": "<img class='wp' src='img/94eb48a44ec6.webp' alt=''>"
+  },
+  {
+   "id": "es_bailo",
+   "ru": "bailo",
+   "en": "I dance",
+   "tr": "BYE-loh",
+   "pic": "<img class='wp' src='img/acc306438ac4.webp' alt=''>"
+  },
+  {
+   "id": "es_bailas",
+   "ru": "bailas",
+   "en": "you dance",
+   "tr": "BYE-lahs",
+   "pic": "<img class='wp' src='img/b6734b3d5039.webp' alt=''>"
+  },
+  {
+   "id": "es_tomar_fotos",
+   "ru": "tomar fotos",
+   "en": "to take photos",
+   "tr": "toh-MAHR FOH-tohs",
+   "pic": "<img class='wp' src='img/d9d50b0929b7.webp' alt=''>"
+  },
+  {
+   "id": "es_tomo_fotos",
+   "ru": "tomo fotos",
+   "en": "I take photos",
+   "tr": "TOH-moh FOH-tohs",
+   "pic": "<img class='wp' src='img/6ebc8ee45bb8.webp' alt=''>"
+  },
+  {
+   "id": "es_coleccionar",
+   "ru": "coleccionar",
+   "en": "to collect",
+   "tr": "koh-lehk-syoh-NAHR",
+   "pic": "<img class='wp' src='img/b8353b9b71dc.webp' alt=''>"
+  },
+  {
+   "id": "es_colecciono",
+   "ru": "colecciono",
+   "en": "I collect",
+   "tr": "koh-lehk-SYOH-noh",
+   "pic": "<img class='wp' src='img/c57eb668d09a.webp' alt=''>"
+  },
+  {
+   "id": "es_coleccionas",
+   "ru": "coleccionas",
+   "en": "you collect",
+   "tr": "koh-lehk-SYOH-nahs",
+   "pic": "<img class='wp' src='img/a8fe4ce0e599.webp' alt=''>"
+  },
+  {
+   "id": "es_las_piedras",
+   "ru": "las piedras",
+   "en": "rocks",
+   "tr": "lahs PYEH-drahs",
+   "pic": "<img class='wp' src='img/48b7772134f9.webp' alt=''>"
+  },
+  {
+   "id": "es_las_monedas",
+   "ru": "las monedas",
+   "en": "coins",
+   "tr": "lahs moh-NEH-dahs",
+   "pic": "<img class='wp' src='img/c37454e7524d.webp' alt=''>"
+  },
+  {
+   "id": "es_los_videojuegos",
+   "ru": "los videojuegos",
+   "en": "video games",
+   "tr": "lohs bee-deh-oh-HWEH-gohs",
+   "pic": "<img class='wp' src='img/bef3b445f43d.webp' alt=''>"
+  }
+ ],
+ "groups": [
+  [
+   "es_el_pasatiempo",
+   "es_bailar",
+   "es_bailo",
+   "es_bailas"
+  ],
+  [
+   "es_tomar_fotos",
+   "es_tomo_fotos",
+   "es_coleccionar",
+   "es_colecciono"
+  ],
+  [
+   "es_coleccionas",
+   "es_las_piedras",
+   "es_las_monedas",
+   "es_los_videojuegos"
+  ]
+ ],
+ "sentences": [
+  {
+   "ru": "¿Tienes un pasatiempo?",
+   "en": "Do you have a hobby?",
+   "set": 0,
+   "src": "C"
+  },
+  {
+   "ru": "Sí, es mi pasatiempo.",
+   "en": "Yes, it’s my hobby.",
+   "set": 0,
+   "src": "C"
+  },
+  {
+   "ru": "Bailo en casa.",
+   "en": "I dance at home.",
+   "set": 0,
+   "src": "C"
+  },
+  {
+   "ru": "¿Bailas?",
+   "en": "Do you dance?",
+   "set": 0,
+   "src": "C"
+  },
+  {
+   "ru": "Me encanta bailar.",
+   "en": "I love to dance.",
+   "set": 0,
+   "src": "C"
+  },
+  {
+   "ru": "Tomo fotos en el parque.",
+   "en": "I take photos in the park.",
+   "set": 0,
+   "src": "C"
+  },
+  {
+   "ru": "¿Coleccionas monedas?",
+   "en": "Do you collect coins?",
+   "set": 1,
+   "src": "C"
+  },
+  {
+   "ru": "Colecciono piedras.",
+   "en": "I collect rocks.",
+   "set": 1,
+   "src": "C"
+  },
+  {
+   "ru": "Juego videojuegos.",
+   "en": "I play video games.",
+   "set": 1,
+   "src": "C"
+  },
+  {
+   "ru": "A mamá le gusta bailar.",
+   "en": "Mom likes to dance.",
+   "set": 1,
+   "src": "C"
+  },
+  {
+   "ru": "¿Te gusta tomar fotos?",
+   "en": "Do you like taking photos?",
+   "set": 1,
+   "src": "C"
+  },
+  {
+   "ru": "Tengo monedas y piedras.",
+   "en": "I have coins and rocks.",
+   "set": 1,
+   "src": "C"
+  }
+ ],
+ "blankable": [
+  "pasatiempo",
+  "bailar",
+  "Bailo",
+  "Bailas",
+  "fotos",
+  "Colecciono",
+  "Coleccionas",
+  "piedras",
+  "monedas",
+  "videojuegos"
+ ],
+ "story": [
+  {
+   "who": "misha",
+   "ru": "Tima, ¿tienes un pasatiempo?",
+   "en": "Tima, do you have a hobby?"
+  },
+  {
+   "who": "tima",
+   "ru": "¡Sí! Tomo fotos.",
+   "en": "Yes! I take photos."
+  },
+  {
+   "who": "misha",
+   "ru": "¡Genial! Y yo colecciono piedras.",
+   "en": "Great! And I collect rocks."
+  },
+  {
+   "q": "What does Tima do?",
+   "options": [
+    "takes photos",
+    "collects rocks",
+    "dances"
+   ],
+   "answer": 0
+  },
+  {
+   "who": "tima",
+   "ru": "¿Piedras? ¿Es un pasatiempo?",
+   "en": "Rocks? Is that a hobby?"
+  },
+  {
+   "who": "misha",
+   "ru": "¡Sí! Aquí tienes mis piedras.",
+   "en": "Yes! Here are my rocks."
+  },
+  {
+   "who": "mama",
+   "ru": "Misha, ¿bailas?",
+   "en": "Misha, do you dance?"
+  },
+  {
+   "who": "misha",
+   "ru": "¡Sí! Bailo y juego videojuegos.",
+   "en": "Yes! I dance and play video games."
+  },
+  {
+   "q": "What does Mom ask?",
+   "options": [
+    "Do you dance?",
+    "Do you collect rocks?",
+    "Do you play video games?"
+   ],
+   "answer": 0
+  },
+  {
+   "who": "papa",
+   "ru": "Misha, ¡me encanta coleccionar monedas!",
+   "en": "Misha, I love collecting coins!"
+  },
+  {
+   "who": "papa",
+   "ru": "¿Coleccionas monedas?",
+   "en": "Do you collect coins?"
+  },
+  {
+   "who": "misha",
+   "ru": "No. Colecciono piedras.",
+   "en": "No. I collect rocks."
+  },
+  {
+   "q": "How do you say “I collect coins”?",
+   "options": [
+    "Colecciono monedas.",
+    "Coleccionas monedas.",
+    "Tomo monedas."
+   ],
+   "answer": 0
+  }
+ ],
+ "chat": [
+  [
+   "l",
+   "¿Tienes un pasatiempo?",
+   "Do you have a hobby?"
+  ],
+  [
+   "r",
+   "Sí, bailo. ¿Y tú?",
+   "Yes, I dance. And you?"
+  ],
+  [
+   "l",
+   "Tomo fotos.",
+   "I take photos."
+  ],
+  [
+   "r",
+   "¡Genial!",
+   "Great!"
+  ]
+ ],
+ "tips": [
+  "Verbs that end in -ar: yo bailo, tú bailas; yo colecciono, tú coleccionas; yo tomo.",
+  "Plural words: el → los, la → las, and the word gets an -s: las piedras, las monedas, los videojuegos.",
+  "«Tomar fotos» is common in Latin America. You may also hear «sacar fotos». In Spain people say «hacer fotos».",
+  "Many people say «juego videojuegos»; others say «juego a los videojuegos». Both are fine."
+ ],
+ "qa": [
+  {
+   "q": "¿Tienes un pasatiempo?",
+   "hint": "Say: yes, I dance",
+   "pic": "<img class='wp' src='img/acc306438ac4.webp' alt=''>",
+   "a": "Sí, bailo."
+  },
+  {
+   "q": "¿Qué coleccionas?",
+   "hint": "Say: I collect rocks",
+   "pic": "<img class='wp' src='img/48b7772134f9.webp' alt=''>",
+   "a": "Colecciono piedras."
+  },
+  {
+   "q": "¿Te gusta tomar fotos?",
+   "hint": "Say: yes, I like taking photos",
+   "pic": "<img class='wp' src='img/d9d50b0929b7.webp' alt=''>",
+   "a": "Sí, me gusta tomar fotos."
+  },
+  {
+   "q": "¿Juegas videojuegos?",
+   "hint": "Say: yes, I play video games",
+   "pic": "<img class='wp' src='img/bef3b445f43d.webp' alt=''>",
+   "a": "Sí, juego videojuegos."
+  },
+  {
+   "q": "¿Coleccionas monedas?",
+   "hint": "Say: no, I collect rocks",
+   "pic": "<img class='wp' src='img/c37454e7524d.webp' alt=''>",
+   "a": "No, colecciono piedras."
+  },
+  {
+   "q": "¿Te gusta bailar?",
+   "hint": "Say: yes, I love dancing",
+   "pic": "<img class='wp' src='img/94eb48a44ec6.webp' alt=''>",
+   "a": "Sí, me encanta bailar."
+  }
+ ]
+};
+ESU[26] = {
+ "title": "Yesterday",
+ "cls": "u26",
+ "icon": "<img class='wp' src='img/996b37a26e06.webp' alt=''>",
+ "storyTitle": "Who did what yesterday?",
+ "doneLine": "You can say what you did yesterday!",
+ "words": [
+  {
+   "id": "es_ayer",
+   "ru": "ayer",
+   "en": "yesterday",
+   "tr": "ah-YEHR",
+   "pic": "<img class='wp' src='img/996b37a26e06.webp' alt=''>"
+  },
+  {
+   "id": "es_estuve",
+   "ru": "estuve",
+   "en": "I was (somewhere)",
+   "tr": "ehs-TOO-beh",
+   "pic": ""
+  },
+  {
+   "id": "es_estuviste",
+   "ru": "estuviste",
+   "en": "you were (somewhere)",
+   "tr": "ehs-too-BEES-teh",
+   "pic": ""
+  },
+  {
+   "id": "es_estuvo",
+   "ru": "estuvo",
+   "en": "he / she was (somewhere)",
+   "tr": "ehs-TOO-boh",
+   "pic": ""
+  },
+  {
+   "id": "es_lei",
+   "ru": "leí",
+   "en": "I read",
+   "tr": "leh-EE",
+   "pic": ""
+  },
+  {
+   "id": "es_leyo",
+   "ru": "leyó",
+   "en": "he / she read",
+   "tr": "leh-YOH",
+   "pic": ""
+  },
+  {
+   "id": "es_vi",
+   "ru": "vi",
+   "en": "I watched, I saw",
+   "tr": "bee",
+   "pic": ""
+  },
+  {
+   "id": "es_vio",
+   "ru": "vio",
+   "en": "he / she watched",
+   "tr": "byoh",
+   "pic": ""
+  },
+  {
+   "id": "es_jugue",
+   "ru": "jugué",
+   "en": "I played",
+   "tr": "hoo-GEH",
+   "pic": ""
+  },
+  {
+   "id": "es_jugo_26",
+   "ru": "jugó",
+   "en": "he / she played",
+   "tr": "hoo-GOH",
+   "pic": ""
+  },
+  {
+   "id": "es_camine",
+   "ru": "caminé",
+   "en": "I walked",
+   "tr": "kah-mee-NEH",
+   "pic": ""
+  },
+  {
+   "id": "es_camino",
+   "ru": "caminó",
+   "en": "he / she walked",
+   "tr": "kah-mee-NOH",
+   "pic": ""
+  },
+  {
+   "id": "es_fui",
+   "ru": "fui",
+   "en": "I went",
+   "tr": "fwee",
+   "pic": ""
+  },
+  {
+   "id": "es_por_el_parque",
+   "ru": "por el parque",
+   "en": "around the park, in the park",
+   "tr": "pohr ehl PAHR-keh",
+   "pic": ""
+  }
+ ],
+ "groups": [
+  [
+   "es_ayer",
+   "es_estuve",
+   "es_estuviste",
+   "es_estuvo",
+   "es_lei"
+  ],
+  [
+   "es_leyo",
+   "es_vi",
+   "es_vio",
+   "es_jugue",
+   "es_jugo_26"
+  ],
+  [
+   "es_camine",
+   "es_camino",
+   "es_fui",
+   "es_por_el_parque"
+  ]
+ ],
+ "sentences": [
+  {
+   "ru": "Ayer estuve en casa.",
+   "en": "Yesterday I was at home.",
+   "set": 0,
+   "src": "C"
+  },
+  {
+   "ru": "Ayer mamá estuvo en la tienda.",
+   "en": "Yesterday Mom was at the store.",
+   "set": 0,
+   "src": "C"
+  },
+  {
+   "ru": "¿Dónde estuviste ayer?",
+   "en": "Where were you yesterday?",
+   "set": 0,
+   "src": "C"
+  },
+  {
+   "ru": "Caminé por el parque.",
+   "en": "I walked in the park.",
+   "set": 0,
+   "src": "C"
+  },
+  {
+   "ru": "Ayer leí un libro.",
+   "en": "Yesterday I read a book.",
+   "set": 0,
+   "src": "C"
+  },
+  {
+   "ru": "Mamá leyó ayer.",
+   "en": "Mom read yesterday.",
+   "set": 0,
+   "src": "C"
+  },
+  {
+   "ru": "Vi la tele.",
+   "en": "I watched TV.",
+   "set": 0,
+   "src": "C"
+  },
+  {
+   "ru": "La abuela vio la tele.",
+   "en": "Grandma watched TV.",
+   "set": 1,
+   "src": "C"
+  },
+  {
+   "ru": "Tima jugó al ajedrez.",
+   "en": "Tima played chess.",
+   "set": 1,
+   "src": "C"
+  },
+  {
+   "ru": "Ayer papá estuvo en casa.",
+   "en": "Yesterday Dad was at home.",
+   "set": 1,
+   "src": "C"
+  },
+  {
+   "ru": "Jugué al fútbol.",
+   "en": "I played soccer.",
+   "set": 1,
+   "src": "C"
+  },
+  {
+   "ru": "Tima caminó por el parque y leyó.",
+   "en": "Tima walked in the park and read.",
+   "set": 1,
+   "src": "C"
+  },
+  {
+   "ru": "Fui a la tienda.",
+   "en": "I went to the store.",
+   "set": 1,
+   "src": "C"
+  }
+ ],
+ "blankable": [
+  "Ayer",
+  "estuve",
+  "estuviste",
+  "estuvo",
+  "leí",
+  "leyó",
+  "Vi",
+  "vio",
+  "Jugué",
+  "jugó",
+  "Caminé",
+  "caminó",
+  "Fui",
+  "parque"
+ ],
+ "story": [
+  {
+   "who": "mama",
+   "ru": "Misha, ¿dónde estuviste ayer?",
+   "en": "Misha, where were you yesterday?"
+  },
+  {
+   "who": "misha",
+   "ru": "Estuve en casa. Leí.",
+   "en": "I was at home. I read."
+  },
+  {
+   "who": "mama",
+   "ru": "¿Y Tima?",
+   "en": "And Tima?"
+  },
+  {
+   "who": "misha",
+   "ru": "Tima caminó por el parque.",
+   "en": "Tima walked in the park."
+  },
+  {
+   "q": "Where was Misha yesterday?",
+   "options": [
+    "at home",
+    "at the park",
+    "at the store"
+   ],
+   "answer": 0
+  },
+  {
+   "who": "tima",
+   "ru": "¡Yo no caminé! Vi la tele.",
+   "en": "I didn’t go for a walk! I watched TV."
+  },
+  {
+   "who": "misha",
+   "ru": "¿La tele? ¡Genial!",
+   "en": "TV? Great!"
+  },
+  {
+   "who": "tima",
+   "ru": "Sí. Y la abuela leyó.",
+   "en": "Yes. And Grandma read."
+  },
+  {
+   "q": "What did Tima do?",
+   "options": [
+    "watched TV",
+    "went for a walk",
+    "read"
+   ],
+   "answer": 0
+  },
+  {
+   "who": "papa",
+   "ru": "Yo jugué al fútbol.",
+   "en": "I played soccer."
+  },
+  {
+   "who": "mama",
+   "ru": "Y yo fui a la tienda.",
+   "en": "And I went to the store."
+  },
+  {
+   "q": "How do you say “Yesterday I was at home”?",
+   "options": [
+    "Ayer estuve en casa.",
+    "Ayer estuvo en casa.",
+    "Ayer fui a casa."
+   ],
+   "answer": 0
+  }
+ ],
+ "chat": [
+  [
+   "l",
+   "¿Dónde estuviste ayer?",
+   "Where were you yesterday?"
+  ],
+  [
+   "r",
+   "Estuve en casa. Vi la tele. ¿Y tú?",
+   "I was at home. I watched TV. And you?"
+  ],
+  [
+   "l",
+   "Caminé por el parque.",
+   "I walked in the park."
+  ],
+  [
+   "r",
+   "¡Genial!",
+   "Great!"
+  ]
+ ],
+ "tips": [
+  "Past tense, one-word endings: yo -é (caminé, jugué), él / ella -ó (caminó, jugó). Boys and girls use the same words.",
+  "«Estuve, estuviste, estuvo» = I was, you were, he / she was (in a place).",
+  "«Por el parque» = around the park (walking through it). «Por» can mean through or around.",
+  "«Jugar» → «jugué»: the «u» stays so the «g» keeps its hard sound.",
+  "«Vi» and «vio» have no accent mark (one syllable). «Leí» and «leyó» do have one."
+ ],
+ "qa": [
+  {
+   "q": "¿Dónde estuviste ayer?",
+   "hint": "Say: yesterday I was at home",
+   "pic": "<img class='wp' src='img/996b37a26e06.webp' alt=''>",
+   "a": "Ayer estuve en casa."
+  },
+  {
+   "q": "¿Mamá leyó ayer?",
+   "hint": "Say: yes, Mom read yesterday",
+   "pic": "<img class='wp' src='img/996b37a26e06.webp' alt=''>",
+   "a": "Sí, mamá leyó ayer."
+  },
+  {
+   "q": "¿Dónde caminó Tima?",
+   "hint": "Say: Tima walked in the park",
+   "pic": "<img class='wp' src='img/996b37a26e06.webp' alt=''>",
+   "a": "Tima caminó por el parque."
+  },
+  {
+   "q": "¿Mamá vio la tele?",
+   "hint": "Say: no, Grandma watched TV",
+   "pic": "<img class='wp' src='img/996b37a26e06.webp' alt=''>",
+   "a": "No, la abuela vio la tele."
+  },
+  {
+   "q": "¿Papá jugó al fútbol?",
+   "hint": "Say: yes, Dad played soccer",
+   "pic": "<img class='wp' src='img/996b37a26e06.webp' alt=''>",
+   "a": "Sí, papá jugó al fútbol."
+  },
+  {
+   "q": "¿Dónde estuvo la abuela?",
+   "hint": "Say: Grandma was at home",
+   "pic": "<img class='wp' src='img/996b37a26e06.webp' alt=''>",
+   "a": "La abuela estuvo en casa."
+  }
+ ]
+};
+ESU[27] = {
+ "title": "A trip",
+ "cls": "u27",
+ "icon": "<img class='wp' src='img/9b56690349ef.webp' alt=''>",
+ "storyTitle": "A trip to the sea",
+ "doneLine": "You can say how you travel!",
+ "words": [
+  {
+   "id": "es_el_viaje",
+   "ru": "el viaje",
+   "en": "trip",
+   "tr": "ehl BYAH-heh",
+   "pic": "<img class='wp' src='img/fcc7fda9630b.webp' alt=''>"
+  },
+  {
+   "id": "es_el_tren",
+   "ru": "el tren",
+   "en": "train",
+   "tr": "ehl trehn",
+   "pic": "<img class='wp' src='img/9b56690349ef.webp' alt=''>"
+  },
+  {
+   "id": "es_el_carro",
+   "ru": "el carro",
+   "en": "car",
+   "tr": "ehl KAH-rroh",
+   "pic": "<img class='wp' src='img/0a12974db72f.webp' alt=''>"
+  },
+  {
+   "id": "es_el_avion",
+   "ru": "el avión",
+   "en": "airplane",
+   "tr": "ehl ah-BYOHN",
+   "pic": "<img class='wp' src='img/c36d70ab82fd.webp' alt=''>"
+  },
+  {
+   "id": "es_en_tren",
+   "ru": "en tren",
+   "en": "by train",
+   "tr": "ehn trehn",
+   "pic": "<img class='wp' src='img/451842b10ad1.webp' alt=''>"
+  },
+  {
+   "id": "es_en_carro",
+   "ru": "en carro",
+   "en": "by car",
+   "tr": "ehn KAH-rroh",
+   "pic": "<img class='wp' src='img/c1f8c06fff63.webp' alt=''>"
+  },
+  {
+   "id": "es_en_avion",
+   "ru": "en avión",
+   "en": "by plane",
+   "tr": "ehn ah-BYOHN",
+   "pic": "<img class='wp' src='img/d096dd3e92d3.webp' alt=''>"
+  },
+  {
+   "id": "es_viajo",
+   "ru": "viajo",
+   "en": "I travel",
+   "tr": "BYAH-hoh",
+   "pic": ""
+  },
+  {
+   "id": "es_viajas",
+   "ru": "viajas",
+   "en": "you travel",
+   "tr": "BYAH-hahs",
+   "pic": ""
+  },
+  {
+   "id": "es_viaja",
+   "ru": "viaja",
+   "en": "he / she travels",
+   "tr": "BYAH-hah",
+   "pic": ""
+  },
+  {
+   "id": "es_el_mar",
+   "ru": "el mar",
+   "en": "sea",
+   "tr": "ehl mahr",
+   "pic": "<img class='wp' src='img/535ac8916138.webp' alt=''>"
+  },
+  {
+   "id": "es_al_mar",
+   "ru": "al mar",
+   "en": "to the sea",
+   "tr": "ahl mahr",
+   "pic": "<img class='wp' src='img/7161a955b6c0.webp' alt=''>"
+  }
+ ],
+ "groups": [
+  [
+   "es_el_viaje",
+   "es_el_tren",
+   "es_el_carro",
+   "es_el_avion"
+  ],
+  [
+   "es_en_tren",
+   "es_en_carro",
+   "es_en_avion",
+   "es_viajo"
+  ],
+  [
+   "es_viajas",
+   "es_viaja",
+   "es_el_mar",
+   "es_al_mar"
+  ]
+ ],
+ "sentences": [
+  {
+   "ru": "Esto es un tren.",
+   "en": "This is a train.",
+   "set": 0,
+   "src": "C"
+  },
+  {
+   "ru": "Esto es un carro.",
+   "en": "This is a car.",
+   "set": 0,
+   "src": "C"
+  },
+  {
+   "ru": "Esto es un avión.",
+   "en": "This is an airplane.",
+   "set": 0,
+   "src": "C"
+  },
+  {
+   "ru": "¿Cómo viajas?",
+   "en": "How do you travel?",
+   "set": 0,
+   "src": "C"
+  },
+  {
+   "ru": "Voy en tren.",
+   "en": "I’m going by train.",
+   "set": 0,
+   "src": "C"
+  },
+  {
+   "ru": "Este es mi viaje.",
+   "en": "This is my trip.",
+   "set": 0,
+   "src": "C"
+  },
+  {
+   "ru": "Voy al mar.",
+   "en": "I’m going to the sea.",
+   "set": 1,
+   "src": "C"
+  },
+  {
+   "ru": "Papá va en carro.",
+   "en": "Dad is going by car.",
+   "set": 1,
+   "src": "C"
+  },
+  {
+   "ru": "Misha viaja en tren.",
+   "en": "Misha is traveling by train.",
+   "set": 1,
+   "src": "C"
+  },
+  {
+   "ru": "¿Viajas en tren?",
+   "en": "Are you going by train?",
+   "set": 1,
+   "src": "C"
+  },
+  {
+   "ru": "¡El mar! Me encanta el mar.",
+   "en": "The sea! I love the sea.",
+   "set": 1,
+   "src": "C"
+  },
+  {
+   "ru": "La abuela va en autobús.",
+   "en": "Grandma is going by bus.",
+   "set": 1,
+   "src": "C"
+  }
+ ],
+ "blankable": [
+  "viaje",
+  "tren",
+  "carro",
+  "avión",
+  "viajas",
+  "viaja",
+  "mar"
+ ],
+ "story": [
+  {
+   "who": "tima",
+   "ru": "Misha, ¿adónde vas mañana?",
+   "en": "Misha, where are you going tomorrow?"
+  },
+  {
+   "who": "misha",
+   "ru": "¡Voy al mar!",
+   "en": "I’m going to the sea!"
+  },
+  {
+   "who": "tima",
+   "ru": "¿Al mar? ¿Viajas en tren?",
+   "en": "To the sea? Are you going by train?"
+  },
+  {
+   "who": "misha",
+   "ru": "Sí, en tren.",
+   "en": "Yes, by train."
+  },
+  {
+   "q": "Where is Misha going?",
+   "options": [
+    "to the sea",
+    "to the stadium",
+    "to school"
+   ],
+   "answer": 0
+  },
+  {
+   "who": "tima",
+   "ru": "¿Y papá? ¿Va en carro?",
+   "en": "And Dad? Is he going by car?"
+  },
+  {
+   "who": "misha",
+   "ru": "¡Sí! Papá va en carro.",
+   "en": "Yes! Dad is going by car."
+  },
+  {
+   "q": "How does Misha go?",
+   "options": [
+    "by train",
+    "by car",
+    "by plane"
+   ],
+   "answer": 0
+  },
+  {
+   "who": "tima",
+   "ru": "¡El mar! ¡Quiero ir al mar!",
+   "en": "The sea! I want to go to the sea!"
+  },
+  {
+   "who": "misha",
+   "ru": "¿Quieres ir?",
+   "en": "Do you want to come?"
+  },
+  {
+   "who": "tima",
+   "ru": "¡Sí, voy!",
+   "en": "Yes, I’m coming!"
+  },
+  {
+   "q": "How do you say “I’m going by train”?",
+   "options": [
+    "Voy en tren.",
+    "Voy en carro.",
+    "Papá va en tren."
+   ],
+   "answer": 0
+  }
+ ],
+ "chat": [
+  [
+   "l",
+   "¿Adónde vas?",
+   "Where are you going?"
+  ],
+  [
+   "r",
+   "Voy al mar. ¿Y tú?",
+   "I’m going to the sea. And you?"
+  ],
+  [
+   "l",
+   "Voy en tren.",
+   "I’m going by train."
+  ],
+  [
+   "r",
+   "¡Genial!",
+   "Great!"
+  ]
+ ],
+ "tips": [
+  "«En» + vehicle: en tren, en carro, en avión, en autobús. On foot is «a pie».",
+  "«Carro» is used in Mexico, Central America, the Caribbean and U.S. Spanish. In Spain people say «coche», and «coche» is also common in Mexico.",
+  "«Viajar» = to travel: yo viajo, tú viajas, él / ella viaja. «Ir» also means to go: voy, vas, va.",
+  "«Al mar» = to the sea. Many people also say «a la playa» (to the beach)."
+ ],
+ "qa": [
+  {
+   "q": "¿Adónde vas?",
+   "hint": "Say: I’m going to the sea",
+   "pic": "<img class='wp' src='img/7161a955b6c0.webp' alt=''>",
+   "a": "Voy al mar."
+  },
+  {
+   "q": "¿Viajas en tren?",
+   "hint": "Say: yes, I’m going by train",
+   "pic": "<img class='wp' src='img/451842b10ad1.webp' alt=''>",
+   "a": "Sí, viajo en tren."
+  },
+  {
+   "q": "¿Cómo va papá?",
+   "hint": "Say: Dad is going by car",
+   "pic": "<img class='wp' src='img/c1f8c06fff63.webp' alt=''>",
+   "a": "Papá va en carro."
+  },
+  {
+   "q": "¿Cómo va mamá?",
+   "hint": "Say: Mom is going by train",
+   "pic": "<img class='wp' src='img/451842b10ad1.webp' alt=''>",
+   "a": "Mamá va en tren."
+  },
+  {
+   "q": "¿Vas en autobús?",
+   "hint": "Say: no, I’m going by train",
+   "pic": "<img class='wp' src='img/451842b10ad1.webp' alt=''>",
+   "a": "No, voy en tren."
+  },
+  {
+   "q": "¿Te gusta el mar?",
+   "hint": "Say: yes, I love the sea",
+   "pic": "<img class='wp' src='img/7161a955b6c0.webp' alt=''>",
+   "a": "Sí, me encanta el mar."
+  }
+ ]
+};
+ESU[28] = {
+ "title": "Describing things",
+ "cls": "u28",
+ "icon": "<img class='wp' src='img/5e70b353f248.webp' alt=''>",
+ "storyTitle": "My family and my things",
+ "doneLine": "You can describe people and things!",
+ "words": [
+  {
+   "id": "es_viejo",
+   "ru": "viejo",
+   "en": "old (he-words)",
+   "tr": "BYEH-hoh",
+   "pic": "<img class='wp' src='img/acb2b48b63ab.webp' alt=''>"
+  },
+  {
+   "id": "es_vieja",
+   "ru": "vieja",
+   "en": "old (she-words)",
+   "tr": "BYEH-hah",
+   "pic": "<img class='wp' src='img/1f777059f7e0.webp' alt=''>"
+  },
+  {
+   "id": "es_bonito",
+   "ru": "bonito",
+   "en": "pretty, nice (he-words)",
+   "tr": "boh-NEE-toh",
+   "pic": "<img class='wp' src='img/5e70b353f248.webp' alt=''>"
+  },
+  {
+   "id": "es_bonita",
+   "ru": "bonita",
+   "en": "pretty, nice (she-words)",
+   "tr": "boh-NEE-tah",
+   "pic": "<img class='wp' src='img/42a1baab3e94.webp' alt=''>"
+  },
+  {
+   "id": "es_amable",
+   "ru": "amable",
+   "en": "kind",
+   "tr": "ah-MAH-bleh",
+   "pic": "<img class='wp' src='img/38c0a719ebcd.webp' alt=''>"
+  },
+  {
+   "id": "es_inteligente",
+   "ru": "inteligente",
+   "en": "smart",
+   "tr": "een-teh-lee-HEHN-teh",
+   "pic": "<img class='wp' src='img/4a687e04220a.webp' alt=''>"
+  },
+  {
+   "id": "es_alegre",
+   "ru": "alegre",
+   "en": "cheerful",
+   "tr": "ah-LEH-greh",
+   "pic": "<img class='wp' src='img/8e52b258c6c7.webp' alt=''>"
+  },
+  {
+   "id": "es_rapido",
+   "ru": "rápido",
+   "en": "fast (he-words)",
+   "tr": "RAH-pee-doh",
+   "pic": "<img class='wp' src='img/82b91d74c1c2.webp' alt=''>"
+  },
+  {
+   "id": "es_rapida",
+   "ru": "rápida",
+   "en": "fast (she-words)",
+   "tr": "RAH-pee-dah",
+   "pic": "<img class='wp' src='img/4027c97f1a96.webp' alt=''>"
+  },
+  {
+   "id": "es_divertido",
+   "ru": "divertido",
+   "en": "fun (he-words)",
+   "tr": "dee-behr-TEE-doh",
+   "pic": "<img class='wp' src='img/6430f295a8d6.webp' alt=''>"
+  },
+  {
+   "id": "es_divertida",
+   "ru": "divertida",
+   "en": "fun (she-words)",
+   "tr": "dee-behr-TEE-dah",
+   "pic": "<img class='wp' src='img/648041f79405.webp' alt=''>"
+  },
+  {
+   "id": "es_como_es",
+   "ru": "¿Cómo es?",
+   "en": "What is he / she / it like?",
+   "tr": "KOH-moh ehs",
+   "pic": ""
+  },
+  {
+   "id": "es_eres",
+   "ru": "eres",
+   "en": "you are",
+   "tr": "EH-rehs",
+   "pic": ""
+  }
+ ],
+ "groups": [
+  [
+   "es_viejo",
+   "es_vieja",
+   "es_bonito",
+   "es_bonita",
+   "es_amable"
+  ],
+  [
+   "es_inteligente",
+   "es_alegre",
+   "es_rapido",
+   "es_rapida"
+  ],
+  [
+   "es_divertido",
+   "es_divertida",
+   "es_como_es",
+   "es_eres"
+  ]
+ ],
+ "sentences": [
+  {
+   "ru": "Es una casa vieja.",
+   "en": "It’s an old house.",
+   "set": 0,
+   "src": "C"
+  },
+  {
+   "ru": "Es una mochila bonita.",
+   "en": "It’s a pretty backpack.",
+   "set": 0,
+   "src": "C"
+  },
+  {
+   "ru": "Mamá es amable.",
+   "en": "Mom is kind.",
+   "set": 0,
+   "src": "C"
+  },
+  {
+   "ru": "Papá es inteligente.",
+   "en": "Dad is smart.",
+   "set": 0,
+   "src": "C"
+  },
+  {
+   "ru": "Tima es alegre.",
+   "en": "Tima is cheerful.",
+   "set": 0,
+   "src": "C"
+  },
+  {
+   "ru": "Mi bicicleta es rápida.",
+   "en": "My bike is fast.",
+   "set": 0,
+   "src": "C"
+  },
+  {
+   "ru": "Es un libro viejo.",
+   "en": "It’s an old book.",
+   "set": 0,
+   "src": "C"
+  },
+  {
+   "ru": "Ella tiene un gorro bonito.",
+   "en": "She has a pretty hat.",
+   "set": 1,
+   "src": "C"
+  },
+  {
+   "ru": "Misha es rápido y alegre.",
+   "en": "Misha is fast and cheerful.",
+   "set": 1,
+   "src": "C"
+  },
+  {
+   "ru": "Mi abuela es amable y muy inteligente.",
+   "en": "My grandma is kind and very smart.",
+   "set": 1,
+   "src": "C"
+  },
+  {
+   "ru": "Mi abuelo es inteligente y divertido.",
+   "en": "My grandpa is smart and fun.",
+   "set": 1,
+   "src": "C"
+  },
+  {
+   "ru": "Tengo un teléfono viejo.",
+   "en": "I have an old phone.",
+   "set": 1,
+   "src": "C"
+  },
+  {
+   "ru": "Tú eres amable.",
+   "en": "You are kind.",
+   "set": 1,
+   "src": "C"
+  },
+  {
+   "ru": "¿Cómo es tu abuelo?",
+   "en": "What is your grandpa like?",
+   "set": 1,
+   "src": "C"
+  }
+ ],
+ "blankable": [
+  "viejo",
+  "vieja",
+  "bonito",
+  "bonita",
+  "amable",
+  "inteligente",
+  "alegre",
+  "rápido",
+  "rápida",
+  "divertido",
+  "eres"
+ ],
+ "story": [
+  {
+   "who": "misha",
+   "ru": "Esta es mi abuela. Mi abuela es amable.",
+   "en": "This is my grandma. Grandma is kind."
+  },
+  {
+   "who": "tima",
+   "ru": "¿Y este es tu abuelo?",
+   "en": "And is this your grandpa?"
+  },
+  {
+   "who": "misha",
+   "ru": "Sí. Mi abuelo es inteligente y divertido.",
+   "en": "Yes. Grandpa is smart and fun."
+  },
+  {
+   "q": "What is Grandpa like?",
+   "options": [
+    "smart and fun",
+    "kind and fast",
+    "cheerful"
+   ],
+   "answer": 0
+  },
+  {
+   "who": "tima",
+   "ru": "¿Y esta es tu bicicleta?",
+   "en": "And is this your bike?"
+  },
+  {
+   "who": "misha",
+   "ru": "Sí, es mi bicicleta nueva. ¡Rápida!",
+   "en": "Yes, it’s my new bike. Fast!"
+  },
+  {
+   "who": "tima",
+   "ru": "¡Misha, eres inteligente!",
+   "en": "Misha, you’re smart!"
+  },
+  {
+   "who": "misha",
+   "ru": "¡Gracias! ¡Y tú eres alegre!",
+   "en": "Thanks! And you’re cheerful!"
+  },
+  {
+   "q": "Is Misha’s bike old?",
+   "options": [
+    "No, it’s new.",
+    "Yes, it’s old.",
+    "It’s Tima’s."
+   ],
+   "answer": 0
+  },
+  {
+   "who": "mama",
+   "ru": "Misha, ¡qué bonita es tu bicicleta!",
+   "en": "Misha, what a beautiful bike!"
+  },
+  {
+   "who": "misha",
+   "ru": "¡Gracias, mamá!",
+   "en": "Thank you, Mom!"
+  },
+  {
+   "q": "How do you say “Grandma is kind”?",
+   "options": [
+    "Mi abuela es amable.",
+    "Mi abuela es vieja.",
+    "Mi abuelo es amable."
+   ],
+   "answer": 0
+  }
+ ],
+ "chat": [
+  [
+   "l",
+   "¿Cómo es tu abuelo?",
+   "What is your grandpa like?"
+  ],
+  [
+   "r",
+   "Es inteligente y divertido. ¿Y tu abuela?",
+   "He’s smart and fun. And your grandma?"
+  ],
+  [
+   "l",
+   "Mi abuela es amable y muy inteligente.",
+   "My grandma is kind and very smart."
+  ],
+  [
+   "r",
+   "¡Genial!",
+   "Great!"
+  ]
+ ],
+ "tips": [
+  "Describing words match the thing: «-o» for he-words, «-a» for she-words. Un libro viejo, una casa vieja; el gato rápido, la bicicleta rápida.",
+  "Words that end in «-e» (amable, inteligente, alegre) stay the same for both: papá es amable, mamá es amable.",
+  "The describing word usually comes after the thing: una mochila bonita, un teléfono viejo. «Viejo» (old) is the opposite of «nuevo» (new).",
+  "«Eres» = you are (to one friend). You already know «soy» (I am) and «es» (he / she is)."
+ ],
+ "qa": [
+  {
+   "q": "¿Tu mamá es amable?",
+   "hint": "Say: yes, my mom is kind",
+   "pic": "<img class='wp' src='img/38c0a719ebcd.webp' alt=''>",
+   "a": "Sí, mi mamá es amable."
+  },
+  {
+   "q": "¿Tu papá es inteligente?",
+   "hint": "Say: yes, my dad is smart",
+   "pic": "<img class='wp' src='img/4a687e04220a.webp' alt=''>",
+   "a": "Sí, mi papá es inteligente."
+  },
+  {
+   "q": "¿Cómo es tu teléfono?",
+   "hint": "Say: my phone is old",
+   "pic": "<img class='wp' src='img/acb2b48b63ab.webp' alt=''>",
+   "a": "Mi teléfono es viejo."
+  },
+  {
+   "q": "¿Misha es rápido?",
+   "hint": "Say: yes, Misha is fast",
+   "pic": "<img class='wp' src='img/82b91d74c1c2.webp' alt=''>",
+   "a": "Sí, Misha es rápido."
+  },
+  {
+   "q": "¿Tu abuela es alegre?",
+   "hint": "Say: yes, my grandma is cheerful",
+   "pic": "<img class='wp' src='img/8e52b258c6c7.webp' alt=''>",
+   "a": "Sí, mi abuela es alegre."
+  },
+  {
+   "q": "¿Es una mochila bonita?",
+   "hint": "Say: yes, it’s a pretty backpack",
+   "pic": "<img class='wp' src='img/42a1baab3e94.webp' alt=''>",
+   "a": "Sí, es una mochila bonita."
+  }
+ ]
+};
+ESU[29] = {
+ "title": "At school",
+ "cls": "u29",
+ "icon": "<img class='wp' src='img/ec1fd07c6505.webp' alt=''>",
+ "storyTitle": "Class and recess",
+ "doneLine": "You can talk about your school day!",
+ "words": [
+  {
+   "id": "es_la_clase",
+   "ru": "la clase",
+   "en": "class, lesson",
+   "tr": "lah KLAH-seh",
+   "pic": "<img class='wp' src='img/0772603e9e1b.webp' alt=''>"
+  },
+  {
+   "id": "es_en_clase",
+   "ru": "en clase",
+   "en": "in class",
+   "tr": "ehn KLAH-seh",
+   "pic": "<img class='wp' src='img/6b741eb4a743.webp' alt=''>"
+  },
+  {
+   "id": "es_el_salon",
+   "ru": "el salón",
+   "en": "classroom",
+   "tr": "ehl sah-LOHN",
+   "pic": "<img class='wp' src='img/ec1fd07c6505.webp' alt=''>"
+  },
+  {
+   "id": "es_el_maestro",
+   "ru": "el maestro",
+   "en": "teacher (man)",
+   "tr": "ehl mah-EHS-troh",
+   "pic": "<img class='wp' src='img/c22f3a806e6a.webp' alt=''>"
+  },
+  {
+   "id": "es_la_maestra",
+   "ru": "la maestra",
+   "en": "teacher (woman)",
+   "tr": "lah mah-EHS-trah",
+   "pic": "<img class='wp' src='img/bd93d6406389.webp' alt=''>"
+  },
+  {
+   "id": "es_las_matematicas",
+   "ru": "las matemáticas",
+   "en": "math",
+   "tr": "lahs mah-teh-MAH-tee-kahs",
+   "pic": "<img class='wp' src='img/31e6020ae434.webp' alt=''>"
+  },
+  {
+   "id": "es_el_recreo",
+   "ru": "el recreo",
+   "en": "recess",
+   "tr": "ehl rreh-KREH-oh",
+   "pic": "<img class='wp' src='img/0febc4bd21fe.webp' alt=''>"
+  },
+  {
+   "id": "es_en_el_recreo",
+   "ru": "en el recreo",
+   "en": "at recess",
+   "tr": "ehn ehl rreh-KREH-oh",
+   "pic": "<img class='wp' src='img/547483cf28ab.webp' alt=''>"
+  },
+  {
+   "id": "es_escribo",
+   "ru": "escribo",
+   "en": "I write",
+   "tr": "ehs-KREE-boh",
+   "pic": "<img class='wp' src='img/ba6d9fb310d9.webp' alt=''>"
+  },
+  {
+   "id": "es_escribes",
+   "ru": "escribes",
+   "en": "you write",
+   "tr": "ehs-KREE-behs",
+   "pic": "<img class='wp' src='img/3791da535c87.webp' alt=''>"
+  },
+  {
+   "id": "es_escribe",
+   "ru": "escribe",
+   "en": "he / she writes",
+   "tr": "ehs-KREE-beh",
+   "pic": "<img class='wp' src='img/c3c0efd147df.webp' alt=''>"
+  },
+  {
+   "id": "es_tenemos",
+   "ru": "tenemos",
+   "en": "we have",
+   "tr": "teh-NEH-mohs",
+   "pic": ""
+  }
+ ],
+ "groups": [
+  [
+   "es_la_clase",
+   "es_en_clase",
+   "es_el_salon",
+   "es_el_maestro"
+  ],
+  [
+   "es_la_maestra",
+   "es_las_matematicas",
+   "es_el_recreo",
+   "es_en_el_recreo"
+  ],
+  [
+   "es_escribo",
+   "es_escribes",
+   "es_escribe",
+   "es_tenemos"
+  ]
+ ],
+ "sentences": [
+  {
+   "ru": "Este es mi salón.",
+   "en": "This is my classroom.",
+   "set": 0,
+   "src": "C"
+  },
+  {
+   "ru": "Estoy en el salón.",
+   "en": "I’m in the classroom.",
+   "set": 0,
+   "src": "C"
+  },
+  {
+   "ru": "Este es el maestro.",
+   "en": "This is the teacher (a man).",
+   "set": 0,
+   "src": "C"
+  },
+  {
+   "ru": "Esta es la maestra.",
+   "en": "This is the teacher (a woman).",
+   "set": 0,
+   "src": "C"
+  },
+  {
+   "ru": "Hoy tenemos matemáticas.",
+   "en": "We have math today.",
+   "set": 0,
+   "src": "C"
+  },
+  {
+   "ru": "En clase escribo.",
+   "en": "In class I write.",
+   "set": 0,
+   "src": "C"
+  },
+  {
+   "ru": "¿Escribes en clase?",
+   "en": "Do you write in class?",
+   "set": 1,
+   "src": "C"
+  },
+  {
+   "ru": "La maestra escribe.",
+   "en": "The teacher is writing.",
+   "set": 1,
+   "src": "C"
+  },
+  {
+   "ru": "La maestra está en el salón.",
+   "en": "The teacher is in the classroom.",
+   "set": 1,
+   "src": "C"
+  },
+  {
+   "ru": "¿Qué haces en el recreo?",
+   "en": "What do you do at recess?",
+   "set": 1,
+   "src": "C"
+  },
+  {
+   "ru": "En el recreo juego al fútbol.",
+   "en": "At recess I play soccer.",
+   "set": 1,
+   "src": "C"
+  },
+  {
+   "ru": "Ahora no es clase. Ahora es el recreo.",
+   "en": "It’s not class now. It’s recess now.",
+   "set": 1,
+   "src": "C"
+  },
+  {
+   "ru": "Buenos días, maestra.",
+   "en": "Good morning, teacher.",
+   "set": 1,
+   "src": "C"
+  },
+  {
+   "ru": "Perdón, maestra.",
+   "en": "Sorry, teacher.",
+   "set": 1,
+   "src": "C"
+  }
+ ],
+ "blankable": [
+  "clase",
+  "salón",
+  "maestro",
+  "maestra",
+  "matemáticas",
+  "recreo",
+  "escribo",
+  "Escribes",
+  "escribe",
+  "tenemos"
+ ],
+ "story": [
+  {
+   "who": "misha",
+   "ru": "¡Buenos días, maestra!",
+   "en": "Good morning, teacher!"
+  },
+  {
+   "who": "maestra",
+   "ru": "¡Buenos días, Misha! Hoy tenemos matemáticas. ¿Escribes?",
+   "en": "Good morning, Misha! We have math today. Are you writing?"
+  },
+  {
+   "who": "misha",
+   "ru": "Sí, escribo.",
+   "en": "Yes, I’m writing."
+  },
+  {
+   "q": "What class is it today?",
+   "options": [
+    "math",
+    "soccer",
+    "music"
+   ],
+   "answer": 0
+  },
+  {
+   "who": "misha",
+   "ru": "Tima, ¿qué haces en clase?",
+   "en": "Tima, what are you doing in class?"
+  },
+  {
+   "who": "tima",
+   "ru": "Leo.",
+   "en": "I’m reading."
+  },
+  {
+   "who": "maestra",
+   "ru": "Tima, ¡tenemos matemáticas!",
+   "en": "Tima, we’re doing math now!"
+  },
+  {
+   "who": "tima",
+   "ru": "Uy... ¡Perdón, maestra!",
+   "en": "Oops… Sorry, teacher!"
+  },
+  {
+   "q": "Who is writing?",
+   "options": [
+    "Misha",
+    "Tima",
+    "the teacher’s dog"
+   ],
+   "answer": 0
+  },
+  {
+   "who": "misha",
+   "ru": "¡Recreo!",
+   "en": "Recess!"
+  },
+  {
+   "who": "tima",
+   "ru": "¡Genial! En el recreo juego al fútbol.",
+   "en": "Great! At recess I play soccer."
+  },
+  {
+   "q": "How do you say “I write”?",
+   "options": [
+    "Escribo.",
+    "Escribes.",
+    "Escribe."
+   ],
+   "answer": 0
+  }
+ ],
+ "chat": [
+  [
+   "l",
+   "¿Qué haces en clase?",
+   "What do you do in class?"
+  ],
+  [
+   "r",
+   "Escribo. ¿Y tú?",
+   "I write. And you?"
+  ],
+  [
+   "l",
+   "Leo.",
+   "I read."
+  ],
+  [
+   "r",
+   "¡Genial!",
+   "Great!"
+  ]
+ ],
+ "tips": [
+  "«Maestro» (man) and «maestra» (woman) = teacher, the usual words in Mexico and in U.S. schools. «Profesor» and «profesora» are also common.",
+  "To a teacher you say «Buenos días, maestra» and «Perdón, maestra». In many places children also use «usted» with teachers, while the teacher says «tú» to the child.",
+  "«Las matemáticas» (math) is plural: hoy tenemos matemáticas. «El salón» = the classroom in Mexico.",
+  "Verb: yo escribo, tú escribes, él / ella escribe."
+ ],
+ "qa": [
+  {
+   "q": "¿Qué haces en clase?",
+   "hint": "Say: I write",
+   "pic": "<img class='wp' src='img/ba6d9fb310d9.webp' alt=''>",
+   "a": "Escribo."
+  },
+  {
+   "q": "¿Estás en el salón?",
+   "hint": "Say: yes, I’m in the classroom",
+   "pic": "<img class='wp' src='img/ec1fd07c6505.webp' alt=''>",
+   "a": "Sí, estoy en el salón."
+  },
+  {
+   "q": "¿Hoy tenemos matemáticas?",
+   "hint": "Say: yes, we have math today",
+   "pic": "<img class='wp' src='img/31e6020ae434.webp' alt=''>",
+   "a": "Sí, hoy tenemos matemáticas."
+  },
+  {
+   "q": "¿Qué hace la maestra?",
+   "hint": "Say: the teacher is writing",
+   "pic": "<img class='wp' src='img/c3c0efd147df.webp' alt=''>",
+   "a": "La maestra escribe."
+  },
+  {
+   "q": "¿Qué haces en el recreo?",
+   "hint": "Say: at recess I play soccer",
+   "pic": "<img class='wp' src='img/547483cf28ab.webp' alt=''>",
+   "a": "En el recreo juego al fútbol."
+  },
+  {
+   "q": "¿Es clase?",
+   "hint": "Say: no, it’s recess",
+   "pic": "<img class='wp' src='img/0febc4bd21fe.webp' alt=''>",
+   "a": "No, es el recreo."
+  }
+ ]
+};
+ESU[30] = {
+ "title": "Seasons and birthdays",
+ "cls": "u30",
+ "icon": "<img class='wp' src='img/215241d1c175.webp' alt=''>",
+ "storyTitle": "When is your birthday?",
+ "doneLine": "You can say your birthday month and talk about seasons!",
+ "words": [
+  {
+   "id": "es_la_primavera",
+   "ru": "la primavera",
+   "en": "spring",
+   "tr": "lah pree-mah-BEH-rah",
+   "pic": "<img class='wp' src='img/542cfed44b0b.webp' alt=''>"
+  },
+  {
+   "id": "es_el_otoño",
+   "ru": "el otoño",
+   "en": "fall",
+   "tr": "ehl oh-TOH-nyoh",
+   "pic": "<img class='wp' src='img/702851573a4d.webp' alt=''>"
+  },
+  {
+   "id": "es_la_estacion",
+   "ru": "la estación",
+   "en": "season",
+   "tr": "lah ehs-tah-SYOHN",
+   "pic": "<img class='wp' src='img/215241d1c175.webp' alt=''>"
+  },
+  {
+   "id": "es_el_mes",
+   "ru": "el mes",
+   "en": "month",
+   "tr": "ehl mehs",
+   "pic": "<img class='wp' src='img/37cc3fe172cd.webp' alt=''>"
+  },
+  {
+   "id": "es_el_cumpleaños",
+   "ru": "el cumpleaños",
+   "en": "birthday",
+   "tr": "ehl koom-pleh-AH-nyohs",
+   "pic": "<img class='wp' src='img/1300e818d6c2.webp' alt=''>"
+  },
+  {
+   "id": "es_mayo",
+   "ru": "mayo",
+   "en": "May",
+   "tr": "MAH-yoh",
+   "pic": ""
+  },
+  {
+   "id": "es_julio",
+   "ru": "julio",
+   "en": "July",
+   "tr": "HOO-lyoh",
+   "pic": ""
+  },
+  {
+   "id": "es_diciembre",
+   "ru": "diciembre",
+   "en": "December",
+   "tr": "dee-SYEHM-breh",
+   "pic": ""
+  },
+  {
+   "id": "es_enero",
+   "ru": "enero",
+   "en": "January",
+   "tr": "eh-NEH-roh",
+   "pic": ""
+  },
+  {
+   "id": "es_en_primavera",
+   "ru": "en primavera",
+   "en": "in spring",
+   "tr": "ehn pree-mah-BEH-rah",
+   "pic": "<img class='wp' src='img/542cfed44b0b.webp' alt=''>"
+  },
+  {
+   "id": "es_en_otoño",
+   "ru": "en otoño",
+   "en": "in fall",
+   "tr": "ehn oh-TOH-nyoh",
+   "pic": "<img class='wp' src='img/702851573a4d.webp' alt=''>"
+  },
+  {
+   "id": "es_cuando_es_tu_cumpleaños",
+   "ru": "¿Cuándo es tu cumpleaños?",
+   "en": "When is your birthday?",
+   "tr": "KWAHN-doh ehs too koom-pleh-AH-nyohs",
+   "pic": ""
+  }
+ ],
+ "groups": [
+  [
+   "es_la_primavera",
+   "es_el_otoño",
+   "es_la_estacion",
+   "es_el_mes"
+  ],
+  [
+   "es_el_cumpleaños",
+   "es_mayo",
+   "es_julio",
+   "es_diciembre"
+  ],
+  [
+   "es_enero",
+   "es_en_primavera",
+   "es_en_otoño",
+   "es_cuando_es_tu_cumpleaños"
+  ]
+ ],
+ "sentences": [
+  {
+   "ru": "Invierno, primavera, verano, otoño.",
+   "en": "Winter, spring, summer, fall.",
+   "set": 0,
+   "src": "C"
+  },
+  {
+   "ru": "En invierno hace frío.",
+   "en": "It’s cold in winter.",
+   "set": 0,
+   "src": "C"
+  },
+  {
+   "ru": "En primavera hace buen tiempo.",
+   "en": "The weather is nice in spring.",
+   "set": 0,
+   "src": "C"
+  },
+  {
+   "ru": "En verano hace mucho calor.",
+   "en": "It’s very hot in summer.",
+   "set": 0,
+   "src": "C"
+  },
+  {
+   "ru": "En otoño llueve.",
+   "en": "It rains in fall.",
+   "set": 0,
+   "src": "C"
+  },
+  {
+   "ru": "¿Cuándo es tu cumpleaños?",
+   "en": "When is your birthday?",
+   "set": 0,
+   "src": "C"
+  },
+  {
+   "ru": "Mi cumpleaños es en mayo.",
+   "en": "My birthday is in May.",
+   "set": 1,
+   "src": "C"
+  },
+  {
+   "ru": "Mi cumpleaños es en julio.",
+   "en": "My birthday is in July.",
+   "set": 1,
+   "src": "C"
+  },
+  {
+   "ru": "Mi cumpleaños es en diciembre.",
+   "en": "My birthday is in December.",
+   "set": 1,
+   "src": "C"
+  },
+  {
+   "ru": "Mi cumpleaños es en enero.",
+   "en": "My birthday is in January.",
+   "set": 1,
+   "src": "C"
+  },
+  {
+   "ru": "¿Qué mes es?",
+   "en": "What month is it?",
+   "set": 1,
+   "src": "C"
+  },
+  {
+   "ru": "Ahora es otoño.",
+   "en": "It’s fall now.",
+   "set": 1,
+   "src": "C"
+  }
+ ],
+ "blankable": [
+  "primavera",
+  "otoño",
+  "mes",
+  "cumpleaños",
+  "mayo",
+  "julio",
+  "diciembre",
+  "enero"
+ ],
+ "story": [
+  {
+   "who": "misha",
+   "ru": "Mamá, ¿cuándo es tu cumpleaños?",
+   "en": "Mom, when is your birthday?"
+  },
+  {
+   "who": "mama",
+   "ru": "Mi cumpleaños es en mayo.",
+   "en": "My birthday is in May."
+  },
+  {
+   "who": "misha",
+   "ru": "¿En mayo? ¡Genial! ¡En primavera hace buen tiempo!",
+   "en": "In May? Great! The weather is nice in spring!"
+  },
+  {
+   "q": "When is Mom’s birthday?",
+   "options": [
+    "in May",
+    "in July",
+    "in January"
+   ],
+   "answer": 0
+  },
+  {
+   "who": "papa",
+   "ru": "Mi cumpleaños es en julio.",
+   "en": "My birthday is in July."
+  },
+  {
+   "who": "misha",
+   "ru": "¡En verano hace mucho calor!",
+   "en": "It’s very hot in summer!"
+  },
+  {
+   "who": "tima",
+   "ru": "Y mi cumpleaños es en enero.",
+   "en": "And my birthday is in January."
+  },
+  {
+   "who": "misha",
+   "ru": "¡En invierno hace frío!",
+   "en": "It’s cold in winter!"
+  },
+  {
+   "q": "Who has a birthday in July?",
+   "options": [
+    "Dad",
+    "Tima",
+    "Misha"
+   ],
+   "answer": 0
+  },
+  {
+   "who": "tima",
+   "ru": "¿Y cuándo es tu cumpleaños, Misha?",
+   "en": "And when is your birthday, Misha?"
+  },
+  {
+   "who": "misha",
+   "ru": "Mi cumpleaños es en diciembre. ¡En invierno nieva!",
+   "en": "My birthday is in December. It snows in winter!"
+  },
+  {
+   "q": "How do you say “My birthday is in May”?",
+   "options": [
+    "Mi cumpleaños es en mayo.",
+    "¿Cuándo es tu cumpleaños?",
+    "Mi cumpleaños es en julio."
+   ],
+   "answer": 0
+  }
+ ],
+ "chat": [
+  [
+   "l",
+   "¿Cuándo es tu cumpleaños?",
+   "When is your birthday?"
+  ],
+  [
+   "r",
+   "Mi cumpleaños es en mayo. ¿Y tú?",
+   "My birthday is in May. And you?"
+  ],
+  [
+   "l",
+   "Mi cumpleaños es en diciembre.",
+   "My birthday is in December."
+  ],
+  [
+   "r",
+   "¡Genial!",
+   "Great!"
+  ]
+ ],
+ "tips": [
+  "Months and seasons are written with small letters in Spanish: mayo, julio, enero; primavera, otoño.",
+  "«En» + month, with no article: en mayo, en julio, en diciembre. The same for seasons: en primavera, en verano, en otoño, en invierno.",
+  "«Cumpleaños» is the same word for one birthday or many: el cumpleaños, los cumpleaños.",
+  "«En primavera hace buen tiempo» = the weather is nice in spring."
+ ],
+ "qa": [
+  {
+   "q": "¿Cuándo es tu cumpleaños?",
+   "hint": "Say: my birthday is in May",
+   "pic": "<img class='wp' src='img/1300e818d6c2.webp' alt=''>",
+   "a": "Mi cumpleaños es en mayo."
+  },
+  {
+   "q": "¿En verano hace calor?",
+   "hint": "Say: yes, it’s hot in summer",
+   "pic": "<img class='wp' src='img/215241d1c175.webp' alt=''>",
+   "a": "Sí, en verano hace calor."
+  },
+  {
+   "q": "¿En invierno hace frío?",
+   "hint": "Say: yes, it’s cold in winter",
+   "pic": "<img class='wp' src='img/215241d1c175.webp' alt=''>",
+   "a": "Sí, en invierno hace frío."
+  },
+  {
+   "q": "¿En primavera hace buen tiempo?",
+   "hint": "Say: yes, the weather is nice in spring",
+   "pic": "<img class='wp' src='img/542cfed44b0b.webp' alt=''>",
+   "a": "Sí, en primavera hace buen tiempo."
+  },
+  {
+   "q": "¿Cuándo es tu cumpleaños, Misha?",
+   "hint": "Say: my birthday is in December",
+   "pic": "<img class='wp' src='img/1300e818d6c2.webp' alt=''>",
+   "a": "Mi cumpleaños es en diciembre."
+  },
+  {
+   "q": "¿Ahora es invierno?",
+   "hint": "Say: yes, it’s winter now",
+   "pic": "<img class='wp' src='img/215241d1c175.webp' alt=''>",
+   "a": "Sí, ahora es invierno."
+  }
+ ]
+};
 /* tap-to-translate for Spanish (keys without accent marks; ñ kept) */
 const ES_GLOSS = {
   "hola":"hello", "adios":"goodbye", "buenos":"good · «buenos días» = good morning", "dias":"days · «buenos días» = good morning", "me":"me, myself · «me llamo» = my name is · «me gusta» = I like · «me duele» = it hurts me",
@@ -10592,11 +14053,13 @@ const ES_GLOSS = {
   "musica":"music", "jugar":"to play", "leer":"to read", "dibujar":"to draw", "futbol":"soccer", "al":"to the · «jugar al fútbol» = play soccer",
   "tiene":"he / she has", "lapiz":"pencil", "pluma":"pen", "cuaderno":"notebook", "goma":"eraser", "regla":"ruler", "bicicleta":"bike · «andar en bicicleta» = to ride a bike", "computadora":"computer", "videojuego":"video game", "vivo":"I live", "vives":"you live", "vive":"he / she lives", "estados":"«Estados Unidos» = the United States", "unidos":"«Estados Unidos» = the United States", "mexico":"Mexico", "ciudad":"city", "hablo":"I speak", "hablas":"you speak", "español":"Spanish", "ingles":"English", "ruso":"Russian", "poco":"«un poco» = a little", "habla":"he / she speaks", "nosotros":"we", "vivimos":"we live", "haces":"«¿Qué haces?» = What are you doing?", "hago":"I do, I make", "ahora":"now", "escucho":"I listen to", "veo":"I watch, I see", "tele":"«la tele» = TV", "leo":"I read", "estudio":"I study", "juego":"I play", "duermo":"I sleep", "duerme":"he / she sleeps", "nada":"nothing", "hace":"he / she does, makes · «¿Qué tiempo hace?» = What’s the weather like? · it is (weather), it makes", "lee":"he / she reads", "escuchas":"you listen to", "ves":"you watch", "ve":"he / she watches", "duermes":"you sleep", "estudias":"you study", "escucha":"he / she listens to", "estudia":"he / she studies", "hoy":"today", "dia":"day", "semana":"week", "lunes":"Monday", "martes":"Tuesday", "miercoles":"Wednesday", "jueves":"Thursday", "viernes":"Friday", "sabado":"Saturday", "domingo":"Sunday", "tiempo":"«¿Qué tiempo hace?» = What’s the weather like? · «buen tiempo» = nice weather", "frio":"cold · «tengo frío» = I’m cold", "calor":"heat, hot · «tengo calor» = I’m hot", "sol":"sun", "llueve":"it’s raining", "nieva":"it’s snowing", "buen":"«buen tiempo» = nice weather", "invierno":"winter", "verano":"summer", "gorro":"winter hat", "sueter":"sweater", "camiseta":"T-shirt", "bufanda":"scarf", "tenis":"sneakers", "pantalones":"pants", "vestido":"dress", "zapatos":"shoes", "nuevo":"new (he-words)", "nueva":"new (she-words)", "ponte":"put on!", "mis":"my (plural)", "tus":"your (plural)", "estan":"are (somewhere)", "cabeza":"head", "mano":"hand", "brazo":"arm", "pierna":"leg", "estomago":"stomach", "duele":"«me duele» = it hurts me · «te duele» = it hurts you · «le duele» = it hurts him / her", "doctor":"doctor", "cansado":"tired (boy)", "cansada":"tired (girl)", "cocina":"kitchen", "baño":"bathroom", "sala":"living room", "ventana":"window", "puerta":"door", "sofa":"couch", "lampara":"lamp", "closet":"closet", "jardin":"garden", "piso":"floor", "desayuno":"breakfast", "cena":"dinner", "comes":"you eat", "come":"he / she eats", "arroz":"rice", "frijoles":"beans", "huevos":"eggs", "tortillas":"corn tortillas", "sopa":"soup", "pollo":"chicken", "para":"for", "los":"the (plural)", "con":"with", "hay":"there is, there are", "deporte":"sport", "se":"I know how", "sabes":"you know how", "nadar":"to swim", "correr":"to run", "patinar":"to skate", "andar":"«andar en bicicleta» = to ride a bike", "juegas":"you play", "beisbol":"baseball", "basquetbol":"basketball", "ajedrez":"chess", "equipo":"team", "sabe":"he / she knows how", "juega":"he / she plays"
 };
+Object.assign(ES_GLOSS, {"cantar": "to sing", "canto": "I sing", "cantas": "you sing", "toca": "he / she plays (an instrument)", "toco": "I play (an instrument)", "canta": "he / she sings", "fuerte": "loud, loudly", "bajito": "softly, quietly", "tocas": "you play (an instrument)", "cuando": "when", "porque": "because", "afuera": "outside", "adonde": "where to", "vas": "you go, you’re going", "voy": "I go, I’m going", "a": "to", "va": "he / she goes, is going", "bailo": "I dance", "bailas": "you dance", "bailar": "to dance", "coleccionas": "you collect", "colecciono": "I collect", "coleccionar": "to collect", "ayer": "yesterday", "estuve": "I was (somewhere)", "estuvo": "he / she was (somewhere)", "estuviste": "you were (somewhere)", "camine": "I walked", "lei": "I read", "leyo": "he / she read", "vi": "I watched, I saw", "vio": "he / she watched", "jugue": "I played", "camino": "he / she walked", "fui": "I went", "viajas": "you travel", "viaja": "he / she travels", "ir": "to go", "vieja": "old (she-words)", "bonita": "pretty, nice (she-words)", "amable": "kind", "inteligente": "smart", "alegre": "cheerful", "rapida": "fast (she-words)", "viejo": "old (he-words)", "bonito": "pretty, nice (he-words)", "rapido": "fast (he-words)", "divertido": "fun (he-words)", "eres": "you are", "tenemos": "we have", "escribo": "I write", "escribes": "you write", "escribe": "he / she writes", "mayo": "May", "julio": "July", "diciembre": "December", "enero": "January", "preocupes": "«no te preocupes» = don’t worry", "pie": "«a pie» = on foot", "tomo": "I take · «tomo fotos» = I take photos", "tomar": "to take · «tomar fotos» = to take photos", "fotos": "photos", "monedas": "coins", "piedras": "stones, rocks", "mes": "month", "carro": "car", "calle": "street", "cafe": "café, coffee", "avion": "airplane", "tren": "train", "viaje": "trip", "mar": "sea", "cancion": "song", "guitarra": "guitar", "piano": "piano", "concierto": "concert", "pregunta": "question", "respuesta": "answer", "tienda": "store", "museo": "museum", "cine": "movie theater", "biblioteca": "library", "estadio": "stadium", "autobus": "bus", "pasatiempo": "hobby", "videojuegos": "video games", "clase": "class, lesson", "salon": "classroom", "maestro": "teacher (man)", "maestra": "teacher (woman)", "matematicas": "math", "recreo": "recess", "primavera": "spring", "otoño": "fall", "cumpleaños": "birthday"});
+
 
 /* ---------- 🌍 The two courses. Russian content is captured here before anything switches. ---------- */
 const COURSES = {
   ru:{units:UNITS, unitIds:UNIT_IDS, gloss:GLOSS, letters:LETTERS, abc:ABC, alpha:ALPHA, items:ITEMS, shopLine:SHOP_LINE, who:WHO},
-  es:{units:ESU, unitIds:[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20], gloss:ES_GLOSS, letters:ES_LETTERS, abc:ES_ABC, alpha:ES_ALPHA, items:ES_ITEMS, shopLine:ES_SHOP_LINE,
+  es:{units:ESU, unitIds:[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30], gloss:ES_GLOSS, letters:ES_LETTERS, abc:ES_ABC, alpha:ES_ALPHA, items:ES_ITEMS, shopLine:ES_SHOP_LINE,
       who:{misha:"Misha", mama:"Mamá", papa:"Papá", tima:"Tima"}}
 };
 function useCourse(c){
