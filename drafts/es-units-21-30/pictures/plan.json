@@ -68,7 +68,8 @@
   "es": "tocar",
   "en": "to play (an instrument)",
   "final": "draw",
-  "idea": "Faceless outline person playing a guitar."
+  "idea": "Faceless outline person playing a guitar.",
+  "status": "drawn, approved by Galina Dec 2"
  },
  {
   "id": "w009",
@@ -85,7 +86,8 @@
   "es": "tocas",
   "en": "you play (an instrument)",
   "final": "draw",
-  "idea": "Pointing hand at the viewer with a guitar."
+  "idea": "Pointing hand at the viewer with a guitar.",
+  "status": "drawn, approved by Galina Dec 2"
  },
  {
   "id": "w011",
@@ -94,7 +96,8 @@
   "en": "he / she plays (an instrument)",
   "final": "draw",
   "idea": "Tima (upright on hind legs) playing a guitar.",
-  "note": "Galina had not decided; treated as draw to match tocar/tocas, ask to confirm"
+  "note": "Galina had not decided; treated as draw to match tocar/tocas, ask to confirm",
+  "status": "drawn, approved by Galina Dec 2"
  },
  {
   "id": "w012",
@@ -179,7 +182,8 @@
   "en": "answer",
   "final": "draw",
   "note": "Galina Dec 2: asked why the Russian picture was not used; none exists in the drafts, so draw it",
-  "idea": "Speech bubble with a big «!» (the Russian plan had it but no file was drawn)"
+  "idea": "Speech bubble with a big «!» (the Russian plan had it but no file was drawn)",
+  "status": "drawn, approved by Galina Dec 2"
  },
  {
   "id": "w022",
@@ -330,7 +334,8 @@
   "es": "ir",
   "en": "to go",
   "final": "draw",
-  "idea": "Faceless outline person walking."
+  "idea": "Faceless outline person walking.",
+  "status": "drawn, approved by Galina Dec 2"
  },
  {
   "id": "w039",
@@ -373,7 +378,8 @@
   "es": "el estadio",
   "en": "stadium",
   "final": "draw",
-  "idea": "Stadium alone."
+  "idea": "Stadium alone.",
+  "status": "drawn, approved by Galina Dec 2"
  },
  {
   "id": "w044",
@@ -472,7 +478,8 @@
   "en": "to collect",
   "final": "draw",
   "note": "Galina Dec 2: the infinitive must be a silhouette of a person, not Misha (Misha is «colecciono»)",
-  "idea": "Faceless outline person (blank head, no eyes, nose or mouth) holding a jar of collected things"
+  "idea": "Faceless outline person (blank head, no eyes, nose or mouth) holding a jar of collected things",
+  "status": "drawn, approved by Galina Dec 2"
  },
  {
   "id": "w055",
@@ -507,7 +514,8 @@
   "es": "las monedas",
   "en": "coins",
   "final": "draw",
-  "idea": "Pile of coins."
+  "idea": "Pile of coins.",
+  "status": "drawn, approved by Galina Dec 2"
  },
  {
   "id": "w059",
@@ -806,7 +814,8 @@
   "en": "fast (he-words)",
   "final": "draw",
   "idea": "Cheetah running, speed lines (el guepardo, a he-word)",
-  "note": "Galina Dec 2: do not swap bike and horse (confuses students who learn both courses); two different words and new pictures"
+  "note": "Galina Dec 2: do not swap bike and horse (confuses students who learn both courses); two different words and new pictures",
+  "status": "drawn, approved by Galina Dec 2"
  },
  {
   "id": "w094",
@@ -815,7 +824,8 @@
   "en": "fast (she-words)",
   "final": "draw",
   "idea": "Gazelle running, speed lines (la gazela, a she-word)",
-  "note": "Galina Dec 2: do not swap bike and horse (confuses students who learn both courses); two different words and new pictures"
+  "note": "Galina Dec 2: do not swap bike and horse (confuses students who learn both courses); two different words and new pictures",
+  "status": "drawn, approved by Galina Dec 2"
  },
  {
   "id": "w095",
@@ -824,7 +834,8 @@
   "en": "fun (he-words)",
   "final": "draw",
   "idea": "Misha standing upright, smiling, with a round red clown nose, arms at his sides, no action and no props",
-  "note": "Galina Dec 2: option 1, a funny person standing still (not juggling)"
+  "note": "drawn: dv_a (laughing, Galina chose Dec 2)",
+  "status": "drawn, approved by Galina Dec 2"
  },
  {
   "id": "w096",
@@ -833,7 +844,8 @@
   "en": "fun (she-words)",
   "final": "draw",
   "idea": "Mom standing, smiling, with a round red clown nose, arms at her sides, no action and no props",
-  "note": "Galina Dec 2: option 1, a funny person standing still (not juggling)"
+  "note": "Galina Dec 2: option 1, a funny person standing still (not juggling)",
+  "status": "drawn, approved by Galina Dec 2"
  },
  {
   "id": "w097",
@@ -982,7 +994,8 @@
   "es": "la estación",
   "en": "season",
   "final": "local-collage",
-  "idea": "Four small panels made from the existing winter, spring, summer and fall pictures. No AI drawing needed."
+  "idea": "Four small panels made from the existing winter, spring, summer and fall pictures. No AI drawing needed.",
+  "status": "collage made from zima/vyesna/lyeto/osyen"
  },
  {
   "id": "w114",
