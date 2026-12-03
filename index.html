@@ -9327,7 +9327,7 @@ new MutationObserver(stripHostBadges).observe(document.documentElement, {childLi
 new MutationObserver(stripHostBadges).observe(document.body, {childList:true});
 setTimeout(stripHostBadges, 500); setTimeout(stripHostBadges, 2500);
 
-const APP_VERSION = "16.14.1 (December 2, 2026, 11:20 PM EST)";
+const APP_VERSION = "16.14.2 (December 2, 2026, 11:40 PM EST)";
 /* ---------- Full screen in the installed app: hides the phone’s bars after the first tap ---------- */
 function goFull(force){
   if (matchMedia("(display-mode: fullscreen)").matches) return;   /* Android opened it full screen: nothing to do, no message */
@@ -10111,7 +10111,9 @@ ESU[12] = {title:"Where do you live?", cls:"u12", icon:"🏙️", storyTitle:"He
     {ru:"Ella habla bien inglés.", en:"She speaks English well.", set:1, src:"T#1010048 Shishir"},
     {ru:"Mi amigo habla ruso.", en:"My friend speaks Russian.", set:1, src:"C"},
     {ru:"Vivimos aquí.", en:"We live here.", set:1, src:"T#6694248 arh"},
-    {ru:"Mi abuela habla español y yo hablo inglés.", en:"My grandma speaks Spanish, and I speak English.", set:1, src:"C"}
+    {ru:"Mi abuela habla español y yo hablo inglés.", en:"My grandma speaks Spanish, and I speak English.", set:1, src:"C"},
+    {ru:"Vivo aquí, en Estados Unidos.", en:"I live here in the United States.", set:1, src:"C"},
+    {ru:"Hablo español.", en:"I speak Spanish.", set:1, src:"C"}
   ],
   blankable:["vives", "vivo", "vive", "méxico", "ciudad", "hablo", "inglés", "hablas", "español", "habla", "ruso", "vivimos"],
   story:[
@@ -10166,7 +10168,8 @@ ESU[13] = {title:"What are you doing?", cls:"u13", icon:"🎧", storyTitle:"Shh,
     {ru:"Ahora estoy en casa.", en:"I’m at home now.", set:1, src:"T#3221083 Shishir"},
     {ru:"No hago nada.", en:"I’m not doing anything.", set:1, src:"C"},
     {ru:"Juego al fútbol.", en:"I play soccer.", set:1, src:"T#4770933 alegarvid"},
-    {ru:"Tima lee y Misha duerme.", en:"Tima is reading, and Misha is sleeping.", set:1, src:"C"}
+    {ru:"Tima lee y Misha duerme.", en:"Tima is reading, and Misha is sleeping.", set:1, src:"C"},
+    {ru:"¿Qué hace papá?", en:"What is Dad doing?", set:1, src:"C"}
   ],
   blankable:["leo", "escucho", "veo", "duerme", "estudias", "ve", "ahora", "hago", "nada", "juego", "lee"],
   story:[
@@ -10273,7 +10276,8 @@ ESU[15] = {title:"The weather", cls:"u15", icon:"⛅", storyTitle:"Snow!", doneL
     {ru:"En invierno nieva mucho.", en:"It snows a lot in winter.", set:1, src:"C"},
     {ru:"En verano hace calor.", en:"It’s hot in summer.", set:1, src:"T#8323875 arh"},
     {ru:"Hace calor aquí.", en:"It’s hot here.", set:1, src:"T#610310 Shishir"},
-    {ru:"Me gusta el verano.", en:"I like summer.", set:1, src:"C"}
+    {ru:"Me gusta el verano.", en:"I like summer.", set:1, src:"C"},
+    {ru:"¿No tienes frío?", en:"Aren’t you cold?", set:1, src:"C"}
   ],
   blankable:["tiempo", "hace", "frío", "calor", "sol", "llueve", "invierno", "nieva", "verano"],
   story:[
@@ -10379,7 +10383,8 @@ ESU[17] = {title:"I don’t feel well", cls:"u17", icon:"🤒", storyTitle:"The 
     {ru:"No estoy cansada.", en:"I’m not tired. (girl)", set:1, src:"T#2001460 Shishir"},
     {ru:"¿Es doctor?", en:"Is he a doctor?", set:1, src:"T#1237128 Shishir"},
     {ru:"Me duele la mano.", en:"My hand hurts.", set:1, src:"C"},
-    {ru:"Aquí duele.", en:"It hurts here.", set:1, src:"T#1666848 marcelostockle"}
+    {ru:"Aquí duele.", en:"It hurts here.", set:1, src:"T#1666848 marcelostockle"},
+    {ru:"¿Qué te duele?", en:"What hurts?", set:1, src:"C"}
   ],
   blankable:["cabeza", "estómago", "brazo", "cansado", "cansada", "pierna", "doctor", "mano"],
   story:[
@@ -10432,7 +10437,8 @@ ESU[18] = {title:"My home", cls:"u18", icon:"🛋️", storyTitle:"Hide and seek
     {ru:"Mi suéter está en el clóset.", en:"My sweater is in the closet.", set:1, src:"C"},
     {ru:"La puerta es azul.", en:"The door is blue.", set:1, src:"C"},
     {ru:"La lámpara es nueva.", en:"The lamp is new.", set:1, src:"C"},
-    {ru:"En la cocina hace mucho calor.", en:"It’s very hot in the kitchen.", set:1, src:"T#10159917 Seael"}
+    {ru:"En la cocina hace mucho calor.", en:"It’s very hot in the kitchen.", set:1, src:"T#10159917 Seael"},
+    {ru:"¡Aquí estoy!", en:"Here I am!", set:1, src:"C"}
   ],
   blankable:["cocina", "baño", "sofá", "jardín", "clóset", "puerta", "lámpara"],
   story:[
@@ -10487,7 +10493,8 @@ ESU[19] = {title:"Breakfast and dinner", cls:"u19", icon:"🥣", storyTitle:"Egg
     {ru:"Él come mucho.", en:"He eats a lot.", set:1, src:"T#452959 Shishir"},
     {ru:"La cena está en la mesa.", en:"Dinner is on the table.", set:1, src:"C"},
     {ru:"Como arroz con frijoles.", en:"I eat rice and beans.", set:1, src:"C"},
-    {ru:"Mi abuela hace tortillas.", en:"My grandma makes tortillas.", set:1, src:"C"}
+    {ru:"Mi abuela hace tortillas.", en:"My grandma makes tortillas.", set:1, src:"C"},
+    {ru:"¿Qué hay para el desayuno?", en:"What’s for breakfast?", set:1, src:"C"}
   ],
   blankable:["comes", "como", "arroz", "pollo", "sopa", "cena", "para", "desayuno", "huevos", "come", "con", "frijoles", "tortillas"],
   story:[
@@ -10542,7 +10549,8 @@ ESU[20] = {title:"Sports", cls:"u20", icon:"⚽", storyTitle:"Is chess a sport?"
     {ru:"Me gusta mucho el deporte.", en:"I really like sports.", set:1, src:"C"},
     {ru:"Mi papá juega al ajedrez.", en:"My dad plays chess.", set:1, src:"C"},
     {ru:"En verano me gusta nadar.", en:"In summer I like to swim.", set:1, src:"C"},
-    {ru:"¡Qué equipo!", en:"What a team!", set:1, src:"T#4317919 pchamorro"}
+    {ru:"¡Qué equipo!", en:"What a team!", set:1, src:"T#4317919 pchamorro"},
+    {ru:"Está bien.", en:"OK.", set:1, src:"C"}
   ],
   blankable:["sé", "nadar", "sabes", "sabe", "patinar", "béisbol", "correr", "juegas", "básquetbol", "deporte", "juega", "ajedrez", "equipo"],
   story:[
