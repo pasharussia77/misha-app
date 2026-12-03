@@ -628,10 +628,8 @@
   "unit": 26,
   "es": "por el parque",
   "en": "around the park, in the park",
-  "final": "reuse",
-  "note": "Found in the Dec 2 audit of words without a picture; proposed to Galina",
-  "pic": "e09bb2ab0121",
-  "source": "existing app picture «в парке» (in the park, Russian course); the Spanish «parque» picture is 084d9f572d8a"
+  "final": "none",
+  "note": "Galina Dec 2: dropped the park idea, no picture (a phrase, taught in sentences)"
  },
  {
   "id": "w074",
