@@ -412,7 +412,7 @@ img.chip.papa{filter:brightness(.8) saturate(.85)}
 .offbadge{display:inline-block;margin-left:6px;background:rgba(255,255,255,.25);border-radius:8px;padding:0 6px;font-size:12px}
 /* Hide anything the web host injects (badges, toolbars) */
 netlify-badge,[id*="netlify" i],[class*="netlify" i]{display:none!important}
-body > *:not(#app):not(.sheet-bg):not(.updbar):not(.toast):not(.wpop):not(.confetti):not(.flystar):not(.peek):not(.perfect):not(.party):not(script):not(style):not(link){display:none!important;visibility:hidden!important;pointer-events:none!important}
+body > *:not(#app):not(.sheet-bg):not(.updbar):not(.toast):not(.wpop):not(.confetti):not(.flystar):not(.peek):not(.perfect):not(.party):not(.badstart):not(script):not(style):not(link){display:none!important;visibility:hidden!important;pointer-events:none!important}
 html > *:not(head):not(body){display:none!important}
 /* Living Миша */
 img.chip{transform-origin:50% 100%;animation:breathe 3.4s ease-in-out infinite}
@@ -5628,8 +5628,12 @@ const PKEY = "misha-app-profiles";
 const clone = o => JSON.parse(JSON.stringify(o));
 const AVATARS = ["🦊","🐼","🐨","🐯","🦁","🐸","🐵","🐰","🦉","🐧","🐙","🦒","🐬","🦄","🐻","🐱"];
 const AVCOL = ["#FFD9C2","#E3E8F0","#DCEBF5","#FFE3B3","#FBE3A4","#D6F2C9","#EBD9C8","#F7D9E5","#E8DCCB","#D3E6F7","#F5D0D8","#FFEAB8","#CFEFF4","#EAD9FB","#E6D3C0","#FFE0CC"];
-let P = (() => { try { return JSON.parse(localStorage.getItem(PKEY)); } catch(e){ return null; } })();
+/* Safe start: if the saved learner list cannot be read (storage busy, unreadable, or learner data exists but the list is missing),
+   the app must NOT behave like a fresh install and must NOT save anything over the real data. */
+let P_LOAD_BAD = false, NOSAVE = false;
+let P = (() => { try { return JSON.parse(localStorage.getItem(PKEY)); } catch(e){ P_LOAD_BAD = true; return null; } })();
 function saveP(){
+  if (NOSAVE) return;
   /* a change to the learner list or the family goal is stamped now and synced within seconds */
   try {
     if (P.sync && P.sync.code){
@@ -5668,7 +5672,7 @@ function stampT(key, st){
   try { const prev = localStorage.getItem(key); if (prev){ const o = JSON.parse(prev), pt = o._t || 0; delete o._t; const cur = Object.assign({}, st); delete cur._t; if (JSON.stringify(o) === JSON.stringify(cur)) return pt || t; } } catch(_){}
   return Date.now();
 }
-function writeS(id, c, st, keepT){ try { if (!keepT) st._t = stampT(stKey(id, c), st); localStorage.setItem(stKey(id, c), JSON.stringify(st)); } catch(_){} if (!keepT && typeof syncSoon === "function") syncSoon(); }
+function writeS(id, c, st, keepT){ if (NOSAVE) return; try { if (!keepT) st._t = stampT(stKey(id, c), st); localStorage.setItem(stKey(id, c), JSON.stringify(st)); } catch(_){} if (!keepT && typeof syncSoon === "function") syncSoon(); }
 function itemsReset(s){
   if (!s || s.itemsReset1) return s;
   const prize = new Set(["gradcap","medal","book","mic","gem","es_birrete","es_medal","es_book","es_maracas","es_emerald"]);
@@ -5682,6 +5686,18 @@ function loadS(id, c = courseOf(id)){
 }
 if (!P){
   P = {profiles:[], current:null, az:{key:"", region:"eastus", voice:"ru-RU-SvetlanaNeural"}};
+  if (!P_LOAD_BAD){ try { for (let i = 0; i < localStorage.length; i++){ const k = localStorage.key(i); if (k && k.indexOf(KEY + ":") === 0){ P_LOAD_BAD = true; break; } } } catch(e){ P_LOAD_BAD = true; } }
+  if (P_LOAD_BAD){
+    NOSAVE = true;
+    const showBad = () => {
+      const d = document.createElement("div"); d.className = "badstart";
+      d.style.cssText = "position:fixed;inset:0;z-index:99999;background:#FBF4E9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:28px;text-align:center;font:600 18px/1.4 system-ui,sans-serif;color:#3b2a1d";
+      d.innerHTML = '<div style="font-size:44px">🔒</div><div>Couldn’t open the saved accounts on this phone.<br>Nothing was erased.</div><div style="font-weight:500;font-size:16px">Close the app completely, open it again, and wait a few seconds.</div><button style="font:800 18px system-ui;padding:14px 28px;border:0;border-radius:16px;background:#d9692a;color:#fff">Try again</button>';
+      d.querySelector("button").onclick = () => location.reload();
+      document.body.appendChild(d);
+    };
+    if (document.body) showBad(); else document.addEventListener("DOMContentLoaded", showBad);
+  } else {
   try {
     const old = JSON.parse(localStorage.getItem(KEY));
     if (old){
@@ -5692,12 +5708,13 @@ if (!P){
     }
   } catch(e){}
   saveP();
+  }
 }
 function withAz(s){ s.azKey = P.az.key; s.azRegion = P.az.region || "eastus"; s.azVoice = COURSE==="es" ? (P.az.voiceEs || "es-MX-DaliaNeural") : (P.az.voice || "ru-RU-SvetlanaNeural"); return s; }
 COURSE = CC = P.current ? courseOf(P.current) : "ru";
 let S = ensureFieldsEarly(withAz(P.current ? loadS(P.current) : clone(DEFAULT)));
 function ensureFieldsEarly(s){ if (s.earned == null) s.earned = s.stars || 0; return s; }
-const save = () => { if (!P.current) return; try { const k = stKey(P.current, COURSE); S._t = stampT(k, S); localStorage.setItem(k, JSON.stringify(S)); } catch(e){} if (typeof syncSoon === "function") syncSoon(); };
+const save = () => { if (NOSAVE || !P.current) return; try { const k = stKey(P.current, COURSE); S._t = stampT(k, S); localStorage.setItem(k, JSON.stringify(S)); } catch(e){} if (typeof syncSoon === "function") syncSoon(); };
 const isCur = (id, c) => id===P.current && c===COURSE;
 const stateOf = (id, c = courseOf(id)) => isCur(id, c) ? S : loadS(id, c);
 function putState(id, c, st){ if (isCur(id, c)){ S = st; save(); } else writeS(id, c, st); }
@@ -6587,10 +6604,18 @@ function toast(msg, ms=4200){
   const d = document.createElement("div"); d.className = "toast"; d.textContent = deRu(msg);
   document.body.appendChild(d); setTimeout(() => d.remove(), ms);
 }
+async function azFail(kind, r){
+  let b = ""; try { b = (await r.text()).replace(/\s+/g, " ").trim().slice(0, 140); } catch(_){}
+  return new Error(kind + " " + r.status + (b ? " " + b : ""));
+}
 function azExplain(e, kind){
   const m = String(e && e.message || e);
+  const st = (m.match(/^(?:stt|tts) (\d{3})/) || [])[1], body = m.replace(/^(?:stt|tts) \d{3}\s*/, "").slice(0, 140);
+  const tail = st ? ` (Microsoft error ${st}${body && body !== m ? ": " + body : ""})` : "";
+  if (st === "401") return "Microsoft didn’t accept the key or region. Check them in Settings." + tail;
+  if (st === "403") return "Microsoft refused the request: the free allowance may be used up, or the key is turned off. Check it in Settings." + tail;
   if (/\b401\b|\b403\b/.test(m)) return "Microsoft didn’t accept the key (or its allowance is used up). Check the key and region in Settings.";
-  if (/\b429\b/.test(m)) return kind==="score" ? "Microsoft is busy for a moment (too many requests at once). Wait a few seconds and tap Try again." : "Microsoft is busy right now, or its free allowance is used up. Using the phone’s voice for now.";
+  if (/\b429\b/.test(m)) return (kind==="score" ? "Microsoft is busy for a moment (too many requests at once). Wait a few seconds and tap Try again." : "Microsoft is busy right now, or its free allowance is used up. Using the phone’s voice for now.") + tail;
   if (!navigator.onLine) return "You’re offline. Saved words use Microsoft’s voice; the rest use the phone’s voice.";
   return "Couldn’t reach Microsoft (offline, or opened inside Claude). Using the phone’s voice.";
 }
@@ -6614,7 +6639,7 @@ async function fetchTTS(text){
     headers:{"Ocp-Apim-Subscription-Key":S.azKey, "Content-Type":"application/ssml+xml", "X-Microsoft-OutputFormat":"audio-24khz-48kbitrate-mono-mp3"},
     body:ssml
   });
-  if (!r.ok) throw new Error("tts " + r.status);
+  if (!r.ok) throw await azFail("tts", r);
   return r.arrayBuffer();
 }
 async function azureTTS(text){
@@ -6876,7 +6901,7 @@ async function assess(wav, refText){
   });
   let r = await sttCall();
   if (r.status === 429){ await new Promise(res => setTimeout(res, 3000)); r = await sttCall(); }   /* short rate limit: one quiet retry */
-  if (!r.ok) throw new Error("stt " + r.status);
+  if (!r.ok) throw await azFail("stt", r);
   P.stt = P.stt || {}; const mk = todayKey().slice(0,7); P.stt[mk] = (P.stt[mk]||0) + wav.size/32000; saveP();
   const j = await r.json();
   if (j.RecognitionStatus !== "Success" || !j.NBest || !j.NBest.length) return {heard:false};
@@ -9319,7 +9344,7 @@ window.addEventListener("appinstalled", () => { installPrompt = null; toast("М�
 /* ---------- Remove host-injected badges (e.g. “Powered by Netlify”) ---------- */
 function stripHostBadges(){
   /* The app only ever puts these directly on the page; anything else was added by the web host. */
-  const ours = el => el.id==="app" || (el.matches && el.matches(".sheet-bg,.updbar,.toast,.wpop,.confetti,.flystar,.peek,.perfect,.party,script,style,link,noscript,meta,title"));
+  const ours = el => el.id==="app" || (el.matches && el.matches(".sheet-bg,.updbar,.toast,.wpop,.confetti,.flystar,.peek,.perfect,.party,.badstart,script,style,link,noscript,meta,title"));
   [...document.body.children].forEach(el => { if (!ours(el)) el.remove(); });
   [...document.documentElement.children].forEach(el => { if (el!==document.head && el!==document.body) el.remove(); });
 }
@@ -9327,7 +9352,7 @@ new MutationObserver(stripHostBadges).observe(document.documentElement, {childLi
 new MutationObserver(stripHostBadges).observe(document.body, {childList:true});
 setTimeout(stripHostBadges, 500); setTimeout(stripHostBadges, 2500);
 
-const APP_VERSION = "16.14.2 (December 3, 2026, 10:55 AM EST)";
+const APP_VERSION = "16.14.3 (December 6, 2026, 7:14 PM EST)";
 /* ---------- Full screen in the installed app: hides the phone’s bars after the first tap ---------- */
 function goFull(force){
   if (matchMedia("(display-mode: fullscreen)").matches) return;   /* Android opened it full screen: nothing to do, no message */
