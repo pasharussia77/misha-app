@@ -140,6 +140,15 @@ button{font:inherit;color:inherit}
 .line .bub b{font-size:19px}
 .line .bub small{display:block;color:var(--muted);font-weight:700}
 .line.new .bub{border-color:var(--primary)}
+.line .bcol{display:flex;flex-direction:column;gap:6px;align-items:flex-start;min-width:0}
+.line.right .bcol{align-items:flex-end}
+.trbtn{font:inherit;font-size:13px;font-weight:800;color:var(--primary);background:none;border:2px dashed var(--line);border-radius:12px;padding:3px 10px;cursor:pointer}
+/* lessons-per-day wheel */
+.wwrap{position:relative;max-width:220px;margin:6px auto 0}
+.wheel{height:132px;overflow-y:auto;scroll-snap-type:y mandatory;padding:44px 0;box-sizing:border-box;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.wheel::-webkit-scrollbar{display:none}
+.wheel .wi{height:44px;line-height:44px;text-align:center;font-weight:800;font-size:20px;scroll-snap-align:center;color:var(--muted)}
+.wband{position:absolute;left:6px;right:6px;top:44px;height:44px;border:2px solid var(--primary);border-radius:12px;pointer-events:none}
 
 /* Bottom bar & feedback */
 .footer{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:2px solid var(--line);padding:14px 18px calc(14px + var(--sab,0px))}
@@ -8164,6 +8173,7 @@ function lvStarted(u, i){
   const d = D(u); return d[i] > 0 || !!resumeFor(`u${u}:${i}:${d[i]}`);
 }
 function migrateLimit(s){ if (s.dayLessons == null && s.dayLimit != null){ s.dayLessons = s.dayLimit===0 ? 0 : s.dayLimit * 3; } return s; }
+const LIM_VALS = [...Array(20).keys()].map(i => i + 1).concat([0]);   /* 1 to 20, then 0 = no limit */
 const dayLimit = (s = S) => { migrateLimit(s); return s.dayLessons == null ? 3 : s.dayLessons; };   /* 0 means no limit */
 const newToday = (s = S) => { const x = s.lsDay && s.lsDay.d===todayKey() ? s.lsDay : {d:todayKey(), n:0, keys:[], bonus:[]}; x.keys = x.keys || []; x.bonus = x.bonus || []; return x; };
 const nextKey = (u, i) => u===0 ? "a:" + i : `u${u}:${i}:${D(u)[i]}`;
@@ -8199,9 +8209,41 @@ function startAlpha(n){
   const r = resumeFor("a:" + n); if (r) return restoreLesson(r, {kind:"alpha", level:-1, n});
   runQueue(buildAlpha(n), {kind:"alpha", level:-1, n});
 }
+/* ---------- 🔁 Warm-up review: the 10 weakest words (say-it and hear-it) before the first new lesson of each day and before every new circle ---------- */
+const GATE_N = 10;
+function gateNeeded(u, i){
+  if (S.unlockAll || circleDone(u, i)) return false;            /* replays and testing mode skip it */
+  if (resumeFor(nextKey(u, i))) return false;                    /* a lesson already in progress just continues */
+  if (learnedWords().length < 3) return false;
+  const newDay = S.revDay !== todayKey();
+  const newCircle = !lvStarted(u, i) && !(S.revCirc||[]).includes(lvKey(u, i));
+  return newDay || newCircle;
+}
+function reviewGate(next, ck){
+  const words = weakestWords(GATE_N);
+  if (words.length < 3){ S.revDay = todayKey(); S.revCirc = (S.revCirc||[]).concat(ck).slice(-200); save(); return next(); }
+  const all = learnedWords(), pool = all.length > 3 ? all : ALLWORDS, q = [];
+  words.forEach((w, i) => q.push({...(i % 2 ? listenEx(w, pool) : meaningEx(w, pool)), practice:true}));
+  words.forEach(w => q.push({...speakEx(w.ru, w.en, "recall"), practice:true}));
+  const fq = filterQ(q);
+  L = Object.assign({level:0, n:0, queue:fq, i:0, total:fq.length, firstTry:0, graded:0, requeued:new Set(), start:Date.now(), storyShown:[], combo:0, pendingCombo:0, reviewShown:true},
+    {kind:"practice", practice:"gate", gate:{next, ck}});
+  splash(chip("teach"), "Warm-up first!", `Let’s check your ${words.length} trickiest words. Then your new lesson opens.`);
+}
+function gateDone(){
+  const g = L.gate, secs = Math.round((Date.now()-L.start)/1000), acc = L.graded ? Math.round(100*L.firstTry/L.graded) : 100, stars = acc >= 90 ? 3 : acc >= 70 ? 2 : 1;
+  S.stats = S.stats || {lessons:0, practice:0, answers:0, correct:0}; S.stats.practice++; S.stats.answers += L.graded; S.stats.correct += L.firstTry;
+  S.time = S.time || {}; const tk = todayKey(); S.time[tk] = (S.time[tk]||0) + Math.min(secs, 1800);
+  S.revDay = tk; S.revCirc = (S.revCirc||[]).concat(g.ck).slice(-200);
+  addStars(stars); questProgress("practice", 1); save();
+  L = null; sfx.done(); toast(`Warm-up done! ⭐ +${stars}. Your new lesson is next.`);
+  g.next();
+}
 function startLesson(level, u=CU){
   lastSpot = {u, i:level};
-  if (!lessonOk(u, level)) return sleepySheet(() => startLesson(level, u), lvKey(u, level)); noteLesson(u, level);
+  if (!lessonOk(u, level)) return sleepySheet(() => startLesson(level, u), lvKey(u, level));
+  if (gateNeeded(u, level)) return reviewGate(() => startLesson(level, u), lvKey(u, level));
+  noteLesson(u, level);
   setUnit(u);
   const n = Math.min(D(u)[level], LEVELS[level].lessons-1);
   const r = resumeFor(`u${u}:${level}:${n}`); if (r) return restoreLesson(r, {level, n, unit:u});
@@ -8590,7 +8632,7 @@ const RENDER = {
   storyLine(ex){
     L.storyShown.push(ex); speaker = ex.who;
     lessonShell(`<p class="prompt">${UNITS[CU].storyTitle}</p><div class="story">${storyHTML()}</div>`, `<button class="btn" id="go">Continue</button>`, true);
-    app.querySelectorAll("[data-line]").forEach(b => b.onclick = () => { const st = L.storyShown.find(s => s.ru===b.dataset.line); speaker = st ? st.who : "misha"; speak(b.dataset.line, false, speaker); });
+    wireStory();
     speak(ex.ru, false, ex.who); $("#go").onclick = advance;
     storyScroll();
   },
@@ -8598,7 +8640,7 @@ const RENDER = {
     lessonShell(`<p class="prompt">${UNITS[CU].storyTitle}</p><div class="story">${storyHTML(true)}</div>
       <p class="prompt" style="font-size:20px">${esc(ex.q)}</p>
       <div class="opts">${ex.options.map((o,k) => `<button class="opt" data-k="${k}" aria-pressed="false">${/[а-яё]/i.test(o) ? `<span class="ru" style="font-size:22px">${o}</span>` : esc(o)}</button>`).join("")}</div>`, checkFooter(), true);
-    app.querySelectorAll("[data-line]").forEach(b => b.onclick = () => { const st = L.storyShown.find(s => s.ru===b.dataset.line); speaker = st ? st.who : "misha"; speak(b.dataset.line, false, speaker); });
+    wireStory();
     choice(ex.options, (o,k) => k===ex.answer, () => ex.options[ex.answer]);
     storyScroll();
   }
@@ -8610,12 +8652,23 @@ function storyScroll(){
   const go = () => { const h = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight); window.scrollTo(0, h); };
   go(); requestAnimationFrame(go); setTimeout(go, 150);
 }
+/* tap a bubble to hear it; "See translation" shows the English for that line only (filled in place, so nothing flickers) */
+function wireStory(){
+  app.querySelectorAll("[data-line]").forEach(b => b.onclick = () => { const st = L.storyShown.find(s => s.ru===b.dataset.line); speaker = st ? st.who : "misha"; speak(b.dataset.line, false, speaker); });
+  app.querySelectorAll("[data-tr]").forEach(b => b.onclick = () => {
+    const i = +b.dataset.tr, st = L.storyShown[i]; if (!st) return;
+    (L.storyTr = L.storyTr || new Set()).add(i);
+    const bub = b.parentNode.querySelector(".bub"); if (bub) bub.insertAdjacentHTML("beforeend", `<small>${esc(st.en)}</small>`);
+    b.remove(); sfx.tap();
+  });
+}
 function storyHTML(noNew){
   return L.storyShown.map((st, i) => {
     const right = st.who==="misha";
     const isNew = !noNew && i===L.storyShown.length-1;
+    const shown = !!(L.storyTr && L.storyTr.has(i));
     return `<div class="line ${right?"right":""} ${isNew?"new":""}"><div class="av" aria-hidden="true">${AV[st.who]()}</div>
-      <button class="bub" data-line="${esc(st.ru)}"><span class="who">${WHO[st.who]}</span><b>${tapify(st.ru)}</b>${S.translit || isNew ? `<small>${esc(st.en)}</small>` : ""}</button></div>`;
+      <div class="bcol"><button class="bub" data-line="${esc(st.ru)}"><span class="who">${WHO[st.who]}</span><b>${tapify(st.ru)}</b>${shown ? `<small>${esc(st.en)}</small>` : ""}</button>${shown ? "" : `<button class="trbtn" data-tr="${i}">See translation</button>`}</div></div>`;
   }).join("");
 }
 
@@ -8664,6 +8717,7 @@ function tiles(ex, title, top, isRu){
 
 /* ---------- End of lesson ---------- */
 function finishLesson(){
+  if (L && L.practice==="gate") return gateDone();
   { const rk = lessonKey(); if (rk && S.resume) delete S.resume[rk]; }
   const acc = L.graded ? Math.round(100*L.firstTry/L.graded) : 100;
   const stars = acc >= 90 ? 3 : acc >= 70 ? 2 : 1;
@@ -9072,7 +9126,8 @@ function childReportC(p, c){
     ${snd.length ? `<div class="dsec" style="margin-top:8px"><small>Sounds to practise (average score)</small></div><div class="chips">${snd.map(x => `<span class="${band(x.avg)}">${esc(x.ph)} · ${x.avg}</span>`).join("")}</div>` : ""}`)}
     ${subhd("Change", "Rules and tools for this child.")}
     ${fs("limit", "🌙 Lessons per day and acorns", `<p class="sub" style="margin:0 0 8px">Practice and replaying finished lessons are always open. An acorn opens one whole bonus circle. ${s.unlockAll ? "<b>“Open all levels” is on in Grown-up settings (testing), so there is no limit right now.</b>" : ""}</p>
-      <div class="seg" role="group" aria-label="New lessons per day">${[[3,"3"],[6,"6"],[9,"9"],[0,"No limit"]].map(([v,n]) => `<button data-lim="${id}:${c}:${v}" aria-pressed="${lim===v}">${n}</button>`).join("")}</div>
+      <div class="wwrap"><div class="wheel" role="listbox" aria-label="New lessons per day" data-lim="${id}:${c}" data-cur="${lim}">${LIM_VALS.map(v => `<div class="wi" role="option" data-v="${v}" aria-selected="${v===lim}">${v ? v : "No limit"}</div>`).join("")}</div><div class="wband"></div></div>
+      <small style="display:block;color:var(--muted);font-weight:700;margin-top:6px;text-align:center">Roll to choose. Before the first new lesson each day and before every new circle, a 10-word warm-up review comes first.</small>
       <small style="display:block;color:var(--muted);font-weight:700;margin-top:8px">${lim ? `Today: ${newToday(s).n} of ${lim} new lessons started${newToday(s).bonus.length ? " · bonus circle open" : ""}` : "No daily limit"} · 🌰 ${s.acorns||0} acorn${(s.acorns||0)===1?"":"s"}</small>
       <button class="btn small ghost" data-acorn="${id}:${c}" style="margin-top:8px">🌰 Give an acorn</button>${nk("lim")}`, chip2(lim ? lim + " a day" : "No limit"))}
     ${fs("ex", "🎧 Exercises and helpers", `<p class="note" style="text-align:left;margin:0 0 4px">What ${esc(p.name)} gets in ${COURSE_NAMES[c]} lessons. Children can no longer switch these off themselves.</p>
@@ -9119,7 +9174,20 @@ function parentDash(){
   const H = {famT: {label:"Weekly target", get: () => String(familyStatus().target), save: v => { const n = parseInt(v, 10); if (!(n >= 10 && n <= 2000) || String(n) !== v) return {err:"Use a whole number from 10 to 2000."}; P.family = {target:n}; saveP(); return {ok:`✓ Saved. The weekly target is now ${n} stars.`}; }}};
   P.profiles.forEach(p => { H["name:" + p.id] = {label:"Name", get: () => p.name, save: v => { p.name = v.slice(0, 20); saveP(); return {ok:`✓ Saved. The name is now ${p.name}.`}; }}; });
   wireLocks(app, dashRedo, H);
-  app.querySelectorAll("[data-lim]").forEach(b => b.onclick = () => { const [pid, c, v] = b.dataset.lim.split(":"); editKid(pid, c, s2 => { s2.dayLessons = +v; s2.dayLimit = null; }); setNote(`${pid}:${c}:lim`, `✓ ${nameOf(pid)} now gets ${+v ? v + " new lessons a day" : "no daily limit"} in ${COURSE_NAMES[c]}`); dashRedo(); });
+  app.querySelectorAll(".wheel[data-lim]").forEach(el => {
+    const [pid, c] = el.dataset.lim.split(":"), H = 44, cur = () => LIM_VALS.indexOf(+el.dataset.cur);
+    const place = () => { el.scrollTop = Math.max(0, cur()) * H; };
+    place(); requestAnimationFrame(place);
+    const hd = el.closest(".fsec") && el.closest(".fsec").querySelector(".fhd2"); if (hd) hd.addEventListener("click", () => { setTimeout(place, 60); setTimeout(place, 300); });
+    let tm = null;
+    el.addEventListener("scroll", () => { clearTimeout(tm); tm = setTimeout(() => {
+      const i = Math.max(0, Math.min(LIM_VALS.length - 1, Math.round(el.scrollTop / H))), v = LIM_VALS[i];
+      if (el.offsetParent === null || v === +el.dataset.cur) return;
+      el.dataset.cur = v;
+      editKid(pid, c, s2 => { s2.dayLessons = v; s2.dayLimit = null; });
+      setNote(`${pid}:${c}:lim`, `✓ ${nameOf(pid)} now gets ${v ? v + " new lesson" + (v>1 ? "s" : "") + " a day" : "no daily limit"} in ${COURSE_NAMES[c]}`); dashRedo();
+    }, 350); });
+  });
   app.querySelectorAll("[data-acorn]").forEach(b => b.onclick = () => { const [pid, c] = b.dataset.acorn.split(":"); let n = 0; editKid(pid, c, s2 => { s2.acorns = Math.min(9, (s2.acorns||0) + 1); n = s2.acorns; }); setNote(`${pid}:${c}:lim`, `✓ Acorn given to ${nameOf(pid)}. Now ${n} 🌰`); dashRedo(); });
   app.querySelectorAll("[data-ex]").forEach(b => b.onchange = () => { const [pid, c, key] = b.dataset.ex.split(":"); const lab = {speakOn:"Speaking exercises", listenOn:"Listening exercises", translit:"English-letter spelling"}[key]; editKid(pid, c, s2 => { s2[key] = b.checked; }); setNote(`${pid}:${c}:ex`, `✓ ${lab} turned ${b.checked ? "on" : "off"} for ${nameOf(pid)} · ${COURSE_NAMES[c]}`); dashRedo(); });
   app.querySelectorAll("[data-dc]").forEach(b => b.onclick = () => { const [pid, c] = b.dataset.dc.split(":"); dashCourse[pid] = c; dashRedo(); });
@@ -9377,7 +9445,7 @@ new MutationObserver(stripHostBadges).observe(document.documentElement, {childLi
 new MutationObserver(stripHostBadges).observe(document.body, {childList:true});
 setTimeout(stripHostBadges, 500); setTimeout(stripHostBadges, 2500);
 
-const APP_VERSION = "16.14.4 (December 10, 2026, 9:25 AM EST)";
+const APP_VERSION = "16.15.0 (December 10, 2026, 9:43 AM EST)";
 /* ---------- Full screen in the installed app: hides the phone’s bars after the first tap ---------- */
 function goFull(force){
   if (matchMedia("(display-mode: fullscreen)").matches) return;   /* Android opened it full screen: nothing to do, no message */
