@@ -6904,11 +6904,14 @@ async function assess(wav, refText){
   if (!r.ok) throw await azFail("stt", r);
   P.stt = P.stt || {}; const mk = todayKey().slice(0,7); P.stt[mk] = (P.stt[mk]||0) + wav.size/32000; saveP();
   const j = await r.json();
-  if (j.RecognitionStatus !== "Success" || !j.NBest || !j.NBest.length) return {heard:false};
+  const dbg = {locale:COURSE_LANG[CC], region:S.azRegion, ref:cfg.ReferenceText, status:j.RecognitionStatus, audio:await wavStats(wav)};
+  if (j.RecognitionStatus !== "Success" || !j.NBest || !j.NBest.length) return {heard:false, dbg};
   const nb = j.NBest[0], pa = nb.PronunciationAssessment || nb;
+  dbg.display = nb.Display || ""; dbg.conf = nb.Confidence;
+  dbg.raw = (nb.Words || []).map(w => ({w:w.Word, acc:w.PronunciationAssessment ? w.PronunciationAssessment.AccuracyScore : w.AccuracyScore, err:(w.PronunciationAssessment && w.PronunciationAssessment.ErrorType) || w.ErrorType || "None", ms:Math.round((w.Offset||0)/10000), len:Math.round((w.Duration||0)/10000)}));
   const num = (o, k) => { const v = (o.PronunciationAssessment && o.PronunciationAssessment[k] != null) ? o.PronunciationAssessment[k] : o[k]; return v == null ? null : Math.round(v); };
   return {
-    heard:true, display:nb.Display || "",
+    heard:true, dbg, display:nb.Display || "",
     score: Math.round(pa.PronScore != null ? pa.PronScore : (pa.AccuracyScore || 0)),
     accuracy:num(nb,"AccuracyScore"), fluency:num(nb,"FluencyScore"), completeness:num(nb,"CompletenessScore"),
     words:(nb.Words || []).map(w => ({
@@ -6919,6 +6922,25 @@ async function assess(wav, refText){
   };
 }
 const band = v => v == null ? "lo" : v >= 75 ? "hi" : v >= 50 ? "mid" : "lo";
+/* testing aid: how loud the recording was and how long it was silent at the start and end */
+async function wavStats(wav){
+  try {
+    const d = new Int16Array((await wav.arrayBuffer()).slice(44)), n = d.length; if (!n) return {sec:0};
+    let pk = 0, sq = 0; for (let i = 0; i < n; i++){ const a = Math.abs(d[i]); if (a > pk) pk = a; sq += d[i]*d[i]; }
+    const thr = Math.max(500, pk*0.1); let a = 0, b = n - 1; while (a < n && Math.abs(d[a]) < thr) a++; while (b > a && Math.abs(d[b]) < thr) b--;
+    const db = v => Math.round(20*Math.log10(Math.max(v,1)/32768));
+    return {sec:+(n/16000).toFixed(2), peakDb:db(pk), rmsDb:db(Math.sqrt(sq/n)), leadMs:Math.round(a/16), tailMs:Math.round((n-1-b)/16)};
+  } catch(e){ return {sec:-1}; }
+}
+function dbgText(res){
+  const g = res.dbg; if (!g) return "";
+  const au = g.audio || {};
+  const L1 = [`language ${g.locale}, region ${g.region}, status ${g.status}`, `should say: ${g.ref}`, `Microsoft heard: ${g.display || "(nothing)"}`,
+    `recording ${au.sec}s, peak ${au.peakDb} dB, average ${au.rmsDb} dB, silence at start ${au.leadMs} ms, at end ${au.tailMs} ms`,
+    `scores: total ${res.score}, accuracy ${res.accuracy}, fluency ${res.fluency}, completeness ${res.completeness}`];
+  (g.raw || []).forEach(w => L1.push(`  ${w.w}: ${w.acc == null ? "-" : Math.round(w.acc)} ${w.err}  (starts ${w.ms} ms, lasts ${w.len} ms)`));
+  return L1.join("\n");
+}
 
 /* ---------- Sound library, synthesised in the browser (no audio files) ----------
    Tones, bells (FM), filtered noise and a tiny room echo, with random variations
@@ -8435,13 +8457,16 @@ const RENDER = {
       note.textContent = ""; $("#result").innerHTML = `<div class="spin" aria-label="Checking"></div><p class="note">${MN()} is listening…</p>`;
       try {
         const res = await assess(wav, ex.text);
-        if (!res.heard){ $("#result").innerHTML = `<p class="note" style="font-weight:800">I couldn’t hear the words. Try again a little closer to the phone.</p>`; $("#judgeAz").classList.remove("hidden"); return; }
+        if (!res.heard){ $("#result").innerHTML = `<p class="note" style="font-weight:800">I couldn’t hear the words. Try again a little closer to the phone.</p>${S.dbg ? `<pre style="text-align:left;white-space:pre-wrap;font-size:11px">${esc(dbgText(res))}</pre>` : ""}`; $("#judgeAz").classList.remove("hidden"); return; }
         tries++; best = Math.max(best, res.score); trackPron(res);
         const ok = res.score >= 60, b = band(res.score);
         const label = res.score >= 85 ? "Excellent!" : res.score >= 70 ? "Great!" : res.score >= 50 ? "Almost there!" : "Let’s try again";
         $("#result").innerHTML = `<div style="display:flex;align-items:center;justify-content:center;gap:14px">${chip(ok ? "good" : "bad").replace('class="chip ', 'style="width:70px" class="chip ')}<div class="score ${b}"><b>${res.score}</b><span>${label}</span></div></div>
           <div class="words" style="margin-top:12px">${res.words.map(w => `<div class="wd ${w.err==="Omission" ? "lo" : band(w.acc)}"><b>${esc(w.word)}</b>${w.err==="Omission" ? `<small>missed</small>` : `<small>${w.acc ?? ""}</small>`}${w.phonemes.length ? `<div class="ph">${w.phonemes.map(p => `<i class="${band(p.acc)}" title="${esc(p.ph)}: ${p.acc}">${esc(p.ph)}</i>`).join("")}</div>` : ""}</div>`).join("")}</div>
-          <p class="legend">Green = great, yellow = nearly, red = practise this sound.${tries < 3 ? ` Try ${tries} of 3: your best score counts.` : " Best score counts."}</p>`;
+          <p class="legend">Green = great, yellow = nearly, red = practise this sound.${tries < 3 ? ` Try ${tries} of 3: your best score counts.` : " Best score counts."}</p>
+          ${S.dbg ? `<pre id="dbgBox" style="text-align:left;white-space:pre-wrap;font-size:11px;background:#fff;border:1px dashed var(--line);border-radius:10px;padding:8px;margin:8px 0 0">${esc(dbgText(res))}</pre><button class="btn small ghost" id="dbgCopy" style="margin-top:6px">Copy details</button>` : ""}`;
+        { let tp = 0; const sc = $("#result .score"); if (sc) sc.onclick = () => { if (++tp >= 5){ S.dbg = !S.dbg; save(); tp = 0; note.textContent = S.dbg ? "Details on. Try again to see them." : "Details off."; } }; }
+        const dc = $("#dbgCopy"); if (dc) dc.onclick = () => { try { navigator.clipboard.writeText(dbgText(res)); dc.textContent = "Copied"; } catch(_){ dc.textContent = "Select the text and copy"; } };
         ok ? sfx.good() : sfx.bad();
         reveal(hidden);
         $("#judgeAz").classList.remove("hidden"); $("#skip").classList.add("hidden"); $("#recLbl").textContent = "";
