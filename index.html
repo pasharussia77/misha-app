@@ -421,7 +421,7 @@ img.chip.papa{filter:brightness(.8) saturate(.85)}
 .offbadge{display:inline-block;margin-left:6px;background:rgba(255,255,255,.25);border-radius:8px;padding:0 6px;font-size:12px}
 /* Hide anything the web host injects (badges, toolbars) */
 netlify-badge,[id*="netlify" i],[class*="netlify" i]{display:none!important}
-body > *:not(#app):not(.sheet-bg):not(.updbar):not(.toast):not(.wpop):not(.confetti):not(.flystar):not(.peek):not(.perfect):not(.party):not(.badstart):not(.seasongate):not(script):not(style):not(link){display:none!important;visibility:hidden!important;pointer-events:none!important}
+body > *:not(#app):not(.sheet-bg):not(.updbar):not(.toast):not(.wpop):not(.confetti):not(.flystar):not(.peek):not(.perfect):not(.party):not(.badstart):not(.seasongate):not(.xmload):not(script):not(style):not(link){display:none!important;visibility:hidden!important;pointer-events:none!important}
 html > *:not(head):not(body){display:none!important}
 /* Living Миша */
 img.chip{transform-origin:50% 100%;animation:breathe 3.4s ease-in-out infinite}
@@ -989,6 +989,22 @@ body.xmode #app{background:transparent}
 
 .dline .den[hidden],#dhe[hidden]{display:none!important}
 .dline .dtap{display:block;font-style:italic;font-size:13px;color:var(--muted);opacity:.75;margin-top:4px;border-top:1px dashed #E2C98A;padding-top:4px}.dline .dtap[hidden],#dht[hidden]{display:none!important}
+
+.xmload{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(251,243,228,.97);animation:xlIn .25s ease-out}
+@keyframes xlIn{from{opacity:0}to{opacity:1}}
+.xl-box{text-align:center;padding:24px;max-width:300px;display:flex;flex-direction:column;align-items:center;gap:8px;font-family:var(--font-head)}
+.xl-box b{font-size:20px;color:#5A3A22}.xl-box small{color:var(--muted);font-size:14px}
+.xl-scene{position:relative;width:230px;height:100px;overflow:hidden;margin-bottom:6px}
+.xl-scene span{position:absolute;bottom:4px;font-size:46px;line-height:1}
+.xl-tree{right:6px;font-size:54px!important;animation:xlSway 2.4s ease-in-out infinite;transform-origin:50% 100%}
+.xl-mish{left:0;animation:xlRun 2.4s ease-in-out infinite}
+.xl-nut{font-size:26px!important;animation:xlNut 2.4s ease-in-out infinite}
+@keyframes xlRun{0%{left:-10px;transform:translateY(0) scaleX(1)}12%{transform:translateY(-16px)}24%{transform:translateY(0)}36%{transform:translateY(-16px)}48%{transform:translateY(0)}60%{transform:translateY(-16px)}72%{transform:translateY(0)}100%{left:132px;transform:translateY(0)}}
+@keyframes xlNut{0%,70%{left:150px;opacity:1;transform:translateY(0) rotate(0)}85%{left:160px;transform:translateY(-14px) rotate(90deg)}100%{left:172px;opacity:0;transform:translateY(0) rotate(180deg)}}
+@keyframes xlSway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.xl-bar{width:220px;height:12px;border-radius:8px;background:#E8D9BC;overflow:hidden;margin-top:6px}
+.xl-bar i{display:block;height:100%;width:0;border-radius:8px;background:linear-gradient(90deg,#DA6B2B,#E2A93B);transition:width .2s}
+.xl-cnt{font-size:12px;color:var(--muted);min-height:14px}
 
 </style>
 <script>
@@ -9512,7 +9528,7 @@ window.addEventListener("appinstalled", () => { installPrompt = null; toast("М�
 /* ---------- Remove host-injected badges (e.g. “Powered by Netlify”) ---------- */
 function stripHostBadges(){
   /* The app only ever puts these directly on the page; anything else was added by the web host. */
-  const ours = el => el.id==="app" || (el.matches && el.matches(".sheet-bg,.updbar,.toast,.wpop,.confetti,.flystar,.peek,.perfect,.party,.badstart,.seasongate,script,style,link,noscript,meta,title"));
+  const ours = el => el.id==="app" || (el.matches && el.matches(".sheet-bg,.updbar,.toast,.wpop,.confetti,.flystar,.peek,.perfect,.party,.badstart,.seasongate,.xmload,script,style,link,noscript,meta,title"));
   [...document.body.children].forEach(el => { if (!ours(el)) el.remove(); });
   [...document.documentElement.children].forEach(el => { if (el!==document.head && el!==document.body) el.remove(); });
 }
@@ -9520,7 +9536,7 @@ new MutationObserver(stripHostBadges).observe(document.documentElement, {childLi
 new MutationObserver(stripHostBadges).observe(document.body, {childList:true});
 setTimeout(stripHostBadges, 500); setTimeout(stripHostBadges, 2500);
 
-const APP_VERSION = "16.24.2 (December 11, 2026, 5:55 PM EST)";
+const APP_VERSION = "16.25.0 (December 11, 2026, 6:02 PM EST)";
 /* ---------- Full screen in the installed app: hides the phone’s bars after the first tap ---------- */
 function goFull(force){
   if (matchMedia("(display-mode: fullscreen)").matches) return;   /* Android opened it full screen: nothing to do, no message */
@@ -14570,32 +14586,61 @@ function sentenceLesson(list, un){
   return ex;
 }
 /* The Christmas voices are loaded when the app opens (into memory and the saved copy), so a tap plays at once */
-const xmMem = new Map(), xmImgs = [];
-let xmWarmStarted = false;
+const xmMem = new Map(), xmImgs = [], xmFetching = new Map(), xmReady = new Set();
+let xmWarmStarted = false, xmImgP = null;
+const xmOnline = () => /^https?:/.test(location.protocol) && navigator.onLine;
+function xmImages(){
+  if (xmImgP) return xmImgP;
+  const imgs = [];
+  FACE_WHO.forEach(w => [0, 1, 2].forEach(k => ["xf", "xb"].forEach(t => imgs.push(`img/${t}_${FACE_IMG[w] || w}_${k}.webp`))));
+  return xmImgP = Promise.all(imgs.map(u => { const im = new Image(); xmImgs.push(im); im.src = u; return im.decode ? im.decode().catch(() => {}) : Promise.resolve(); }));
+}
+/* every clip a unit can speak: story lines, words, sentences, and each single word of them (the word-bank taps) */
+async function xmIds(un){
+  vpLoad("ru"); await VP.ru.ready; const o = VP.ru; if (!o || !o.maps) return [];
+  const find = (text, slow, who) => { const ks = vVariants(VKEY(text)), look = r => { const m = o.maps[r]; if (!m) return null; for (const k of ks){ const id = m.get(k); if (id) return id; } return null; };
+    return (slow && look("teacher_slow")) || (who && who !== "teacher" && look(who)) || look("teacher"); };
+  const ids = [], add = (t, sl, w) => { const id = find(t, sl, w); if (id && !ids.includes(id)) ids.push(id); };
+  un.lines.forEach(l => { add(l.t, false, l.who); tokensRu(l.t).forEach(k => add(k)); });
+  un.sentences.forEach(x => { add(x.ru); add(x.ru, true); tokensRu(x.ru).forEach(k => add(k)); });
+  un.words.forEach(x => { add(x.ru); add(x.ru, true); });
+  return ids;
+}
+const xmGet = id => {
+  const u = vUrl("ru", id); if (xmMem.has(u)) return Promise.resolve();
+  if (!xmFetching.has(u)) xmFetching.set(u, fetch(u).then(async r => { if (r.ok) xmMem.set(u, URL.createObjectURL(await r.blob())); }).catch(() => {}).then(() => xmFetching.delete(u)));
+  return xmFetching.get(u);
+};
+async function xmEnsure(un, onProg){
+  await xmImages(); const ids = await xmIds(un); let done = 0, k = 0;
+  const tick = () => { done++; if (onProg) onProg(done, ids.length); };
+  const worker = async () => { while (k < ids.length){ await xmGet(ids[k++]); tick(); } };
+  if (onProg) onProg(0, ids.length);
+  await Promise.all([worker(), worker(), worker(), worker()]);
+}
+/* the rest of the course, quietly, after the app opens */
 async function xmWarmAll(){
   try {
-    if (xmWarmStarted || !/^https?:/.test(location.protocol) || !navigator.onLine) return;
-    xmWarmStarted = true;
-    /* faces and bodies first (small), kept in memory and decoded, so they are there the moment a bubble appears */
-    const imgs = [];
-    FACE_WHO.forEach(w => [0, 1, 2].forEach(k => ["xf", "xb"].forEach(t => imgs.push(`img/${t}_${FACE_IMG[w] || w}_${k}.webp`))));
-    await Promise.all(imgs.map(u => { const im = new Image(); xmImgs.push(im); im.src = u; return im.decode ? im.decode().catch(() => {}) : Promise.resolve(); }));
-    vpLoad("ru"); await VP.ru.ready; const o = VP.ru; if (!o || !o.maps) return;
-    const find = (text, slow, who) => { const ks = vVariants(VKEY(text)), look = r => { const m = o.maps[r]; if (!m) return null; for (const k of ks){ const id = m.get(k); if (id) return id; } return null; };
-      return (slow && look("teacher_slow")) || (who && who !== "teacher" && look(who)) || look("teacher"); };
-    const ids = [];
-    Object.values(COURSES.xm.units).forEach(un => {
-      const add = (t, sl, w) => { const id = find(t, sl, w); if (id && !ids.includes(id)) ids.push(id); };
-      un.lines.forEach(l => add(l.t, false, l.who));
-      un.sentences.forEach(x => { add(x.ru); add(x.ru, true); });
-      un.words.forEach(x => { add(x.ru); add(x.ru, true); });
-    });
-    let k = 0;
-    const worker = async () => { while (k < ids.length){ const id = ids[k++], u = vUrl("ru", id); try { const r = await fetch(u); if (r.ok) xmMem.set(u, URL.createObjectURL(await r.blob())); } catch(_){} } };
-    await Promise.all([worker(), worker(), worker()]);
+    if (xmWarmStarted || !xmOnline()) return;
+    xmWarmStarted = true; await xmImages();
+    for (const un of Object.values(COURSES.xm.units)) await xmEnsure(un);
   } catch(_){}
 }
 setTimeout(xmWarmAll, 1200);
+/* Opening a Christmas level waits (with a little animation) until every voice of the unit is on the phone, so no tap ever waits */
+const _startLesson = startLesson;
+startLesson = function(level, u = CU){
+  if (COURSE !== "xm" || !xmOnline()) return _startLesson(level, u);
+  const un = UNITS[u]; if (!un || xmReady.has(un)) return _startLesson(level, u);
+  const ov = document.createElement("div"); ov.className = "xmload";
+  ov.innerHTML = `<div class="xl-box"><div class="xl-scene"><span class="xl-tree">🎄</span><span class="xl-mish">🐿️</span><span class="xl-nut">🌰</span></div><b>Misha is packing your voices…</b><small>Only the first time. Next time it opens at once!</small><div class="xl-bar"><i></i></div><div class="xl-cnt"></div></div>`;
+  document.body.appendChild(ov);
+  const bar = ov.querySelector(".xl-bar i"), cnt = ov.querySelector(".xl-cnt");
+  const t0 = Date.now(); let finished = false;
+  const fin = () => { if (finished) return; finished = true; xmReady.add(un); const wait = Math.max(0, 900 - (Date.now() - t0)); setTimeout(() => { ov.remove(); _startLesson(level, u); }, wait); };
+  setTimeout(fin, 40000);   /* never trap the learner on a bad connection */
+  xmEnsure(un, (d, n) => { bar.style.width = (n ? Math.round(100 * d / n) : 100) + "%"; cnt.textContent = n ? `${d} of ${n}` : ""; }).then(fin, fin);
+};
 const _buildLessonBase = buildLesson;
 buildLesson = function(level, n){
   if (CONTENT !== "xm") return _buildLessonBase(level, n);
