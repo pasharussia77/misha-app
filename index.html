@@ -9480,7 +9480,7 @@ new MutationObserver(stripHostBadges).observe(document.documentElement, {childLi
 new MutationObserver(stripHostBadges).observe(document.body, {childList:true});
 setTimeout(stripHostBadges, 500); setTimeout(stripHostBadges, 2500);
 
-const APP_VERSION = "16.17.2 (December 11, 2026, 6:02 AM EST)";
+const APP_VERSION = "16.18.0 (December 11, 2026, 7:45 AM EST)";
 /* ---------- Full screen in the installed app: hides the phone’s bars after the first tap ---------- */
 function goFull(force){
   if (matchMedia("(display-mode: fullscreen)").matches) return;   /* Android opened it full screen: nothing to do, no message */
@@ -14279,7 +14279,7 @@ function seasonGate(s){
   bg.onclick = e => { if (e.target === bg) close(); };
   setTimeout(() => { try { inp.focus(); } catch(_){} }, 80);
 }
-const LEVELS_NORMAL = LEVELS.map(l => l.lessons), LEVELS_XM = [2, 2, 2, 3, 1];   /* a special has a few more stories than lessons */
+const LEVELS_NORMAL = LEVELS.map(l => l.lessons), LEVELS_XM = [2, 2, 2, 4, 1];   /* a special has a few more stories than lessons */
 function setLevelCounts(c){ const a = c === "xm" ? LEVELS_XM : LEVELS_NORMAL; LEVELS.forEach((l, i) => l.lessons = a[i]); }
 function enterSeason(s){
   if (!P.current) return;
@@ -14320,19 +14320,22 @@ Object.assign(AV, {
 Object.assign(WHO, {sasha:R("Са'ша"), yeva:R("Е'ва"), tikhon:R("Тихо'н"), babushka:R("Ба'бушка"), dedushka:R("Де'душка")});
 
 const XM_A = {
-  title:"At Grandma’s table", cls:"ux1", icon:"🍲", storyTitle:"Dinner at Grandma’s", storyTitles:["Dinner at Grandma’s", "After dinner", "Pancakes with Grandpa"],
+  title:"At Grandma’s table", cls:"ux1", icon:"🍲", storyTitle:"Dialogue at breakfast", storyTitles:["Dialogue at breakfast", "Dialogue at lunch", "Dialogue at dinner", "Dialogue after dinner"],
   doneLine:"You can ask for food, say you are full and help at Grandma’s table!",
   words:[
     xw("kasha", "ка'ша", "oatmeal (kasha)", "kasha", "0fa0f961ba71"),
     xw("borsch", "борщ", "borscht", "borshch", "d6e743e1931c"),
+    xw("golubtsy", "голубцы'", "stuffed cabbage rolls", "galubtsy", "4a58ec31fe16"),
     xw("sup", "суп", "soup", "soop", "767939a0106e"),
     xw("chyorny_hleb", "чёрный хлеб", "dark rye bread", "chyorny khleb", "deb2f1a916f1"),
     xw("blinchiki", "бли'нчики", "little pancakes", "blinchiki", "9cfe3d17db0c"),
     xw("smetana", "смета'на", "sour cream", "smyetana", "2c0059eb8282"),
     xw("golodny", "голо'дный", "hungry (boy)", "galodny", ""),
-    xw("golodnaya", "голо'дная", "hungry (girl)", "galodnaya", "")
+    xw("golodnaya", "голо'дная", "hungry (girl)", "galodnaya", ""),
+    xw("molodets", "молоде'ц", "well done, good job", "maladyets", ""),
+    xw("umnitsa", "у'мница", "clever one, good job", "oomnitsa", "")
   ],
-  groups:[["xm_kasha","xm_borsch","xm_sup","xm_chyorny_hleb"], ["xm_blinchiki","xm_smetana","xm_golodny","xm_golodnaya"]],
+  groups:[["xm_kasha","xm_borsch","xm_golubtsy","xm_sup","xm_chyorny_hleb","xm_blinchiki"], ["xm_smetana","xm_golodny","xm_golodnaya","xm_molodets","xm_umnitsa"]],
   sentences:[
     xs("О'чень вку'сно.", "It’s so yummy!", 0, "G"),
     xs("Я хочу' ку'шать.", "I want to eat.", 0, "G"),
@@ -14340,64 +14343,78 @@ const XM_A = {
     xs("Я голо'дная.", "I’m hungry. (girl)", 0, "G"),
     xs("Иди'те ку'шать!", "Come eat!", 0, "C"),
     xs("Хо'чешь борщ?", "Want some borscht?", 0, "C"),
+    xs("Вот голубцы'.", "Here are stuffed cabbage rolls.", 0, "C"),
+    xs("Э'то не суп.", "This is not soup.", 0, "C"),
     xs("Я нае'лся.", "I’m full. (boy)", 1, "G"),
     xs("Я наела'сь.", "I’m full. (girl)", 1, "G"),
     xs("Я помо'ю посу'ду.", "I’ll wash the dishes.", 1, "G"),
     xs("Я подмету'.", "I’ll sweep.", 1, "G"),
     xs("Я уберу' со стола'.", "I’ll clear the table.", 1, "G"),
     xs("Спаси'бо, ба'бушка!", "Thank you, Grandma!", 1, "C"),
-    xs("Спаси'бо, де'душка!", "Thank you, Grandpa!", 1, "C")
+    xs("Спаси'бо, де'душка!", "Thank you, Grandpa!", 1, "C"),
+    xs("Де'душка, ты молоде'ц.", "Grandpa, well done.", 1, "G"),
+    xs("Ба'бушка, ты у'мница.", "Grandma, you’re so clever.", 1, "G")
   ],
   blankable:["вку'сно","ку'шать","голо'дный","голо'дная","борщ","посу'ду","подмету'","стола'","ба'бушка","де'душка"].map(R),
   stories:[
-    [ xl("tikhon","Я голо'дный!","I’m hungry!"),
-      xl("babushka","Иди'те ку'шать!","Come eat!"),
+    [ xl("babushka","Иди'те ку'шать!","Come eat!"),
       xl("tikhon","Ба'бушка, я хочу' ку'шать!","Grandma, I want to eat!"),
-      xl("tikhon","Что э'то?","What’s this?"),
-      xl("babushka","Э'то борщ. Хо'чешь?","This is borscht. Want some?"),
-      xl("tikhon","Да, хочу'!","Yes, I do!"),
-      xl("tikhon","Борщ… О'чень вку'сно!","Borscht… It’s so yummy!"),
-      xq("What does Tikhon want?", ["to eat","to sleep","to play"], 0),
-      xl("yeva","И я голо'дная. Что э'то? Суп?","I’m hungry too. What’s this? Soup?"),
-      xl("babushka","Нет, Е'ва, э'то не суп. Э'то ка'ша.","No, Yeva, that’s not soup. It’s kasha."),
-      xq("Is it soup?", ["Yes, it’s soup","No, it’s kasha","No, it’s borscht"], 1),
-      xl("sasha","Э'то чёрный хлеб?","Is this dark rye bread?"),
-      xl("babushka","Да, чёрный хлеб. И вот смета'на.","Yes, dark rye bread. And here’s sour cream."),
-      xl("dedushka","Приве'т! Я то'же хочу' ку'шать!","Hi! I want to eat too!"),
-      xl("babushka","Де'душка, вот борщ.","Grandpa, here’s borscht."),
-      xl("tikhon","Де'душка, э'то о'чень вку'сно!","Grandpa, this is so yummy!"),
-      xl("sasha","Да! О'чень вку'сно!","Yes! It’s so yummy!"),
-      xq("Who says it is yummy?", ["Tikhon and Sasha","Only Grandma","Nobody"], 0) ],
+      xl("babushka","Вот ка'ша. Хо'чешь?","Here’s kasha. Want some?"),
+      xl("tikhon","Нет. Я хочу' борщ!","No. I want borscht!"),
+      xl("babushka","Борщ? Нет, Тихо'н. Э'то ка'ша.","Borscht? No, Tikhon. This is kasha."),
+      xq("What does Tikhon ask for at breakfast?", ["borscht","kasha","soup"], 0),
+      xl("tikhon","Ка'ша… О'чень вку'сно!","Kasha… It’s so yummy!"),
+      xl("yeva","И я хочу' ку'шать!","I want to eat too!"),
+      xl("dedushka","Приве'т! Вот бли'нчики и смета'на. Хо'чешь, Тихо'н?","Hi! Here are pancakes and sour cream. Want some, Tikhon?"),
+      xl("tikhon","Бли'нчики! Да, хочу'! Спаси'бо, де'душка!","Pancakes! Yes, please! Thank you, Grandpa!"),
+      xq("What does Grandpa bring?", ["pancakes","soup","borscht"], 0) ],
+    [ xl("yeva","Ба'бушка, я голо'дная!","Grandma, I’m hungry!"),
+      xl("babushka","Вот суп. И вот чёрный хлеб.","Here’s soup. And here’s dark rye bread."),
+      xl("tikhon","А смета'на?","And sour cream?"),
+      xl("babushka","Вот смета'на.","Here’s sour cream."),
+      xl("tikhon","Смета'на! Смета'на! Смета'на!","Sour cream! Sour cream! Sour cream!"),
+      xq("What does Tikhon keep asking for?", ["sour cream","soup","bread"], 0),
+      xl("babushka","Тихо'н, э'то суп, не смета'на!","Tikhon, this is soup, not sour cream!"),
+      xl("yeva","Суп… О'чень вку'сно! Спаси'бо, ба'бушка!","Soup… It’s so yummy! Thank you, Grandma!"),
+      xl("sasha","Да! И чёрный хлеб о'чень вку'сно!","Yes! And the dark rye bread is so yummy too!") ],
+    [ xl("dedushka","Приве'т! Что э'то?","Hi! What’s this?"),
+      xl("babushka","Э'то голубцы'. Хо'чешь?","These are stuffed cabbage rolls. Want some?"),
+      xl("dedushka","Да, хочу'!","Yes, I do!"),
+      xl("tikhon","А э'то борщ?","And is this borscht?"),
+      xl("babushka","Нет, Тихо'н, э'то не борщ. Э'то голубцы'.","No, Tikhon, this is not borscht. These are stuffed cabbage rolls."),
+      xq("What is for dinner?", ["stuffed cabbage rolls","borscht","soup"], 0),
+      xl("tikhon","Де'душка, я то'же хочу' голубцы'!","Grandpa, I want stuffed cabbage rolls too!"),
+      xl("dedushka","Хорошо'! Вот голубцы', Тихо'н.","OK! Here you go, Tikhon."),
+      xl("yeva","Ба'бушка, ты у'мница! О'чень вку'сно!","Grandma, you’re so clever! It’s so yummy!"),
+      xl("babushka","Спаси'бо, Е'ва!","Thank you, Yeva!"),
+      xq("What does Yeva say to Grandma?", ["You’re so clever!","Goodbye!","I’m full."], 0) ],
     [ xl("tikhon","Я нае'лся!","I’m full!"),
-      xl("yeva","А я наела'сь. О'чень вку'сно, ба'бушка!","And I’m full. It was so yummy, Grandma!"),
+      xl("yeva","И я наела'сь. О'чень вку'сно, ба'бушка!","I’m full too. It was so yummy, Grandma!"),
       xl("sasha","Ба'бушка, я помо'ю посу'ду.","Grandma, I’ll wash the dishes."),
       xq("Who will wash the dishes?", ["Sasha","Yeva","Tikhon"], 0),
       xl("yeva","А я уберу' со стола'.","And I’ll clear the table."),
-      xl("tikhon","А я подмету'!","And I’ll sweep!"),
-      xq("Who will sweep?", ["Sasha","Yeva","Tikhon"], 2),
-      xl("babushka","Спаси'бо, Са'ша! Спаси'бо, Е'ва! Спаси'бо, Тихо'н!","Thank you, Sasha! Thank you, Yeva! Thank you, Tikhon!") ],
-    [ xl("dedushka","Приве'т, Тихо'н! Как дела'?","Hi, Tikhon! How are you?"),
-      xl("tikhon","Хорошо', спаси'бо! Я голо'дный.","Good, thanks! I’m hungry."),
-      xl("dedushka","Вот бли'нчики. И вот смета'на. Хо'чешь?","Here are pancakes. And here’s sour cream. Want some?"),
-      xq("What does Grandpa have?", ["pancakes","soup","bread"], 0),
-      xl("tikhon","Бли'нчики! Да, хочу'!","Pancakes! Yes, please!"),
-      xl("tikhon","Спаси'бо, де'душка! О'чень вку'сно!","Thank you, Grandpa! It’s so yummy!"),
-      xq("What does Tikhon say to Grandpa?", ["Thank you","Goodbye","Sorry"], 0) ]
+      xl("dedushka","А я подмету'!","And I’ll sweep!"),
+      xq("Who will sweep?", ["Sasha","Yeva","Grandpa"], 2),
+      xl("tikhon","Де'душка, ты молоде'ц!","Grandpa, well done!"),
+      xl("babushka","Спаси'бо, Са'ша! Спаси'бо, Е'ва! Спаси'бо, де'душка! А Тихо'н?","Thank you, Sasha! Thank you, Yeva! Thank you, Grandpa! And Tikhon?"),
+      xl("tikhon","А я нае'лся!","And I’m full!"),
+      xq(R("Who says «молоде'ц» to Grandpa?"), ["Tikhon","Yeva","Sasha"], 0) ]
   ],
-  chat:[["l",R("Иди'те ку'шать!"),"Come eat!"],["r",R("Ба'бушка, я хочу' ку'шать!"),"Grandma, I want to eat!"],["l",R("Хо'чешь борщ?"),"Want some borscht?"],["r",R("Да, хочу'! О'чень вку'сно!"),"Yes, I do! It’s so yummy!"],["l",R("Спаси'бо, ба'бушка!"),"Thank you, Grandma!"],["r",R("Я нае'лся. Я помо'ю посу'ду."),"I’m full. I’ll wash the dishes."]],
-  tips:["Boys say «голо'дный» and «нае'лся». Girls say «голо'дная» and «наела'сь».","«Ку'шать» is the friendly home word for “to eat”. Grandmas love it!","«Я помо'ю», «я подмету'», «я уберу'» all mean “I will…”. The word tells you it will happen soon."].map(R),
+  chat:[["l",R("Иди'те ку'шать!"),"Come eat!"],["r",R("Ба'бушка, я хочу' ку'шать!"),"Grandma, I want to eat!"],["l",R("Хо'чешь голубцы'?"),"Want some stuffed cabbage rolls?"],["r",R("Да, хочу'! О'чень вку'сно!"),"Yes, I do! It’s so yummy!"],["l",R("Спаси'бо, ба'бушка!"),"Thank you, Grandma!"],["r",R("Я нае'лся. Я помо'ю посу'ду."),"I’m full. I’ll wash the dishes."]],
+  tips:["Boys say «голо'дный» and «нае'лся». Girls say «голо'дная» and «наела'сь».","«Ку'шать» is the friendly home word for “to eat”. Grandmas love it!","«Молоде'ц» (well done) and «у'мница» (clever one) are warm praise. Say «Де'душка, ты молоде'ц!» or «Ба'бушка, ты у'мница!» when someone does something nice.","«Я помо'ю», «я подмету'», «я уберу'» all mean “I will…”. The word tells you it will happen soon."].map(R),
   qa:[
     {q:R("Что ты хо'чешь?"), hint:"Say: I want borscht", pic:"🍲", a:R("Я хочу' борщ.")},
     {q:R("Ты хо'чешь ку'шать?"), hint:"Say: yes, I want to eat", pic:"🍽️", a:R("Да, я хочу' ку'шать.")},
     {q:R("Вку'сно?"), hint:"Say: yes, it’s so yummy", pic:"😋", a:R("Да, о'чень вку'сно.")},
     {q:R("Ты голо'дная?"), hint:"Say: yes, I’m hungry (girl)", pic:"🥣", a:R("Да, я голо'дная.")},
-    {q:R("Ты голо'дный?"), hint:"Say: yes, I’m hungry (boy)", pic:"🥣", a:R("Да, я голо'дный.")}
+    {q:R("Ты голо'дный?"), hint:"Say: yes, I’m hungry (boy)", pic:"🥣", a:R("Да, я голо'дный.")},
+    {q:R("Хо'чешь голубцы'?"), hint:"Say: yes, I want some", pic:"🥬", a:R("Да, хочу'.")}
   ]
 };
 XM_A.story = XM_A.stories[0];
 
 const XM_B = {
-  title:"Merry Christmas!", cls:"ux2", icon:"🎄", storyTitle:"Christmas morning", storyTitles:["Christmas morning", "Happy New Year!", "Presents for everyone"],
+  title:"Merry Christmas!", cls:"ux2", icon:"🎄", storyTitle:"Christmas morning", storyTitles:["Christmas morning", "Happy New Year!", "Presents for everyone", "Christmas dinner"],
   doneLine:"You can wish Merry Christmas and Happy New Year, and thank Grandma and Grandpa!",
   words:[
     xw("rozhdestvo", "Рождество'", "Christmas", "razhdistvo", "762254a08288"),
@@ -14455,7 +14472,17 @@ const XM_B = {
       xl("tikhon","Спаси'бо, де'душка! С Рождество'м!","Thank you, Grandpa! Merry Christmas!"),
       xl("dedushka","Е'ва, вот твой пода'рок. С Рождество'м!","Yeva, here’s your present. Merry Christmas!"),
       xl("yeva","С Рождество'м, де'душка! Спаси'бо!","Merry Christmas, Grandpa! Thank you!"),
-      xq("What does Tikhon get?", ["candy","soup","bread"], 0) ]
+      xq("What does Tikhon get?", ["candy","soup","bread"], 0) ],
+    [ xl("babushka","С Рождество'м! Иди'те ку'шать!","Merry Christmas! Come eat!"),
+      xl("sasha","Ба'бушка, э'то голубцы'?","Grandma, are these stuffed cabbage rolls?"),
+      xl("babushka","Да, Са'ша. И вот борщ.","Yes, Sasha. And here’s borscht."),
+      xl("tikhon","Ба'бушка, я хочу' конфе'ты!","Grandma, I want candy!"),
+      xl("babushka","Нет, Тихо'н. Вот борщ.","No, Tikhon. Here’s borscht."),
+      xq("What does Tikhon want?", ["candy","borscht","bread"], 0),
+      xl("tikhon","Борщ? А конфе'ты?","Borscht? What about candy?"),
+      xl("dedushka","Вот конфе'ты, Тихо'н. С Рождество'м!","Here’s your candy, Tikhon. Merry Christmas!"),
+      xl("tikhon","Спаси'бо, де'душка! Ты молоде'ц!","Thank you, Grandpa! Well done!"),
+      xq("Who gives Tikhon candy?", ["Grandpa","Grandma","Sasha"], 0) ]
   ],
   chat:[["l",R("С Рождество'м!"),"Merry Christmas!"],["r",R("С Рождество'м, ба'бушка!"),"Merry Christmas, Grandma!"],["l",R("Вот пода'рок."),"Here’s a present."],["r",R("Спаси'бо! Конфе'ты!"),"Thank you! Candy!"],["l",R("С Но'вым го'дом!"),"Happy New Year!"],["r",R("Поздравля'ю! Спаси'бо, де'душка!"),"Congratulations! Thank you, Grandpa!"]],
   tips:["«С Рождество'м!» is short for “Congratulations on Christmas!”. Add «Поздравля'ю» (I congratulate you) to make it warmer.","«С Но'вым го'дом!» works the same way for New Year.","«Пода'рок» is one present, «пода'рки» is many."].map(R),
@@ -14468,7 +14495,7 @@ const XM_B = {
 XM_B.story = XM_B.stories[0];
 const XM_UNITS = {1:XM_A, 2:XM_B};
 /* tap-translations for the words of the Christmas special */
-const XM_GLOSS_EXTRA = {"борщ": "borscht (beet soup)", "борщ…": "borscht (beet soup)", "блинчики": "little pancakes", "сметана": "sour cream", "голодный": "hungry (boy)", "голодная": "hungry (girl)", "кушать": "to eat (a friendly home word)", "идите": "come, go (said to several people) · «идите кушать» = come eat", "наелся": "I’m full (boy)", "наелась": "I’m full (girl)", "помою": "I’ll wash", "посуду": "the dishes", "подмету": "I’ll sweep", "уберу": "I’ll clear away", "со": "off, from · «со стола» = off the table", "стола": "table · «со стола» = off the table", "ева": "Yeva (a girl’s name)", "саша": "Sasha (a boy’s name)", "тихон": "Tikhon (a boy’s name)", "рождество": "Christmas", "год": "year · «Новый год» = New Year", "подарок": "present", "подарки": "presents", "конфеты": "candy", "молодец": "well done, good job", "поздравляю": "I congratulate you", "с": "with, on · «с Рождеством!» = Merry Christmas!", "рождеством": "Christmas · «с Рождеством!» = Merry Christmas!", "новым": "new · «с Новым годом!» = Happy New Year!", "годом": "year · «с Новым годом!» = Happy New Year!"};
+const XM_GLOSS_EXTRA = {"борщ": "borscht (beet soup)", "борщ…": "borscht (beet soup)", "блинчики": "little pancakes", "сметана": "sour cream", "голодный": "hungry (boy)", "голодная": "hungry (girl)", "кушать": "to eat (a friendly home word)", "идите": "come, go (said to several people) · «идите кушать» = come eat", "наелся": "I’m full (boy)", "наелась": "I’m full (girl)", "помою": "I’ll wash", "посуду": "the dishes", "подмету": "I’ll sweep", "уберу": "I’ll clear away", "со": "off, from · «со стола» = off the table", "стола": "table · «со стола» = off the table", "ева": "Yeva (a girl’s name)", "саша": "Sasha (a boy’s name)", "тихон": "Tikhon (a boy’s name)", "рождество": "Christmas", "год": "year · «Новый год» = New Year", "подарок": "present", "подарки": "presents", "конфеты": "candy", "молодец": "well done, good job", "поздравляю": "I congratulate you", "с": "with, on · «с Рождеством!» = Merry Christmas!", "рождеством": "Christmas · «с Рождеством!» = Merry Christmas!", "новым": "new · «с Новым годом!» = Happy New Year!", "годом": "year · «с Новым годом!» = Happy New Year!", "голубцы": "stuffed cabbage rolls", "умница": "clever one, good job", "каша…": "oatmeal (kasha)", "суп…": "soup"};
 const XM_GLOSS = Object.assign({}, COURSES.ru.gloss, XM_GLOSS_EXTRA);
 COURSES.xm = {units:XM_UNITS, unitIds:[1,2], gloss:XM_GLOSS, letters:COURSES.ru.letters, abc:COURSES.ru.abc, alpha:COURSES.ru.alpha, items:COURSES.ru.items, shopLine:COURSES.ru.shopLine, who:COURSES.ru.who};
 
