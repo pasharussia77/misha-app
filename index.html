@@ -9517,7 +9517,7 @@ new MutationObserver(stripHostBadges).observe(document.documentElement, {childLi
 new MutationObserver(stripHostBadges).observe(document.body, {childList:true});
 setTimeout(stripHostBadges, 500); setTimeout(stripHostBadges, 2500);
 
-const APP_VERSION = "16.23.0 (December 11, 2026, 4:03 PM EST)";
+const APP_VERSION = "16.23.1 (December 11, 2026, 4:20 PM EST)";
 /* ---------- Full screen in the installed app: hides the phone’s bars after the first tap ---------- */
 function goFull(force){
   if (matchMedia("(display-mode: fullscreen)").matches) return;   /* Android opened it full screen: nothing to do, no message */
@@ -14350,9 +14350,10 @@ const xs = (ru, en, set, src) => ({ru:R(ru), en, set, src});
 const xl = (who, ru, en) => ({who, ru:R(ru), en});
 const xq = (q, options, answer) => ({q, options, answer});
 /* faces: three frames per character (closed, half open, open); the talking animation swaps them */
+const FACE_IMG = {dedushka:"dedushka2"};
 const FACE_WHO = ["sasha", "yeva", "tikhon", "babushka", "dedushka"];
-const faceHTML = (who, act) => FACE_WHO.includes(who) ? `<span class="xmface${act ? " act" : ""}" data-who="${who}" data-f="0">${[0,1,2].map(k => `<img src="img/xf_${who}_${k}.webp" alt="" draggable="false">`).join("")}</span>` : who === "dedushka" ? `<span class="xmav" style="background:none"></span>` : "";
-const bodyHTML = (who, act) => FACE_WHO.includes(who) ? `<span class="xmbody xmface${act ? " act" : ""}" data-who="${who}" data-f="0">${[0,1,2].map(k => `<img src="img/xb_${who}_${k}.webp" alt="" draggable="false">`).join("")}</span>` : `<span class="xmbody xmoji"></span>`;
+const faceHTML = (who, act) => FACE_WHO.includes(who) ? `<span class="xmface${act ? " act" : ""}" data-who="${who}" data-f="0">${[0,1,2].map(k => `<img src="img/xf_${FACE_IMG[who] || who}_${k}.webp" alt="" draggable="false">`).join("")}</span>` : who === "dedushka" ? `<span class="xmav" style="background:none"></span>` : "";
+const bodyHTML = (who, act) => FACE_WHO.includes(who) ? `<span class="xmbody xmface${act ? " act" : ""}" data-who="${who}" data-f="0">${[0,1,2].map(k => `<img src="img/xb_${FACE_IMG[who] || who}_${k}.webp" alt="" draggable="false">`).join("")}</span>` : `<span class="xmbody xmoji"></span>`;
 Object.assign(AV, {sasha:() => faceHTML("sasha"), yeva:() => faceHTML("yeva"), tikhon:() => faceHTML("tikhon"), babushka:() => faceHTML("babushka"), dedushka:() => faceHTML("dedushka")});
 Object.assign(WHO, {sasha:R("Са'ша"), yeva:R("Е'ва"), tikhon:R("Тихо'н"), babushka:R("Ба'бушка"), dedushka:R("Де'душка")});
 
@@ -14535,7 +14536,13 @@ COURSES.xm = {units:XM_UNITS, unitIds:[1,2,3,4,5,6,7], gloss:XM_GLOSS, letters:C
     return p;
   };
   const _st = setTalking;
-  setTalking = function(on){ _st(on); if (on) go(true); else if (!pend || !document.querySelector(".xmface.act")) go(false); /* otherwise say() decides when the voice is done */ };
+  setTalking = function(on){ _st(on); if (on){ if (!curAudio || COURSE !== "xm") go(true); /* with a recording the mouth waits for the real sound ("playing") */ } else if (!pend || !document.querySelector(".xmface.act")) go(false); /* otherwise say() decides when the voice is done */ };
+  const _pu = playUrl;
+  playUrl = function(url, rate){
+    const pr = _pu(xmMem.get(url) || url, rate), a = curAudio;   /* a clip already waiting in memory plays at once */
+    if (a && COURSE === "xm") a.addEventListener("playing", () => { if (curAudio === a) go(true); }, {once:true});
+    return pr;
+  };
 }
 
 /* ---------- One unit = one dialogue ----------
@@ -14558,24 +14565,32 @@ function sentenceLesson(list, un){
   sample(list, Math.min(2, list.length)).forEach(s => ex.push(tilesEnEx(s, pool)));
   return ex;
 }
-/* Warm the voices of this unit (lines, words, sentences) so the first tap does not wait for the download */
-const xmWarmed = new Set();
-async function xmWarm(un){
+/* The Christmas voices are loaded when the app opens (into memory and the saved copy), so a tap plays at once */
+const xmMem = new Map();
+let xmWarmStarted = false;
+async function xmWarmAll(){
   try {
-    if (!un || xmWarmed.has(un) || !/^https?:/.test(location.protocol) || !navigator.onLine) return;
-    xmWarmed.add(un);
-    if (!VP[CC]) vpLoad(CC); await VP[CC].ready;
-    const ids = new Set(), add = (t, sl, w) => { const id = vpFind(t, sl, w); if (id) ids.add(id); };
-    un.lines.forEach(l => add(l.t, false, l.who));
-    un.sentences.forEach(x => { add(x.ru); add(x.ru, true); });
-    un.words.forEach(x => { add(x.ru); add(x.ru, true); });
-    for (const id of ids){ try { await fetch(vUrl(CC, id)); } catch(_){} }
+    if (xmWarmStarted || !/^https?:/.test(location.protocol) || !navigator.onLine) return;
+    xmWarmStarted = true;
+    vpLoad("ru"); await VP.ru.ready; const o = VP.ru; if (!o || !o.maps) return;
+    const find = (text, slow, who) => { const ks = vVariants(VKEY(text)), look = r => { const m = o.maps[r]; if (!m) return null; for (const k of ks){ const id = m.get(k); if (id) return id; } return null; };
+      return (slow && look("teacher_slow")) || (who && who !== "teacher" && look(who)) || look("teacher"); };
+    const ids = [];
+    Object.values(COURSES.xm.units).forEach(un => {
+      const add = (t, sl, w) => { const id = find(t, sl, w); if (id && !ids.includes(id)) ids.push(id); };
+      un.lines.forEach(l => add(l.t, false, l.who));
+      un.sentences.forEach(x => { add(x.ru); add(x.ru, true); });
+      un.words.forEach(x => { add(x.ru); add(x.ru, true); });
+    });
+    let k = 0;
+    const worker = async () => { while (k < ids.length){ const id = ids[k++], u = vUrl("ru", id); try { const r = await fetch(u); if (r.ok) xmMem.set(u, URL.createObjectURL(await r.blob())); } catch(_){} } };
+    await Promise.all([worker(), worker(), worker()]);
   } catch(_){}
 }
+setTimeout(xmWarmAll, 1200);
 const _buildLessonBase = buildLesson;
 buildLesson = function(level, n){
   if (CONTENT !== "xm") return _buildLessonBase(level, n);
-  xmWarm(UNITS[CU]);
   const un = UNITS[CU], ls = dlgLines();
   if (level === 0) return [{type:"dlgShow", title:un.dtitle, lines:ls}];
   if (level === 1){
