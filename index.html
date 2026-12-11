@@ -930,18 +930,18 @@ html.tab .sheet-bg.typing .sheet{max-height:calc(52vh / var(--z))}
 .wp.xm{border-radius:16%;object-fit:cover}
 .xmav{display:flex;align-items:center;justify-content:center;width:100%;height:100%;border-radius:50%;color:#fff;font-weight:800;font-family:var(--font-head);font-size:1.1em}
 body.xmode #whoBtn,body.xmode #settingsBtn,body.xmode #streakStat,body.xmode .today,body.xmode .fam,body.xmode .fade,body.xmode #whoChip,body.xmode .ublk:has(.unitcard.alpha){display:none!important}
-.seasontab{position:fixed;right:0;top:0;bottom:0;margin:auto 0;height:fit-content;z-index:9;appearance:none;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 7px 14px;border-radius:18px 0 0 18px;color:#fff;font:inherit;
-  background:linear-gradient(180deg,#2E9B63,#14573A);box-shadow:-3px 4px 14px rgba(10,60,35,.4),inset 0 0 0 2px #ffffff30;overflow:visible}
+.seasontab{position:fixed;right:0;top:0;bottom:0;margin:auto 0;height:fit-content;z-index:9;appearance:none;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 6px 16px;border-radius:20px 0 0 20px;color:#fff;font:inherit;
+  background:linear-gradient(180deg,rgba(60,185,116,.72),rgba(20,100,64,.66));-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+  box-shadow:0 0 14px 3px rgba(255,226,120,.55),0 0 34px 8px rgba(70,200,120,.35),inset 0 0 0 2px rgba(255,255,255,.28);overflow:visible;animation:xmGlow 3.4s ease-in-out infinite}
 .seasontab:active{transform:none!important;filter:brightness(1.12)}
-.seasontab .em{font-size:26px;line-height:1;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
-.seasontab .tx{writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--font-head);font-weight:800;font-size:14px;letter-spacing:.04em;text-shadow:0 1px 2px rgba(0,0,0,.35)}
-.seasontab .lights{position:absolute;left:3px;top:6px;bottom:6px;width:6px;border-radius:3px;
-  background:repeating-linear-gradient(180deg,#FFD84A 0 7px,transparent 7px 13px,#FF5A5A 13px 20px,transparent 20px 26px,#7CE08A 26px 33px,transparent 33px 39px);animation:xmBlink 1.4s steps(1) infinite}
-.seasontab .sp{position:absolute;color:#FFF3B0;font-style:normal;font-size:13px;opacity:0;animation:xmTwinkle 2.6s ease-in-out infinite}
-.seasontab .s1{left:-9px;top:-6px}.seasontab .s2{right:4px;top:-10px;animation-delay:.9s}.seasontab .s3{left:-8px;bottom:-4px;animation-delay:1.7s}
-@keyframes xmBlink{0%{filter:none}50%{filter:hue-rotate(120deg) brightness(1.15)}}
-@keyframes xmTwinkle{0%,100%{opacity:0;transform:scale(.4) rotate(0)}50%{opacity:1;transform:scale(1.2) rotate(40deg)}}
-@media (prefers-reduced-motion:reduce){.seasontab .lights,.seasontab .sp{animation:none}.seasontab .sp{opacity:.8}}
+.seasontab .em{font-size:30px;line-height:1;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
+.seasontab .tx{writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--font-head);font-weight:800;font-size:25px;line-height:1.05;letter-spacing:.03em;text-shadow:0 1px 3px rgba(0,0,0,.45),0 0 8px rgba(255,240,170,.7)}
+.seasontab .sp{position:absolute;color:#FFF6C2;font-style:normal;line-height:1;opacity:0;pointer-events:none;text-shadow:0 0 6px #FFE98A,0 0 12px #FFD24A;animation:xmTwinkle 3s ease-in-out infinite}
+@keyframes xmGlow{0%,100%{box-shadow:0 0 10px 2px rgba(255,226,120,.4),0 0 26px 6px rgba(70,200,120,.25),inset 0 0 0 2px rgba(255,255,255,.24)}50%{box-shadow:0 0 20px 5px rgba(255,226,120,.75),0 0 44px 12px rgba(70,200,120,.45),inset 0 0 0 2px rgba(255,255,255,.4)}}
+@keyframes xmTwinkle{0%,55%,100%{opacity:0;transform:scale(.3) rotate(0)}70%{opacity:1;transform:scale(1.25) rotate(25deg)}85%{opacity:.5;transform:scale(.8) rotate(50deg)}}
+@media (prefers-reduced-motion:reduce){.seasontab{animation:none}.seasontab .sp{animation:none;opacity:.7}}
+body.xmode{background-color:var(--bg);background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22420%22 height=%22420%22 viewBox=%220 0 420 420%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%220%22%3E%3Cstop offset=%220%22 stop-color=%22%23B5352E%22 stop-opacity=%22.0%22/%3E%3Cstop offset=%22.5%22 stop-color=%22%23B5352E%22 stop-opacity=%22.16%22/%3E%3Cstop offset=%221%22 stop-color=%22%23B5352E%22 stop-opacity=%220%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg fill-opacity=%22.34%22%3E%3Cline x1=%2260%22 y1=%220%22 x2=%2260%22 y2=%2236%22 stroke=%22%238a6d2a%22 stroke-opacity=%22.4%22/%3E%3Ccircle cx=%2260%22 cy=%2252%22 r=%2217%22 fill=%22%23B5352E%22/%3E%3Crect x=%2254%22 y=%2232%22 width=%2212%22 height=%226%22 rx=%222%22 fill=%22%23D9A93A%22/%3E%3Cellipse cx=%2254%22 cy=%2245%22 rx=%225%22 ry=%228%22 fill=%22%23fff%22 fill-opacity=%22.35%22/%3E%3Cline x1=%22330%22 y1=%220%22 x2=%22330%22 y2=%22118%22 stroke=%22%238a6d2a%22 stroke-opacity=%22.4%22/%3E%3Ccircle cx=%22330%22 cy=%22136%22 r=%2221%22 fill=%22%231F7A4D%22/%3E%3Crect x=%22323%22 y=%22114%22 width=%2214%22 height=%227%22 rx=%222%22 fill=%22%23D9A93A%22/%3E%3Cellipse cx=%22323%22 cy=%22128%22 rx=%226%22 ry=%2210%22 fill=%22%23fff%22 fill-opacity=%22.35%22/%3E%3Cline x1=%22190%22 y1=%22300%22 x2=%22190%22 y2=%22336%22 stroke=%22%238a6d2a%22 stroke-opacity=%22.4%22/%3E%3Ccircle cx=%22190%22 cy=%22354%22 r=%2218%22 fill=%22%23D9A93A%22/%3E%3Crect x=%22184%22 y=%22333%22 width=%2212%22 height=%226%22 rx=%222%22 fill=%22%238a6d2a%22/%3E%3Cellipse cx=%22184%22 cy=%22347%22 rx=%225%22 ry=%228%22 fill=%22%23fff%22 fill-opacity=%22.4%22/%3E%3Cline x1=%22390%22 y1=%22260%22 x2=%22390%22 y2=%22330%22 stroke=%22%238a6d2a%22 stroke-opacity=%22.4%22/%3E%3Ccircle cx=%22390%22 cy=%22346%22 r=%2216%22 fill=%22%23B5352E%22/%3E%3Crect x=%22384%22 y=%22327%22 width=%2212%22 height=%226%22 rx=%222%22 fill=%22%23D9A93A%22/%3E%3C/g%3E%3C/svg%3E"),repeating-linear-gradient(58deg,transparent 0 38px,rgba(217,169,58,.38) 38px 41px,transparent 41px 85px,rgba(217,169,58,.38) 85px 88px,transparent 88px 148px,rgba(217,169,58,.38) 148px 151px,transparent 151px 195px,rgba(217,169,58,.38) 195px 198px,transparent 198px 340px),repeating-linear-gradient(58deg,transparent 0 40px,rgba(181,53,46,.13) 40px 86px,transparent 86px 150px,rgba(31,122,77,.13) 150px 196px,transparent 196px 260px,rgba(217,169,58,.15) 260px 290px,transparent 290px 340px);background-size:420px 420px,auto,auto;background-attachment:fixed}
+body.xmode #app{background:transparent}
 .seasongate{position:fixed;inset:0;z-index:100000;background:rgba(10,30,20,.55);display:flex;align-items:center;justify-content:center;padding:20px}
 .sgbox{background:var(--surface);color:var(--ink);border-radius:22px;padding:22px 20px;max-width:320px;width:100%;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.35);border:3px solid #2E9B63}
 .sgbox .sgem{font-size:44px}.sgbox h3{margin:4px 0 2px;font-family:var(--font-head)}.sgbox p{margin:0 0 10px;color:var(--muted)}
@@ -5687,7 +5687,8 @@ function saveP(){
 const profKey = id => KEY + ":" + id;
 /* 🌍 Courses: every learner + course pair keeps its own progress, stars, wardrobe, quests and settings */
 let COURSE = "ru";              /* the course of the current learner (S belongs to it) */
-let CC = "ru";                  /* the course whose content is loaded right now */
+let CC = "ru";                  /* the language course whose content is loaded right now */
+let CONTENT = "ru";             /* the content set loaded right now (ru, es or a seasonal special) */
 const COURSE_NAMES = {ru:"Russian", es:"Spanish", xm:"Christmas"}, COURSE_FLAGS = {ru:"🇷🇺", es:"🇪🇸", xm:"🎄"};
 const LN = () => COURSE_NAMES[CC] || "Russian";
 /* the mascot's name and the little praise words, in the current course's language */
@@ -7648,11 +7649,11 @@ function grownSettings(){
     <p class="note" style="text-align:left;margin:8px 0 0">${lastBk ? "Last backup from this phone: " + lastBk + "." : "No backup made from this phone yet."} Restoring shows what the file contains before anything is replaced.</p>
     <input type="file" id="rsFile" accept=".json,application/json" hidden>${noteHTML("backup")}`;
   const tryF = P.tryFor || {};
-  const kidRows = P.profiles.map(p => { const bothAll = ["ru","es"].every(c => stateOf(p.id, c).unlockAll);
+  const kidRows = P.profiles.map(p => { const bothAll = COURSES_ALL().every(c => stateOf(p.id, c).unlockAll);
     return `<tr><td class="tkn">${esc(p.name)}</td><td><input type="checkbox" class="tkAll" data-p="${p.id}" aria-label="Open all levels for ${esc(p.name)}" ${bothAll ? "checked" : ""}></td><td><input type="checkbox" class="tkTry" data-p="${p.id}" aria-label="Try everything for ${esc(p.name)}" ${tryF[p.id] ? "checked" : ""}></td><td><input type="checkbox" class="tkStar" data-p="${p.id}" aria-label="Stars for ${esc(p.name)}" ${gsStars[p.id] ? "checked" : ""}></td></tr>`; }).join("");
   const kidsTable = `<table style="width:100%;border-collapse:collapse;text-align:center"><thead><tr style="font-size:13px;color:var(--muted)"><th style="text-align:left;padding:4px 0">Student</th><th>Open all levels</th><th>Try everything</th><th>Stars</th></tr></thead><tbody>${kidRows}</tbody></table>
-    <p class="note" style="text-align:left;margin:8px 0 0">Each tick applies to both languages of that student. “Try everything” shows all of ${MN()}’s items to try on; nothing is bought or saved.</p>`;
-  const nAll = P.profiles.filter(p => ["ru","es"].every(c => stateOf(p.id, c).unlockAll)).length, nTry = P.profiles.filter(p => tryF[p.id]).length;
+    <p class="note" style="text-align:left;margin:8px 0 0">Each tick applies to both languages and the Christmas special of that student. “Try everything” shows all of ${MN()}’s items to try on; nothing is bought or saved.</p>`;
+  const nAll = P.profiles.filter(p => COURSES_ALL().every(c => stateOf(p.id, c).unlockAll)).length, nTry = P.profiles.filter(p => tryF[p.id]).length;
   const testHTML = `<p class="note" style="text-align:left;margin:0">For trying things out, not for normal use. Stars added here don’t count as earned and don’t change the family goal.</p>
     ${P.profiles.length ? `<div style="margin-top:10px">${fcard("g:testkids", "👧", "Students", kidsTable, chip2(nAll || nTry ? `${nAll} open · ${nTry} try` : "None", nAll || nTry ? "on" : ""))}</div>
     <div class="row" style="align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px"><span style="flex:1;min-width:120px;font-weight:800">⭐ Stars<small style="display:block;color:var(--muted);font-weight:700;font-size:13px">Goes to the students ticked in “Stars” (both languages)</small></span><button class="btn small ghost" id="tStarsUp">＋300</button><button class="btn small ghost" id="tStarsDn">−300</button></div>` : ""}
@@ -7731,7 +7732,7 @@ function grownSettings(){
   $("#rsFile").onchange = e => { const f = e.target.files[0]; if (f) importBackup(f, () => { setNote("backup", "✓ Restored from the backup file"); dashOpen["g:backup"] = true; grownSettings(); }); };
   /* testing */
   const nm = id => (P.profiles.find(x => x.id===id) || {name:""}).name;
-  document.querySelectorAll(".tkAll").forEach(el => el.onchange = () => { const id = el.dataset.p; ["ru","es"].forEach(c => editKidState(id, c, s2 => { s2.unlockAll = el.checked; })); setNote("test", `✓ Open all levels turned ${el.checked ? "on" : "off"} for ${nm(id)}`); dashOpen["g:test"] = true; dashOpen["g:testkids"] = true; gRedo(); });
+  document.querySelectorAll(".tkAll").forEach(el => el.onchange = () => { const id = el.dataset.p; COURSES_ALL().forEach(c => editKidState(id, c, s2 => { s2.unlockAll = el.checked; })); setNote("test", `✓ Open all levels turned ${el.checked ? "on" : "off"} for ${nm(id)}`); dashOpen["g:test"] = true; dashOpen["g:testkids"] = true; gRedo(); });
   document.querySelectorAll(".tkTry").forEach(el => el.onchange = () => { const id = el.dataset.p; P.tryFor = P.tryFor || {}; P.tryFor[id] = el.checked; if (!el.checked && id===P.current) P.tryWear = {}; saveP(); setNote("test", `✓ Try everything turned ${el.checked ? "on" : "off"} for ${nm(id)}${el.checked ? ". Open the 🐿️ Ми́ша tab on that student" : ""}`); dashOpen["g:test"] = true; dashOpen["g:testkids"] = true; gRedo(); });
   document.querySelectorAll(".tkStar").forEach(el => el.onchange = () => { gsStars[el.dataset.p] = el.checked; });
   const star = d => { const ids = P.profiles.filter(p => gsStars[p.id]).map(p => p.id); dashOpen["g:test"] = true; dashOpen["g:testkids"] = true;
@@ -8999,7 +9000,7 @@ function courseChoice(p){
       <button class="btn" data-pick="es" style="font-size:20px;background:#E8A21B;box-shadow:0 5px 0 #B87D10">🇪🇸 Spanish</button></div>`, true);
   bg.querySelectorAll("[data-pick]").forEach(b => b.onclick = () => { bg.remove(); sfx.pop(); enterCourse(p.id, b.dataset.pick); });
 }
-function ensureCourse(){ if (COURSE==="xm") return; const c = P.current ? courseOf(P.current) : "ru"; if (COURSE !== c){ COURSE = c; S = withAz(loadS(P.current, c)); } if (CC !== COURSE) useCourse(COURSE); }
+function ensureCourse(){ if (COURSE==="xm") return; const c = P.current ? courseOf(P.current) : "ru"; if (COURSE !== c){ COURSE = c; S = withAz(loadS(P.current, c)); } if (CC !== COURSE || CONTENT !== COURSE) useCourse(COURSE); }
 function whoScreen(){
   save();
   app.innerHTML = `<div style="padding:22px 16px 40px">
@@ -9049,7 +9050,7 @@ function deleteLearner(id, after){
   askConfirm(`Delete ${p.name} and all their progress? This can’t be undone. (Tip: make a backup first.)`, `Yes, delete ${p.name}`, () => deleteLearnerNow(p, after));
 }
 function deleteLearnerNow(p, after){
-  try { localStorage.removeItem(stKey(p.id, "ru")); localStorage.removeItem(stKey(p.id, "es")); } catch(e){}
+  try { localStorage.removeItem(stKey(p.id, "ru")); COURSES_SYNC().forEach(c => localStorage.removeItem(stKey(p.id, c))); } catch(e){}
   P.profiles = P.profiles.filter(x => x.id!==p.id);
   (P.rewards||[]).forEach(r => { if (r.who===p.id) r.who = "all"; });
   if (P.current===p.id){ P.current = P.profiles[0] ? P.profiles[0].id : null; COURSE = P.current ? courseOf(P.current) : "ru"; useCourse(COURSE); S = withAz(P.current ? loadS(P.current) : clone(DEFAULT)); }
@@ -9134,7 +9135,7 @@ function childReportC(p, c){
     <button class="fhd" data-ft="${id}">${avHTML(p.avatar, 48)}<h3>${esc(p.name)}</h3>${chip2(COURSE_FLAGS[c] + " " + COURSE_NAMES[c])}<span class="chev">›</span></button>
     <div class="fbody">
     <p class="note" style="text-align:left;margin:0 0 8px">Pick the course. Everything below belongs to that course only.</p>
-    <div class="seg dcourse" role="group" aria-label="Course">${["ru","es"].map(x => `<button data-dc="${id}:${x}" aria-pressed="${c===x}">${COURSE_FLAGS[x]} ${COURSE_NAMES[x]}</button>`).join("")}</div>
+    <div class="seg dcourse" role="group" aria-label="Course">${COURSES_ALL().map(x => `<button data-dc="${id}:${x}" aria-pressed="${c===x}">${COURSE_FLAGS[x]} ${COURSE_NAMES[x]}</button>`).join("")}</div>
     <p class="note" style="text-align:left;margin:6px 0 0">${COURSE_NAMES[c]} course${courseOf(id)===c && p.course ? " · learning now" : ""}.</p>
     ${subhd("See", "How it’s going. Nothing here changes anything.")}
     ${fs("week", "📅 This week", `<div class="dsec" style="margin-top:0"><small>${daysWeek} day${daysWeek===1?"":"s"} practised · ${minWeek} min in total</small></div>
@@ -9147,9 +9148,9 @@ function childReportC(p, c){
       <div><b>${avgG || "–"}</b><small>average grade</small></div>
       <div><b>${lettersMet}</b><small>${c==="es" ? "sounds met" : "letters met"}</small></div>
     </div>`)}
-    ${fs("prog", c==="es" ? "📚 Sounds and units" : "📚 Letters and units", `${bar(c==="es" ? "Sounds of Spanish" : "Letters", Math.min(s.alpha||0, ALPHA.length), ALPHA.length)}
+    ${fs("prog", c==="xm" ? "🎄 Christmas units" : c==="es" ? "📚 Sounds and units" : "📚 Letters and units", `${c==="xm" ? "" : bar(c==="es" ? "Sounds of Spanish" : "Letters", Math.min(s.alpha||0, ALPHA.length), ALPHA.length)}
     ${UNIT_IDS.map(u => { const x = unitPct(u); return bar(`Unit ${u}: ${UNITS[u].title}`, x.done, x.tot); }).join("")}`)}
-    ${fs("grades", "🔤 Words and grades", `<p class="note" style="text-align:left;margin:0 0 6px">The ${COURSE_NAMES[c]} course teaches <b>${ALLWORDS.length} words</b> in ${UNIT_IDS.length} units, plus ${c==="es" ? "the sounds" : "the 33 letters"}. These numbers grow by themselves when units are added.</p>
+    ${fs("grades", "🔤 Words and grades", `<p class="note" style="text-align:left;margin:0 0 6px">The ${COURSE_NAMES[c]} course teaches <b>${ALLWORDS.length} words</b> in ${UNIT_IDS.length} units, plus ${c==="xm" ? "stories and dialogues" : c==="es" ? "the sounds" : "the 33 letters"}. These numbers grow by themselves when units are added.</p>
     ${dbar(COURSE_NAMES[c] + " words learned", wordsLearned, ALLWORDS.length)}
     <div class="dsec" style="margin-top:0"><small>${wordsLearned ? `Known well (grade A or B): ${well} · still to meet: ${ALLWORDS.length - wordsLearned}<br>A ${dist.A} · B ${dist.B} · C ${dist.C} · D ${dist.D} · F ${dist.F}${dist.N ? ` · not graded yet ${dist.N}` : ""}` : "No words learned yet."}</small></div>
     ${wordsLearned ? `<div class="gdist">${["A","B","C","D","F","N"].map(g => dist[g] ? `<i class="g${g}" style="width:${100*dist[g]/wordsLearned}%"></i>` : "").join("")}</div>` : ""}
@@ -9288,8 +9289,8 @@ function progressManager(pid, c, back){
   const D2 = u => s[doneKey(u)];
   const stChip = (d, n) => d >= n ? `<span class="st done">✓ Done</span>` : d > 0 ? `<span class="st part">${d} of ${n}</span>` : `<span class="st none">Not started</span>`;
   const sections = [
-    {id:"alpha", icon:"🔤", title:CC==="es" ? "Sounds of Spanish" : "Russian letters", done:Math.min(s.alpha||0, ALPHA.length), total:ALPHA.length,
-     rows:ALPHA.map((a,i) => ({key:"a:"+i, icon:a.icon, title:a.title, d:(s.alpha||0) > i ? 1 : 0, n:1}))},
+    ...(pmC==="xm" ? [] : [{id:"alpha", icon:"🔤", title:CC==="es" ? "Sounds of Spanish" : "Russian letters", done:Math.min(s.alpha||0, ALPHA.length), total:ALPHA.length,
+     rows:ALPHA.map((a,i) => ({key:"a:"+i, icon:a.icon, title:a.title, d:(s.alpha||0) > i ? 1 : 0, n:1}))}]),
     ...UNIT_IDS.map(u => { const d = D2(u); return {id:"u"+u, icon:UNITS[u].icon, title:`Unit ${u}: ${UNITS[u].title}`,
       done:d.reduce((a,v,i) => a + Math.min(v, LEVELS[i].lessons), 0), total:LEVELS.reduce((a,l) => a + l.lessons, 0),
       rows:LEVELS.map((lv,i) => ({key:`u${u}:${i}`, icon:lv.icon, title:lv.title, d:Math.min(d[i], lv.lessons), n:lv.lessons}))}; })
@@ -9299,7 +9300,7 @@ function progressManager(pid, c, back){
       <h2 style="font-family:var(--font-head);margin:0 0 4px">Progress manager</h2>
       <p class="sub" style="margin:0 0 10px">Tap a section to open it, then tap a level to change it. Changes save straight away.</p>
       <label class="field">Learner<select id="pmWho">${P.profiles.map(x => `<option value="${x.id}" ${x.id===p.id?"selected":""}>${esc(x.name)}</option>`).join("")}</select></label>
-      <div class="seg dcourse" role="group" aria-label="Course">${["ru","es"].map(x => `<button data-pmc="${x}" aria-pressed="${pmC===x}">${COURSE_FLAGS[x]} ${COURSE_NAMES[x]}</button>`).join("")}</div>
+      <div class="seg dcourse" role="group" aria-label="Course">${COURSES_ALL().map(x => `<button data-pmc="${x}" aria-pressed="${pmC===x}">${COURSE_FLAGS[x]} ${COURSE_NAMES[x]}</button>`).join("")}</div>
       ${sections.map(sec => `<div class="pmc ${pmOpen[sec.id] ? "open" : ""}" data-sec="${sec.id}">
         <div class="hd" data-toggle="${sec.id}"><span class="ic">${sec.icon}</span>
           <span class="tx"><b>${esc(sec.title)}</b>${stChip(sec.done, sec.total)}<div class="bar"><i style="width:${Math.round(100*sec.done/sec.total)}%"></i></div></span>
@@ -9351,7 +9352,7 @@ function progressManager(pid, c, back){
 /* ---------- Back up and restore (grown-ups) ---------- */
 function backupData(){
   save();
-  const learners = P.profiles.map(p => { const s = clone(stateOf(p.id, "ru")), es = clone(stateOf(p.id, "es")); delete s.azKey; delete es.azKey; return {profile:p, state:s, stateEs:es}; });
+  const learners = P.profiles.map(p => { const s = clone(stateOf(p.id, "ru")), es = clone(stateOf(p.id, "es")), xm = clone(stateOf(p.id, "xm")); delete s.azKey; delete es.azKey; delete xm.azKey; return {profile:p, state:s, stateEs:es, stateXm:xm}; });
   return {app:"misha-russian", kind:"backup", version:APP_VERSION, saved:new Date().toISOString(), current:P.current,
           settings:{theme:P.theme||"light", vibe:P.vibe!==false, region:P.az.region, voice:P.az.voice, voiceEs:P.az.voiceEs, family:P.family||null, rewards:P.rewards||[]}, learners};
 }
@@ -9378,9 +9379,9 @@ function importBackup(file, after){
       <p class="note" style="text-align:left;margin:12px 0 0">This replaces all learners on this device. Your Microsoft key stays as it is.</p>
       <div style="display:grid;gap:10px;margin-top:12px"><button class="btn" id="rsGo">Replace and restore</button><button class="btn ghost" data-close>Cancel</button></div>`, true);
     $("#rsGo",bg).onclick = () => {
-      P.profiles.forEach(p => { try { localStorage.removeItem(stKey(p.id, "ru")); localStorage.removeItem(stKey(p.id, "es")); } catch(_){} });
+      P.profiles.forEach(p => { try { localStorage.removeItem(stKey(p.id, "ru")); COURSES_SYNC().forEach(c => localStorage.removeItem(stKey(p.id, c))); } catch(_){} });
       P.profiles = d.learners.map(x => x.profile);
-      d.learners.forEach(x => { writeS(x.profile.id, "ru", x.state); if (x.stateEs) writeS(x.profile.id, "es", x.stateEs); });
+      d.learners.forEach(x => { writeS(x.profile.id, "ru", x.state); if (x.stateEs) writeS(x.profile.id, "es", x.stateEs); if (x.stateXm) writeS(x.profile.id, "xm", x.stateXm); });
       P.current = P.profiles.some(p => p.id===d.current) ? d.current : P.profiles[0].id;
       if (d.settings){ P.theme = d.settings.theme || P.theme; P.vibe = d.settings.vibe; if (d.settings.family) P.family = d.settings.family; if (d.settings.rewards) P.rewards = d.settings.rewards; }
       if (d.settings && d.settings.voiceEs) P.az.voiceEs = d.settings.voiceEs;
@@ -9413,7 +9414,7 @@ const cleanCode = v => String(v||"").trim().toLowerCase().replace(/\s+/g, "");
 function stripLocal(st){ const o = clone(st); delete o.azKey; delete o.azRegion; delete o.azVoice; return o; }
 function localStates(){
   const out = {};
-  P.profiles.forEach(p => ["ru","es"].forEach(c => { try { const raw = localStorage.getItem(stKey(p.id, c)); if (raw) out[p.id + "__" + c] = JSON.parse(raw); } catch(_){} }));
+  P.profiles.forEach(p => COURSES_SYNC().forEach(c => { try { const raw = localStorage.getItem(stKey(p.id, c)); if (raw) out[p.id + "__" + c] = JSON.parse(raw); } catch(_){} }));
   return out;
 }
 async function syncNow(manual){
@@ -9445,7 +9446,7 @@ async function syncNow(manual){
     const qs = await db.collection(famPath(code) + "/states").get(), remote = {};
     qs.docs.forEach(d => { remote[d.id] = d.data(); });
     const local = localStates(); let changedCur = false;
-    for (const p of P.profiles) for (const c of ["ru","es"]){
+    for (const p of P.profiles) for (const c of COURSES_SYNC()){
       const k = p.id + "__" + c, lo = local[k], re = remote[k];
       const lt = lo ? (lo._t||0) : -1, rt = re ? (re.t||0) : -1;
       if (re && rt > lt){ writeS(p.id, c, JSON.parse(re.data), true); if (p.id===P.current) changedCur = true; }
@@ -9479,7 +9480,7 @@ new MutationObserver(stripHostBadges).observe(document.documentElement, {childLi
 new MutationObserver(stripHostBadges).observe(document.body, {childList:true});
 setTimeout(stripHostBadges, 500); setTimeout(stripHostBadges, 2500);
 
-const APP_VERSION = "16.16.0 (December 10, 2026, 10:10 PM EST)";
+const APP_VERSION = "16.17.0 (December 10, 2026, 10:26 PM EST)";
 /* ---------- Full screen in the installed app: hides the phone’s bars after the first tap ---------- */
 function goFull(force){
   if (matchMedia("(display-mode: fullscreen)").matches) return;   /* Android opened it full screen: nothing to do, no message */
@@ -14223,13 +14224,13 @@ const COURSES = {
       who:{misha:"Misha", mama:"Mamá", papa:"Papá", tima:"Tima"}}
 };
 function useCourse(c){
-  const C = COURSES[c] || COURSES.ru; CC = COURSES[c] ? c : "ru";
+  const C = COURSES[c] || COURSES.ru; CC = COURSES[c] ? (seasonOf(c) ? "ru" : c) : "ru"; CONTENT = COURSES[c] ? c : "ru"; setLevelCounts(CONTENT);
   UNITS = C.units; UNIT_IDS = C.unitIds; ALLWORDS = UNIT_IDS.flatMap(u => UNITS[u].words); ALLSENT = UNIT_IDS.flatMap(u => UNITS[u].sentences);
   GLOSS = C.gloss; LETTERS = C.letters; ABC = C.abc; ALPHA = C.alpha; ITEMS = C.items; SHOP_LINE = C.shopLine; WHO = C.who;
   setUnit(UNITS[CU] ? CU : UNIT_IDS[0]);
 }
 /* run fn with another course's content loaded, then switch back */
-function withContent(c, fn){ const old = CC, oldU = CU; if (c===old) return fn(); useCourse(c); try { return fn(); } finally { useCourse(old); if (UNITS[oldU]) setUnit(oldU); } }
+function withContent(c, fn){ const old = CONTENT, oldU = CU; if (c===old) return fn(); useCourse(c); try { return fn(); } finally { useCourse(old); if (UNITS[oldU]) setUnit(oldU); } }
 /* ---------- 🎄 Seasonal specials (hidden behind a grown-up code) ----------
    One entry per special. To hide a special for good set on:false (or give it from/to dates, "MM-DD", every year).
    A new special = a new entry here + its own content set (see XM_UNITS below) + its own course id.
@@ -14245,12 +14246,15 @@ function seasonActive(s){
   }
   return true;
 }
+const COURSES_SYNC = () => ["ru", "es", ...SEASONALS.map(s => s.course)];          /* every course that has saved progress */
+const COURSES_ALL = () => ["ru", "es", ...SEASONALS.filter(seasonActive).map(s => s.course)];   /* courses shown to grown-ups */
 const seasonOf = course => SEASONALS.find(s => s.course === course);
 const SEASON_ICON = {xm:"🎄"};
+const SPARKS = [[8,6,0,2.6,15,"✦"],[88,10,.7,3.1,11,"✧"],[20,24,1.5,2.4,10,"✦"],[78,34,.3,3.4,16,"✦"],[6,48,2.1,2.8,12,"✧"],[90,58,1.1,2.5,10,"✦"],[30,66,.5,3.2,14,"✧"],[72,78,1.9,2.7,15,"✦"],[12,90,1.3,3,11,"✦"],[84,94,.2,2.9,13,"✧"],[48,40,2.4,3.3,9,"✦"],[52,14,1.7,2.6,9,"✧"]];
 function seasonTabsHTML(){
   if (COURSE === "xm") return "";
   return SEASONALS.filter(seasonActive).map(s => `<button class="seasontab ${esc(s.id)}" data-season="${esc(s.id)}" aria-label="${esc(s.label)}, grown-ups only">
-    <i class="lights" aria-hidden="true"></i><i class="sp s1" aria-hidden="true">✦</i><i class="sp s2" aria-hidden="true">✧</i><i class="sp s3" aria-hidden="true">✦</i>
+    ${SPARKS.map(([x,y,d,t,z,ch]) => `<i class="sp" aria-hidden="true" style="left:${x}%;top:${y}%;animation-delay:${d}s;animation-duration:${t}s;font-size:${z}px">${ch}</i>`).join("")}
     <span class="em">${s.emoji}</span><span class="tx">${esc(s.label)}</span></button>`).join("");
 }
 function wireSeasonTabs(){
@@ -14281,19 +14285,19 @@ function enterSeason(s){
   if (!P.current) return;
   try { save(); } catch(_){}
   const C = COURSES[s.course]; if (!C) return;
-  L = null; COURSE = s.course; CC = "ru";
+  L = null; COURSE = s.course; CC = "ru"; CONTENT = s.course;
   UNITS = C.units; UNIT_IDS = C.unitIds; ALLWORDS = UNIT_IDS.flatMap(u => UNITS[u].words); ALLSENT = UNIT_IDS.flatMap(u => UNITS[u].sentences);
   GLOSS = C.gloss; LETTERS = C.letters; ABC = C.abc; ALPHA = C.alpha; ITEMS = C.items; SHOP_LINE = C.shopLine; WHO = C.who;
   setLevelCounts(s.course);
   S = withAz(loadS(P.current, s.course));
   if (!S.xmInit){ S.xmInit = true; S.alpha = ALPHA.length; S.dayLessons = 0; S.itemsReset1 = true; }
-  setUnit(UNIT_IDS[0]); save(); home(); window.scrollTo(0, 0);
+  setUnit(UNIT_IDS[0]); document.body.classList.add("xmode"); save(); home(); window.scrollTo(0, 0);
 }
 function leaveSeason(){
   if (COURSE !== "xm" && !seasonOf(COURSE)) return;
   try { save(); } catch(_){}
   L = null; COURSE = courseOf(P.current); useCourse(COURSE); setLevelCounts(COURSE);
-  S = withAz(loadS(P.current, COURSE)); home(); window.scrollTo(0, 0);
+  S = withAz(loadS(P.current, COURSE)); document.body.classList.remove("xmode"); home(); window.scrollTo(0, 0);
 }
 const storyTitleNow = () => { const u = UNITS[CU]; return (u.storyTitles && L && u.storyTitles[L.n]) || u.storyTitle; };
 
