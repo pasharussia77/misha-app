@@ -988,6 +988,7 @@ body.xmode #app{background:transparent}
 .dfocus{height:0}
 
 .dline .den[hidden],#dhe[hidden]{display:none!important}
+.dline .dtap{display:block;font-style:italic;font-size:13px;color:var(--muted);opacity:.75;margin-top:4px;border-top:1px dashed #E2C98A;padding-top:4px}.dline .dtap[hidden],#dht[hidden]{display:none!important}
 
 </style>
 <script>
@@ -9519,7 +9520,7 @@ new MutationObserver(stripHostBadges).observe(document.documentElement, {childLi
 new MutationObserver(stripHostBadges).observe(document.body, {childList:true});
 setTimeout(stripHostBadges, 500); setTimeout(stripHostBadges, 2500);
 
-const APP_VERSION = "16.24.1 (December 11, 2026, 5:47 PM EST)";
+const APP_VERSION = "16.24.2 (December 11, 2026, 5:55 PM EST)";
 /* ---------- Full screen in the installed app: hides the phone’s bars after the first tap ---------- */
 function goFull(force){
   if (matchMedia("(display-mode: fullscreen)").matches) return;   /* Android opened it full screen: nothing to do, no message */
@@ -14631,9 +14632,9 @@ Object.assign(RENDER, {
     const box = $("#dlg"), mark = r => box.querySelectorAll(".dline").forEach(x => { x.classList.toggle("on", x === r); x.querySelector(".xmface")?.classList.toggle("act", x === r); });
     const add = i => {
       const l = ex.lines[i]; if (i && l.who !== ex.lines[i - 1].who) side = 1 - side;
-      box.insertAdjacentHTML("beforeend", `<div class="dline ${side ? "sl" : "sr"} fresh"><span class="dfig">${bodyHTML(l.who)}</span><button class="dbub"><small>${WHO[l.who]}</small><b class="ru">${esc(l.t)}</b><em class="den" hidden>${esc(l.e)}</em></button></div>`);
+      box.insertAdjacentHTML("beforeend", `<div class="dline ${side ? "sl" : "sr"} fresh"><span class="dfig">${bodyHTML(l.who)}</span><button class="dbub"><small>${WHO[l.who]}</small><b class="ru">${esc(l.t)}</b><em class="den" hidden>${esc(l.e)}</em><em class="dtap">Tap to see translation</em></button></div>`);
       const r = box.lastElementChild;
-      r.querySelector(".dbub").onclick = () => { r.querySelector(".den").hidden = false; mark(r); speak(l.t, false, l.who); };
+      r.querySelector(".dbub").onclick = () => { r.querySelector(".den").hidden = false; r.querySelector(".dtap").hidden = true; mark(r); speak(l.t, false, l.who); };
       mark(r); requestAnimationFrame(() => { const y = Math.max(0, r.getBoundingClientRect().top + window.scrollY - innerHeight * .36); window.scrollTo({top:y, behavior:"smooth"}); }); speak(l.t, false, l.who);   /* one calm scroll, no slide-in, so nothing jumps */
       $("#go").textContent = i === n - 1 ? "Continue" : "Next line";
     };
@@ -14652,8 +14653,8 @@ Object.assign(RENDER, {
     if (ex.prev) speak(ex.prev.t, false, ex.prev.who);
   },
   dlgHear(ex){
-    lessonShell(`<p class="prompt">${WHO[ex.who]} says…</p>${ex.hist ? ex.hist : ""}${dlgCtxHTML({who:ex.who, t:ex.t})}<div class="sub" id="dhe" hidden style="text-align:center">${esc(ex.e)}</div>`, `<button class="btn" id="go">Continue</button>`);
-    app.querySelectorAll(".dbub").forEach(b => b.addEventListener("click", () => { const d = $("#dhe"); if (d) d.hidden = false; }));
+    lessonShell(`<p class="prompt">${WHO[ex.who]} says…</p>${ex.hist ? ex.hist : ""}${dlgCtxHTML({who:ex.who, t:ex.t})}<div class="sub" id="dhe" hidden style="text-align:center">${esc(ex.e)}</div><div class="sub" id="dht" style="text-align:center;font-style:italic;opacity:.65">Tap to see translation</div>`, `<button class="btn" id="go">Continue</button>`);
+    app.querySelectorAll(".dbub").forEach(b => b.addEventListener("click", () => { const d = $("#dhe"), t = $("#dht"); if (d) d.hidden = false; if (t) t.hidden = true; }));
     wireHear(); if (ex.hist) focusNow(); speak(ex.t, false, ex.who); $("#go").onclick = advance;
   },
   dlgDone(ex){
