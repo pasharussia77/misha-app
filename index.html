@@ -9510,7 +9510,7 @@ new MutationObserver(stripHostBadges).observe(document.documentElement, {childLi
 new MutationObserver(stripHostBadges).observe(document.body, {childList:true});
 setTimeout(stripHostBadges, 500); setTimeout(stripHostBadges, 2500);
 
-const APP_VERSION = "16.20.1 (December 11, 2026, 1:11 PM EST)";
+const APP_VERSION = "16.20.2 (December 11, 2026, 1:29 PM EST)";
 /* ---------- Full screen in the installed app: hides the phone’s bars after the first tap ---------- */
 function goFull(force){
   if (matchMedia("(display-mode: fullscreen)").matches) return;   /* Android opened it full screen: nothing to do, no message */
@@ -14344,8 +14344,8 @@ const xl = (who, ru, en) => ({who, ru:R(ru), en});
 const xq = (q, options, answer) => ({q, options, answer});
 /* faces: three frames per character (closed, half open, open); the talking animation swaps them */
 const FACE_WHO = ["sasha", "yeva", "tikhon", "babushka"];
-const faceHTML = (who, act) => FACE_WHO.includes(who) ? `<span class="xmface${act ? " act" : ""}" data-who="${who}" data-f="0">${[0,1,2].map(k => `<img src="img/xf_${who}_${k}.webp" alt="" draggable="false">`).join("")}</span>` : who === "dedushka" ? `<span class="xmav" style="background:#E7D9B5;font-size:1.5em">👴</span>` : "";
-const bodyHTML = (who, act) => FACE_WHO.includes(who) ? `<span class="xmbody xmface${act ? " act" : ""}" data-who="${who}" data-f="0">${[0,1,2].map(k => `<img src="img/xb_${who}_${k}.webp" alt="" draggable="false">`).join("")}</span>` : `<span class="xmbody xmoji">👴</span>`;
+const faceHTML = (who, act) => FACE_WHO.includes(who) ? `<span class="xmface${act ? " act" : ""}" data-who="${who}" data-f="0">${[0,1,2].map(k => `<img src="img/xf_${who}_${k}.webp" alt="" draggable="false">`).join("")}</span>` : who === "dedushka" ? `<span class="xmav" style="background:none"></span>` : "";
+const bodyHTML = (who, act) => FACE_WHO.includes(who) ? `<span class="xmbody xmface${act ? " act" : ""}" data-who="${who}" data-f="0">${[0,1,2].map(k => `<img src="img/xb_${who}_${k}.webp" alt="" draggable="false">`).join("")}</span>` : `<span class="xmbody xmoji"></span>`;
 Object.assign(AV, {sasha:() => faceHTML("sasha"), yeva:() => faceHTML("yeva"), tikhon:() => faceHTML("tikhon"), babushka:() => faceHTML("babushka"), dedushka:() => faceHTML("dedushka")});
 Object.assign(WHO, {sasha:R("Са'ша"), yeva:R("Е'ва"), tikhon:R("Тихо'н"), babushka:R("Ба'бушка"), dedushka:R("Де'душка")});
 
