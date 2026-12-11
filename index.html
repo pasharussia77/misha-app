@@ -970,6 +970,15 @@ body.xmode #app{background:transparent}
 .dline .dbub small{display:block;font-weight:700;opacity:.7;font-size:13px}
 .dline .den{display:block;font-style:normal;color:var(--muted);font-size:15px;margin-top:4px;border-top:1px dashed #E2C98A;padding-top:4px}
 .dhear{display:flex;align-items:center;gap:14px}.dhear .btn{width:auto;display:inline-block;padding:8px 16px;font-size:15px;margin-top:6px}
+/* whole-body figures in the dialogue: the speaker changes side with every new turn */
+.dline{align-items:center;min-height:86px;gap:4px;position:relative}
+.dline.sr{flex-direction:row-reverse}
+.dfig{position:relative;flex:none;width:76px;align-self:stretch}
+.xmbody{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:block;width:107px;height:107px;border-radius:0;overflow:visible;background:none}
+.xmbody img{object-fit:contain}
+.xmbody[data-who="tikhon"]{width:118px;height:118px}.xmbody[data-who="babushka"]{width:111px;height:111px}
+.xmbody.xmoji{display:flex;align-items:center;justify-content:center;font-size:54px;width:80px;height:80px}
+.dline.sr .dbub{text-align:left}
 
 </style>
 <script>
@@ -9501,7 +9510,7 @@ new MutationObserver(stripHostBadges).observe(document.documentElement, {childLi
 new MutationObserver(stripHostBadges).observe(document.body, {childList:true});
 setTimeout(stripHostBadges, 500); setTimeout(stripHostBadges, 2500);
 
-const APP_VERSION = "16.20.0 (December 11, 2026, 1:00 PM EST)";
+const APP_VERSION = "16.20.1 (December 11, 2026, 1:20 PM EST)";
 /* ---------- Full screen in the installed app: hides the phone’s bars after the first tap ---------- */
 function goFull(force){
   if (matchMedia("(display-mode: fullscreen)").matches) return;   /* Android opened it full screen: nothing to do, no message */
@@ -14335,7 +14344,8 @@ const xl = (who, ru, en) => ({who, ru:R(ru), en});
 const xq = (q, options, answer) => ({q, options, answer});
 /* faces: three frames per character (closed, half open, open); the talking animation swaps them */
 const FACE_WHO = ["sasha", "yeva", "tikhon", "babushka"];
-const faceHTML = who => FACE_WHO.includes(who) ? `<span class="xmface" data-who="${who}" data-f="0">${[0,1,2].map(k => `<img src="img/xf_${who}_${k}.webp" alt="" draggable="false">`).join("")}</span>` : who === "dedushka" ? `<span class="xmav" style="background:#E7D9B5;font-size:1.5em">👴</span>` : "";
+const faceHTML = (who, act) => FACE_WHO.includes(who) ? `<span class="xmface${act ? " act" : ""}" data-who="${who}" data-f="0">${[0,1,2].map(k => `<img src="img/xf_${who}_${k}.webp" alt="" draggable="false">`).join("")}</span>` : who === "dedushka" ? `<span class="xmav" style="background:#E7D9B5;font-size:1.5em">👴</span>` : "";
+const bodyHTML = (who, act) => FACE_WHO.includes(who) ? `<span class="xmbody xmface${act ? " act" : ""}" data-who="${who}" data-f="0">${[0,1,2].map(k => `<img src="img/xb_${who}_${k}.webp" alt="" draggable="false">`).join("")}</span>` : `<span class="xmbody xmoji">👴</span>`;
 Object.assign(AV, {sasha:() => faceHTML("sasha"), yeva:() => faceHTML("yeva"), tikhon:() => faceHTML("tikhon"), babushka:() => faceHTML("babushka"), dedushka:() => faceHTML("dedushka")});
 Object.assign(WHO, {sasha:R("Са'ша"), yeva:R("Е'ва"), tikhon:R("Тихо'н"), babushka:R("Ба'бушка"), dedushka:R("Де'душка")});
 
@@ -14493,26 +14503,37 @@ const XM_GLOSS_EXTRA = {"борщ": "borscht (beet soup)", "борщ…": "borsc
 const XM_GLOSS = Object.assign({}, COURSES.ru.gloss, XM_GLOSS_EXTRA);
 COURSES.xm = {units:XM_UNITS, unitIds:[1,2,3,4,5,6,7], gloss:XM_GLOSS, letters:COURSES.ru.letters, abc:COURSES.ru.abc, alpha:COURSES.ru.alpha, items:COURSES.ru.items, shopLine:COURSES.ru.shopLine, who:COURSES.ru.who};
 
-/* ---------- Talking faces: while a voice speaks, the speaker's face swaps between closed / half / open mouth ---------- */
+/* ---------- Talking faces: only the face marked .act (the line being spoken) moves, and it keeps moving until the voice has finished ---------- */
 {
-  const _say = say; say = function(t, s, w){ if (w && COURSE === "xm") speaker = w; return _say(t, s, w); };
-  let xmT = null; const _st = setTalking;
-  setTalking = function(on){
-    _st(on); clearTimeout(xmT);
+  let xmT = null, pend = null, wantOn = false;
+  const frame = () => {
     document.querySelectorAll(".xmface").forEach(e => e.dataset.f = "0");
-    if (!on) return;
+    if (!wantOn) return;
     let up = true;
     (function step(){
-      const f = up ? (Math.random() < .55 ? 2 : 1) : (Math.random() < .45 ? 0 : 1);
-      document.querySelectorAll(`.xmface[data-who="${speaker}"]`).forEach(e => e.dataset.f = f);
+      const f = up ? (Math.random() < .55 ? 2 : 1) : (Math.random() < .4 ? 0 : 1);
+      document.querySelectorAll(`.xmface.act[data-who="${speaker}"]`).forEach(e => e.dataset.f = f);
       up = !up; xmT = setTimeout(step, 100 + Math.random() * 80);
     })();
   };
+  const go = on => { clearTimeout(xmT); wantOn = on; frame(); };
+  const _say = say;
+  say = function(t, s, w){
+    if (w && COURSE === "xm") speaker = w;
+    const p = _say(t, s, w); pend = p;
+    if (COURSE === "xm" && /\p{L}/u.test(String(t || ""))){
+      go(true);
+      Promise.resolve(p).then(() => setTimeout(() => { if (pend === p) go(false); }, 150), () => { if (pend === p) go(false); });
+    }
+    return p;
+  };
+  const _st = setTalking;
+  setTalking = function(on){ _st(on); if (on) go(true); else if (!pend || !document.querySelector(".xmface.act")) go(false); /* otherwise say() decides when the voice is done */ };
 }
 
 /* ---------- One unit = one dialogue ----------
    1 Dialogue (listen, tap a line to see English) · 2 New words and sentences · 3 Hear it, build it, repeat it · 4 Say it from English · 5 Review */
-const dlgCtxHTML = p => p ? `<div class="dctx"><span class="dav">${AV[p.who]()}</span><button class="dbub" data-hear="${esc(p.t)}" data-who="${p.who}"><small>${WHO[p.who]}</small><b class="ru">${esc(p.t)}</b></button></div>` : `<div class="dctx"><small>You start the conversation!</small></div>`;
+const dlgCtxHTML = p => p ? `<div class="dctx"><span class="dav">${faceHTML(p.who, true)}</span><button class="dbub" data-hear="${esc(p.t)}" data-who="${p.who}"><small>${WHO[p.who]}</small><b class="ru">${esc(p.t)}</b></button></div>` : `<div class="dctx"><small>You start the conversation!</small></div>`;
 const wireHear = () => app.querySelectorAll("[data-hear]").forEach(b => b.onclick = () => speak(b.dataset.hear, false, b.dataset.who));
 const dlgLines = () => UNITS[CU].lines.map(l => ({who:l.who, t:l.t, e:l.e}));
 const dlgTiles = (l, ls) => {
@@ -14541,7 +14562,7 @@ buildLesson = function(level, n){
     const q = [];
     ls.forEach((l, i) => {
       q.push({type:"dlgHearBuild", i, n:ls.length, who:l.who, t:l.t, e:l.e, tiles:dlgTiles(l, ls)});
-      q.push({type:"speak", mode:"repeat", text:l.t, en:l.e, who:l.who, title:`Now say it · ${i + 1} of ${ls.length}`, ctx:`<div class="dctx"><span class="dav big">${AV[l.who]()}</span><small>${WHO[l.who]} says:</small></div>`});
+      q.push({type:"speak", mode:"repeat", text:l.t, en:l.e, who:l.who, title:`Now say it · ${i + 1} of ${ls.length}`, ctx:`<div class="dctx"><span class="dav big">${faceHTML(l.who, true)}</span><small>${WHO[l.who]} says:</small></div>`});
     });
     return q;
   }
@@ -14556,25 +14577,25 @@ buildLesson = function(level, n){
 let dlgPlayGen = 0;
 Object.assign(RENDER, {
   dlgShow(ex){
-    const rows = ex.lines.map((l, i) => `<div class="dline" data-i="${i}"><span class="dav big">${AV[l.who]()}</span><button class="dbub" data-i="${i}"><small>${WHO[l.who]}</small><b class="ru">${esc(l.t)}</b><em class="den" hidden>${esc(l.e)}</em></button></div>`).join("");
+    let side = 1; const rows = ex.lines.map((l, i) => { if (i && l.who !== ex.lines[i - 1].who) side = 1 - side; return `<div class="dline ${side ? "sl" : "sr"}" data-i="${i}"><span class="dfig">${bodyHTML(l.who)}</span><button class="dbub" data-i="${i}"><small>${WHO[l.who]}</small><b class="ru">${esc(l.t)}</b><em class="den" hidden>${esc(l.e)}</em></button></div>`; }).join("");
     lessonShell(`<p class="prompt">${esc(ex.title)}</p><p class="sub" style="text-align:center;margin:0 0 8px">Tap a line to hear it and see what it means.</p><div class="dpa"><button class="btn" id="pa" type="button">▶ Play all</button></div><div class="dlg">${rows}</div>`, `<button class="btn" id="go">Continue</button>`);
-    const rowEls = [...app.querySelectorAll(".dline")], show = i => { const e = rowEls[i].querySelector(".den"); e.hidden = false; };
-    rowEls.forEach((r, i) => r.querySelector(".dbub").onclick = () => { dlgPlayGen++; show(i); rowEls.forEach(x => x.classList.remove("on")); r.classList.add("on"); speak(ex.lines[i].t, false, ex.lines[i].who); });
+    const rowEls = [...app.querySelectorAll(".dline")], show = i => { const e = rowEls[i].querySelector(".den"); e.hidden = false; }, mark = i => rowEls.forEach((x, k) => { x.classList.toggle("on", k === i); x.querySelector(".xmface")?.classList.toggle("act", k === i); });
+    rowEls.forEach((r, i) => r.querySelector(".dbub").onclick = () => { dlgPlayGen++; show(i); mark(i); speak(ex.lines[i].t, false, ex.lines[i].who); });
     $("#pa").onclick = async () => {
       const my = ++dlgPlayGen;
       for (let i = 0; i < ex.lines.length; i++){
         if (my !== dlgPlayGen || !document.body.contains(rowEls[0])) return;
-        rowEls.forEach(x => x.classList.remove("on")); rowEls[i].classList.add("on"); rowEls[i].scrollIntoView({block:"center", behavior:"smooth"});
+        mark(i); rowEls[i].scrollIntoView({block:"center", behavior:"smooth"});
         await say(ex.lines[i].t, false, ex.lines[i].who);
         await new Promise(r => setTimeout(r, 350));
       }
-      if (my === dlgPlayGen) rowEls.forEach(x => x.classList.remove("on"));
+      if (my === dlgPlayGen) mark(-1);
     };
     $("#go").onclick = () => { dlgPlayGen++; advance(); };
   },
   dlgHearBuild(ex){
     tiles({tiles:ex.tiles, s:{ru:ex.t, en:ex.e}}, `Listen, then build it · ${ex.i + 1} of ${ex.n}`,
-      `<div class="card dhear"><span class="dav huge">${AV[ex.who]()}</span><div><small>${WHO[ex.who]} says…</small><br><button class="btn ghost" id="rep" type="button">🔊 Hear again</button></div></div>`, true);
+      `<div class="card dhear"><span class="dav huge">${faceHTML(ex.who, true)}</span><div><small>${WHO[ex.who]} says…</small><br><button class="btn ghost" id="rep" type="button">🔊 Hear again</button></div></div>`, true);
     $("#rep").onclick = () => speak(ex.t, false, ex.who);
     speak(ex.t, false, ex.who);
   },
