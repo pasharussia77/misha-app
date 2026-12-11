@@ -421,7 +421,7 @@ img.chip.papa{filter:brightness(.8) saturate(.85)}
 .offbadge{display:inline-block;margin-left:6px;background:rgba(255,255,255,.25);border-radius:8px;padding:0 6px;font-size:12px}
 /* Hide anything the web host injects (badges, toolbars) */
 netlify-badge,[id*="netlify" i],[class*="netlify" i]{display:none!important}
-body > *:not(#app):not(.sheet-bg):not(.updbar):not(.toast):not(.wpop):not(.confetti):not(.flystar):not(.peek):not(.perfect):not(.party):not(.badstart):not(script):not(style):not(link){display:none!important;visibility:hidden!important;pointer-events:none!important}
+body > *:not(#app):not(.sheet-bg):not(.updbar):not(.toast):not(.wpop):not(.confetti):not(.flystar):not(.peek):not(.perfect):not(.party):not(.badstart):not(.seasongate):not(script):not(style):not(link){display:none!important;visibility:hidden!important;pointer-events:none!important}
 html > *:not(head):not(body){display:none!important}
 /* Living Миша */
 img.chip{transform-origin:50% 100%;animation:breathe 3.4s ease-in-out infinite}
@@ -921,6 +921,35 @@ html.resizing .tabbar,html.resizing .whobar,html.resizing .pathbtns{opacity:0!im
 html.tab #app{min-height:calc(var(--appH,100vh) / var(--z))}
 html.tab .sheet{max-height:calc(85dvh / var(--z))}
 html.tab .sheet-bg.typing .sheet{max-height:calc(52vh / var(--z))}
+/* ---------- 🎄 Seasonal specials ---------- */
+.unitcard.ux1{background:#B5352E;box-shadow:0 6px 0 #862620}
+.popcard.ux1{background:#B5352E;box-shadow:0 6px 0 #862620}.popcard.ux1::before{background:#B5352E}.popcard.ux1 button{color:#862620}
+.path.p1.ux1,.ux1 + .path{--uc:#B5352E;--ucd:#862620;--ucl:#B5352E55;--ucld:#B5352E88;--ucf:#B5352E3D}
+.unitcard.ux2{background:#1F7A4D;box-shadow:0 6px 0 #14573A}
+.popcard.ux2{background:#1F7A4D;box-shadow:0 6px 0 #14573A}.popcard.ux2::before{background:#1F7A4D}.popcard.ux2 button{color:#14573A}
+.wp.xm{border-radius:16%;object-fit:cover}
+.xmav{display:flex;align-items:center;justify-content:center;width:100%;height:100%;border-radius:50%;color:#fff;font-weight:800;font-family:var(--font-head);font-size:1.1em}
+body.xmode #whoBtn,body.xmode #settingsBtn,body.xmode #streakStat,body.xmode .today,body.xmode .fam,body.xmode .fade,body.xmode #whoChip,body.xmode .ublk:has(.unitcard.alpha){display:none!important}
+.seasontab{position:fixed;right:0;top:0;bottom:0;margin:auto 0;height:fit-content;z-index:9;appearance:none;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 7px 14px;border-radius:18px 0 0 18px;color:#fff;font:inherit;
+  background:linear-gradient(180deg,#2E9B63,#14573A);box-shadow:-3px 4px 14px rgba(10,60,35,.4),inset 0 0 0 2px #ffffff30;overflow:visible}
+.seasontab:active{transform:none!important;filter:brightness(1.12)}
+.seasontab .em{font-size:26px;line-height:1;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
+.seasontab .tx{writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--font-head);font-weight:800;font-size:14px;letter-spacing:.04em;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.seasontab .lights{position:absolute;left:3px;top:6px;bottom:6px;width:6px;border-radius:3px;
+  background:repeating-linear-gradient(180deg,#FFD84A 0 7px,transparent 7px 13px,#FF5A5A 13px 20px,transparent 20px 26px,#7CE08A 26px 33px,transparent 33px 39px);animation:xmBlink 1.4s steps(1) infinite}
+.seasontab .sp{position:absolute;color:#FFF3B0;font-style:normal;font-size:13px;opacity:0;animation:xmTwinkle 2.6s ease-in-out infinite}
+.seasontab .s1{left:-9px;top:-6px}.seasontab .s2{right:4px;top:-10px;animation-delay:.9s}.seasontab .s3{left:-8px;bottom:-4px;animation-delay:1.7s}
+@keyframes xmBlink{0%{filter:none}50%{filter:hue-rotate(120deg) brightness(1.15)}}
+@keyframes xmTwinkle{0%,100%{opacity:0;transform:scale(.4) rotate(0)}50%{opacity:1;transform:scale(1.2) rotate(40deg)}}
+@media (prefers-reduced-motion:reduce){.seasontab .lights,.seasontab .sp{animation:none}.seasontab .sp{opacity:.8}}
+.seasongate{position:fixed;inset:0;z-index:100000;background:rgba(10,30,20,.55);display:flex;align-items:center;justify-content:center;padding:20px}
+.sgbox{background:var(--surface);color:var(--ink);border-radius:22px;padding:22px 20px;max-width:320px;width:100%;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.35);border:3px solid #2E9B63}
+.sgbox .sgem{font-size:44px}.sgbox h3{margin:4px 0 2px;font-family:var(--font-head)}.sgbox p{margin:0 0 10px;color:var(--muted)}
+.sgbox input{width:100%;box-sizing:border-box;font:700 28px var(--font-head);text-align:center;letter-spacing:.3em;padding:10px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.sgerr{min-height:22px;color:var(--bad);font-weight:700;margin:6px 0}
+.sgrow{display:flex;gap:10px;justify-content:center}.sgrow .btn{flex:1;padding:12px}
+.sgbox.shake{animation:xmShake .35s}@keyframes xmShake{25%{transform:translateX(-8px)}50%{transform:translateX(8px)}75%{transform:translateX(-5px)}}
+
 </style>
 <script>
 /* While Android's bars slide in and out the window resizes many times a second. The page used to re-lay itself out on every
@@ -5659,7 +5688,7 @@ const profKey = id => KEY + ":" + id;
 /* 🌍 Courses: every learner + course pair keeps its own progress, stars, wardrobe, quests and settings */
 let COURSE = "ru";              /* the course of the current learner (S belongs to it) */
 let CC = "ru";                  /* the course whose content is loaded right now */
-const COURSE_NAMES = {ru:"Russian", es:"Spanish"}, COURSE_FLAGS = {ru:"🇷🇺", es:"🇪🇸"};
+const COURSE_NAMES = {ru:"Russian", es:"Spanish", xm:"Christmas"}, COURSE_FLAGS = {ru:"🇷🇺", es:"🇪🇸", xm:"🎄"};
 const LN = () => COURSE_NAMES[CC] || "Russian";
 /* the mascot's name and the little praise words, in the current course's language */
 const MN = () => CC==="es" ? "Misha" : "Ми́ша";
@@ -5672,7 +5701,7 @@ function deRu(t){
     .replace(/Russian song/g, "Spanish song").replace(/¡Muy bien!?!/g, "¡Muy bien!").replace(/¡Hola!?!/g, "¡Hola!").replace(/¡Excelente!?!/g, "¡Excelente!");
 }
 const courseOf = id => (((P && P.profiles) || []).find(x => x.id===id) || {}).course || "ru";
-const stKey = (id, c) => c==="es" ? profKey(id) + ":es" : profKey(id);
+const stKey = (id, c) => (c && c!=="ru") ? profKey(id) + ":" + c : profKey(id);
 /* progress timestamp for syncing: only a real change makes a state "newer"; nothing is stamped until the first sync after opening */
 let syncHold = true;
 function stampT(key, st){
@@ -5842,12 +5871,13 @@ function homeIdle(){
 }
 /* ---------- Bottom tab bar ---------- */
 function navHTML(active){
-  const tabs = [["home","🏠","Learn"],["quests","🎯","Quests"],["practice","🏋️","Practice"],["badges","🏅","Badges"],["misha","🐿️",MN()]];
+  const tabs = COURSE==="xm" ? [["home","🎄","Christmas"],["xmexit","🏠","Back to Misha"]] : [["home","🏠","Learn"],["quests","🎯","Quests"],["practice","🏋️","Practice"],["badges","🏅","Badges"],["misha","🐿️",MN()]];
   return `<div class="tabspace"></div><nav class="tabbar" aria-label="Main"><div class="in">${tabs.map(([id,ic,lb]) => `<button data-tab="${id}" aria-current="${id===active}">${ic}<span>${lb}</span>${(id==="quests" && questsLeft() && active!=="quests") || (id==="misha" && active!=="misha" && wsNews()) ? `<i class="dot"></i>` : ""}</button>`).join("")}</div></nav>`;
 }
 function wireNav(){
-  const go = {home:() => home(), quests:() => questsScreen(), practice:() => practiceScreen(), badges:() => badgesScreen(), misha:() => (typeof wardrobeScreen==="function" ? wardrobeScreen() : toast("Coming soon"))};
+  const go = {xmexit:() => leaveSeason(), home:() => home(), quests:() => questsScreen(), practice:() => practiceScreen(), badges:() => badgesScreen(), misha:() => (typeof wardrobeScreen==="function" ? wardrobeScreen() : toast("Coming soon"))};
   app.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { sfx.swoosh(); go[b.dataset.tab](); });
+  wireSeasonTabs();
 }
 function questsScreen(){
   ensureFields(S); const q = questsToday(); save();
@@ -7221,7 +7251,8 @@ function buildLesson(level, n){
     return ex;
   }
   if (level===3){
-    return STORY.map((st, i) => st.q ? {type:"storyQ", step:i, ...st} : {type:"storyLine", step:i, ...st});
+    const un = UNITS[CU], ST = (un.stories && un.stories[Math.min(n, un.stories.length-1)]) || STORY;
+    return ST.map((st, i) => st.q ? {type:"storyQ", step:i, ...st} : {type:"storyLine", step:i, ...st});
   }
   const ex = [];
   sample(SENTENCES, 2).forEach(s => ex.push(tilesRuEx(s, SENTENCES)));
@@ -7285,6 +7316,7 @@ function unitBlock(u){
 function home(){
   if (L) L = null;
   document.body.classList.remove("popopen");
+  document.body.classList.toggle("xmode", COURSE==="xm");
   const wasHome = !!app.querySelector(".ublk"), keepY = window.scrollY;
   ensureCourse();
   const cur = currentLevel();
@@ -7296,6 +7328,7 @@ function home(){
   else if (S.lastDay===t0){ mood = "home"; msg = "Great work today! One more lesson?"; }
   else if (S.lastDay===y0){ mood = "hello"; msg = `${CC==="es" ? "¡Hola!" : "Приве́т!"} Keep your ${S.streak}-day streak going!`; }
   else { mood = "sleepy"; msg = "I missed you! Ready for a quick lesson?"; }
+  if (COURSE==="xm"){ mood = "hello"; msg = "Merry Christmas! Stories from Grandma and Grandpa’s house."; }
   app.innerHTML = `
     <div class="top">
       <button class="avbtn" id="whoBtn" aria-label="Switch learner">${avHTML(me().avatar, 32)}<span class="n">${esc(me().name)}</span><span class="cflag" aria-label="${LN()} course">${COURSE_FLAGS[COURSE]}</span></button>
@@ -7332,6 +7365,7 @@ function home(){
     <div class="pathbtns"><button class="myspot" id="mySpot" hidden>⬇ My spot</button></div>
     <div style="height:160px"></div>
     <p class="foot-note">Concept build for our family app. ${MN()} the chipmunk is Galina’s own character. Voices: Microsoft when connected in Settings, otherwise the phone’s own.</p>
+    ${seasonTabsHTML()}
     ${navHTML("home")}`;
   app.querySelectorAll("[data-level]").forEach(b => b.onclick = e => {
     e.stopPropagation(); const u = +b.dataset.unit, i = +b.dataset.level, lv = LEVELS[i], d = D(u), pc = UNITS[u].cls;
@@ -8631,13 +8665,13 @@ const RENDER = {
   },
   storyLine(ex){
     L.storyShown.push(ex); speaker = ex.who;
-    lessonShell(`<p class="prompt">${UNITS[CU].storyTitle}</p><div class="story">${storyHTML()}</div>`, `<button class="btn" id="go">Continue</button>`, true);
+    lessonShell(`<p class="prompt">${storyTitleNow()}</p><div class="story">${storyHTML()}</div>`, `<button class="btn" id="go">Continue</button>`, true);
     wireStory();
     speak(ex.ru, false, ex.who); $("#go").onclick = advance;
     storyScroll();
   },
   storyQ(ex){
-    lessonShell(`<p class="prompt">${UNITS[CU].storyTitle}</p><div class="story">${storyHTML(true)}</div>
+    lessonShell(`<p class="prompt">${storyTitleNow()}</p><div class="story">${storyHTML(true)}</div>
       <p class="prompt" style="font-size:20px">${esc(ex.q)}</p>
       <div class="opts">${ex.options.map((o,k) => `<button class="opt" data-k="${k}" aria-pressed="false">${/[а-яё]/i.test(o) ? `<span class="ru" style="font-size:22px">${o}</span>` : esc(o)}</button>`).join("")}</div>`, checkFooter(), true);
     wireStory();
@@ -8965,7 +8999,7 @@ function courseChoice(p){
       <button class="btn" data-pick="es" style="font-size:20px;background:#E8A21B;box-shadow:0 5px 0 #B87D10">🇪🇸 Spanish</button></div>`, true);
   bg.querySelectorAll("[data-pick]").forEach(b => b.onclick = () => { bg.remove(); sfx.pop(); enterCourse(p.id, b.dataset.pick); });
 }
-function ensureCourse(){ const c = P.current ? courseOf(P.current) : "ru"; if (COURSE !== c){ COURSE = c; S = withAz(loadS(P.current, c)); } if (CC !== COURSE) useCourse(COURSE); }
+function ensureCourse(){ if (COURSE==="xm") return; const c = P.current ? courseOf(P.current) : "ru"; if (COURSE !== c){ COURSE = c; S = withAz(loadS(P.current, c)); } if (CC !== COURSE) useCourse(COURSE); }
 function whoScreen(){
   save();
   app.innerHTML = `<div style="padding:22px 16px 40px">
@@ -9437,7 +9471,7 @@ window.addEventListener("appinstalled", () => { installPrompt = null; toast("М�
 /* ---------- Remove host-injected badges (e.g. “Powered by Netlify”) ---------- */
 function stripHostBadges(){
   /* The app only ever puts these directly on the page; anything else was added by the web host. */
-  const ours = el => el.id==="app" || (el.matches && el.matches(".sheet-bg,.updbar,.toast,.wpop,.confetti,.flystar,.peek,.perfect,.party,.badstart,script,style,link,noscript,meta,title"));
+  const ours = el => el.id==="app" || (el.matches && el.matches(".sheet-bg,.updbar,.toast,.wpop,.confetti,.flystar,.peek,.perfect,.party,.badstart,.seasongate,script,style,link,noscript,meta,title"));
   [...document.body.children].forEach(el => { if (!ours(el)) el.remove(); });
   [...document.documentElement.children].forEach(el => { if (el!==document.head && el!==document.body) el.remove(); });
 }
@@ -9445,7 +9479,7 @@ new MutationObserver(stripHostBadges).observe(document.documentElement, {childLi
 new MutationObserver(stripHostBadges).observe(document.body, {childList:true});
 setTimeout(stripHostBadges, 500); setTimeout(stripHostBadges, 2500);
 
-const APP_VERSION = "16.15.0 (December 10, 2026, 9:43 AM EST)";
+const APP_VERSION = "16.16.0 (December 10, 2026, 10:20 PM EST)";
 /* ---------- Full screen in the installed app: hides the phone’s bars after the first tap ---------- */
 function goFull(force){
   if (matchMedia("(display-mode: fullscreen)").matches) return;   /* Android opened it full screen: nothing to do, no message */
@@ -14196,6 +14230,243 @@ function useCourse(c){
 }
 /* run fn with another course's content loaded, then switch back */
 function withContent(c, fn){ const old = CC, oldU = CU; if (c===old) return fn(); useCourse(c); try { return fn(); } finally { useCourse(old); if (UNITS[oldU]) setUnit(oldU); } }
+/* ---------- 🎄 Seasonal specials (hidden behind a grown-up code) ----------
+   One entry per special. To hide a special for good set on:false (or give it from/to dates, "MM-DD", every year).
+   A new special = a new entry here + its own content set (see XM_UNITS below) + its own course id.
+   Each special keeps its own progress for every learner, separate from the Russian and Spanish courses. */
+const SEASONALS = [
+  {id:"xmas", course:"xm", on:true, label:"Christmas special", emoji:"🎄", code:"7791", from:null, to:null}
+];
+function seasonActive(s){
+  if (!s || !s.on) return false;
+  if (s.from && s.to){
+    const d = new Date(), m = String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+    return s.from <= s.to ? (m >= s.from && m <= s.to) : (m >= s.from || m <= s.to);   /* a window may wrap over New Year */
+  }
+  return true;
+}
+const seasonOf = course => SEASONALS.find(s => s.course === course);
+const SEASON_ICON = {xm:"🎄"};
+function seasonTabsHTML(){
+  if (COURSE === "xm") return "";
+  return SEASONALS.filter(seasonActive).map(s => `<button class="seasontab ${esc(s.id)}" data-season="${esc(s.id)}" aria-label="${esc(s.label)}, grown-ups only">
+    <i class="lights" aria-hidden="true"></i><i class="sp s1" aria-hidden="true">✦</i><i class="sp s2" aria-hidden="true">✧</i><i class="sp s3" aria-hidden="true">✦</i>
+    <span class="em">${s.emoji}</span><span class="tx">${esc(s.label)}</span></button>`).join("");
+}
+function wireSeasonTabs(){
+  app.querySelectorAll("[data-season]").forEach(b => b.onclick = () => { sfx.tap(); seasonGate(SEASONALS.find(s => s.id === b.dataset.season)); });
+}
+/* the code box: only digits count, so "7791" and "$7791" both open it */
+function seasonGate(s){
+  if (!s) return;
+  const bg = document.createElement("div"); bg.className = "seasongate";
+  bg.innerHTML = `<div class="sgbox" role="dialog" aria-label="Grown-ups only"><div class="sgem">${s.emoji}</div><h3>${esc(s.label)}</h3><p>Grown-ups only. Enter the code.</p>
+    <input id="sgIn" type="password" inputmode="numeric" autocomplete="off" maxlength="12" aria-label="Code"><div class="sgerr" id="sgErr" aria-live="polite"></div>
+    <div class="sgrow"><button class="btn ghost" id="sgNo">Cancel</button><button class="btn" id="sgOk">Open</button></div></div>`;
+  document.body.appendChild(bg);
+  const inp = bg.querySelector("#sgIn"), err = bg.querySelector("#sgErr");
+  const close = () => bg.remove();
+  const tryIt = () => {
+    if (inp.value.replace(/\D/g, "") === s.code){ close(); sfx.good(); enterSeason(s); }
+    else { err.textContent = "That is not the code."; inp.value = ""; bg.querySelector(".sgbox").classList.remove("shake"); void bg.offsetWidth; bg.querySelector(".sgbox").classList.add("shake"); sfx.bad(); }
+  };
+  bg.querySelector("#sgOk").onclick = tryIt; bg.querySelector("#sgNo").onclick = close;
+  inp.onkeydown = e => { if (e.key === "Enter") tryIt(); };
+  bg.onclick = e => { if (e.target === bg) close(); };
+  setTimeout(() => { try { inp.focus(); } catch(_){} }, 80);
+}
+const LEVELS_NORMAL = LEVELS.map(l => l.lessons), LEVELS_XM = [2, 2, 2, 3, 1];   /* a special has a few more stories than lessons */
+function setLevelCounts(c){ const a = c === "xm" ? LEVELS_XM : LEVELS_NORMAL; LEVELS.forEach((l, i) => l.lessons = a[i]); }
+function enterSeason(s){
+  if (!P.current) return;
+  try { save(); } catch(_){}
+  const C = COURSES[s.course]; if (!C) return;
+  L = null; COURSE = s.course; CC = "ru";
+  UNITS = C.units; UNIT_IDS = C.unitIds; ALLWORDS = UNIT_IDS.flatMap(u => UNITS[u].words); ALLSENT = UNIT_IDS.flatMap(u => UNITS[u].sentences);
+  GLOSS = C.gloss; LETTERS = C.letters; ABC = C.abc; ALPHA = C.alpha; ITEMS = C.items; SHOP_LINE = C.shopLine; WHO = C.who;
+  setLevelCounts(s.course);
+  S = withAz(loadS(P.current, s.course));
+  if (!S.xmInit){ S.xmInit = true; S.alpha = ALPHA.length; S.dayLessons = 0; S.itemsReset1 = true; }
+  setUnit(UNIT_IDS[0]); save(); home(); window.scrollTo(0, 0);
+}
+function leaveSeason(){
+  if (COURSE !== "xm" && !seasonOf(COURSE)) return;
+  try { save(); } catch(_){}
+  L = null; COURSE = courseOf(P.current); useCourse(COURSE); setLevelCounts(COURSE);
+  S = withAz(loadS(P.current, COURSE)); home(); window.scrollTo(0, 0);
+}
+const storyTitleNow = () => { const u = UNITS[CU]; return (u.storyTitles && L && u.storyTitles[L.n]) || u.storyTitle; };
+
+/* ---------- 🎄 Christmas special: two units for visiting Grandma and Grandpa ----------
+   The story people are the children and the grandparents (not Misha). Everything is taught in the same
+   words, sentences, speaking and story circles as the main course. Voices are added later; until then the
+   app falls back to the Microsoft or phone voice. */
+const R = s => s.replace(/'/g, "́");
+const xw = (id, ru, en, tr, pic) => ({id:"xm_" + id, ru:R(ru), en, tr, pic: pic ? `<img class='wp xm' src='img/${pic}.webp' alt=''>` : ""});
+const xs = (ru, en, set, src) => ({ru:R(ru), en, set, src});
+const xl = (who, ru, en) => ({who, ru:R(ru), en});
+const xq = (q, options, answer) => ({q, options, answer});
+Object.assign(AV, {
+  sasha: () => `<span class="xmav" style="background:#5B8DEF">С</span>`,
+  yeva: () => `<span class="xmav" style="background:#E0709A">Е</span>`,
+  tikhon: () => `<span class="xmav" style="background:#F0A81E">Т</span>`,
+  babushka: () => "👵",
+  dedushka: () => "👴"
+});
+Object.assign(WHO, {sasha:R("Са'ша"), yeva:R("Е'ва"), tikhon:R("Тихо'н"), babushka:R("Ба'бушка"), dedushka:R("Де'душка")});
+
+const XM_A = {
+  title:"At Grandma’s table", cls:"ux1", icon:"🍲", storyTitle:"Dinner at Grandma’s", storyTitles:["Dinner at Grandma’s", "After dinner", "Pancakes with Grandpa"],
+  doneLine:"You can ask for food, say you are full and help at Grandma’s table!",
+  words:[
+    xw("kasha", "ка'ша", "oatmeal (kasha)", "kasha", "0fa0f961ba71"),
+    xw("borsch", "борщ", "borscht", "borshch", "d6e743e1931c"),
+    xw("sup", "суп", "soup", "soop", "767939a0106e"),
+    xw("chyorny_hleb", "чёрный хлеб", "dark rye bread", "chyorny khleb", "deb2f1a916f1"),
+    xw("blinchiki", "бли'нчики", "little pancakes", "blinchiki", "9cfe3d17db0c"),
+    xw("smetana", "смета'на", "sour cream", "smyetana", "2c0059eb8282"),
+    xw("golodny", "голо'дный", "hungry (boy)", "galodny", ""),
+    xw("golodnaya", "голо'дная", "hungry (girl)", "galodnaya", "")
+  ],
+  groups:[["xm_kasha","xm_borsch","xm_sup","xm_chyorny_hleb"], ["xm_blinchiki","xm_smetana","xm_golodny","xm_golodnaya"]],
+  sentences:[
+    xs("О'чень вку'сно.", "It’s so yummy!", 0, "G"),
+    xs("Я хочу' ку'шать.", "I want to eat.", 0, "G"),
+    xs("Я голо'дный.", "I’m hungry. (boy)", 0, "G"),
+    xs("Я голо'дная.", "I’m hungry. (girl)", 0, "G"),
+    xs("Иди'те ку'шать!", "Come eat!", 0, "C"),
+    xs("Хо'чешь борщ?", "Want some borscht?", 0, "C"),
+    xs("Я нае'лся.", "I’m full. (boy)", 1, "G"),
+    xs("Я наела'сь.", "I’m full. (girl)", 1, "G"),
+    xs("Я помо'ю посу'ду.", "I’ll wash the dishes.", 1, "G"),
+    xs("Я подмету'.", "I’ll sweep.", 1, "G"),
+    xs("Я уберу' со стола'.", "I’ll clear the table.", 1, "G"),
+    xs("Спаси'бо, ба'бушка!", "Thank you, Grandma!", 1, "C"),
+    xs("Спаси'бо, де'душка!", "Thank you, Grandpa!", 1, "C")
+  ],
+  blankable:["вку'сно","ку'шать","голо'дный","голо'дная","борщ","посу'ду","подмету'","стола'","ба'бушка","де'душка"].map(R),
+  stories:[
+    [ xl("babushka","Иди'те ку'шать!","Come eat!"),
+      xl("tikhon","Ба'бушка, я хочу' ку'шать!","Grandma, I want to eat!"),
+      xl("tikhon","Что э'то?","What’s this?"),
+      xl("babushka","Э'то борщ. Хо'чешь?","This is borscht. Want some?"),
+      xl("tikhon","Да, хочу'!","Yes, I do!"),
+      xl("tikhon","Борщ… О'чень вку'сно!","Borscht… It’s so yummy!"),
+      xq("What does Tikhon want?", ["to eat","to sleep","to play"], 0),
+      xl("yeva","А я голо'дная. Что э'то? Суп?","And I’m hungry. What’s this? Soup?"),
+      xl("babushka","Нет, Е'ва, э'то не суп. Э'то ка'ша.","No, Yeva, that’s not soup. It’s kasha."),
+      xq("Is it soup?", ["Yes, it’s soup","No, it’s kasha","No, it’s borscht"], 1),
+      xl("sasha","Э'то чёрный хлеб?","Is this dark rye bread?"),
+      xl("babushka","Да, чёрный хлеб. И вот смета'на.","Yes, dark rye bread. And here’s sour cream."),
+      xl("dedushka","Приве'т! Я то'же хочу' ку'шать!","Hi! I want to eat too!"),
+      xl("babushka","Де'душка, вот борщ.","Grandpa, here’s borscht."),
+      xl("tikhon","Де'душка, э'то о'чень вку'сно!","Grandpa, this is so yummy!"),
+      xl("sasha","Да! О'чень вку'сно!","Yes! It’s so yummy!"),
+      xq("Who says it is yummy?", ["Tikhon and Sasha","Only Grandma","Nobody"], 0) ],
+    [ xl("tikhon","Я нае'лся!","I’m full!"),
+      xl("yeva","А я наела'сь. О'чень вку'сно, ба'бушка!","And I’m full. It was so yummy, Grandma!"),
+      xl("sasha","Ба'бушка, я помо'ю посу'ду.","Grandma, I’ll wash the dishes."),
+      xq("Who will wash the dishes?", ["Sasha","Yeva","Tikhon"], 0),
+      xl("yeva","А я уберу' со стола'.","And I’ll clear the table."),
+      xl("tikhon","А я подмету'!","And I’ll sweep!"),
+      xq("Who will sweep?", ["Sasha","Yeva","Tikhon"], 2),
+      xl("babushka","Спаси'бо, Са'ша! Спаси'бо, Е'ва! Спаси'бо, Тихо'н!","Thank you, Sasha! Thank you, Yeva! Thank you, Tikhon!") ],
+    [ xl("dedushka","Приве'т, Тихо'н! Как дела'?","Hi, Tikhon! How are you?"),
+      xl("tikhon","Хорошо', спаси'бо! Я голо'дный.","Good, thanks! I’m hungry."),
+      xl("dedushka","Вот бли'нчики. И вот смета'на. Хо'чешь?","Here are pancakes. And here’s sour cream. Want some?"),
+      xq("What does Grandpa have?", ["pancakes","soup","bread"], 0),
+      xl("tikhon","Бли'нчики! Да, хочу'!","Pancakes! Yes, please!"),
+      xl("tikhon","Спаси'бо, де'душка! О'чень вку'сно!","Thank you, Grandpa! It’s so yummy!"),
+      xq("What does Tikhon say to Grandpa?", ["Thank you","Goodbye","Sorry"], 0) ]
+  ],
+  chat:[["l",R("Иди'те ку'шать!"),"Come eat!"],["r",R("Ба'бушка, я хочу' ку'шать!"),"Grandma, I want to eat!"],["l",R("Хо'чешь борщ?"),"Want some borscht?"],["r",R("Да, хочу'! О'чень вку'сно!"),"Yes, I do! It’s so yummy!"],["l",R("Спаси'бо, ба'бушка!"),"Thank you, Grandma!"],["r",R("Я нае'лся. Я помо'ю посу'ду."),"I’m full. I’ll wash the dishes."]],
+  tips:["Boys say «голо'дный» and «нае'лся». Girls say «голо'дная» and «наела'сь».","«Ку'шать» is the friendly home word for “to eat”. Grandmas love it!","«Я помо'ю», «я подмету'», «я уберу'» all mean “I will…”. The word tells you it will happen soon."].map(R),
+  qa:[
+    {q:R("Что ты хо'чешь?"), hint:"Say: I want borscht", pic:"🍲", a:R("Я хочу' борщ.")},
+    {q:R("Ты хо'чешь ку'шать?"), hint:"Say: yes, I want to eat", pic:"🍽️", a:R("Да, я хочу' ку'шать.")},
+    {q:R("Вку'сно?"), hint:"Say: yes, it’s so yummy", pic:"😋", a:R("Да, о'чень вку'сно.")},
+    {q:R("Ты голо'дная?"), hint:"Say: yes, I’m hungry (girl)", pic:"🥣", a:R("Да, я голо'дная.")},
+    {q:R("Ты голо'дный?"), hint:"Say: yes, I’m hungry (boy)", pic:"🥣", a:R("Да, я голо'дный.")}
+  ]
+};
+XM_A.story = XM_A.stories[0];
+
+const XM_B = {
+  title:"Merry Christmas!", cls:"ux2", icon:"🎄", storyTitle:"Christmas morning", storyTitles:["Christmas morning", "Happy New Year!", "A call to Mom"],
+  doneLine:"You can wish Merry Christmas and Happy New Year, and thank Grandma and Grandpa!",
+  words:[
+    xw("rozhdestvo", "Рождество'", "Christmas", "razhdistvo", "762254a08288"),
+    xw("novy_god", "Но'вый год", "New Year", "noviy got", "03e50d6bf38e"),
+    xw("podarok", "пода'рок", "present", "padarak", "06ab3cad2eb3"),
+    xw("podarki", "пода'рки", "presents", "padarki", "82f188972f5a"),
+    xw("konfety", "конфе'ты", "candy", "kanfyety", "b0d46e2a09bc"),
+    xw("molodets", "молоде'ц", "well done, good job", "maladyets", ""),
+    xw("pozdravlyayu", "поздравля'ю", "I congratulate you", "pazdravlyayu", "")
+  ],
+  groups:[["xm_rozhdestvo","xm_novy_god","xm_podarok","xm_podarki"], ["xm_konfety","xm_molodets","xm_pozdravlyayu"]],
+  sentences:[
+    xs("С Рождество'м!", "Merry Christmas!", 0, "G"),
+    xs("С Но'вым го'дом!", "Happy New Year!", 0, "G"),
+    xs("Поздравля'ю с Рождество'м.", "Merry Christmas to you.", 0, "G"),
+    xs("Поздравля'ю с Но'вым го'дом.", "Happy New Year to you.", 0, "G"),
+    xs("Вот пода'рок.", "Here’s a present.", 1, "C"),
+    xs("Вот конфе'ты.", "Here’s some candy.", 1, "C"),
+    xs("Э'то мой пода'рок.", "This is my present.", 1, "C"),
+    xs("Де'душка, ты молоде'ц.", "Grandpa, you did a great job.", 1, "G")
+  ],
+  blankable:["Рождество'м","го'дом","Но'вым","пода'рок","конфе'ты","молоде'ц","поздравля'ю","Поздравля'ю"].map(R),
+  stories:[
+    [ xl("dedushka","Приве'т! С Рождество'м!","Hi! Merry Christmas!"),
+      xl("babushka","С Рождество'м, Са'ша! С Рождество'м, Е'ва! С Рождество'м, Тихо'н!","Merry Christmas, Sasha! Merry Christmas, Yeva! Merry Christmas, Tikhon!"),
+      xl("sasha","С Рождество'м, ба'бушка! С Рождество'м, де'душка!","Merry Christmas, Grandma! Merry Christmas, Grandpa!"),
+      xl("yeva","Поздравля'ю с Рождество'м!","Merry Christmas to you!"),
+      xl("tikhon","Что э'то? Э'то пода'рки?","What’s this? Are these presents?"),
+      xl("babushka","Да, э'то пода'рки! Вот твой пода'рок, Тихо'н.","Yes, these are presents! Here’s your present, Tikhon."),
+      xq("What are the things on the table?", ["presents","soup","books"], 0),
+      xl("tikhon","Спаси'бо, ба'бушка! Конфе'ты! О'чень вку'сно!","Thank you, Grandma! Candy! It’s so yummy!"),
+      xl("yeva","А э'то мой пода'рок?","And is this my present?"),
+      xl("babushka","Да, Е'ва. Вот твой пода'рок.","Yes, Yeva. Here’s your present."),
+      xl("sasha","Де'душка, вот твой пода'рок.","Grandpa, here’s your present."),
+      xl("dedushka","Кни'га! Спаси'бо, Са'ша!","A book! Thank you, Sasha!"),
+      xq("What does Grandpa get?", ["a book","candy","a phone"], 0),
+      xl("dedushka","А вот бли'нчики! Хо'чешь, Тихо'н?","And here are pancakes! Want some, Tikhon?"),
+      xl("tikhon","Да, хочу'! О'чень вку'сно! Де'душка, ты молоде'ц!","Yes, please! It’s so yummy! Grandpa, you did a great job!"),
+      xq(R("Who is a «молоде'ц»?"), ["Grandpa","Sasha","Yeva"], 0) ],
+    [ xl("sasha","Ба'бушка, де'душка, поздравля'ю с Но'вым го'дом!","Grandma, Grandpa, Happy New Year to you!"),
+      xl("babushka","Спаси'бо, Са'ша! С Но'вым го'дом!","Thank you, Sasha! Happy New Year!"),
+      xl("yeva","С Но'вым го'дом, де'душка!","Happy New Year, Grandpa!"),
+      xl("dedushka","С Но'вым го'дом, Е'ва! Поздравля'ю!","Happy New Year, Yeva! Congratulations!"),
+      xq("What do they say?", [R("С Но'вым го'дом!"), R("Приве'т!"), R("Пока'!")], 0),
+      xl("tikhon","С Но'вым го'дом! С Рождество'м!","Happy New Year! Merry Christmas!"),
+      xl("dedushka","Тихо'н, ты хо'чешь конфе'ты?","Tikhon, do you want some candy?"),
+      xl("tikhon","Да, хочу'! Спаси'бо, де'душка!","Yes, please! Thank you, Grandpa!"),
+      xq("What does Grandpa offer Tikhon?", ["candy","soup","bread"], 0) ],
+    [ xl("tikhon","Ма'ма, приве'т! С Рождество'м!","Mom, hi! Merry Christmas!"),
+      xl("mama","Приве'т, Тихо'н! С Рождество'м! Как дела'?","Hi, Tikhon! Merry Christmas! How are you?"),
+      xl("tikhon","Хорошо', спаси'бо! Ба'бушка и де'душка здесь.","Good, thanks! Grandma and Grandpa are here."),
+      xq("Who is Tikhon calling?", ["Mom","Grandma","Sasha"], 0),
+      xl("yeva","Ма'ма, э'то я! Поздравля'ю с Но'вым го'дом!","Mom, it’s me! Happy New Year to you!"),
+      xl("mama","Спаси'бо, Е'ва! С Но'вым го'дом!","Thank you, Yeva! Happy New Year!"),
+      xl("tikhon","Ма'ма, пода'рки! Конфе'ты! Вку'сно!","Mom, presents! Candy! Yummy!"),
+      xl("mama","Отли'чно! Пока'!","Great! Bye!"),
+      xl("tikhon","Пока', ма'ма!","Bye, Mom!"),
+      xq("How is Tikhon?", ["good","bad","sleepy"], 0) ]
+  ],
+  chat:[["l",R("С Рождество'м!"),"Merry Christmas!"],["r",R("С Рождество'м, ба'бушка!"),"Merry Christmas, Grandma!"],["l",R("Вот пода'рок."),"Here’s a present."],["r",R("Спаси'бо! Конфе'ты!"),"Thank you! Candy!"],["l",R("С Но'вым го'дом!"),"Happy New Year!"],["r",R("Поздравля'ю! Де'душка, ты молоде'ц!"),"Congratulations! Grandpa, you did a great job!"]],
+  tips:["«С Рождество'м!» is short for “Congratulations on Christmas!”. Add «Поздравля'ю» (I congratulate you) to make it warmer.","«С Но'вым го'дом!» works the same way for New Year.","«Молоде'ц» is how Russians say “well done!”. It works for boys and girls.","«Пода'рок» is one present, «пода'рки» is many."].map(R),
+  qa:[
+    {q:R("Что э'то?"), hint:"Say: here’s a present", pic:"🎁", a:R("Вот пода'рок.")},
+    {q:R("Хо'чешь конфе'ты?"), hint:"Say: yes, I want some. Thank you!", pic:"🍬", a:R("Да, хочу'. Спаси'бо!")},
+    {q:R("Поздравля'ю с Рождество'м!"), hint:"Say: thank you, Merry Christmas", pic:"🎄", a:R("Спаси'бо! С Рождество'м!")}
+  ]
+};
+XM_B.story = XM_B.stories[0];
+const XM_UNITS = {1:XM_A, 2:XM_B};
+/* tap-translations for the words of the Christmas special */
+const XM_GLOSS_EXTRA = {"борщ": "borscht (beet soup)", "борщ…": "borscht (beet soup)", "блинчики": "little pancakes", "сметана": "sour cream", "голодный": "hungry (boy)", "голодная": "hungry (girl)", "кушать": "to eat (a friendly home word)", "идите": "come, go (said to several people) · «идите кушать» = come eat", "наелся": "I’m full (boy)", "наелась": "I’m full (girl)", "помою": "I’ll wash", "посуду": "the dishes", "подмету": "I’ll sweep", "уберу": "I’ll clear away", "со": "off, from · «со стола» = off the table", "стола": "table · «со стола» = off the table", "ева": "Yeva (a girl’s name)", "саша": "Sasha (a boy’s name)", "тихон": "Tikhon (a boy’s name)", "рождество": "Christmas", "год": "year · «Новый год» = New Year", "подарок": "present", "подарки": "presents", "конфеты": "candy", "молодец": "well done, good job", "поздравляю": "I congratulate you", "с": "with, on · «с Рождеством!» = Merry Christmas!", "рождеством": "Christmas · «с Рождеством!» = Merry Christmas!", "новым": "new · «с Новым годом!» = Happy New Year!", "годом": "year · «с Новым годом!» = Happy New Year!"};
+const XM_GLOSS = Object.assign({}, COURSES.ru.gloss, XM_GLOSS_EXTRA);
+COURSES.xm = {units:XM_UNITS, unitIds:[1,2], gloss:XM_GLOSS, letters:COURSES.ru.letters, abc:COURSES.ru.abc, alpha:COURSES.ru.alpha, items:COURSES.ru.items, shopLine:COURSES.ru.shopLine, who:COURSES.ru.who};
+
 /* ---------- Tablet: when installed on a big screen, the whole layout scales up to fill it (phones stay as they are) ---------- */
 function fitScreen(force){
   const st = force || matchMedia("(display-mode: standalone)").matches || matchMedia("(display-mode: fullscreen)").matches || navigator.standalone;
