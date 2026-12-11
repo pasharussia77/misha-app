@@ -9517,7 +9517,7 @@ new MutationObserver(stripHostBadges).observe(document.documentElement, {childLi
 new MutationObserver(stripHostBadges).observe(document.body, {childList:true});
 setTimeout(stripHostBadges, 500); setTimeout(stripHostBadges, 2500);
 
-const APP_VERSION = "16.23.1 (December 11, 2026, 4:20 PM EST)";
+const APP_VERSION = "16.23.2 (December 11, 2026, 4:39 PM EST)";
 /* ---------- Full screen in the installed app: hides the phone’s bars after the first tap ---------- */
 function goFull(force){
   if (matchMedia("(display-mode: fullscreen)").matches) return;   /* Android opened it full screen: nothing to do, no message */
@@ -14350,7 +14350,7 @@ const xs = (ru, en, set, src) => ({ru:R(ru), en, set, src});
 const xl = (who, ru, en) => ({who, ru:R(ru), en});
 const xq = (q, options, answer) => ({q, options, answer});
 /* faces: three frames per character (closed, half open, open); the talking animation swaps them */
-const FACE_IMG = {dedushka:"dedushka2"};
+const FACE_IMG = {dedushka:"dedushka3"};
 const FACE_WHO = ["sasha", "yeva", "tikhon", "babushka", "dedushka"];
 const faceHTML = (who, act) => FACE_WHO.includes(who) ? `<span class="xmface${act ? " act" : ""}" data-who="${who}" data-f="0">${[0,1,2].map(k => `<img src="img/xf_${FACE_IMG[who] || who}_${k}.webp" alt="" draggable="false">`).join("")}</span>` : who === "dedushka" ? `<span class="xmav" style="background:none"></span>` : "";
 const bodyHTML = (who, act) => FACE_WHO.includes(who) ? `<span class="xmbody xmface${act ? " act" : ""}" data-who="${who}" data-f="0">${[0,1,2].map(k => `<img src="img/xb_${FACE_IMG[who] || who}_${k}.webp" alt="" draggable="false">`).join("")}</span>` : `<span class="xmbody xmoji"></span>`;
@@ -14519,9 +14519,9 @@ COURSES.xm = {units:XM_UNITS, unitIds:[1,2,3,4,5,6,7], gloss:XM_GLOSS, letters:C
     if (!wantOn) return;
     let up = true;
     (function step(){
-      const f = up ? (Math.random() < .55 ? 2 : 1) : (Math.random() < .4 ? 0 : 1);
+      const f = up ? (Math.random() < .22 ? 2 : 1) : (Math.random() < .45 ? 0 : 1);   /* calm: mostly the small opening, the wide one only now and then */
       document.querySelectorAll(`.xmface.act[data-who="${speaker}"]`).forEach(e => e.dataset.f = f);
-      up = !up; xmT = setTimeout(step, 100 + Math.random() * 80);
+      up = !up; xmT = setTimeout(step, 170 + Math.random() * 110);
     })();
   };
   const go = on => { clearTimeout(xmT); wantOn = on; frame(); };
