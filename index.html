@@ -990,18 +990,28 @@ body.xmode #app{background:transparent}
 .dline .den[hidden],#dhe[hidden]{display:none!important}
 .dline .dtap{display:block;font-style:italic;font-size:13px;color:var(--muted);opacity:.75;margin-top:4px;border-top:1px dashed #E2C98A;padding-top:4px}.dline .dtap[hidden],#dht[hidden]{display:none!important}
 
-.xmload{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(251,243,228,.97);animation:xlIn .25s ease-out}
+.xmload{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:#FBF3E4;animation:xlIn .25s ease-out}
 @keyframes xlIn{from{opacity:0}to{opacity:1}}
 .xl-box{text-align:center;padding:24px;max-width:300px;display:flex;flex-direction:column;align-items:center;gap:8px;font-family:var(--font-head)}
 .xl-box b{font-size:20px;color:#5A3A22}.xl-box small{color:var(--muted);font-size:14px}
-.xl-scene{position:relative;width:230px;height:100px;overflow:hidden;margin-bottom:6px}
-.xl-scene span{position:absolute;bottom:4px;font-size:46px;line-height:1}
-.xl-tree{right:6px;font-size:54px!important;animation:xlSway 2.4s ease-in-out infinite;transform-origin:50% 100%}
-.xl-mish{left:0;animation:xlRun 2.4s ease-in-out infinite}
-.xl-nut{font-size:26px!important;animation:xlNut 2.4s ease-in-out infinite}
-@keyframes xlRun{0%{left:-10px;transform:translateY(0) scaleX(1)}12%{transform:translateY(-16px)}24%{transform:translateY(0)}36%{transform:translateY(-16px)}48%{transform:translateY(0)}60%{transform:translateY(-16px)}72%{transform:translateY(0)}100%{left:132px;transform:translateY(0)}}
-@keyframes xlNut{0%,70%{left:150px;opacity:1;transform:translateY(0) rotate(0)}85%{left:160px;transform:translateY(-14px) rotate(90deg)}100%{left:172px;opacity:0;transform:translateY(0) rotate(180deg)}}
-@keyframes xlSway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.xl-scene{position:relative;width:300px;height:172px;overflow:hidden;margin-bottom:8px}
+.xl-scene img{position:absolute;display:block;pointer-events:none}
+.xl-snow i{position:absolute;top:-8px;width:var(--s);height:var(--s);border-radius:50%;background:#fff;box-shadow:0 0 3px rgba(150,170,200,.6);animation:xlFall 3s linear infinite}
+@keyframes xlFall{to{transform:translate(14px,190px)}}
+.xl-ground{position:absolute;left:-30px;right:-30px;bottom:0;height:54px;border-radius:50% 50% 0 0/100% 100% 0 0;background:linear-gradient(#fff,#F1E8D5);box-shadow:0 -2px 0 #E7DAC0}
+.xl-t{bottom:34px;animation:xlSway 2.6s ease-in-out infinite;transform-origin:50% 100%}
+.xl-t.t1{right:4px;width:56px}
+@keyframes xlSway{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+.xl-mish{position:absolute;left:4px;bottom:20px;width:98px;height:98px;animation:xlBob .6s ease-in-out infinite}
+.xl-mish img{left:0;top:0;width:100%;opacity:0;animation:xlPose 1.2s linear infinite}
+@keyframes xlPose{0%,24.9%{opacity:1}25%,100%{opacity:0}}
+@keyframes xlBob{0%,100%{transform:translateY(0) scale(1,1)}45%{transform:translateY(-9px) scale(.98,1.03)}90%{transform:translateY(0) scale(1.03,.96)}}
+.xl-sled{position:absolute;left:96px;bottom:22px;width:140px;height:96px;transition:transform .8s cubic-bezier(.6,0,1,.7)}
+.xl-sled.go{transform:translateX(230px)}
+.xl-sl{left:0;bottom:0;width:100%;position:absolute;z-index:1}.xl-fr{z-index:3;clip-path:inset(46% 0 0 0)}
+.xl-g{width:36px;z-index:2;opacity:0;transform:translate(-80px,-30px) scale(.5) rotate(-25deg);transition:opacity .2s,transform .55s cubic-bezier(.3,1.7,.5,1)}
+.xl-g.on{opacity:1;transform:none}
+.xl-g.g1{left:18px;bottom:44px}.xl-g.g2{left:54px;bottom:48px}.xl-g.g3{left:92px;bottom:46px}.xl-g.g4{left:38px;bottom:70px;width:38px}
 .xl-bar{width:220px;height:12px;border-radius:8px;background:#E8D9BC;overflow:hidden;margin-top:6px}
 .xl-bar i{display:block;height:100%;width:0;border-radius:8px;background:linear-gradient(90deg,#DA6B2B,#E2A93B);transition:width .2s}
 .xl-cnt{font-size:12px;color:var(--muted);min-height:14px}
@@ -9536,7 +9546,7 @@ new MutationObserver(stripHostBadges).observe(document.documentElement, {childLi
 new MutationObserver(stripHostBadges).observe(document.body, {childList:true});
 setTimeout(stripHostBadges, 500); setTimeout(stripHostBadges, 2500);
 
-const APP_VERSION = "16.25.0 (December 11, 2026, 6:02 PM EST)";
+const APP_VERSION = "16.25.1 (December 11, 2026, 6:15 PM EST)";
 /* ---------- Full screen in the installed app: hides the phone’s bars after the first tap ---------- */
 function goFull(force){
   if (matchMedia("(display-mode: fullscreen)").matches) return;   /* Android opened it full screen: nothing to do, no message */
@@ -14633,13 +14643,26 @@ startLesson = function(level, u = CU){
   if (COURSE !== "xm" || !xmOnline()) return _startLesson(level, u);
   const un = UNITS[u]; if (!un || xmReady.has(un)) return _startLesson(level, u);
   const ov = document.createElement("div"); ov.className = "xmload";
-  ov.innerHTML = `<div class="xl-box"><div class="xl-scene"><span class="xl-tree">🎄</span><span class="xl-mish">🐿️</span><span class="xl-nut">🌰</span></div><b>Misha is packing your voices…</b><small>Only the first time. Next time it opens at once!</small><div class="xl-bar"><i></i></div><div class="xl-cnt"></div></div>`;
+  const im = (h, c) => `<img class="${c}" src="img/${h}.webp" alt="" draggable="false">`;
+  ov.innerHTML = `<div class="xl-box"><div class="xl-scene">
+    <div class="xl-snow">${Array.from({length:14}, (_, k) => `<i style="left:${(k * 7.3 + 3) % 100}%;animation-delay:${-(k * 0.37) % 3}s;animation-duration:${2.6 + (k % 4) * .5}s;--s:${3 + k % 3}px"></i>`).join("")}</div>
+    ${im("9c90c05ae283", "xl-t t1")}<div class="xl-ground"></div>
+    <div class="xl-sled">${["65d7e7d78fee", "b15d206ac1fc", "14725eeb0dbe", "1a95b137934a"].map((h, k) => im(h, "xl-g g" + (k + 1))).join("")}${im("07cce3586aef", "xl-sl")}${im("07cce3586aef", "xl-sl xl-fr")}</div>
+    <div class="xl-mish">${["0bb7c3cf1422", "3c822a51cf86", "587b12b425f1", "3c822a51cf86"].map((h, k) => `<img src="img/${h}.webp" alt="" draggable="false" style="animation-delay:${k * .3}s">`).join("")}</div>
+  </div><b>Misha is packing your voices…</b><small>Only the first time. Next time it opens at once!</small><div class="xl-bar"><i></i></div><div class="xl-cnt"></div></div>`;
   document.body.appendChild(ov);
-  const bar = ov.querySelector(".xl-bar i"), cnt = ov.querySelector(".xl-cnt");
-  const t0 = Date.now(); let finished = false;
-  const fin = () => { if (finished) return; finished = true; xmReady.add(un); const wait = Math.max(0, 900 - (Date.now() - t0)); setTimeout(() => { ov.remove(); _startLesson(level, u); }, wait); };
+  const bar = ov.querySelector(".xl-bar i"), cnt = ov.querySelector(".xl-cnt"), gifts = [...ov.querySelectorAll(".xl-g")], sled = ov.querySelector(".xl-sled");
+  let shown = 0, finished = false;
+  const fill = f => { const want = Math.floor(f * 4.2); while (shown < Math.min(4, want)) gifts[shown++].classList.add("on"); };
+  const fin = () => {
+    if (finished) return; finished = true; xmReady.add(un);
+    bar.style.width = "100%"; ov.querySelector("b").textContent = "All packed! 🎁";
+    const rest = gifts.slice(shown); rest.forEach((g, k) => setTimeout(() => g.classList.add("on"), 120 * k));
+    setTimeout(() => sled.classList.add("go"), 700 + 120 * rest.length);
+    setTimeout(() => { ov.remove(); _startLesson(level, u); }, 1500 + 120 * rest.length);
+  };
   setTimeout(fin, 40000);   /* never trap the learner on a bad connection */
-  xmEnsure(un, (d, n) => { bar.style.width = (n ? Math.round(100 * d / n) : 100) + "%"; cnt.textContent = n ? `${d} of ${n}` : ""; }).then(fin, fin);
+  xmEnsure(un, (d, n) => { const f = n ? d / n : 1; bar.style.width = Math.round(100 * f) + "%"; cnt.textContent = n ? `${d} of ${n}` : ""; if (!finished) fill(f); }).then(fin, fin);
 };
 const _buildLessonBase = buildLesson;
 buildLesson = function(level, n){
