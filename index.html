@@ -987,6 +987,8 @@ body.xmode #app{background:transparent}
 .dhl .dav{width:38px;height:38px}.dhl .dbub{flex:0 1 auto;max-width:78%}.dhl .dbub b{font-size:17px}
 .dfocus{height:0}
 
+.dline .den[hidden],#dhe[hidden]{display:none!important}
+
 </style>
 <script>
 /* While Android's bars slide in and out the window resizes many times a second. The page used to re-lay itself out on every
@@ -9517,7 +9519,7 @@ new MutationObserver(stripHostBadges).observe(document.documentElement, {childLi
 new MutationObserver(stripHostBadges).observe(document.body, {childList:true});
 setTimeout(stripHostBadges, 500); setTimeout(stripHostBadges, 2500);
 
-const APP_VERSION = "16.24.0 (December 11, 2026, 5:38 PM EST)";
+const APP_VERSION = "16.24.1 (December 11, 2026, 5:47 PM EST)";
 /* ---------- Full screen in the installed app: hides the phone’s bars after the first tap ---------- */
 function goFull(force){
   if (matchMedia("(display-mode: fullscreen)").matches) return;   /* Android opened it full screen: nothing to do, no message */
@@ -14345,7 +14347,8 @@ const storyTitleNow = () => { const u = UNITS[CU]; return (u.storyTitles && L &&
    words, sentences, speaking and story circles as the main course. Voices are added later; until then the
    app falls back to the Microsoft or phone voice. */
 const R = s => s.replace(/'/g, "́");
-const xw = (id, ru, en, tr, pic) => ({id:"xm_" + id, ru:R(ru), en, tr, pic: pic ? `<img class='wp xm' src='img/${pic}.webp' alt=''>` : ""});
+const XPIC = {"podarki": "82f188972f5a", "smetana": "2c0059eb8282", "sup": "767939a0106e", "blinchiki": "9cfe3d17db0c", "novy_god": "03e50d6bf38e", "kasha": "0fa0f961ba71", "konfety": "b0d46e2a09bc", "rozhdestvo": "762254a08288", "borsch": "d6e743e1931c", "golubtsy": "4a58ec31fe16", "podarok": "06ab3cad2eb3", "chyorny_hleb": "deb2f1a916f1"};
+const xw = (id, ru, en, tr, pic) => ({id:"xm_" + id, ru:R(ru), en, tr, pic: pic && XPIC[pic] ? `<img class='wp xm' src='img/${XPIC[pic]}.webp' alt=''>` : ""});
 const xs = (ru, en, set, src) => ({ru:R(ru), en, set, src});
 const xl = (who, ru, en) => ({who, ru:R(ru), en});
 const xq = (q, options, answer) => ({q, options, answer});
@@ -14373,7 +14376,7 @@ const XW = {};
  ["konfety","конфе'ты","candy","kanfyety","konfety"], ["kushay","ку'шай","eat! (say it to one person)","kooshay",""], ["potom","пото'м","later, after","patom",""],
  ["davay","дава'й","let’s, come on","davai",""], ["pomenyaemsya","поменя'емся","let’s swap","pamenyayemsya",""], ["beri","бери'","take!","beri",""],
  ["day","дай","give!","dai",""], ["est","есть","(I) have, there is","yest",""]
-].forEach(([id, ru, en, tr, pic]) => XW[id] = xw(id, ru, en, tr, pic ? "{{PIC:" + pic + "}}" : ""));
+].forEach(([id, ru, en, tr, pic]) => XW[id] = xw(id, ru, en, tr, pic));
 
 /* ---------- the seven dialogues: one unit each. A line is who + one or more [Russian, English] sentences ---------- */
 const DL = (who, ...p) => ({who, p});
@@ -14649,7 +14652,8 @@ Object.assign(RENDER, {
     if (ex.prev) speak(ex.prev.t, false, ex.prev.who);
   },
   dlgHear(ex){
-    lessonShell(`<p class="prompt">${WHO[ex.who]} says…</p>${ex.hist ? ex.hist : ""}${dlgCtxHTML({who:ex.who, t:ex.t})}<div class="sub" style="text-align:center">${esc(ex.e)}</div>`, `<button class="btn" id="go">Continue</button>`);
+    lessonShell(`<p class="prompt">${WHO[ex.who]} says…</p>${ex.hist ? ex.hist : ""}${dlgCtxHTML({who:ex.who, t:ex.t})}<div class="sub" id="dhe" hidden style="text-align:center">${esc(ex.e)}</div>`, `<button class="btn" id="go">Continue</button>`);
+    app.querySelectorAll(".dbub").forEach(b => b.addEventListener("click", () => { const d = $("#dhe"); if (d) d.hidden = false; }));
     wireHear(); if (ex.hist) focusNow(); speak(ex.t, false, ex.who); $("#go").onclick = advance;
   },
   dlgDone(ex){
