@@ -980,7 +980,7 @@ body.xmode #app{background:transparent}
 .xmbody.xmoji{display:flex;align-items:center;justify-content:center;font-size:54px;width:80px;height:80px}
 .dline.sr .dbub{text-align:left}
 /* lines appear one by one; earlier lines stay above */
-.dline.fresh{animation:dfade .35s ease-out}@keyframes dfade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.dline.fresh{animation:dfade .35s ease-out}@keyframes dfade{from{opacity:0}to{opacity:1}}
 .dpad{height:55vh}
 .dhist{display:flex;flex-direction:column;gap:8px;margin:0 0 12px}
 .dhl{display:flex;align-items:flex-end;gap:8px}.dhl.sr{flex-direction:row-reverse}
@@ -9517,7 +9517,7 @@ new MutationObserver(stripHostBadges).observe(document.documentElement, {childLi
 new MutationObserver(stripHostBadges).observe(document.body, {childList:true});
 setTimeout(stripHostBadges, 500); setTimeout(stripHostBadges, 2500);
 
-const APP_VERSION = "16.23.2 (December 11, 2026, 4:39 PM EST)";
+const APP_VERSION = "16.24.0 (December 11, 2026, 5:38 PM EST)";
 /* ---------- Full screen in the installed app: hides the phone’s bars after the first tap ---------- */
 function goFull(force){
   if (matchMedia("(display-mode: fullscreen)").matches) return;   /* Android opened it full screen: nothing to do, no message */
@@ -14566,12 +14566,16 @@ function sentenceLesson(list, un){
   return ex;
 }
 /* The Christmas voices are loaded when the app opens (into memory and the saved copy), so a tap plays at once */
-const xmMem = new Map();
+const xmMem = new Map(), xmImgs = [];
 let xmWarmStarted = false;
 async function xmWarmAll(){
   try {
     if (xmWarmStarted || !/^https?:/.test(location.protocol) || !navigator.onLine) return;
     xmWarmStarted = true;
+    /* faces and bodies first (small), kept in memory and decoded, so they are there the moment a bubble appears */
+    const imgs = [];
+    FACE_WHO.forEach(w => [0, 1, 2].forEach(k => ["xf", "xb"].forEach(t => imgs.push(`img/${t}_${FACE_IMG[w] || w}_${k}.webp`))));
+    await Promise.all(imgs.map(u => { const im = new Image(); xmImgs.push(im); im.src = u; return im.decode ? im.decode().catch(() => {}) : Promise.resolve(); }));
     vpLoad("ru"); await VP.ru.ready; const o = VP.ru; if (!o || !o.maps) return;
     const find = (text, slow, who) => { const ks = vVariants(VKEY(text)), look = r => { const m = o.maps[r]; if (!m) return null; for (const k of ks){ const id = m.get(k); if (id) return id; } return null; };
       return (slow && look("teacher_slow")) || (who && who !== "teacher" && look(who)) || look("teacher"); };
@@ -14627,7 +14631,7 @@ Object.assign(RENDER, {
       box.insertAdjacentHTML("beforeend", `<div class="dline ${side ? "sl" : "sr"} fresh"><span class="dfig">${bodyHTML(l.who)}</span><button class="dbub"><small>${WHO[l.who]}</small><b class="ru">${esc(l.t)}</b><em class="den" hidden>${esc(l.e)}</em></button></div>`);
       const r = box.lastElementChild;
       r.querySelector(".dbub").onclick = () => { r.querySelector(".den").hidden = false; mark(r); speak(l.t, false, l.who); };
-      mark(r); scrollTo38(r); speak(l.t, false, l.who);
+      mark(r); requestAnimationFrame(() => { const y = Math.max(0, r.getBoundingClientRect().top + window.scrollY - innerHeight * .36); window.scrollTo({top:y, behavior:"smooth"}); }); speak(l.t, false, l.who);   /* one calm scroll, no slide-in, so nothing jumps */
       $("#go").textContent = i === n - 1 ? "Continue" : "Next line";
     };
     add(0);

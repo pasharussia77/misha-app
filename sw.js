@@ -1,7 +1,7 @@
 /* Mishaling helper: the app opens straight from the copy saved on the phone (fast, and works offline).
    The app checks for a newer version in the background and offers an Update button.
    Pictures and voices are kept in their own stores, so app updates don't download them again. */
-const CACHE = "misha-app-v97";
+const CACHE = "misha-app-v98";
 const VCACHE = "mishaling-voices-v2";   /* voice clips (v2: original quality) */
 const ICACHE = "mishaling-img-v1";      /* pictures */
 const CORE = ["./", "./index.html", "./manifest.json", "./mishaling-192.png", "./mishaling-512.png", "./mishaling-maskable-512.png", "./mishaling-apple-touch.png"];
@@ -25,7 +25,7 @@ self.addEventListener("fetch", e => {
   const fonts = /fonts\.(googleapis|gstatic)\.com$/.test(u.host);
   if (!mine && !fonts) return;
   if (mine && /\/voices\/[a-z]+\/[0-9a-f]+\.mp3$/.test(u.pathname)) return keep(e, VCACHE);
-  if (mine && /\/img\/[0-9a-f]+\.webp$/.test(u.pathname)) return keep(e, ICACHE);
+  if (mine && /\/img\/([0-9a-f]+|x[fb]_[a-z0-9]+_[0-2])\.webp$/.test(u.pathname)) return keep(e, ICACHE);   /* Christmas faces and bodies too: kept across updates, so a changed picture needs a NEW file name */
   if (mine && /\/voices\/[a-z]+\/index\.json$/.test(u.pathname)){
     /* the list of voice clips: newest when online, saved copy offline */
     e.respondWith(fetch(req, {cache: "no-store"}).then(res => {
