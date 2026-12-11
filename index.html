@@ -957,6 +957,19 @@ body.xmode #app{background:transparent}
 .rolebtn{appearance:none;border:2px solid #E2C98A;background:#fff;border-radius:18px;padding:14px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;font:inherit;font-size:18px;position:relative;cursor:pointer}
 .rolebtn .dav{width:56px;height:56px}.rolebtn.done{border-color:#1F7A4D;background:#EAF6EE}.rolebtn i{position:absolute;top:6px;right:10px;color:#1F7A4D;font-style:normal;font-weight:800}
 .dav{font-size:30px;line-height:1;align-items:center;justify-content:center}.rolebtn .dav{font-size:48px}
+/* talking faces and dialogue screens */
+.xmface{position:relative;display:block;width:100%;height:100%;border-radius:22%;overflow:hidden;background:#fff}
+.xmface img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;pointer-events:none}
+.xmface img:first-child{opacity:1}
+.xmface[data-f="1"] img:nth-child(2),.xmface[data-f="2"] img:nth-child(2),.xmface[data-f="2"] img:nth-child(3){opacity:1}
+.dav.big{width:54px;height:54px}.dav.huge{width:84px;height:84px}
+.dpa{text-align:center;margin:0 0 10px}.dpa .btn{width:auto;display:inline-block;padding:8px 22px;font-size:16px}
+.dlg{display:flex;flex-direction:column;gap:10px;margin:6px 0 90px}
+.dline{display:flex;align-items:flex-end;gap:8px;transition:transform .15s}.dline.on{transform:scale(1.02)}
+.dline .dbub{flex:1;border:2px solid transparent}.dline.on .dbub{border-color:#E2A93B;background:#FFF8E3}
+.dline .dbub small{display:block;font-weight:700;opacity:.7;font-size:13px}
+.dline .den{display:block;font-style:normal;color:var(--muted);font-size:15px;margin-top:4px;border-top:1px dashed #E2C98A;padding-top:4px}
+.dhear{display:flex;align-items:center;gap:14px}.dhear .btn{width:auto;display:inline-block;padding:8px 16px;font-size:15px;margin-top:6px}
 
 </style>
 <script>
@@ -9488,7 +9501,7 @@ new MutationObserver(stripHostBadges).observe(document.documentElement, {childLi
 new MutationObserver(stripHostBadges).observe(document.body, {childList:true});
 setTimeout(stripHostBadges, 500); setTimeout(stripHostBadges, 2500);
 
-const APP_VERSION = "16.19.1 (December 11, 2026, 8:46 AM EST)";
+const APP_VERSION = "16.20.0 (December 11, 2026, 1:00 PM EST)";
 /* ---------- Full screen in the installed app: hides the phone’s bars after the first tap ---------- */
 function goFull(force){
   if (matchMedia("(display-mode: fullscreen)").matches) return;   /* Android opened it full screen: nothing to do, no message */
@@ -14287,8 +14300,9 @@ function seasonGate(s){
   bg.onclick = e => { if (e.target === bg) close(); };
   setTimeout(() => { try { inp.focus(); } catch(_){} }, 80);
 }
-const LEVELS_NORMAL = LEVELS.map(l => l.lessons), LEVELS_XM = [2, 2, 2, 4, 1];   /* a special has a few more stories than lessons */
-function setLevelCounts(c){ const a = c === "xm" ? LEVELS_XM : LEVELS_NORMAL; LEVELS.forEach((l, i) => l.lessons = a[i]); }
+const LEVELS_NORMAL = LEVELS.map(l => l.lessons), LEVELS_XM = [1, 3, 1, 1, 1];   /* a special: one unit per dialogue */
+const LEVEL_META_NORMAL = LEVELS.map(l => ({title:l.title, icon:l.icon})), LEVEL_META_XM = [{title:"Dialogue", icon:"💬"}, {title:"New words", icon:"✨"}, {title:"Hear & repeat", icon:"👂"}, {title:"Say it", icon:"🎙️"}, {title:"Unit review", icon:"🏆"}];
+function setLevelCounts(c){ const a = c === "xm" ? LEVELS_XM : LEVELS_NORMAL, m = c === "xm" ? LEVEL_META_XM : LEVEL_META_NORMAL; LEVELS.forEach((l, i) => { l.lessons = a[i]; l.title = m[i].title; l.icon = m[i].icon; }); }
 function enterSeason(s){
   if (!P.current) return;
   try { save(); } catch(_){}
@@ -14298,6 +14312,7 @@ function enterSeason(s){
   GLOSS = C.gloss; LETTERS = C.letters; ABC = C.abc; ALPHA = C.alpha; ITEMS = C.items; SHOP_LINE = C.shopLine; WHO = C.who;
   setLevelCounts(s.course);
   S = withAz(loadS(P.current, s.course));
+  if (S.xmLayout !== 2){ UNIT_IDS.forEach(u => delete S[doneKey(u)]); delete S.resume; S.xmLayout = 2; }   /* the course was rebuilt around dialogues */
   if (!S.xmInit){ S.xmInit = true; S.alpha = ALPHA.length; S.dayLessons = 0; S.itemsReset1 = true; }
   setUnit(UNIT_IDS[0]); document.body.classList.add("xmode"); save(); home(); window.scrollTo(0, 0);
 }
@@ -14318,227 +14333,250 @@ const xw = (id, ru, en, tr, pic) => ({id:"xm_" + id, ru:R(ru), en, tr, pic: pic 
 const xs = (ru, en, set, src) => ({ru:R(ru), en, set, src});
 const xl = (who, ru, en) => ({who, ru:R(ru), en});
 const xq = (q, options, answer) => ({q, options, answer});
-Object.assign(AV, {
-  sasha: () => `<span class="xmav" style="background:#5B8DEF">С</span>`,
-  yeva: () => `<span class="xmav" style="background:#E0709A">Е</span>`,
-  tikhon: () => `<span class="xmav" style="background:#F0A81E">Т</span>`,
-  babushka: () => "👵",
-  dedushka: () => "👴"
-});
+/* faces: three frames per character (closed, half open, open); the talking animation swaps them */
+const FACE_WHO = ["sasha", "yeva", "tikhon", "babushka"];
+const faceHTML = who => FACE_WHO.includes(who) ? `<span class="xmface" data-who="${who}" data-f="0">${[0,1,2].map(k => `<img src="img/xf_${who}_${k}.webp" alt="" draggable="false">`).join("")}</span>` : who === "dedushka" ? `<span class="xmav" style="background:#E7D9B5;font-size:1.5em">👴</span>` : "";
+Object.assign(AV, {sasha:() => faceHTML("sasha"), yeva:() => faceHTML("yeva"), tikhon:() => faceHTML("tikhon"), babushka:() => faceHTML("babushka"), dedushka:() => faceHTML("dedushka")});
 Object.assign(WHO, {sasha:R("Са'ша"), yeva:R("Е'ва"), tikhon:R("Тихо'н"), babushka:R("Ба'бушка"), dedushka:R("Де'душка")});
 
-const XM_A = {
-  title:"At Grandma’s table", cls:"ux1", icon:"🍲", storyTitle:"Dialogue at breakfast", storyTitles:["Dialogue at breakfast", "Dialogue at lunch", "Dialogue at dinner", "Dialogue after dinner"],
-  doneLine:"You can ask for food, say you are full and help at Grandma’s table!",
-  words:[
-    xw("kasha", "ка'ша", "oatmeal (kasha)", "kasha", "0fa0f961ba71"),
-    xw("borsch", "борщ", "borscht", "borshch", "d6e743e1931c"),
-    xw("golubtsy", "голубцы'", "stuffed cabbage rolls", "galubtsy", "4a58ec31fe16"),
-    xw("sup", "суп", "soup", "soop", "767939a0106e"),
-    xw("chyorny_hleb", "чёрный хлеб", "dark rye bread", "chyorny khleb", "deb2f1a916f1"),
-    xw("blinchiki", "бли'нчики", "little pancakes", "blinchiki", "9cfe3d17db0c"),
-    xw("smetana", "смета'на", "sour cream", "smyetana", "2c0059eb8282"),
-    xw("golodny", "голо'дный", "hungry (boy)", "galodny", ""),
-    xw("golodnaya", "голо'дная", "hungry (girl)", "galodnaya", ""),
-    xw("vkusny", "вку'сный", "yummy (masc.)", "fkoosny", ""),
-    xw("vkusnaya", "вку'сная", "yummy (fem.)", "fkoosnaya", ""),
-    xw("molodets", "молоде'ц", "well done, good job", "maladyets", ""),
-    xw("umnitsa", "у'мница", "clever one, good job", "oomnitsa", "")
-  ],
-  groups:[["xm_kasha","xm_borsch","xm_golubtsy","xm_sup","xm_chyorny_hleb","xm_blinchiki","xm_smetana"], ["xm_golodny","xm_golodnaya","xm_vkusny","xm_vkusnaya","xm_molodets","xm_umnitsa"]],
-  sentences:[
-    xs("О'чень вку'сно.", "It’s so yummy!", 0, "G"),
-    xs("Я хочу' ку'шать.", "I want to eat.", 0, "G"),
-    xs("Я голо'дный.", "I’m hungry. (boy)", 0, "G"),
-    xs("Я голо'дная.", "I’m hungry. (girl)", 0, "G"),
-    xs("Иди'те ку'шать!", "Come eat!", 0, "C"),
-    xs("Хорошо', иди'те ку'шать!", "OK, come eat!", 0, "C"),
-    xs("Уже' иду'!", "I’m coming!", 0, "C"),
-    xs("Борщ о'чень вку'сный.", "The borscht is so yummy.", 0, "G"),
-    xs("Ка'ша о'чень вку'сная.", "The kasha is so yummy.", 0, "G"),
-    xs("Хо'чешь борщ?", "Want some borscht?", 0, "C"),
-    xs("Вот голубцы'.", "Here are stuffed cabbage rolls.", 0, "C"),
-    xs("Э'то не суп.", "This is not soup.", 0, "C"),
-    xs("Я нае'лся.", "I’m full. (boy)", 1, "G"),
-    xs("Я наела'сь.", "I’m full. (girl)", 1, "G"),
-    xs("Я уберу' со стола'.", "I’ll clear the table.", 1, "G"),
-    xs("Я помо'ю посу'ду.", "I’ll wash the dishes.", 1, "G"),
-    xs("Я подмету'.", "I’ll sweep.", 1, "G"),
-    xs("Спаси'бо, ба'бушка!", "Thank you, Grandma!", 1, "C"),
-    xs("Спаси'бо, де'душка!", "Thank you, Grandpa!", 1, "C"),
-    xs("Де'душка, ты молоде'ц.", "Grandpa, well done.", 1, "G"),
-    xs("Ба'бушка, ты у'мница.", "Grandma, you’re so clever.", 1, "G")
-  ],
-  blankable:["вку'сно","ку'шать","голо'дный","голо'дная","борщ","посу'ду","подмету'","стола'","ба'бушка","де'душка","молоде'ц","у'мница","голубцы'","вку'сный","вку'сная"].map(R),
-  stories:[
-    [ xl("tikhon","Ба'бушка, я голо'дный!","Grandma, I’m hungry!"),
-      xl("babushka","Хорошо', иди'те ку'шать!","OK, come eat!"),
-      xl("tikhon","Уже' иду'!","I’m coming!"),
-      xl("babushka","Вот ка'ша. Хо'чешь?","Here’s kasha. Want some?"),
-      xl("tikhon","Нет. Я хочу' борщ!","No. I want borscht!"),
-      xl("babushka","Борщ? Нет, Тихо'н. Э'то ка'ша.","Borscht? No, Tikhon. This is kasha."),
-      xq("What does Tikhon ask for at breakfast?", ["borscht","kasha","soup"], 0),
-      xl("tikhon","Ка'ша о'чень вку'сная!","The kasha is so yummy!"),
-      xl("yeva","И я хочу' ку'шать!","I want to eat too!"),
-      xl("dedushka","Вот бли'нчики и смета'на. Хо'чешь, Тихо'н?","Here are pancakes and sour cream. Want some, Tikhon?"),
-      xl("tikhon","Бли'нчики! Да, хочу'! Спаси'бо, де'душка!","Pancakes! Yes, please! Thank you, Grandpa!"),
-      xq("What does Grandpa bring?", ["pancakes","soup","borscht"], 0) ],
-    [ xl("yeva","Ба'бушка, я голо'дная!","Grandma, I’m hungry!"),
-      xl("babushka","Хорошо', вот суп. И вот чёрный хлеб.","OK, here’s soup. And here’s dark rye bread."),
-      xl("tikhon","А смета'на?","And sour cream?"),
-      xl("babushka","Вот смета'на.","Here’s sour cream."),
-      xl("tikhon","Смета'на! Смета'на! Смета'на!","Sour cream! Sour cream! Sour cream!"),
-      xq("What does Tikhon keep asking for?", ["sour cream","soup","bread"], 0),
-      xl("babushka","Тихо'н, э'то суп, не смета'на!","Tikhon, this is soup, not sour cream!"),
-      xl("yeva","Суп о'чень вку'сный! Спаси'бо, ба'бушка!","The soup is so yummy! Thank you, Grandma!"),
-      xl("sasha","Да! И чёрный хлеб о'чень вку'сный!","Yes! And the dark rye bread is so yummy too!") ],
-    [ xl("dedushka","Приве'т! Что э'то?","Hi! What’s this?"),
-      xl("babushka","Э'то голубцы'. Хо'чешь?","These are stuffed cabbage rolls. Want some?"),
-      xl("dedushka","Да, хочу'!","Yes, I do!"),
-      xl("tikhon","А э'то борщ?","And is this borscht?"),
-      xl("babushka","Нет, Тихо'н, э'то не борщ. Э'то голубцы'.","No, Tikhon, this is not borscht. These are stuffed cabbage rolls."),
-      xq("What is for dinner?", ["stuffed cabbage rolls","borscht","soup"], 0),
-      xl("tikhon","Де'душка, я то'же хочу' голубцы'!","Grandpa, I want stuffed cabbage rolls too!"),
-      xl("dedushka","Хорошо'! Вот голубцы', Тихо'н.","OK! Here you go, Tikhon."),
-      xl("yeva","Ба'бушка, ты у'мница! О'чень вку'сно!","Grandma, you’re so clever! It’s so yummy!"),
-      xl("babushka","Спаси'бо, Е'ва!","Thank you, Yeva!"),
-      xq("What does Yeva say to Grandma?", ["You’re so clever!","Goodbye!","I’m full."], 0) ],
-    [ xl("tikhon","Я нае'лся!","I’m full!"),
-      xl("yeva","И я наела'сь! О'чень вку'сно, ба'бушка!","I’m full too! It was so yummy, Grandma!"),
-      xl("sasha","Спаси'бо, ба'бушка!","Thank you, Grandma!"),
-      xl("yeva","А я уберу' со стола'.","And I’ll clear the table."),
-      xq("Who will clear the table?", ["Sasha","Yeva","Tikhon"], 1),
-      xl("sasha","А я помо'ю посу'ду.","And I’ll wash the dishes."),
-      xq("Who will wash the dishes?", ["Sasha","Yeva","Tikhon"], 0),
-      xl("dedushka","А я подмету'!","And I’ll sweep!"),
-      xq("Who will sweep?", ["Sasha","Yeva","Grandpa"], 2),
-      xl("tikhon","Де'душка, ты молоде'ц!","Grandpa, well done!"),
-      xl("babushka","Спаси'бо, Са'ша! Спаси'бо, Е'ва! Спаси'бо, де'душка! А Тихо'н?","Thank you, Sasha! Thank you, Yeva! Thank you, Grandpa! And Tikhon?"),
-      xl("tikhon","А я нае'лся!","And I’m full!"),
-      xq(R("Who says «молоде'ц» to Grandpa?"), ["Tikhon","Yeva","Sasha"], 0) ]
-  ],
-  chat:[["l",R("Ба'бушка, я голо'дный!"),"Grandma, I’m hungry!"],["r",R("Хорошо', иди'те ку'шать!"),"OK, come eat!"],["l",R("Уже' иду'!"),"I’m coming!"],["r",R("Хо'чешь голубцы'?"),"Want some stuffed cabbage rolls?"],["l",R("Да, хочу'! О'чень вку'сно!"),"Yes, I do! It’s so yummy!"],["r",R("Отли'чно!"),"Great!"]],
-  tips:["Boys say «голо'дный» and «нае'лся». Girls say «голо'дная» and «наела'сь».","«Ку'шать» is the friendly home word for “to eat”. Grandmas love it!","«Вку'сный» goes with boy words (борщ, суп), «вку'сная» with girl words (ка'ша). «О'чень вку'сно!» works for anything.","«Молоде'ц» (well done) and «у'мница» (clever one) are warm praise. Say «Де'душка, ты молоде'ц!» or «Ба'бушка, ты у'мница!» when someone does something nice.","«Я помо'ю», «я подмету'», «я уберу'» all mean “I will…”. The word tells you it will happen soon."].map(R),
-  qa:[
-    {q:R("Что ты хо'чешь?"), hint:"Say: I want borscht", pic:"🍲", a:R("Я хочу' борщ.")},
-    {q:R("Ты хо'чешь ку'шать?"), hint:"Say: yes, I want to eat", pic:"🍽️", a:R("Да, я хочу' ку'шать.")},
-    {q:R("Вку'сно?"), hint:"Say: yes, it’s so yummy", pic:"😋", a:R("Да, о'чень вку'сно.")},
-    {q:R("Ты голо'дная?"), hint:"Say: yes, I’m hungry (girl)", pic:"🥣", a:R("Да, я голо'дная.")},
-    {q:R("Ты голо'дный?"), hint:"Say: yes, I’m hungry (boy)", pic:"🥣", a:R("Да, я голо'дный.")},
-    {q:R("Хо'чешь голубцы'?"), hint:"Say: yes, I want some", pic:"🥬", a:R("Да, хочу'.")}
-  ]
-};
-XM_A.story = XM_A.stories[0];
+/* ---------- the words ---------- */
+const XW = {};
+[
+ ["kasha","ка'ша","oatmeal (kasha)","kasha","kasha"], ["borsch","борщ","borscht","borshch","borsch"], ["blinchiki","бли'нчики","little pancakes","blinchiki","blinchiki"],
+ ["smetana","смета'на","sour cream","smyetana","smetana"], ["golodny","голо'дный","hungry (boy)","galodny",""], ["golodnaya","голо'дная","hungry (girl)","galodnaya",""],
+ ["vkusny","вку'сный","yummy (masc.)","fkoosny",""], ["vkusnaya","вку'сная","yummy (fem.)","fkoosnaya",""], ["podozhdi","подожди'","wait","padazhdi",""],
+ ["sup","суп","soup","soop","sup"], ["chyorny_hleb","чёрный хлеб","dark rye bread","chyorny khleb","chyorny_hleb"], ["golubtsy","голубцы'","stuffed cabbage rolls","galubtsy","golubtsy"],
+ ["umnitsa","у'мница","clever one, good job","oomnitsa",""], ["hochesh","хо'чешь","you want (do you want)","khocheesh",""], ["naelsya","нае'лся","I’m full (boy)","nayelsya",""],
+ ["naelas","наела'сь","I’m full (girl)","nayelas",""], ["molodets","молоде'ц","well done, good job","maladyets",""], ["posuda","посу'да","dishes","pasooda",""],
+ ["rozhdestvo","Рождество'","Christmas","razhdistvo","rozhdestvo"], ["podarok","пода'рок","present","padarak","podarok"], ["podarki","пода'рки","presents","padarki","podarki"],
+ ["klassno","кла'ссно","cool, awesome","klassna",""], ["bolshoe","большо'е спаси'бо","thank you very much","balshoye spaseeba",""],
+ ["novy_god","Но'вый год","New Year","noviy got","novy_god"], ["pozdravlyayu","поздравля'ю","congratulations (I congratulate you)","pazdravlyayu",""], ["kogda","когда'","when","kagda",""],
+ ["spat","спать","to sleep","spat",""], ["seychas","сейча'с","now, right now","seychas",""], ["eshche","ещё'","still, yet","yeshchyo",""],
+ ["konfety","конфе'ты","candy","kanfyety","konfety"], ["kushay","ку'шай","eat! (say it to one person)","kooshay",""], ["potom","пото'м","later, after","patom",""],
+ ["davay","дава'й","let’s, come on","davai",""], ["pomenyaemsya","поменя'емся","let’s swap","pamenyayemsya",""], ["beri","бери'","take!","beri",""],
+ ["day","дай","give!","dai",""], ["est","есть","(I) have, there is","yest",""]
+].forEach(([id, ru, en, tr, pic]) => XW[id] = xw(id, ru, en, tr, pic ? "{{PIC:" + pic + "}}" : ""));
 
-const XM_B = {
-  title:"Merry Christmas!", cls:"ux2", icon:"🎄", storyTitle:"Christmas morning", storyTitles:["Christmas morning", "Happy New Year!", "Presents for everyone", "Christmas dinner"],
-  doneLine:"You can wish Merry Christmas and Happy New Year, and thank Grandma and Grandpa!",
-  words:[
-    xw("rozhdestvo", "Рождество'", "Christmas", "razhdistvo", "762254a08288"),
-    xw("novy_god", "Но'вый год", "New Year", "noviy got", "03e50d6bf38e"),
-    xw("podarok", "пода'рок", "present", "padarak", "06ab3cad2eb3"),
-    xw("podarki", "пода'рки", "presents", "padarki", "82f188972f5a"),
-    xw("konfety", "конфе'ты", "candy", "kanfyety", "b0d46e2a09bc"),
-    xw("pozdravlyayu", "поздравля'ю", "I congratulate you", "pazdravlyayu", "")
-  ],
-  groups:[["xm_rozhdestvo","xm_novy_god","xm_podarok","xm_podarki"], ["xm_konfety","xm_pozdravlyayu"]],
-  sentences:[
-    xs("С Рождество'м!", "Merry Christmas!", 0, "G"),
-    xs("С Но'вым го'дом!", "Happy New Year!", 0, "G"),
-    xs("Поздравля'ю с Рождество'м.", "Merry Christmas to you.", 0, "G"),
-    xs("Поздравля'ю с Но'вым го'дом.", "Happy New Year to you.", 0, "G"),
-    xs("Вот пода'рок.", "Here’s a present.", 1, "C"),
-    xs("Вот конфе'ты.", "Here’s some candy.", 1, "C"),
-    xs("Э'то мой пода'рок.", "This is my present.", 1, "C"),
-    xs("Вот твой пода'рок.", "Here’s your present.", 1, "C"),
-    xs("Спаси'бо, ба'бушка!", "Thank you, Grandma!", 1, "G")
-  ],
-  blankable:["Рождество'м","го'дом","Но'вым","пода'рок","конфе'ты","поздравля'ю","Поздравля'ю"].map(R),
-  stories:[
-    [ xl("babushka","Са'ша, Е'ва, Тихо'н, с Рождество'м!","Sasha, Yeva, Tikhon, Merry Christmas!"),
-      xl("sasha","Ба'бушка, де'душка, с Рождество'м!","Grandma, Grandpa, Merry Christmas!"),
-      xl("yeva","Поздравля'ю!","Congratulations!"),
-      xl("tikhon","Что э'то? Э'то пода'рки?","What’s this? Are these presents?"),
-      xl("babushka","Да, э'то пода'рки! Вот твой пода'рок, Тихо'н.","Yes, these are presents! Here’s your present, Tikhon."),
-      xq("What are the things on the table?", ["presents","soup","books"], 0),
-      xl("tikhon","Спаси'бо, ба'бушка! Конфе'ты! О'чень вку'сно!","Thank you, Grandma! Candy! It’s so yummy!"),
-      xl("yeva","А э'то мой пода'рок?","And is this my present?"),
-      xl("babushka","Да, Е'ва. Вот твой пода'рок.","Yes, Yeva. Here’s your present."),
-      xl("sasha","Де'душка, вот твой пода'рок.","Grandpa, here’s your present."),
-      xl("dedushka","Кни'га! Спаси'бо, Са'ша!","A book! Thank you, Sasha!"),
-      xq("What does Grandpa get?", ["a book","candy","a phone"], 0),
-      xl("dedushka","А вот бли'нчики! Хо'чешь, Тихо'н?","And here are pancakes! Want some, Tikhon?"),
-      xl("tikhon","Да, хочу'! О'чень вку'сно! Спаси'бо, де'душка!","Yes, please! It’s so yummy! Thank you, Grandpa!"),
-      xq("Who gives Tikhon pancakes?", ["Grandpa","Sasha","Yeva"], 0) ],
-    [ xl("sasha","Ба'бушка, де'душка, поздравля'ю с Но'вым го'дом!","Grandma, Grandpa, Happy New Year to you!"),
-      xl("babushka","Спаси'бо, Са'ша! С Но'вым го'дом!","Thank you, Sasha! Happy New Year!"),
-      xl("yeva","С Но'вым го'дом, де'душка!","Happy New Year, Grandpa!"),
-      xl("dedushka","С Но'вым го'дом, Е'ва! Поздравля'ю!","Happy New Year, Yeva! Congratulations!"),
-      xq("What do they say?", [R("С Но'вым го'дом!"), R("Приве'т!"), R("Пока'!")], 0),
-      xl("tikhon","С Но'вым го'дом!","Happy New Year!"),
-      xl("dedushka","Тихо'н, ты хо'чешь конфе'ты?","Tikhon, do you want some candy?"),
-      xl("tikhon","Да, хочу'! Спаси'бо, де'душка!","Yes, please! Thank you, Grandpa!"),
-      xq("What does Grandpa offer Tikhon?", ["candy","soup","bread"], 0) ],
-    [ xl("yeva","Что э'то? Э'то пода'рки?","What’s this? Are these presents?"),
-      xl("babushka","Да, э'то пода'рки! Вот твой пода'рок, Са'ша.","Yes, these are presents! Here’s your present, Sasha."),
-      xl("sasha","Спаси'бо, ба'бушка!","Thank you, Grandma!"),
-      xq("Who gets the first present?", ["Sasha","Yeva","Grandpa"], 0),
-      xl("tikhon","А э'то мой пода'рок?","And is this my present?"),
-      xl("dedushka","Да, Тихо'н. Вот твой пода'рок. Конфе'ты!","Yes, Tikhon. Here’s your present. Candy!"),
-      xl("tikhon","Спаси'бо, де'душка!","Thank you, Grandpa!"),
-      xl("dedushka","Е'ва, вот твой пода'рок. С Рождество'м!","Yeva, here’s your present. Merry Christmas!"),
-      xl("yeva","Спаси'бо, де'душка!","Thank you, Grandpa!"),
-      xq("What does Tikhon get?", ["candy","soup","bread"], 0) ],
-    [ xl("babushka","С Рождество'м! Иди'те ку'шать!","Merry Christmas! Come eat!"),
-      xl("sasha","Ба'бушка, э'то голубцы'?","Grandma, are these stuffed cabbage rolls?"),
-      xl("babushka","Да, Са'ша. И вот борщ.","Yes, Sasha. And here’s borscht."),
-      xl("tikhon","Ба'бушка, я хочу' конфе'ты!","Grandma, I want candy!"),
-      xl("babushka","Нет, Тихо'н. Вот борщ.","No, Tikhon. Here’s borscht."),
-      xq("What does Tikhon want?", ["candy","borscht","bread"], 0),
-      xl("tikhon","Борщ? А конфе'ты?","Borscht? What about candy?"),
-      xl("dedushka","Вот конфе'ты, Тихо'н.","Here’s your candy, Tikhon."),
-      xl("tikhon","Спаси'бо, де'душка!","Thank you, Grandpa!"),
-      xq("Who gives Tikhon candy?", ["Grandpa","Grandma","Sasha"], 0) ]
-  ],
-  chat:[["l",R("С Рождество'м!"),"Merry Christmas!"],["r",R("С Рождество'м, ба'бушка!"),"Merry Christmas, Grandma!"],["l",R("Вот пода'рок."),"Here’s a present."],["r",R("Спаси'бо! Конфе'ты!"),"Thank you! Candy!"],["l",R("С Но'вым го'дом!"),"Happy New Year!"],["r",R("Поздравля'ю! Спаси'бо, де'душка!"),"Congratulations! Thank you, Grandpa!"]],
-  tips:["«С Рождество'м!» is short for “Congratulations on Christmas!”. Add «Поздравля'ю» (I congratulate you) to make it warmer.","«С Но'вым го'дом!» works the same way for New Year.","«Пода'рок» is one present, «пода'рки» is many."].map(R),
-  qa:[
-    {q:R("Что э'то?"), hint:"Say: here’s a present", pic:"🎁", a:R("Вот пода'рок.")},
-    {q:R("Хо'чешь конфе'ты?"), hint:"Say: yes, I want some. Thank you!", pic:"🍬", a:R("Да, хочу'. Спаси'бо!")},
-    {q:R("Поздравля'ю с Рождество'м!"), hint:"Say: thank you, Merry Christmas", pic:"🎄", a:R("Спаси'бо! С Рождество'м!")}
-  ]
-};
-XM_B.story = XM_B.stories[0];
-const XM_UNITS = {1:XM_A, 2:XM_B};
+/* ---------- the seven dialogues: one unit each. A line is who + one or more [Russian, English] sentences ---------- */
+const DL = (who, ...p) => ({who, p});
+const XM_DIALOGUES = [
+ { title:"Breakfast", dtitle:"Dialogue at breakfast", icon:"🥣", cls:"ux1",
+   groups:[["kasha","borsch","blinchiki","smetana"], ["golodny","vkusnaya","podozhdi"]],
+   lines:[
+    DL("tikhon", ["Ба'бушка, я голо'дный!", "Grandma, I’m hungry!"]),
+    DL("babushka", ["Хорошо', иди'те ку'шать!", "OK, come and eat!"]),
+    DL("tikhon", ["Уже' иду'!", "I’m coming!"]),
+    DL("babushka", ["Вот ка'ша.", "Here is kasha."], ["Хо'чешь?", "Do you want some?"]),
+    DL("tikhon", ["Нет.", "No."], ["Я хочу' борщ!", "I want borscht!"]),
+    DL("babushka", ["Борщ?", "Borscht?"], ["Хорошо'.", "OK."], ["Подожди', э'то не борщ, э'то ка'ша.", "Wait, this isn’t borscht, it’s kasha."]),
+    DL("tikhon", ["А ка'ша то'же о'чень вку'сная!", "But kasha is very yummy too!"]),
+    DL("yeva", ["И я хочу' ку'шать!", "I want to eat too!"]),
+    DL("dedushka", ["Вот бли'нчики и смета'на.", "Here are blinchiki and sour cream."], ["Хо'чешь, Е'ва?", "Do you want some, Yeva?"]),
+    DL("yeva", ["Бли'нчики!", "Blinchiki!"], ["Да, хочу'!", "Yes, I do!"], ["Спаси'бо, де'душка!", "Thank you, Grandpa!"])
+   ],
+   tips:["Boys say «голо'дный». Girls say «голо'дная».", "«Ку'шать» is the friendly home word for “to eat”. Grandmas love it!", "«Вку'сная» goes with «ка'ша», because «ка'ша» is a girl word."] },
+ { title:"Lunch", dtitle:"Dialogue at lunch", icon:"🍲", cls:"ux1",
+   groups:[["sup","chyorny_hleb","golodnaya","vkusny"]],
+   lines:[
+    DL("yeva", ["Ба'бушка, я голо'дная!", "Grandma, I’m hungry!"]),
+    DL("babushka", ["Хорошо', вот суп.", "OK, here is soup."], ["И вот чёрный хлеб.", "And here is dark bread."]),
+    DL("tikhon", ["А смета'на?", "What about sour cream?"]),
+    DL("babushka", ["Вот смета'на.", "Here is the sour cream."]),
+    DL("tikhon", ["Смета'на! Смета'на! Смета'на!", "Sour cream! Sour cream! Sour cream!"]),
+    DL("babushka", ["Ти'хон, э'то суп, а не смета'на!", "Tikhon, this is soup, not sour cream!"]),
+    DL("yeva", ["Суп о'чень вку'сный!", "The soup is very yummy!"], ["Спаси'бо, ба'бушка!", "Thank you, Grandma!"]),
+    DL("sasha", ["Да!", "Yes!"], ["И чёрный хлеб о'чень вку'сный!", "And the dark bread is very yummy too!"])
+   ],
+   tips:["«Суп» and «хлеб» are boy words, so we say «вку'сный».", "Say «не» to mean “not”: «э'то не суп»."] },
+ { title:"Dinner", dtitle:"Dialogue at dinner", icon:"🥬", cls:"ux1",
+   groups:[["golubtsy","umnitsa","hochesh"]],
+   lines:[
+    DL("dedushka", ["Что э'то?", "What is this?"]),
+    DL("babushka", ["Э'то голубцы'.", "These are stuffed cabbage rolls."], ["Хо'чешь?", "Do you want some?"]),
+    DL("dedushka", ["Да, хочу'!", "Yes, I do!"]),
+    DL("tikhon", ["А э'то борщ?", "Is this borscht?"]),
+    DL("babushka", ["Нет, Ти'хон, э'то не борщ.", "No, Tikhon, this isn’t borscht."], ["Э'то голубцы'.", "These are stuffed cabbage rolls."]),
+    DL("tikhon", ["Де'душка, я то'же хочу' голубцы'!", "Grandpa, I want stuffed cabbage rolls too!"]),
+    DL("dedushka", ["Хорошо'!", "OK!"], ["Вот голубцы', Ти'хон.", "Here are your stuffed cabbage rolls, Tikhon."]),
+    DL("yeva", ["Ба'бушка, ты у'мница!", "Grandma, you’re so clever!"], ["О'чень вку'сно!", "It’s so yummy!"]),
+    DL("babushka", ["Спаси'бо, Е'ва!", "Thank you, Yeva!"])
+   ],
+   tips:["«Хо'чешь?» means “Do you want some?”. You say it to one person.", "«Ты у'мница» is a warm “you’re so smart!” for a girl or a woman."] },
+ { title:"After dinner", dtitle:"Dialogue after dinner", icon:"🧽", cls:"ux1",
+   groups:[["naelsya","naelas","molodets","posuda"]],
+   lines:[
+    DL("tikhon", ["Я нае'лся!", "I’m full!"]),
+    DL("yeva", ["И я наела'сь!", "I’m full too!"], ["О'чень вку'сно, ба'бушка!", "It was so yummy, Grandma!"]),
+    DL("sasha", ["Спаси'бо, ба'бушка!", "Thank you, Grandma!"]),
+    DL("yeva", ["А я уберу' со стола'.", "And I’ll clear the table."]),
+    DL("sasha", ["А я помо'ю посу'ду.", "And I’ll wash the dishes."]),
+    DL("dedushka", ["А я подмету'!", "And I’ll sweep!"]),
+    DL("tikhon", ["Де'душка, ты молоде'ц!", "Grandpa, good job!"]),
+    DL("babushka", ["Спаси'бо, Са'ша!", "Thank you, Sasha!"], ["Спаси'бо, Е'ва!", "Thank you, Yeva!"], ["Спаси'бо, де'душка!", "Thank you, Grandpa!"], ["А Ти'хон?", "And Tikhon?"]),
+    DL("tikhon", ["А я нае'лся!", "And I’m full!"])
+   ],
+   tips:["Boys say «нае'лся». Girls say «наела'сь».", "«А я…» means “and I…”. It is a nice way to take your turn."] },
+ { title:"Christmas morning", dtitle:"Dialogue: Christmas morning", icon:"🎁", cls:"ux2",
+   groups:[["rozhdestvo","podarok","podarki"], ["klassno","bolshoe"]],
+   lines:[
+    DL("babushka", ["Са'ша, Е'ва, Ти'хон, с Рождество'м!", "Sasha, Yeva, Tikhon, Merry Christmas!"]),
+    DL("sasha", ["Ба'бушка, де'душка, с Рождество'м!", "Grandma, Grandpa, Merry Christmas!"]),
+    DL("tikhon", ["Что э'то?", "What is this?"], ["Э'то пода'рки?", "Are these presents?"]),
+    DL("babushka", ["Да, э'то пода'рки!", "Yes, these are presents!"], ["Вот твой пода'рок, Ти'хон.", "Here is your present, Tikhon."]),
+    DL("tikhon", ["Спаси'бо, ба'бушка!", "Thank you, Grandma!"], ["О'чень кла'ссно!", "That’s so cool!"]),
+    DL("yeva", ["А э'то мой пода'рок?", "And is this my present?"]),
+    DL("babushka", ["Да, Е'ва.", "Yes, Yeva."]),
+    DL("yeva", ["Спаси'бо, ба'бушка!", "Thank you, Grandma!"]),
+    DL("sasha", ["Де'душка, большо'е спаси'бо!", "Grandpa, thank you so much!"])
+   ],
+   tips:["«С Рождество'м!» means “Merry Christmas!”.", "«Пода'рок» is one present, «пода'рки» is many."] },
+ { title:"Happy New Year", dtitle:"Dialogue: New Year", icon:"🎆", cls:"ux2",
+   groups:[["novy_god","pozdravlyayu","kogda"], ["spat","seychas","eshche"]],
+   lines:[
+    DL("sasha", ["Ба'бушка, де'душка, с Но'вым го'дом!", "Grandma, Grandpa, Happy New Year!"]),
+    DL("babushka", ["Спаси'бо, Са'ша!", "Thank you, Sasha!"]),
+    DL("yeva", ["Де'душка, поздравля'ю!", "Grandpa, congratulations!"]),
+    DL("dedushka", ["Спаси'бо, Е'ва!", "Thank you, Yeva!"], ["С Но'вым го'дом!", "Happy New Year!"]),
+    DL("yeva", ["Когда' мы идём спать?", "When are we going to sleep?"]),
+    DL("dedushka", ["Дава'йте пойдём спать сейча'с.", "Let’s go to sleep now."]),
+    DL("tikhon", ["Я ещё' не хочу' спать!", "I don’t want to sleep yet!"], ["Ба'бушка, я голо'дный!", "Grandma, I’m hungry!"]),
+    DL("babushka", ["Хорошо', вот бли'нчики.", "OK, here are blinchiki."], ["Хо'чешь?", "Do you want some?"]),
+    DL("tikhon", ["Да, хочу'!", "Yes, I do!"], ["Спаси'бо, ба'бушка!", "Thank you, Grandma!"])
+   ],
+   tips:["«С Но'вым го'дом!» means “Happy New Year!”.", "«Спать» means “to sleep”, and «не хочу' спать» means “I don’t want to sleep”."] },
+ { title:"Christmas dinner", dtitle:"Dialogue at Christmas dinner", icon:"🍬", cls:"ux2",
+   groups:[["konfety","kushay","potom","davay"], ["pomenyaemsya","beri","day","est"]],
+   lines:[
+    DL("sasha", ["Ба'бушка, э'то голубцы'?", "Grandma, are these stuffed cabbage rolls?"]),
+    DL("babushka", ["Да, Са'ша.", "Yes, Sasha."], ["И вот борщ.", "And here is borscht."]),
+    DL("tikhon", ["Ба'бушка, я не хочу' борщ!", "Grandma, I don’t want borscht!"], ["Я хочу' конфе'ты!", "I want candy!"]),
+    DL("babushka", ["Нет, Ти'хон.", "No, Tikhon."], ["Вот борщ.", "Here is borscht."]),
+    DL("tikhon", ["Борщ?", "Borscht?"], ["А конфе'ты?", "What about the candy?"]),
+    DL("yeva", ["Ку'шай борщ.", "Eat your borscht."], ["Конфе'ты пото'м.", "Candy comes later."]),
+    DL("tikhon", ["Я сейча'с хочу' конфе'ты!", "I want candy right now!"]),
+    DL("tikhon", ["Е'ва, у тебя' есть конфе'ты?", "Yeva, do you have any candy?"]),
+    DL("yeva", ["Есть.", "I do."]),
+    DL("tikhon", ["Дава'й поменя'емся.", "Let’s swap."], ["Бери' мой борщ и дай мне конфе'ты.", "Take my borscht and give me candy."]),
+    DL("yeva", ["Нет, я уже' наела'сь.", "No, I’m already full."]),
+    DL("dedushka", ["Вот конфе'ты, Ти'хон.", "Here is candy, Tikhon."]),
+    DL("tikhon", ["Спаси'бо, де'душка!", "Thank you, Grandpa!"]),
+    DL("babushka", ["Де'душка, ты не молоде'ц!", "Grandpa, that’s not good!"]),
+    DL("tikhon", ["Де'душка молоде'ц!", "Grandpa is great!"]),
+    DL("yeva", ["А ба'бушка у'мница!", "And Grandma is so smart!"])
+   ],
+   tips:["«Ку'шай!», «бери'!» and «дай!» are friendly commands for one person.", "«Пото'м» means “later”, «сейча'с» means “now”."] }
+];
+
+/* ---------- build the course units ---------- */
+const plainRu = s => s.replace(/[́]/g, "").toLowerCase().replace(/ё/g, "е").replace(/[^а-я ]/g, "").trim();
+const XM_UNITS = {}, XM_SEEN = new Set();
+XM_DIALOGUES.forEach((d, i) => {
+  const u = i + 1, words = d.groups.flat().map(id => XW[id]);
+  const lines = d.lines.map(l => ({who:l.who, t:R(l.p.map(x => x[0]).join(" ")), e:l.p.map(x => x[1]).join(" "), p:l.p.map(x => ({ru:R(x[0]), en:x[1]}))}));
+  const sentences = [];
+  lines.forEach(l => l.p.forEach(x => {
+    const k = plainRu(x.ru); if (k.split(" ").length < 2 || XM_SEEN.has(k)) return;
+    XM_SEEN.add(k); sentences.push({ru:x.ru, en:x.en, set:0, src:"C"});
+  }));
+  const story = lines.map(l => ({who:l.who, ru:l.t, en:l.e}));
+  XM_UNITS[u] = {
+    title:d.title, cls:d.cls, icon:d.icon, dtitle:d.dtitle, storyTitle:d.dtitle,
+    doneLine:"You can follow and say the whole dialogue: " + d.dtitle.replace("Dialogue: ", "").replace("Dialogue ", "").toLowerCase() + "!",
+    words, groups:d.groups.map(g => g.map(id => "xm_" + id)), sentences,
+    blankable:[...new Set(sentences.flatMap(s => s.ru.split(/\s+/).map(t => t.replace(/[.,!?]/g, "")).filter(t => t.length > 3)))],
+    lines, story, stories:[story], qa:[], tips:d.tips,
+    chat:lines.slice(0, 6).map((l, k) => [k % 2 ? "r" : "l", l.t, l.e])
+  };
+});
 /* tap-translations for the words of the Christmas special */
 const XM_GLOSS_EXTRA = {"борщ": "borscht (beet soup)", "борщ…": "borscht (beet soup)", "блинчики": "little pancakes", "сметана": "sour cream", "голодный": "hungry (boy)", "голодная": "hungry (girl)", "кушать": "to eat (a friendly home word)", "идите": "come, go (said to several people) · «идите кушать» = come eat", "наелся": "I’m full (boy)", "наелась": "I’m full (girl)", "помою": "I’ll wash", "посуду": "the dishes", "подмету": "I’ll sweep", "уберу": "I’ll clear away", "со": "off, from · «со стола» = off the table", "стола": "table · «со стола» = off the table", "ева": "Yeva (a girl’s name)", "саша": "Sasha (a boy’s name)", "тихон": "Tikhon (a boy’s name)", "рождество": "Christmas", "год": "year · «Новый год» = New Year", "подарок": "present", "подарки": "presents", "конфеты": "candy", "молодец": "well done, good job", "поздравляю": "I congratulate you", "с": "with, on · «с Рождеством!» = Merry Christmas!", "рождеством": "Christmas · «с Рождеством!» = Merry Christmas!", "новым": "new · «с Новым годом!» = Happy New Year!", "годом": "year · «с Новым годом!» = Happy New Year!", "голубцы": "stuffed cabbage rolls", "умница": "clever one, good job", "каша…": "oatmeal (kasha)", "суп…": "soup"};
 const XM_GLOSS = Object.assign({}, COURSES.ru.gloss, XM_GLOSS_EXTRA);
-COURSES.xm = {units:XM_UNITS, unitIds:[1,2], gloss:XM_GLOSS, letters:COURSES.ru.letters, abc:COURSES.ru.abc, alpha:COURSES.ru.alpha, items:COURSES.ru.items, shopLine:COURSES.ru.shopLine, who:COURSES.ru.who};
+COURSES.xm = {units:XM_UNITS, unitIds:[1,2,3,4,5,6,7], gloss:XM_GLOSS, letters:COURSES.ru.letters, abc:COURSES.ru.abc, alpha:COURSES.ru.alpha, items:COURSES.ru.items, shopLine:COURSES.ru.shopLine, who:COURSES.ru.who};
 
-/* ---------- Dialogue rehearsal (specials): after a story, rebuild every line, then speak a part from memory ---------- */
+/* ---------- Talking faces: while a voice speaks, the speaker's face swaps between closed / half / open mouth ---------- */
+{
+  const _say = say; say = function(t, s, w){ if (w && COURSE === "xm") speaker = w; return _say(t, s, w); };
+  let xmT = null; const _st = setTalking;
+  setTalking = function(on){
+    _st(on); clearTimeout(xmT);
+    document.querySelectorAll(".xmface").forEach(e => e.dataset.f = "0");
+    if (!on) return;
+    let up = true;
+    (function step(){
+      const f = up ? (Math.random() < .55 ? 2 : 1) : (Math.random() < .45 ? 0 : 1);
+      document.querySelectorAll(`.xmface[data-who="${speaker}"]`).forEach(e => e.dataset.f = f);
+      up = !up; xmT = setTimeout(step, 100 + Math.random() * 80);
+    })();
+  };
+}
+
+/* ---------- One unit = one dialogue ----------
+   1 Dialogue (listen, tap a line to see English) · 2 New words and sentences · 3 Hear it, build it, repeat it · 4 Say it from English · 5 Review */
 const dlgCtxHTML = p => p ? `<div class="dctx"><span class="dav">${AV[p.who]()}</span><button class="dbub" data-hear="${esc(p.t)}" data-who="${p.who}"><small>${WHO[p.who]}</small><b class="ru">${esc(p.t)}</b></button></div>` : `<div class="dctx"><small>You start the conversation!</small></div>`;
 const wireHear = () => app.querySelectorAll("[data-hear]").forEach(b => b.onclick = () => speak(b.dataset.hear, false, b.dataset.who));
-function rehearsalSteps(n){
-  const un = UNITS[CU], st = (un.stories && un.stories[Math.min(n, un.stories.length - 1)]) || un.story;
-  const ls = st.filter(l => !l.q).map(l => ({who:l.who, t:l.ru, e:l.en}));
-  const q = [{type:"dlgIntro"}];
-  ls.forEach((l, i) => {
-    const mine = tokensRu(l.t), extra = shuffle(ls.flatMap(x => tokensRu(x.t))).filter((t, k, a) => !mine.some(mm => norm(mm)===norm(t)) && a.findIndex(u => norm(u)===norm(t))===k).slice(0, 3);
-    q.push({type:"dlgBuild", i, n:ls.length, who:l.who, ln:{t:l.t, e:l.e}, prev:i ? ls[i-1] : null, tiles:shuffle([...mine, ...extra])});
-  });
-  q.push({type:"dlgRole", key:CU + ":" + n, lines:ls, roles:[...new Set(ls.map(l => l.who))]});
-  return q;
+const dlgLines = () => UNITS[CU].lines.map(l => ({who:l.who, t:l.t, e:l.e}));
+const dlgTiles = (l, ls) => {
+  const mine = tokensRu(l.t), extra = shuffle(ls.flatMap(x => tokensRu(x.t))).filter((t, k, a) => !mine.some(mm => norm(mm) === norm(t)) && a.findIndex(u => norm(u) === norm(t)) === k).slice(0, 3);
+  return shuffle([...mine, ...extra]);
+};
+function sentenceLesson(list, un){
+  const pool = un.sentences, ex = [];
+  list.forEach(s => { ex.push(tilesRuEx(s, pool)); ex.push(speakEx(s.ru, s.en, "read", {after:true})); });
+  sample(list, Math.min(2, list.length)).forEach(s => ex.push(tilesEnEx(s, pool)));
+  return ex;
 }
 const _buildLessonBase = buildLesson;
 buildLesson = function(level, n){
-  const q = _buildLessonBase(level, n);
-  if (level === 3 && CONTENT === "xm") q.push(...rehearsalSteps(n));
-  return q;
+  if (CONTENT !== "xm") return _buildLessonBase(level, n);
+  const un = UNITS[CU], ls = dlgLines();
+  if (level === 0) return [{type:"dlgShow", title:un.dtitle, lines:ls}];
+  if (level === 1){
+    const g = un.groups.length;
+    if (n < g) return _buildLessonBase(0, n);
+    const sents = un.sentences.length ? un.sentences : [], k = n - g, parts = 3 - g;   /* 1 group: two sentence lessons, 2 groups: one */
+    const per = Math.ceil(sents.length / parts), list = sents.slice(k * per, (k + 1) * per);
+    return sentenceLesson(list.length ? list : sents.slice(0, 5), un);
+  }
+  if (level === 2){
+    const q = [];
+    ls.forEach((l, i) => {
+      q.push({type:"dlgHearBuild", i, n:ls.length, who:l.who, t:l.t, e:l.e, tiles:dlgTiles(l, ls)});
+      q.push({type:"speak", mode:"repeat", text:l.t, en:l.e, who:l.who, title:`Now say it · ${i + 1} of ${ls.length}`, ctx:`<div class="dctx"><span class="dav big">${AV[l.who]()}</span><small>${WHO[l.who]} says:</small></div>`});
+    });
+    return q;
+  }
+  if (level === 3) return [{type:"dlgRole", key:String(CU), lines:ls, roles:[...new Set(ls.map(l => l.who))]}];
+  const ex = [], pool = un.sentences.length ? un.sentences : ls.map(l => ({ru:l.t, en:l.e}));
+  sample(pool, 3).forEach(s => ex.push(tilesRuEx(s, pool)));
+  sample(pool, 2).forEach(s => ex.push(tilesEnEx(s, pool)));
+  sample(pool, 3).forEach(s => ex.push(speakEx(s.ru, s.en, "recall")));
+  ex.push(matchEx(un.words.length >= 3 ? un.words : ALLWORDS.filter(w => w.pic)));
+  return shuffle(ex).map(e => ({...e, review:true}));
 };
+let dlgPlayGen = 0;
 Object.assign(RENDER, {
-  dlgIntro(){
-    lessonShell(`<p class="prompt">Now put the dialogue together!</p><div class="card"><div class="sub" style="margin:0;font-size:18px">You will build every line from words. Then you will pick a part and <b>say your lines from memory</b>, like an actor!</div></div>`, `<button class="btn" id="go">Let’s go</button>`);
-    $("#go").onclick = advance;
+  dlgShow(ex){
+    const rows = ex.lines.map((l, i) => `<div class="dline" data-i="${i}"><span class="dav big">${AV[l.who]()}</span><button class="dbub" data-i="${i}"><small>${WHO[l.who]}</small><b class="ru">${esc(l.t)}</b><em class="den" hidden>${esc(l.e)}</em></button></div>`).join("");
+    lessonShell(`<p class="prompt">${esc(ex.title)}</p><p class="sub" style="text-align:center;margin:0 0 8px">Tap a line to hear it and see what it means.</p><div class="dpa"><button class="btn" id="pa" type="button">▶ Play all</button></div><div class="dlg">${rows}</div>`, `<button class="btn" id="go">Continue</button>`);
+    const rowEls = [...app.querySelectorAll(".dline")], show = i => { const e = rowEls[i].querySelector(".den"); e.hidden = false; };
+    rowEls.forEach((r, i) => r.querySelector(".dbub").onclick = () => { dlgPlayGen++; show(i); rowEls.forEach(x => x.classList.remove("on")); r.classList.add("on"); speak(ex.lines[i].t, false, ex.lines[i].who); });
+    $("#pa").onclick = async () => {
+      const my = ++dlgPlayGen;
+      for (let i = 0; i < ex.lines.length; i++){
+        if (my !== dlgPlayGen || !document.body.contains(rowEls[0])) return;
+        rowEls.forEach(x => x.classList.remove("on")); rowEls[i].classList.add("on"); rowEls[i].scrollIntoView({block:"center", behavior:"smooth"});
+        await say(ex.lines[i].t, false, ex.lines[i].who);
+        await new Promise(r => setTimeout(r, 350));
+      }
+      if (my === dlgPlayGen) rowEls.forEach(x => x.classList.remove("on"));
+    };
+    $("#go").onclick = () => { dlgPlayGen++; advance(); };
+  },
+  dlgHearBuild(ex){
+    tiles({tiles:ex.tiles, s:{ru:ex.t, en:ex.e}}, `Listen, then build it · ${ex.i + 1} of ${ex.n}`,
+      `<div class="card dhear"><span class="dav huge">${AV[ex.who]()}</span><div><small>${WHO[ex.who]} says…</small><br><button class="btn ghost" id="rep" type="button">🔊 Hear again</button></div></div>`, true);
+    $("#rep").onclick = () => speak(ex.t, false, ex.who);
+    speak(ex.t, false, ex.who);
   },
   dlgBuild(ex){
     tiles({tiles:ex.tiles, s:{ru:ex.ln.t, en:ex.ln.e}}, `Build the dialogue · ${ex.i + 1} of ${ex.n}`, `${dlgCtxHTML(ex.prev)}<div class="card"><div class="dwho"><span class="dav">${AV[ex.who]()}</span><b>${WHO[ex.who]} says:</b></div><div class="ru" style="font-size:24px;font-family:var(--font-head)">${esc(ex.ln.e)}</div></div>`, true);

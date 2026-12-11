@@ -197,3 +197,10 @@ Recorded Nov 26 2026 from the earlier picture-redesign chats (how the existing ~
 - NO REPEATS IN DIALOGUES: one idea per speaker. Hungry kid asks, grandma answers, kid replies (Я голодный / Хорошо, идите кушать / Уже иду).
 - CHORE ORDER: clear the table (уберу со стола) comes before wash the dishes (помою посуду).
 - вкусный (masc) / вкусная (fem) are taught beside очень вкусно. Praise phrases: молодец, умница.
+
+## 7b. CHRISTMAS SPECIAL: one unit per dialogue (16.20.0)
+- 7 units, one per dialogue (Breakfast, Lunch, Dinner, After dinner, Christmas morning, Happy New Year, Christmas dinner). Source of truth: `XM_DIALOGUES` in the xm module (each line = speaker + [Russian, English] sentences). Sentences, word lists and guidebook chat are built from it. Every sentence of a dialogue (2+ words) is taught as its own sentence with audio; one-word lines are covered by Hear & repeat.
+- Unit levels: 💬 Dialogue (Russian only; tap a line to hear it and see the English; Play all) → ✨ New words (3 lessons: 1-2 word lessons, then sentence lessons) → 👂 Hear & repeat (hear line, build it from the word bank, then say it; one line at a time) → 🎙️ Say it (pick a part, English only, say it in Russian, then the right line is shown and heard) → 🏆 Review.
+- Talking faces: `faceHTML(who)` = 3 stacked frames (`img/xf_<who>_0/1/2.webp` = closed / half / open), swapped by the `setTalking` wrapper for the face whose `data-who` equals `speaker`. `say()` sets `speaker` when a `who` is passed. Frames were made with the OpenAI image edits endpoint (mask over the mouth only). Grandpa has no portrait yet (👴).
+- The face images are small cartoon head crops only (never full portraits or photos) and are in the public repo on purpose (Galina asked for them in the app).
+- Progress layout flag `S.xmLayout = 2`: the first time a learner opens the special after this change, the old Christmas lesson progress is cleared.
