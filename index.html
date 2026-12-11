@@ -9480,7 +9480,7 @@ new MutationObserver(stripHostBadges).observe(document.documentElement, {childLi
 new MutationObserver(stripHostBadges).observe(document.body, {childList:true});
 setTimeout(stripHostBadges, 500); setTimeout(stripHostBadges, 2500);
 
-const APP_VERSION = "16.17.0 (December 10, 2026, 10:26 PM EST)";
+const APP_VERSION = "16.17.1 (December 10, 2026, 10:34 PM EST)";
 /* ---------- Full screen in the installed app: hides the phone’s bars after the first tap ---------- */
 function goFull(force){
   if (matchMedia("(display-mode: fullscreen)").matches) return;   /* Android opened it full screen: nothing to do, no message */
@@ -14350,14 +14350,15 @@ const XM_A = {
   ],
   blankable:["вку'сно","ку'шать","голо'дный","голо'дная","борщ","посу'ду","подмету'","стола'","ба'бушка","де'душка"].map(R),
   stories:[
-    [ xl("babushka","Иди'те ку'шать!","Come eat!"),
+    [ xl("tikhon","Я голо'дный!","I’m hungry!"),
+      xl("babushka","Иди'те ку'шать!","Come eat!"),
       xl("tikhon","Ба'бушка, я хочу' ку'шать!","Grandma, I want to eat!"),
       xl("tikhon","Что э'то?","What’s this?"),
       xl("babushka","Э'то борщ. Хо'чешь?","This is borscht. Want some?"),
       xl("tikhon","Да, хочу'!","Yes, I do!"),
       xl("tikhon","Борщ… О'чень вку'сно!","Borscht… It’s so yummy!"),
       xq("What does Tikhon want?", ["to eat","to sleep","to play"], 0),
-      xl("yeva","А я голо'дная. Что э'то? Суп?","And I’m hungry. What’s this? Soup?"),
+      xl("yeva","И я голо'дная. Что э'то? Суп?","I’m hungry too. What’s this? Soup?"),
       xl("babushka","Нет, Е'ва, э'то не суп. Э'то ка'ша.","No, Yeva, that’s not soup. It’s kasha."),
       xq("Is it soup?", ["Yes, it’s soup","No, it’s kasha","No, it’s borscht"], 1),
       xl("sasha","Э'то чёрный хлеб?","Is this dark rye bread?"),
@@ -14396,7 +14397,7 @@ const XM_A = {
 XM_A.story = XM_A.stories[0];
 
 const XM_B = {
-  title:"Merry Christmas!", cls:"ux2", icon:"🎄", storyTitle:"Christmas morning", storyTitles:["Christmas morning", "Happy New Year!", "A call to Mom"],
+  title:"Merry Christmas!", cls:"ux2", icon:"🎄", storyTitle:"Christmas morning", storyTitles:["Christmas morning", "Happy New Year!", "Presents for everyone"],
   doneLine:"You can wish Merry Christmas and Happy New Year, and thank Grandma and Grandpa!",
   words:[
     xw("rozhdestvo", "Рождество'", "Christmas", "razhdistvo", "762254a08288"),
@@ -14404,10 +14405,9 @@ const XM_B = {
     xw("podarok", "пода'рок", "present", "padarak", "06ab3cad2eb3"),
     xw("podarki", "пода'рки", "presents", "padarki", "82f188972f5a"),
     xw("konfety", "конфе'ты", "candy", "kanfyety", "b0d46e2a09bc"),
-    xw("molodets", "молоде'ц", "well done, good job", "maladyets", ""),
     xw("pozdravlyayu", "поздравля'ю", "I congratulate you", "pazdravlyayu", "")
   ],
-  groups:[["xm_rozhdestvo","xm_novy_god","xm_podarok","xm_podarki"], ["xm_konfety","xm_molodets","xm_pozdravlyayu"]],
+  groups:[["xm_rozhdestvo","xm_novy_god","xm_podarok","xm_podarki"], ["xm_konfety","xm_pozdravlyayu"]],
   sentences:[
     xs("С Рождество'м!", "Merry Christmas!", 0, "G"),
     xs("С Но'вым го'дом!", "Happy New Year!", 0, "G"),
@@ -14416,9 +14416,10 @@ const XM_B = {
     xs("Вот пода'рок.", "Here’s a present.", 1, "C"),
     xs("Вот конфе'ты.", "Here’s some candy.", 1, "C"),
     xs("Э'то мой пода'рок.", "This is my present.", 1, "C"),
-    xs("Де'душка, ты молоде'ц.", "Grandpa, you did a great job.", 1, "G")
+    xs("Вот твой пода'рок.", "Here’s your present.", 1, "C"),
+    xs("Спаси'бо, ба'бушка!", "Thank you, Grandma!", 1, "G")
   ],
-  blankable:["Рождество'м","го'дом","Но'вым","пода'рок","конфе'ты","молоде'ц","поздравля'ю","Поздравля'ю"].map(R),
+  blankable:["Рождество'м","го'дом","Но'вым","пода'рок","конфе'ты","поздравля'ю","Поздравля'ю"].map(R),
   stories:[
     [ xl("dedushka","Приве'т! С Рождество'м!","Hi! Merry Christmas!"),
       xl("babushka","С Рождество'м, Са'ша! С Рождество'м, Е'ва! С Рождество'м, Тихо'н!","Merry Christmas, Sasha! Merry Christmas, Yeva! Merry Christmas, Tikhon!"),
@@ -14434,8 +14435,8 @@ const XM_B = {
       xl("dedushka","Кни'га! Спаси'бо, Са'ша!","A book! Thank you, Sasha!"),
       xq("What does Grandpa get?", ["a book","candy","a phone"], 0),
       xl("dedushka","А вот бли'нчики! Хо'чешь, Тихо'н?","And here are pancakes! Want some, Tikhon?"),
-      xl("tikhon","Да, хочу'! О'чень вку'сно! Де'душка, ты молоде'ц!","Yes, please! It’s so yummy! Grandpa, you did a great job!"),
-      xq(R("Who is a «молоде'ц»?"), ["Grandpa","Sasha","Yeva"], 0) ],
+      xl("tikhon","Да, хочу'! О'чень вку'сно! Спаси'бо, де'душка!","Yes, please! It’s so yummy! Thank you, Grandpa!"),
+      xq("Who gives Tikhon pancakes?", ["Grandpa","Sasha","Yeva"], 0) ],
     [ xl("sasha","Ба'бушка, де'душка, поздравля'ю с Но'вым го'дом!","Grandma, Grandpa, Happy New Year to you!"),
       xl("babushka","Спаси'бо, Са'ша! С Но'вым го'дом!","Thank you, Sasha! Happy New Year!"),
       xl("yeva","С Но'вым го'дом, де'душка!","Happy New Year, Grandpa!"),
@@ -14445,19 +14446,19 @@ const XM_B = {
       xl("dedushka","Тихо'н, ты хо'чешь конфе'ты?","Tikhon, do you want some candy?"),
       xl("tikhon","Да, хочу'! Спаси'бо, де'душка!","Yes, please! Thank you, Grandpa!"),
       xq("What does Grandpa offer Tikhon?", ["candy","soup","bread"], 0) ],
-    [ xl("tikhon","Ма'ма, приве'т! С Рождество'м!","Mom, hi! Merry Christmas!"),
-      xl("mama","Приве'т, Тихо'н! С Рождество'м! Как дела'?","Hi, Tikhon! Merry Christmas! How are you?"),
-      xl("tikhon","Хорошо', спаси'бо! Ба'бушка и де'душка здесь.","Good, thanks! Grandma and Grandpa are here."),
-      xq("Who is Tikhon calling?", ["Mom","Grandma","Sasha"], 0),
-      xl("yeva","Ма'ма, э'то я! Поздравля'ю с Но'вым го'дом!","Mom, it’s me! Happy New Year to you!"),
-      xl("mama","Спаси'бо, Е'ва! С Но'вым го'дом!","Thank you, Yeva! Happy New Year!"),
-      xl("tikhon","Ма'ма, пода'рки! Конфе'ты! Вку'сно!","Mom, presents! Candy! Yummy!"),
-      xl("mama","Отли'чно! Пока'!","Great! Bye!"),
-      xl("tikhon","Пока', ма'ма!","Bye, Mom!"),
-      xq("How is Tikhon?", ["good","bad","sleepy"], 0) ]
+    [ xl("yeva","Что э'то? Э'то пода'рки?","What’s this? Are these presents?"),
+      xl("babushka","Да, э'то пода'рки! Вот твой пода'рок, Са'ша.","Yes, these are presents! Here’s your present, Sasha."),
+      xl("sasha","Спаси'бо, ба'бушка! С Рождество'м!","Thank you, Grandma! Merry Christmas!"),
+      xq("Who gets the first present?", ["Sasha","Yeva","Grandpa"], 0),
+      xl("tikhon","А э'то мой пода'рок?","And is this my present?"),
+      xl("dedushka","Да, Тихо'н. Вот твой пода'рок. Конфе'ты!","Yes, Tikhon. Here’s your present. Candy!"),
+      xl("tikhon","Спаси'бо, де'душка! С Рождество'м!","Thank you, Grandpa! Merry Christmas!"),
+      xl("dedushka","Е'ва, вот твой пода'рок. С Рождество'м!","Yeva, here’s your present. Merry Christmas!"),
+      xl("yeva","С Рождество'м, де'душка! Спаси'бо!","Merry Christmas, Grandpa! Thank you!"),
+      xq("What does Tikhon get?", ["candy","soup","bread"], 0) ]
   ],
-  chat:[["l",R("С Рождество'м!"),"Merry Christmas!"],["r",R("С Рождество'м, ба'бушка!"),"Merry Christmas, Grandma!"],["l",R("Вот пода'рок."),"Here’s a present."],["r",R("Спаси'бо! Конфе'ты!"),"Thank you! Candy!"],["l",R("С Но'вым го'дом!"),"Happy New Year!"],["r",R("Поздравля'ю! Де'душка, ты молоде'ц!"),"Congratulations! Grandpa, you did a great job!"]],
-  tips:["«С Рождество'м!» is short for “Congratulations on Christmas!”. Add «Поздравля'ю» (I congratulate you) to make it warmer.","«С Но'вым го'дом!» works the same way for New Year.","«Молоде'ц» is how Russians say “well done!”. It works for boys and girls.","«Пода'рок» is one present, «пода'рки» is many."].map(R),
+  chat:[["l",R("С Рождество'м!"),"Merry Christmas!"],["r",R("С Рождество'м, ба'бушка!"),"Merry Christmas, Grandma!"],["l",R("Вот пода'рок."),"Here’s a present."],["r",R("Спаси'бо! Конфе'ты!"),"Thank you! Candy!"],["l",R("С Но'вым го'дом!"),"Happy New Year!"],["r",R("Поздравля'ю! Спаси'бо, де'душка!"),"Congratulations! Thank you, Grandpa!"]],
+  tips:["«С Рождество'м!» is short for “Congratulations on Christmas!”. Add «Поздравля'ю» (I congratulate you) to make it warmer.","«С Но'вым го'дом!» works the same way for New Year.","«Пода'рок» is one present, «пода'рки» is many."].map(R),
   qa:[
     {q:R("Что э'то?"), hint:"Say: here’s a present", pic:"🎁", a:R("Вот пода'рок.")},
     {q:R("Хо'чешь конфе'ты?"), hint:"Say: yes, I want some. Thank you!", pic:"🍬", a:R("Да, хочу'. Спаси'бо!")},
