@@ -1008,13 +1008,11 @@ body.xmode #app{background:transparent}
 @keyframes xlBob{0%,100%{transform:translateY(0) scale(1,1)}45%{transform:translateY(-9px) scale(.98,1.03)}90%{transform:translateY(0) scale(1.03,.96)}}
 .xl-sled{position:absolute;left:96px;bottom:22px;width:140px;height:96px;transition:transform .8s cubic-bezier(.6,0,1,.7)}
 .xl-sled.go{transform:translateX(230px)}
-.xl-sl{left:0;bottom:0;width:100%;position:absolute;z-index:1}.xl-fr{z-index:3;clip-path:inset(46% 0 0 0)}
-.xl-g{width:36px;z-index:2;opacity:0;transform:translate(-80px,-30px) scale(.5) rotate(-25deg);transition:opacity .2s,transform .55s cubic-bezier(.3,1.7,.5,1)}
-.xl-g.on{opacity:1;transform:none}
-.xl-g.g1{left:18px;bottom:44px}.xl-g.g2{left:54px;bottom:48px}.xl-g.g3{left:92px;bottom:46px}.xl-g.g4{left:38px;bottom:70px;width:38px}
 .xl-bar{width:220px;height:12px;border-radius:8px;background:#E8D9BC;overflow:hidden;margin-top:6px}
 .xl-bar i{display:block;height:100%;width:0;border-radius:8px;background:linear-gradient(90deg,#DA6B2B,#E2A93B);transition:width .2s}
 .xl-cnt{font-size:12px;color:var(--muted);min-height:14px}
+.xl-st{left:0;bottom:0;width:100%;opacity:0}.xl-st.on{opacity:1}
+.xl-fly{left:62px;top:44px;width:34px;z-index:5}
 
 </style>
 <script>
@@ -9546,7 +9544,7 @@ new MutationObserver(stripHostBadges).observe(document.documentElement, {childLi
 new MutationObserver(stripHostBadges).observe(document.body, {childList:true});
 setTimeout(stripHostBadges, 500); setTimeout(stripHostBadges, 2500);
 
-const APP_VERSION = "16.25.1 (December 11, 2026, 6:15 PM EST)";
+const APP_VERSION = "16.25.2 (December 11, 2026, 6:23 PM EST)";
 /* ---------- Full screen in the installed app: hides the phone’s bars after the first tap ---------- */
 function goFull(force){
   if (matchMedia("(display-mode: fullscreen)").matches) return;   /* Android opened it full screen: nothing to do, no message */
@@ -14647,19 +14645,27 @@ startLesson = function(level, u = CU){
   ov.innerHTML = `<div class="xl-box"><div class="xl-scene">
     <div class="xl-snow">${Array.from({length:14}, (_, k) => `<i style="left:${(k * 7.3 + 3) % 100}%;animation-delay:${-(k * 0.37) % 3}s;animation-duration:${2.6 + (k % 4) * .5}s;--s:${3 + k % 3}px"></i>`).join("")}</div>
     ${im("9c90c05ae283", "xl-t t1")}<div class="xl-ground"></div>
-    <div class="xl-sled">${["65d7e7d78fee", "b15d206ac1fc", "14725eeb0dbe", "1a95b137934a"].map((h, k) => im(h, "xl-g g" + (k + 1))).join("")}${im("07cce3586aef", "xl-sl")}${im("07cce3586aef", "xl-sl xl-fr")}</div>
-    <div class="xl-mish">${["0bb7c3cf1422", "3c822a51cf86", "587b12b425f1", "3c822a51cf86"].map((h, k) => `<img src="img/${h}.webp" alt="" draggable="false" style="animation-delay:${k * .3}s">`).join("")}</div>
+    <div class="xl-sled">${["ea0da725c241", "4b058ca3a5ac", "f673e34e06e3", "5355d92d428f", "c3165ca00726"].map((h, k) => im(h, "xl-st" + (k ? "" : " on"))).join("")}</div>
+    <div class="xl-mish">${["0bb7c3cf1422", "3c822a51cf86", "587b12b425f1", "3c822a51cf86"].map((h, k) => `<img src="img/${h}.webp" alt="" draggable="false" style="animation-delay:${(k * .3 - 1.2).toFixed(1)}s">`).join("")}</div>
   </div><b>Misha is packing your voices…</b><small>Only the first time. Next time it opens at once!</small><div class="xl-bar"><i></i></div><div class="xl-cnt"></div></div>`;
   document.body.appendChild(ov);
-  const bar = ov.querySelector(".xl-bar i"), cnt = ov.querySelector(".xl-cnt"), gifts = [...ov.querySelectorAll(".xl-g")], sled = ov.querySelector(".xl-sled");
-  let shown = 0, finished = false;
-  const fill = f => { const want = Math.floor(f * 4.2); while (shown < Math.min(4, want)) gifts[shown++].classList.add("on"); };
+  const bar = ov.querySelector(".xl-bar i"), cnt = ov.querySelector(".xl-cnt"), sled = ov.querySelector(".xl-sled"), scene = ov.querySelector(".xl-scene"), stages = [...ov.querySelectorAll(".xl-st")];
+  const GIFTS = ["65d7e7d78fee", "b15d206ac1fc", "14725eeb0dbe", "1a95b137934a"];
+  let shown = 0, finished = false, chain = Promise.resolve();
+  /* a present flies from Misha into the sleigh, then the sleigh picture with one more present (drawn as a whole) takes over */
+  const dropOne = () => new Promise(res => {
+    const k = ++shown, fly = document.createElement("img"); fly.src = `img/${GIFTS[k - 1]}.webp`; fly.className = "xl-fly"; scene.appendChild(fly);
+    const done = () => { fly.remove(); stages.forEach((s, n) => s.classList.toggle("on", n === k)); sled.animate([{transform:"translateY(0) scale(1,1)"}, {transform:"translateY(3px) scale(1.03,.96)"}, {transform:"none"}], {duration: 260}); res(); };
+    if (!fly.animate) return done();
+    fly.animate([{transform:"translate(0,0) scale(.6) rotate(-20deg)"}, {transform:"translate(52px,-40px) scale(1) rotate(8deg)", offset:.5}, {transform:"translate(104px,34px) scale(.85) rotate(14deg)"}], {duration: 520, easing:"ease-in-out", fill:"forwards"}).onfinish = done;
+  });
+  const fill = f => { const want = Math.min(4, Math.floor(f * 4.2)); while (shown + (queued || 0) < want) { queued = (queued || 0) + 1; chain = chain.then(() => { queued--; return dropOne(); }); } };
+  let queued = 0;
   const fin = () => {
     if (finished) return; finished = true; xmReady.add(un);
     bar.style.width = "100%"; ov.querySelector("b").textContent = "All packed! 🎁";
-    const rest = gifts.slice(shown); rest.forEach((g, k) => setTimeout(() => g.classList.add("on"), 120 * k));
-    setTimeout(() => sled.classList.add("go"), 700 + 120 * rest.length);
-    setTimeout(() => { ov.remove(); _startLesson(level, u); }, 1500 + 120 * rest.length);
+    while (shown + queued < 4){ queued++; chain = chain.then(() => { queued--; return dropOne(); }); }
+    chain = chain.then(() => new Promise(r => setTimeout(r, 450))).then(() => { sled.classList.add("go"); return new Promise(r => setTimeout(r, 850)); }).then(() => { ov.remove(); _startLesson(level, u); });
   };
   setTimeout(fin, 40000);   /* never trap the learner on a bad connection */
   xmEnsure(un, (d, n) => { const f = n ? d / n : 1; bar.style.width = Math.round(100 * f) + "%"; cnt.textContent = n ? `${d} of ${n}` : ""; if (!finished) fill(f); }).then(fin, fin);
