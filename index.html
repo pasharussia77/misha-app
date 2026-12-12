@@ -8438,7 +8438,7 @@ function feedback(ok, correctText, note, o = {}){
   f.innerHTML = `<div class="inner">
     <div class="fb">${chip(ok ? "good" : "bad", ok ? "hop" : "wobble")}<div><h3>${ok ? cheer : "Not quite"}</h3>${correctText ? `<p>${ok ? "" : "Correct answer: "}${correctText}</p>` : ""}${note ? `<p>${note}</p>` : ""}</div></div>
     <button class="btn ${ok?"good":"bad"}" id="nextBtn">${!ok && o.again ? "Try again" : "Continue"}</button></div>`;
-  app.querySelectorAll(".body button, .body .opt, .body .tile").forEach(b => b.disabled = true);
+  app.querySelectorAll(".body button, .body .opt, .body .tile").forEach(b => { if (!b.closest(".dhear, .dhist, .dline, .dfocus") && b.id !== "rep") b.disabled = true; });   /* the listen buttons stay alive so the line can be heard again */
   const nb = $("#nextBtn"); nb.focus(); nb.onclick = !ok && o.again ? o.again : next;
 }
 function bump(ok){
@@ -9582,7 +9582,7 @@ new MutationObserver(stripHostBadges).observe(document.documentElement, {childLi
 new MutationObserver(stripHostBadges).observe(document.body, {childList:true});
 setTimeout(stripHostBadges, 500); setTimeout(stripHostBadges, 2500);
 
-const APP_VERSION = "16.32.0 (December 12, 2026, 1:05 PM EST)";
+const APP_VERSION = "16.32.1 (December 12, 2026, 3:01 PM EST)";
 /* ---------- Full screen in the installed app: hides the phone’s bars after the first tap ---------- */
 function goFull(force){
   if (matchMedia("(display-mode: fullscreen)").matches) return;   /* Android opened it full screen: nothing to do, no message */
