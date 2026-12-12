@@ -9560,7 +9560,7 @@ new MutationObserver(stripHostBadges).observe(document.documentElement, {childLi
 new MutationObserver(stripHostBadges).observe(document.body, {childList:true});
 setTimeout(stripHostBadges, 500); setTimeout(stripHostBadges, 2500);
 
-const APP_VERSION = "16.28.0 (December 12, 2026, 11:03 AM EST)";
+const APP_VERSION = "16.29.0 (December 12, 2026, 11:59 AM EST)";
 /* ---------- Full screen in the installed app: hides the phone’s bars after the first tap ---------- */
 function goFull(force){
   if (matchMedia("(display-mode: fullscreen)").matches) return;   /* Android opened it full screen: nothing to do, no message */
@@ -14343,7 +14343,7 @@ function wireSeasonTabs(){
 /* the code box: only digits count, so "7791" and "$7791" both open it */
 function seasonGate(s){
   if (!s) return;
-  if (!s.code){ sfx.good(); enterSeason(s); return; }   /* open to everyone; set a code to lock a season again */
+  if (!s.code){ sfx.good(); xmEnter(s); return; }   /* open to everyone; set a code to lock a season again */
   const bg = document.createElement("div"); bg.className = "seasongate";
   bg.innerHTML = `<div class="sgbox" role="dialog" aria-label="Grown-ups only"><div class="sgem">${s.emoji}</div><h3>${esc(s.label)}</h3><p>Grown-ups only. Enter the code.</p>
     <input id="sgIn" type="password" inputmode="numeric" autocomplete="off" maxlength="12" aria-label="Code"><div class="sgerr" id="sgErr" aria-live="polite"></div>
@@ -14352,7 +14352,7 @@ function seasonGate(s){
   const inp = bg.querySelector("#sgIn"), err = bg.querySelector("#sgErr");
   const close = () => bg.remove();
   const tryIt = () => {
-    if (inp.value.replace(/\D/g, "") === s.code){ close(); sfx.good(); enterSeason(s); }
+    if (inp.value.replace(/\D/g, "") === s.code){ close(); sfx.good(); xmEnter(s); }
     else { err.textContent = "That is not the code."; inp.value = ""; bg.querySelector(".sgbox").classList.remove("shake"); void bg.offsetWidth; bg.querySelector(".sgbox").classList.add("shake"); sfx.bad(); }
   };
   bg.querySelector("#sgOk").onclick = tryIt; bg.querySelector("#sgNo").onclick = close;
@@ -14640,7 +14640,7 @@ function xmImages(){
   return xmImgP = (async () => {
     try {
       const c = await xmCacheOf(ICACHE), have = await xmKeys(c);
-      if (c && xmOnline()) await xmPool(imgs.filter(u => !have || !have.has(xmAbs(u))), async u => { try { const r = await fetch(u); if (r.ok) await c.put(xmAbs(u), r); } catch(_){} });
+      if (c && xmOnline()) await xmPool(imgs.filter(u => !have || !have.has(xmAbs(u))), async u => { try { const r = await fetch(u); if (r.ok) await c.put(xmAbs(u), r); } catch(_){} }, 10);
     } catch(_){}
     await Promise.all(imgs.map(u => { const im = new Image(); xmImgs.push(im); im.src = u; return im.decode ? im.decode().catch(() => {}) : Promise.resolve(); }));
   })();
@@ -14680,15 +14680,21 @@ async function xmNeed(un){
     miss: have ? ids.filter(id => !have.has(vUrl("ru", id))) : ids,
     imgs: hi ? xmImageList().filter(u => !hi.has(xmAbs(u))) : xmImageList()};
 }
+/* the whole special at once: every clip and picture of all units */
+async function xmNeedAll(){
+  const all = await Promise.all(Object.values(COURSES.xm.units).map(un => xmNeed(un)));
+  const ids = [...new Set(all.flatMap(n => n.ids))], miss = [...new Set(all.flatMap(n => n.miss))];
+  return {ids, miss, imgs: all[0].imgs, c: all[0].c, canStore: all.every(n => n.canStore)};
+}
 async function xmEnsure(un, onProg, nd){
   nd = nd || await xmNeed(un);
   const total = nd.miss.length + (nd.imgs.length ? 1 : 0); let done = 0;
   const tick = () => { done++; if (onProg) onProg(done, total); };
   if (onProg) onProg(0, total);
   if (nd.imgs.length){ await xmImages(); tick(); }
-  await xmPool(nd.miss, async id => { await xmGet(id, nd.c); tick(); });
+  await xmPool(nd.miss, async id => { await xmGet(id, nd.c); tick(); }, 14);
   /* then the clips that were already saved are read into memory (local, quick), so a tap plays at once */
-  await xmPool(nd.ids.filter(id => !xmMem.has(vUrl("ru", id))), id => xmGet(id, nd.c), 6);
+  await xmPool(nd.ids.filter(id => !xmMem.has(vUrl("ru", id))), id => xmGet(id, nd.c), 10);
   if (!nd.imgs.length) xmImages();
 }
 /* the rest of the course, quietly, after the app opens */
@@ -14712,10 +14718,21 @@ startLesson = function(level, u = CU){
     if (!nd.miss.length && !nd.imgs.length){
       /* everything is already saved on the phone: no loading screen at all, only a quick read into memory (never more than 1.5 s) */
       Promise.race([xmEnsure(un, null, nd), new Promise(r => setTimeout(r, 1500))]).then(() => { xmReady.add(un); _startLesson(level, u); });
-    } else xmLoadScreen(level, u, un, nd);
+    } else xmLoadScreen(nd, cb => xmEnsure(un, cb, nd), () => { xmReady.add(un); _startLesson(level, u); });
   }, () => { xmChecking = false; _startLesson(level, u); });
 };
-const xmLoadScreen = (level, u, un, nd) => {
+/* tapping the Christmas tab: save everything once, with the loading screen, so every level afterwards opens at once */
+function xmEnter(s){
+  if (s.course !== "xm" || !xmOnline() || xmChecking) return enterSeason(s);
+  xmChecking = true;
+  const go = () => { Object.values(COURSES.xm.units).forEach(un => xmReady.add(un)); enterSeason(s); };
+  xmNeedAll().then(nd => {
+    xmChecking = false;
+    if (!nd.miss.length && !nd.imgs.length) Promise.race([xmEnsure(null, null, nd), new Promise(r => setTimeout(r, 1500))]).then(go);
+    else xmLoadScreen(nd, cb => xmEnsure(null, cb, nd), go);
+  }, () => { xmChecking = false; enterSeason(s); });
+}
+const xmLoadScreen = (nd, ensureFn, thenFn) => {
   const ov = document.createElement("div"); ov.className = "xmload";
   const im = (h, c) => `<img class="${c}" src="img/${h}.webp" alt="" draggable="false">`;
   ov.innerHTML = `<div class="xl-box"><div class="xl-scene">
@@ -14738,13 +14755,13 @@ const xmLoadScreen = (level, u, un, nd) => {
   const fill = f => { const want = Math.min(4, Math.floor(f * 4.2)); while (shown + (queued || 0) < want) { queued = (queued || 0) + 1; chain = chain.then(() => { queued--; return dropOne(); }); } };
   let queued = 0;
   const fin = () => {
-    if (finished) return; finished = true; xmReady.add(un);
+    if (finished) return; finished = true;
     bar.style.width = "100%"; ov.querySelector("b").textContent = "All packed! 🎁";
     while (shown + queued < 4){ queued++; chain = chain.then(() => { queued--; return dropOne(); }); }
-    chain = chain.then(() => new Promise(r => setTimeout(r, 450))).then(() => { sled.classList.add("go"); return new Promise(r => setTimeout(r, 850)); }).then(() => { ov.remove(); _startLesson(level, u); });
+    chain = chain.then(() => new Promise(r => setTimeout(r, 450))).then(() => { sled.classList.add("go"); return new Promise(r => setTimeout(r, 850)); }).then(() => { ov.remove(); thenFn(); });
   };
   setTimeout(fin, 40000);   /* never trap the learner on a bad connection */
-  xmEnsure(un, (d, n) => { const f = n ? d / n : 1; bar.style.width = Math.round(100 * f) + "%"; cnt.textContent = n ? `${d} of ${n}` : ""; if (!finished) fill(f); }, nd).then(fin, fin);
+  ensureFn((d, n) => { const f = n ? d / n : 1; bar.style.width = Math.round(100 * f) + "%"; cnt.textContent = n ? `${d} of ${n}` : ""; if (!finished) fill(f); }).then(fin, fin);
 };
 const _buildLessonBase = buildLesson;
 buildLesson = function(level, n){
