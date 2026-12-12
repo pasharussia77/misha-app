@@ -6867,7 +6867,8 @@ function voicesAuto(){
 let wakeCtx = null, wakeSrc = null, wakeSince = 0;
 function wakeOn(){
   try {
-    if (document.hidden) return;
+    if (document.hidden || liveRec) return;
+    const cur = L && L.queue && L.queue[L.i]; if (cur && (/^impro/.test(cur.type) || (cur.type === "speak" && (cur.mode === "recall" || cur.mode === "repeat" || cur.mode === "read")))) return;   /* never while the microphone is used, and not on the Fun impro screens */
     const C = window.AudioContext || window.webkitAudioContext; if (!C) return;
     if (!wakeCtx) wakeCtx = new C();
     if (wakeCtx.state === "suspended") wakeCtx.resume();
@@ -6877,7 +6878,7 @@ function wakeOn(){
     wakeSrc = wakeCtx.createBufferSource(); wakeSrc.buffer = buf; wakeSrc.loop = true; wakeSrc.connect(wakeCtx.destination); wakeSrc.start(); wakeSince = performance.now();
   } catch(_){}
 }
-function wakeOff(){ try { if (wakeSrc){ wakeSrc.stop(); wakeSrc.disconnect(); } } catch(_){} wakeSrc = null; try { if (wakeCtx && wakeCtx.state === "running") wakeCtx.suspend(); } catch(_){} }
+function wakeOff(){ try { if (wakeSrc){ wakeSrc.stop(); wakeSrc.disconnect(); } } catch(_){} wakeSrc = null; try { if (wakeCtx) wakeCtx.close(); } catch(_){} wakeCtx = null; }   /* closed completely so no audio session lingers */
 let curDone = null;
 function stopAudio(){ if (curAudio){ curAudio.pause(); curAudio = null; } if (curDone){ const d = curDone; curDone = null; d(); } }
 /* Moving on while a voice is still talking: fade it out quickly instead of letting it run on or cutting it dead */
@@ -6989,6 +6990,7 @@ document.addEventListener("visibilitychange", () => {
 window.addEventListener("pagehide", hush);
 /* ---------- Recording (raw sound, so Microsoft can score it) ---------- */
 async function startRec(){
+  wakeOff();
   const stream = await navigator.mediaDevices.getUserMedia({audio:{channelCount:1, echoCancellation:true, noiseSuppression:true}});
   const ctx = new (window.AudioContext || window.webkitAudioContext)();
   const src = ctx.createMediaStreamSource(stream);
@@ -7008,6 +7010,16 @@ async function startRec(){
     for (const c of chunks){ all.set(c, o); o += c.length; }
     return toWav16k(all, rate);
   }};
+}
+/* Fun impro: phone microphones record quietly, so the clip is lifted to a clear level (never more than 12x) */
+async function normWav(blob){
+  try {
+    const ab = await blob.arrayBuffer(), d = new Int16Array(ab.slice(44)); let pk = 1; for (let i = 0; i < d.length; i++){ const a = Math.abs(d[i]); if (a > pk) pk = a; }
+    const g = Math.min(12, 29000 / pk); if (g < 1.15) return blob;
+    for (let i = 0; i < d.length; i++) d[i] = Math.max(-32768, Math.min(32767, Math.round(d[i] * g)));
+    const out = new Uint8Array(ab.byteLength); out.set(new Uint8Array(ab, 0, 44)); out.set(new Uint8Array(d.buffer), 44);
+    return new Blob([out], {type:"audio/wav"});
+  } catch(_){ return blob; }
 }
 function toWav16k(samples, rate){
   const ratio = rate / 16000, n = Math.floor(samples.length / ratio), pcm = new Int16Array(n);
@@ -8445,7 +8457,8 @@ function wireSay(){
 }
 
 function showExercise(){
-  fadeAudio(); speaker = "misha"; wakeOn();
+  fadeAudio(); speaker = "misha";
+  { const c = L.queue[L.i]; if (c && (/^impro/.test(c.type) || (c.type === "speak" && ["recall","repeat","read"].includes(c.mode)))) wakeOff(); else wakeOn(); }
   if (L.i >= L.queue.length) return finishLesson();
   saveResume();
   while (L.queue[L.i] && L.queue[L.i].type==="lread") L.i++;
@@ -9627,7 +9640,7 @@ new MutationObserver(stripHostBadges).observe(document.documentElement, {childLi
 new MutationObserver(stripHostBadges).observe(document.body, {childList:true});
 setTimeout(stripHostBadges, 500); setTimeout(stripHostBadges, 2500);
 
-const APP_VERSION = "16.36.0 (December 12, 2026, 5:33 PM EST)";
+const APP_VERSION = "16.36.1 (December 12, 2026, 5:41 PM EST)";
 /* ---------- Full screen in the installed app: hides the phone’s bars after the first tap ---------- */
 function goFull(force){
   if (matchMedia("(display-mode: fullscreen)").matches) return;   /* Android opened it full screen: nothing to do, no message */
@@ -15131,7 +15144,7 @@ Object.assign(RENDER, {
       if (!rec || busy) return; busy = true; clearTimeout(tm); clearInterval(meter);
       const r = rec; rec = null; let blob = null; try { blob = await r.stop(); } catch(_){}
       busy = false;
-      if (blob && blob.size > 2000){ clips[ex.i] = blob; lbl.textContent = "Got it! 🎉"; btn.textContent = "Next"; btn.onclick = advance; skip.textContent = "🎙️ Record again"; skip.onclick = () => { delete clips[ex.i]; start(); }; sfx.good(); }
+      if (blob && blob.size > 2000){ blob = await normWav(blob); clips[ex.i] = blob; lbl.textContent = "Got it! 🎉"; btn.textContent = "Next"; btn.onclick = advance; skip.textContent = "🎙️ Record again"; skip.onclick = () => { delete clips[ex.i]; start(); }; sfx.good(); }
       else { lbl.textContent = "I didn’t hear anything. Try again!"; btn.textContent = "🎙️ Record"; btn.onclick = start; skip.textContent = "Skip this line"; skip.onclick = advance; }
     };
     const start = async () => {

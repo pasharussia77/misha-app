@@ -76,3 +76,4 @@ Per-clip generation records (seed, request id, voice) are in voices/<lang>/gen-l
 | 49 | 16.34.0 | Say-it picker had no visible selection and played only one part per round; now a real multi-pick. Tiles keep , ! ? but not the period. pickertest.py added. |
 | 50 | 16.35.0 | New optional circle Fun impro in every Christmas unit (record each line, replay the show, last show kept on the phone). improtest.py added; test.py count is now 56. |
 | 51 | 16.36.0 | First word of a lesson faded in slowly (phone output asleep): added audio keep-alive + 380 ms wait. Fun impro: last 10 shows + video export. |
+| 52 | 16.36.1 | Fun impro replay silent on Galina's phone after 16.36.0: keep-alive no longer runs with the microphone / impro screens; clips normalized. Cause not confirmed. |

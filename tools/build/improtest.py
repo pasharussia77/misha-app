@@ -51,6 +51,9 @@ with sync_playwright() as p:
     if saved!=rec: fail(f"saved on phone: {saved} instead of {rec}")
     pg.screenshot(path="/tmp/impro_show.png")
     # video export
+    if pg.evaluate("()=>!!wakeSrc"): fail("keep-alive running on the show screen")
+    pk=pg.evaluate("""async()=>{const r=(await improList())[0]; let best=0; for(const k in r.clips){const d=new Int16Array((await r.clips[k].arrayBuffer()).slice(44)); let m=0; for(const v of d) m=Math.max(m,Math.abs(v)); best=Math.max(best,m)} return best}""")
+    if pk<20000: fail(f"recorded clip is quiet (peak {pk})")
     pg.click("#vid"); pg.wait_for_function("window.__lastVideo", timeout=90000)
     vid=pg.evaluate("async()=>{const v=window.__lastVideo; const buf=new Uint8Array(await v.blob.arrayBuffer()); return {name:v.name,size:v.blob.size,type:v.blob.type,head:Array.from(buf.slice(0,4))}}")
     print("video",vid)
