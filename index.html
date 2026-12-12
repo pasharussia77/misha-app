@@ -9544,7 +9544,7 @@ new MutationObserver(stripHostBadges).observe(document.documentElement, {childLi
 new MutationObserver(stripHostBadges).observe(document.body, {childList:true});
 setTimeout(stripHostBadges, 500); setTimeout(stripHostBadges, 2500);
 
-const APP_VERSION = "16.25.3 (December 11, 2026, 10:02 PM EST)";
+const APP_VERSION = "16.26.0 (December 11, 2026, 10:38 PM EST)";
 /* ---------- Full screen in the installed app: hides the phone’s bars after the first tap ---------- */
 function goFull(force){
   if (matchMedia("(display-mode: fullscreen)").matches) return;   /* Android opened it full screen: nothing to do, no message */
@@ -14300,7 +14300,7 @@ function withContent(c, fn){ const old = CONTENT, oldU = CU; if (c===old) return
    A new special = a new entry here + its own content set (see XM_UNITS below) + its own course id.
    Each special keeps its own progress for every learner, separate from the Russian and Spanish courses. */
 const SEASONALS = [
-  {id:"xmas", course:"xm", on:true, label:"Christmas special", emoji:"🎄", code:"7791", from:null, to:null}
+  {id:"xmas", course:"xm", on:true, label:"Christmas special", emoji:"🎄", code:"", from:null, to:null}
 ];
 function seasonActive(s){
   if (!s || !s.on) return false;
@@ -14317,7 +14317,7 @@ const SEASON_ICON = {xm:"🎄"};
 const SPARKS = [[8,6,0,2.6,15,"✦"],[88,10,.7,3.1,11,"✧"],[20,24,1.5,2.4,10,"✦"],[78,34,.3,3.4,16,"✦"],[6,48,2.1,2.8,12,"✧"],[90,58,1.1,2.5,10,"✦"],[30,66,.5,3.2,14,"✧"],[72,78,1.9,2.7,15,"✦"],[12,90,1.3,3,11,"✦"],[84,94,.2,2.9,13,"✧"],[48,40,2.4,3.3,9,"✦"],[52,14,1.7,2.6,9,"✧"]];
 function seasonTabsHTML(){
   if (COURSE === "xm") return "";
-  return SEASONALS.filter(seasonActive).map(s => `<button class="seasontab ${esc(s.id)}" data-season="${esc(s.id)}" aria-label="${esc(s.label)}, grown-ups only">
+  return SEASONALS.filter(seasonActive).map(s => `<button class="seasontab ${esc(s.id)}" data-season="${esc(s.id)}" aria-label="${esc(s.label)}${s.code ? ", grown-ups only" : ""}">
     ${SPARKS.map(([x,y,d,t,z,ch]) => `<i class="sp" aria-hidden="true" style="left:${x}%;top:${y}%;animation-delay:${d}s;animation-duration:${t}s;font-size:${z}px">${ch}</i>`).join("")}
     <span class="em">${s.emoji}</span><span class="tx">${esc(s.label)}</span></button>`).join("");
 }
@@ -14327,6 +14327,7 @@ function wireSeasonTabs(){
 /* the code box: only digits count, so "7791" and "$7791" both open it */
 function seasonGate(s){
   if (!s) return;
+  if (!s.code){ sfx.good(); enterSeason(s); return; }   /* open to everyone; set a code to lock a season again */
   const bg = document.createElement("div"); bg.className = "seasongate";
   bg.innerHTML = `<div class="sgbox" role="dialog" aria-label="Grown-ups only"><div class="sgem">${s.emoji}</div><h3>${esc(s.label)}</h3><p>Grown-ups only. Enter the code.</p>
     <input id="sgIn" type="password" inputmode="numeric" autocomplete="off" maxlength="12" aria-label="Code"><div class="sgerr" id="sgErr" aria-live="polite"></div>
