@@ -8325,12 +8325,31 @@ const GATE_N = 10;
 function gateNeeded(u, i){
   if (S.unlockAll || circleDone(u, i)) return false;            /* replays and testing mode skip it */
   if (resumeFor(nextKey(u, i))) return false;                    /* a lesson already in progress just continues */
-  if (learnedWords().length < 3) return false;
+  if (learnedWords().length + (COURSE==="xm" ? learnedSentences().length : 0) < 3) return false;
   const newDay = S.revDay !== todayKey();
   const newCircle = !lvStarted(u, i) && !(S.revCirc||[]).includes(lvKey(u, i));
   return newDay || newCircle;
 }
+/* Christmas warm-up: the weakest learned WORDS and SENTENCES (lines of the dialogues), heard/built first, then said from memory in the character's own voice */
+function xmGate(next, ck){
+  const sents = learnedSentences(), pool = UNIT_IDS.flatMap(u => UNITS[u].sentences || []);
+  const rank = s => { const it = (S.mem||{})["s:" + s.ru]; return it ? recall(it) : 0.4; };
+  const ss = sents.map(s => ({s, r:rank(s) + Math.random()*0.05})).sort((a,b) => a.r - b.r).map(x => x.s).slice(0, Math.min(sents.length, 4));
+  const words = weakestWords(GATE_N - ss.length);
+  const whoOf = ru => { for (const u of UNIT_IDS){ const l = (UNITS[u].lines || []).find(l => VKEY(l.t) === VKEY(ru)); if (l) return l.who; } return undefined; };
+  if (words.length + ss.length < 3){ S.revDay = todayKey(); S.revCirc = (S.revCirc||[]).concat(ck).slice(-200); save(); return next(); }
+  const all = learnedWords(), wp = all.length > 3 ? all : ALLWORDS, q = [];
+  words.forEach((w, i) => q.push({...(i % 2 ? listenEx(w, wp) : meaningEx(w, wp)), practice:true}));
+  ss.forEach((s, i) => q.push({...(i % 2 ? tilesEnEx(s, pool) : tilesRuEx(s, pool)), who:whoOf(s.ru), practice:true}));
+  words.forEach(w => q.push({...speakEx(w.ru, w.en, "recall"), practice:true}));
+  ss.forEach(s => q.push({...speakEx(s.ru, s.en, "recall", {who:whoOf(s.ru)}), practice:true}));
+  const fq = filterQ(q);
+  L = Object.assign({level:0, n:0, queue:fq, i:0, total:fq.length, firstTry:0, graded:0, requeued:new Set(), start:Date.now(), storyShown:[], combo:0, pendingCombo:0, reviewShown:true},
+    {kind:"practice", practice:"gate", gate:{next, ck}});
+  splash(chip("teach"), "Warm-up first!", `Let’s check your ${words.length ? "words" : "sentences"}${words.length && ss.length ? " and sentences" : ""}. Then your next part opens.`);
+}
 function reviewGate(next, ck){
+  if (COURSE === "xm") return xmGate(next, ck);
   const words = weakestWords(GATE_N);
   if (words.length < 3){ S.revDay = todayKey(); S.revCirc = (S.revCirc||[]).concat(ck).slice(-200); save(); return next(); }
   const all = learnedWords(), pool = all.length > 3 ? all : ALLWORDS, q = [];
@@ -9582,7 +9601,7 @@ new MutationObserver(stripHostBadges).observe(document.documentElement, {childLi
 new MutationObserver(stripHostBadges).observe(document.body, {childList:true});
 setTimeout(stripHostBadges, 500); setTimeout(stripHostBadges, 2500);
 
-const APP_VERSION = "16.32.1 (December 12, 2026, 3:01 PM EST)";
+const APP_VERSION = "16.33.0 (December 12, 2026, 3:47 PM EST)";
 /* ---------- Full screen in the installed app: hides the phone’s bars after the first tap ---------- */
 function goFull(force){
   if (matchMedia("(display-mode: fullscreen)").matches) return;   /* Android opened it full screen: nothing to do, no message */
