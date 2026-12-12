@@ -5646,7 +5646,8 @@ const LEVELS = [
   {title:"Sentences", icon:"🧩", lessons:3},
   {title:"Speak", icon:"🎙️", lessons:2},
   {title:"Story", icon:"📖", lessons:1},
-  {title:"Unit review", icon:"🏆", lessons:1}
+  {title:"Unit review", icon:"🏆", lessons:1},
+  {title:"Fun impro", icon:"🎭", lessons:0, opt:true}   /* Christmas only (lessons 0 hides it in the regular course); optional: never blocks the next unit */
 ];
 
 /* ---------- Alphabet: 33 letters in five friendly groups ---------- */
@@ -7348,8 +7349,8 @@ const app = $("#app");
 let L = null; // current lesson run
 
 const doneKey = u => u===1 ? "done" : "done" + u;
-function D(u){ const k = doneKey(u); S[k] = S[k] || [0,0,0,0,0]; return S[k]; }
-function curLevelU(u){ const d = D(u); for (let i=0;i<LEVELS.length;i++){ if (d[i] < LEVELS[i].lessons) return i; } return -1; }
+function D(u){ const k = doneKey(u); S[k] = S[k] || [0,0,0,0,0,0]; while (S[k].length < LEVELS.length) S[k].push(0); return S[k]; }
+function curLevelU(u){ const d = D(u); for (let i=0;i<LEVELS.length;i++){ if (LEVELS[i].opt) continue; if (d[i] < LEVELS[i].lessons) return i; } return -1; }   /* optional circles (Fun impro) never count */
 function prereq(u){ return u===1 ? alphaDone() : curLevelU(u-1)===-1; }
 function unlockedU(u, i){ return S.unlockAll || (prereq(u) && (i===0 || D(u)[i-1] >= LEVELS[i-1].lessons)); }
 function unlocked(i){ return unlockedU(CU, i); }
@@ -7371,13 +7372,14 @@ function segRing(frac){
 function unitBlock(u){
   const un = UNITS[u], d = D(u), cur = curLevelU(u), open = prereq(u) || S.unlockAll;
   const firstOpen = UNIT_IDS.find(x => curLevelU(x)!==-1);
-  const zig = [0, 70, 0, -70, 0];
+  const zig = [0, 70, 0, -70, 0, 70];
   return `<section class="ublk"><div class="unitcard ${un.cls}">
       <div class="t"><small>Unit ${u}${open ? "" : (u===1 ? " · opens after the letters" : ` · opens after Unit ${u-1}`)}</small><h1>${esc(un.title)}</h1></div>
       <button class="gb" data-guide="${u}">Guidebook</button>
     </div>
     <div class="path ${u > 1 ? "p" + u : ""}">
       ${LEVELS.map((lv,i) => {
+        if (!lv.lessons) return "";
         const p = Math.round(100*d[i]/lv.lessons), lock = !unlockedU(u,i), done = d[i] >= lv.lessons;
         const cls = ["node", lock?"locked":"", done?"done":"", i===cur && !lock && u===firstOpen ? "current":"", resumeFor(`u${u}:${i}:${d[i]}`) ? "cont" : ""].join(" ");
         return `<div class="${cls}" style="transform:translateX(${zig[i]}px)">
@@ -7390,13 +7392,15 @@ function unitBlock(u){
 
 /* ---------- Home ---------- */
 function home(){
+  if (liveRec){ try { liveRec.kill(); } catch(_){} liveRec = null; }   /* leaving a recording screen switches the microphone off */
+  improGen++;
   if (L) L = null;
   document.body.classList.remove("popopen");
   document.body.classList.toggle("xmode", COURSE==="xm");
   const wasHome = !!app.querySelector(".ublk"), keepY = window.scrollY;
   ensureCourse();
   const cur = currentLevel();
-  const zig = [0, 70, 0, -70, 0];
+  const zig = [0, 70, 0, -70, 0, 70];
   const t0 = todayKey(), y0 = addDays(todayKey(), -1);
   let mood = "home", msg = "Let’s keep going!";
   if (curLevelU(UNIT_IDS[UNIT_IDS.length-1])===-1){ mood = "unit"; msg = `You finished every unit! ${CC==="es" ? "¡Bravo!" : "Молоде́ц!"}`; }
@@ -7965,12 +7969,12 @@ function learnedSentences(){ return UNIT_IDS.flatMap(learnedS); }
 function lessonKey(){ if (!L || L.practice || L.kind==="practice") return null; return L.kind==="alpha" ? "a:" + L.n : `u${L.unit||1}:${L.level}:${L.n}`; }
 function saveResume(){
   const k = lessonKey(); if (!k || L.i <= 0) return;
-  if (COURSE === "xm" && L.level === 3) return;   /* Christmas "Say it" always starts again with choosing a part */
+  if (COURSE === "xm" && (L.level === 3 || L.level === 5)) return;   /* Christmas "Say it" always starts again with choosing a part */
   S.resume = S.resume || {};
   S.resume[k] = {q:L.queue, i:L.i, firstTry:L.firstTry, graded:L.graded, requeued:[...(L.requeued||[])], storyShown:L.storyShown||[], combo:L.combo||0, maxCombo:L.maxCombo||0, pronList:L.pronList||[], el:Date.now()-L.start, t:Date.now()};
   save();
 }
-function resumeFor(k){ const r = (S.resume||{})[k]; if (!r) return null; if (COURSE === "xm" && /^u\d+:3:/.test(k)){ delete S.resume[k]; return null; } if (Date.now() - r.t > 30*864e5 || !Array.isArray(r.q) || r.i >= r.q.length){ delete S.resume[k]; return null; } return r; }
+function resumeFor(k){ const r = (S.resume||{})[k]; if (!r) return null; if (COURSE === "xm" && /^u\d+:[35]:/.test(k)){ delete S.resume[k]; return null; } if (Date.now() - r.t > 30*864e5 || !Array.isArray(r.q) || r.i >= r.q.length){ delete S.resume[k]; return null; } return r; }
 const resumeFrac = k => { const r = resumeFor(k); return r ? Math.min(0.99, r.i / r.q.length) : 0; };
 /* saved lessons are plain copies: link words, letters and sentences back to the originals so every answer check works */
 function intern(x){
@@ -8290,6 +8294,7 @@ const newToday = (s = S) => { const x = s.lsDay && s.lsDay.d===todayKey() ? s.ls
 const nextKey = (u, i) => u===0 ? "a:" + i : `u${u}:${i}:${D(u)[i]}`;
 const circleDone = (u, i) => u===0 ? (S.alpha||0) > i : D(u)[i] >= LEVELS[i].lessons;
 function lessonOk(u, i){
+  if (u && LEVELS[i] && LEVELS[i].opt) return true;
   if (S.unlockAll || dayLimit()===0 || circleDone(u, i)) return true;
   const k = nextKey(u, i), x = newToday();
   return !!resumeFor(k) || x.keys.includes(k) || x.bonus.includes(lvKey(u, i)) || x.n < dayLimit();
@@ -8297,7 +8302,7 @@ function lessonOk(u, i){
 function canStartNew(){ if (S.unlockAll || dayLimit()===0) return true; return newToday().n < dayLimit(); }
 const resting = (u, i) => !lessonOk(u, i);
 function noteLesson(u, i){
-  if (circleDone(u, i)) return;
+  if (circleDone(u, i) || (u && LEVELS[i] && LEVELS[i].opt)) return;
   const k = nextKey(u, i), x = newToday();
   if (resumeFor(k) || x.keys.includes(k)) return;
   x.keys.push(k); if (!x.bonus.includes(lvKey(u, i))) x.n++;
@@ -8323,6 +8328,7 @@ function startAlpha(n){
 /* ---------- 🔁 Warm-up review: the 10 weakest words (say-it and hear-it) before the first new lesson of each day and before every new circle ---------- */
 const GATE_N = 10;
 function gateNeeded(u, i){
+  if (u && LEVELS[i] && LEVELS[i].opt) return false;
   if (S.unlockAll || circleDone(u, i)) return false;            /* replays and testing mode skip it */
   if (resumeFor(nextKey(u, i))) return false;                    /* a lesson already in progress just continues */
   if (learnedWords().length + (COURSE==="xm" ? learnedSentences().length : 0) < 3) return false;
@@ -8927,7 +8933,7 @@ function finishLesson(){
   if (goalHit) S.goalDay = todayKey();
   save();
   const levelDone = !wasDone && (isA ? true : dd[lv] >= LEVELS[lv].lessons);
-  const unitDone = isA ? (!wasDone && alphaDone()) : (curLevelU(un)===-1 && levelDone);
+  const unitDone = isA ? (!wasDone && alphaDone()) : (curLevelU(un)===-1 && levelDone && !LEVELS[lv].opt);
   const flawless = L.graded > 0 && L.firstTry===L.graded;
   const title = isP ? (flawless ? "Flawless practice!" : "Practice complete!") : unitDone ? (isA ? "Alphabet complete!" : `Unit ${un} complete!`) : flawless ? "Flawless!" : isA ? `${ALPHA[L.n].title}: done!` : levelDone ? `${LEVELS[lv].title}: level complete!` : "Lesson complete!";
   const wkLine = () => { const ok = L.wkOk.length, n = L.wkWords.length, later = L.wkLater.length; return ok===n ? `You said all ${n} words from memory! Amazing!` : `You said ${ok} of ${n} words from memory. ${later===1 ? "One word comes" : `${later} words come`} back first tomorrow.`; };
@@ -8985,6 +8991,7 @@ function levelUpScreen(isA, un, lv, unitDone){
     let icon, title, line;
     if (isA){ const n = Math.min(S.alpha||0, ALPHA.length-1); icon = alphaDone() ? "🏆" : ALPHA[n].icon; title = alphaDone() ? "Unit 1 is open!" : (CC==="es" ? "New sounds unlocked!" : "New letters unlocked!"); line = alphaDone() ? (CC==="es" ? "You know the sounds of Spanish. Now let’s talk!" : "You can read Russian. Now let’s talk!") : `Next: ${ALPHA[n].title}`; }
     else if (unitDone){ icon = "🏆"; title = `Unit ${un} complete!`; line = UNITS[un+1] ? `Unit ${un+1} is open: ${UNITS[un+1].title}` : "You finished every unit so far!"; }
+    else if (!isA && LEVELS[lv].opt){ icon = "🎭"; title = "What a show!"; line = "Your Fun impro is saved on this phone. Watch it any time!"; }
     else { const nl = LEVELS[Math.min(lv+1, LEVELS.length-1)]; icon = nl.icon; title = "New level unlocked!"; line = `Next: ${nl.title}`; }
     celeShell("", `${chip("combo")}<div class="bigicon">${icon}</div><h2>${esc(title)}</h2><p>${esc(line)}</p>`, "Continue", done);
     sfx.levelUp(); buzz([20,40,20]); confetti(40);
@@ -9244,7 +9251,7 @@ function childReportC(p, c){
   const weakWords = graded.slice().sort((a,b) => a.st.score - b.st.score).slice(0,5).map(r => ({t:r.w.ru, g:gradeOf(r.st.score), b:band(r.st.score)}));
   const snd = Object.entries(s.sounds || {}).filter(([,v]) => v.n >= 3).map(([ph,v]) => ({ph, avg:Math.round(v.sum/v.n)})).filter(x => x.avg < 85).sort((a,b) => a.avg - b.avg).slice(0,6);
   const pr = s.pron || [], pavg = pr.length ? Math.round(pr.slice(-20).reduce((a,b) => a+b, 0) / Math.min(20, pr.length)) : null;
-  const unitPct = u => { const d = s[doneKey(u)] || [0,0,0,0,0]; const tot = LEVELS.reduce((a,l) => a + l.lessons, 0); return {done: d.reduce((a,v,i) => a + Math.min(v, LEVELS[i].lessons), 0), tot}; };
+  const unitPct = u => { const d = s[doneKey(u)] || [0,0,0,0,0,0]; const tot = LEVELS.reduce((a,l) => a + l.lessons, 0); return {done: d.reduce((a,v,i) => a + Math.min(v, LEVELS[i].lessons), 0), tot}; };
   const bar = (label, done, tot) => `<div class="prog"><div class="lab"><span>${label}</span><span>${done} / ${tot}</span></div><div class="bar"><i style="width:${Math.round(100*done/tot)}%"></i></div></div>`;
   const id = p.id, lim = dayLimit(s);
   const fs = (k, title, html, chip) => { const key = id + ":" + k; return `<div class="fsec ${dashOpen[key] ? "open" : ""}"><button class="fhd2" data-ft="${key}"><span class="t">${title}</span>${chip || ""}<span class="chev">›</span></button><div class="fbody">${html}</div></div>`; };
@@ -9405,7 +9412,7 @@ function progressManager(pid, c, back){
   pid = pid || P.current;
   const p = P.profiles.find(x => x.id===pid) || me();
   const s = stateOf(p.id, pmC);
-  UNIT_IDS.forEach(u => { s[doneKey(u)] = s[doneKey(u)] || [0,0,0,0,0]; });
+  UNIT_IDS.forEach(u => { s[doneKey(u)] = s[doneKey(u)] || [0,0,0,0,0,0]; });
   const store = () => putState(p.id, pmC, s);
   const D2 = u => s[doneKey(u)];
   const stChip = (d, n) => d >= n ? `<span class="st done">✓ Done</span>` : d > 0 ? `<span class="st part">${d} of ${n}</span>` : `<span class="st none">Not started</span>`;
@@ -9414,7 +9421,7 @@ function progressManager(pid, c, back){
      rows:ALPHA.map((a,i) => ({key:"a:"+i, icon:a.icon, title:a.title, d:(s.alpha||0) > i ? 1 : 0, n:1}))}]),
     ...UNIT_IDS.map(u => { const d = D2(u); return {id:"u"+u, icon:UNITS[u].icon, title:`Unit ${u}: ${UNITS[u].title}`,
       done:d.reduce((a,v,i) => a + Math.min(v, LEVELS[i].lessons), 0), total:LEVELS.reduce((a,l) => a + l.lessons, 0),
-      rows:LEVELS.map((lv,i) => ({key:`u${u}:${i}`, icon:lv.icon, title:lv.title, d:Math.min(d[i], lv.lessons), n:lv.lessons}))}; })
+      rows:LEVELS.map((lv,i) => ({key:`u${u}:${i}`, icon:lv.icon, title:lv.title, d:Math.min(d[i], lv.lessons), n:lv.lessons})).filter(r => r.n)}; })
   ];
   app.innerHTML = `<div class="top navtop"><button class="iconbtn back" id="back" aria-label="Back">←</button><div class="grow"></div></div>
     <div style="padding:0 16px 40px">
@@ -9601,7 +9608,7 @@ new MutationObserver(stripHostBadges).observe(document.documentElement, {childLi
 new MutationObserver(stripHostBadges).observe(document.body, {childList:true});
 setTimeout(stripHostBadges, 500); setTimeout(stripHostBadges, 2500);
 
-const APP_VERSION = "16.34.0 (December 12, 2026, 4:45 PM EST)";
+const APP_VERSION = "16.35.0 (December 12, 2026, 5:07 PM EST)";
 /* ---------- Full screen in the installed app: hides the phone’s bars after the first tap ---------- */
 function goFull(force){
   if (matchMedia("(display-mode: fullscreen)").matches) return;   /* Android opened it full screen: nothing to do, no message */
@@ -14401,8 +14408,8 @@ function seasonGate(s){
   bg.onclick = e => { if (e.target === bg) close(); };
   setTimeout(() => { try { inp.focus(); } catch(_){} }, 80);
 }
-const LEVELS_NORMAL = LEVELS.map(l => l.lessons), LEVELS_XM = [1, 3, 1, 1, 1];   /* a special: one unit per dialogue */
-const LEVEL_META_NORMAL = LEVELS.map(l => ({title:l.title, icon:l.icon})), LEVEL_META_XM = [{title:"Dialogue", icon:"💬"}, {title:"New words", icon:"✨"}, {title:"Hear & repeat", icon:"👂"}, {title:"Say it", icon:"🎙️"}, {title:"Unit review", icon:"🏆"}];
+const LEVELS_NORMAL = LEVELS.map(l => l.lessons), LEVELS_XM = [1, 3, 1, 1, 1, 1];   /* a special: one unit per dialogue */
+const LEVEL_META_NORMAL = LEVELS.map(l => ({title:l.title, icon:l.icon})), LEVEL_META_XM = [{title:"Dialogue", icon:"💬"}, {title:"New words", icon:"✨"}, {title:"Hear & repeat", icon:"👂"}, {title:"Say it", icon:"🎙️"}, {title:"Unit review", icon:"🏆"}, {title:"Fun impro", icon:"🎭"}];
 function setLevelCounts(c){ const a = c === "xm" ? LEVELS_XM : LEVELS_NORMAL, m = c === "xm" ? LEVEL_META_XM : LEVEL_META_NORMAL; LEVELS.forEach((l, i) => { l.lessons = a[i]; l.title = m[i].title; l.icon = m[i].icon; }); }
 function enterSeason(s){
   if (!P.current) return;
@@ -14861,6 +14868,7 @@ buildLesson = function(level, n){
     return q;
   }
   if (level === 3) return [{type:"dlgRole", key:String(CU), lines:ls, roles:[...new Set(ls.map(l => l.who))]}];
+  if (level === 5) return [{type:"improPick", key:String(CU), lines:ls, roles:[...new Set(ls.map(l => l.who))]}];
   const ex = [], pool = un.sentences.length ? un.sentences : ls.map(l => ({ru:l.t, en:l.e}));
   sample(pool, 3).forEach(s => ex.push(tilesRuEx(s, pool)));
   sample(pool, 2).forEach(s => ex.push(tilesEnEx(s, pool)));
@@ -14937,6 +14945,100 @@ Object.assign(RENDER, {
       steps.push({...ex});
       L.queue.splice(L.i + 1, 0, ...steps); L.total = L.queue.length; sfx.pop(); next();
     };
+  }
+});
+/* ---------- Fun impro: pick parts, record every line your own way (nothing is corrected), then watch the whole show ---------- */
+const IMPRO_DB = () => new Promise((res, rej) => { try { const r = indexedDB.open("mishaling-impro", 1); r.onupgradeneeded = () => r.result.createObjectStore("last"); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); } catch(e){ rej(e); } });
+let improMem = {};   /* fallback when the phone cannot store it */
+async function improSave(rec){ improMem[P.current] = rec; try { const db = await IMPRO_DB(); await new Promise((ok, no) => { const t = db.transaction("last", "readwrite"); t.objectStore("last").put(rec, P.current); t.oncomplete = ok; t.onerror = () => no(t.error); }); } catch(_){} }
+async function improLoad(){ try { const db = await IMPRO_DB(); const v = await new Promise((ok, no) => { const r = db.transaction("last").objectStore("last").get(P.current); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); }); if (v) return v; } catch(_){} return improMem[P.current] || null; }
+let improGen = 0;
+async function improShow(box, lines, clips, onRow){
+  const my = ++improGen, alive = () => my === improGen && !document.hidden && box.isConnected;
+  box.innerHTML = "";
+  for (let i = 0; i < lines.length && alive(); i++){
+    const l = lines[i];
+    box.insertAdjacentHTML("beforeend", rowHTML(lines, i, {act:true}));
+    const row = box.lastElementChild; row.scrollIntoView({block:"center", behavior:"smooth"}); if (onRow) onRow(i);
+    box.querySelectorAll(".xmface").forEach(f => f.classList.toggle("act", f.closest(".dline") === row));
+    speaker = l.who;
+    const c = clips && clips[i];
+    if (c){ const url = URL.createObjectURL(c); try { await playUrl(url, 1); } finally { URL.revokeObjectURL(url); } }
+    else await say(l.t, false, l.who);
+    if (!alive()) break;
+    await new Promise(r => setTimeout(r, 350));
+  }
+  return alive();
+}
+Object.assign(RENDER, {
+  improPick(ex){
+    const picked = new Set();
+    lessonShell(`<p class="prompt">Fun impro! 🎭</p>
+      <p class="sub" style="text-align:center">Pick one or more parts. Say your lines in Russian your own way. Nothing is corrected. Everything is recorded, and then you watch the whole show!</p>
+      <div class="rolegrid">${ex.roles.map(r => `<button class="rolebtn" data-r="${r}" aria-pressed="false"><span class="rfig">${bodyHTML(r)}</span><b>${WHO[r]}</b><i class="dn"></i><em class="pk">Selected</em></button>`).join("")}</div>
+      <div id="lastShow" style="text-align:center;margin-top:8px"></div>`,
+      `<button class="btn" id="play" disabled>Pick a part to start</button>`);
+    const play = $("#play");
+    const sync = () => {
+      const n = picked.size; play.disabled = !n;
+      play.textContent = !n ? "Pick a part to start" : n > 1 ? `Start with ${n} parts` : "Start with this part";
+      app.querySelectorAll(".rolebtn").forEach(b => { const on = picked.has(b.dataset.r); b.classList.toggle("picked", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
+    };
+    app.querySelectorAll(".rolebtn").forEach(b => b.onclick = () => { const r = b.dataset.r; picked.has(r) ? picked.delete(r) : picked.add(r); sfx.pop(); sync(); });
+    improLoad().then(rec => {
+      const box = $("#lastShow"); if (!box || !rec || rec.key !== ex.key) return;
+      box.innerHTML = `<button class="btn ghost" id="lastBtn">▶ Watch my last show</button>`;
+      $("#lastBtn").onclick = () => { L.queue.splice(L.i + 1, 0, {type:"improShow", key:ex.key, lines:ex.lines, roles:rec.roles, saved:rec.clips}); L.total = L.queue.length; next(); };
+    });
+    play.onclick = () => {
+      const mine = ex.roles.filter(r => picked.has(r)); if (!mine.length) return;
+      L.impro = {clips:{}, roles:mine}; const steps = [];
+      ex.lines.forEach((l, i) => {
+        const hist = histHTML(ex.lines, i, true);
+        if (!mine.includes(l.who)) steps.push({type:"dlgHear", who:l.who, t:l.t, e:l.e, hist:i ? hist : "", row:rowHTML(ex.lines, i, {act:true, tr:true})});
+        else steps.push({type:"improSay", i, n:ex.lines.length, who:l.who, t:l.t, e:l.e, side:sideOf(ex.lines, i), hist:i ? hist : ""});
+      });
+      steps.push({type:"improShow", key:ex.key, lines:ex.lines, roles:mine, fresh:true, pick:{...ex}});
+      L.queue.splice(L.i + 1, 0, ...steps); L.total = L.queue.length; sfx.pop(); next();
+    };
+  },
+  improSay(ex){
+    if (liveRec){ try { liveRec.kill(); } catch(_){} liveRec = null; }
+    lessonShell(`<p class="prompt">Say it your way! · ${ex.i + 1} of ${ex.n}</p>${ex.hist || ""}
+      <div class="dline xmcardrow ${ex.side ? "sl" : "sr"}"><span class="dfig">${bodyHTML(ex.who, true)}</span><div class="xmcardcol"><div class="card"><div class="dwho"><b>${WHO[ex.who]} says:</b></div><div class="ru" style="font-size:24px;font-family:var(--font-head)">${esc(ex.e)}</div><p class="sub" style="margin:6px 0 0">Say it in Russian. Anything you say is fine!</p></div></div></div>
+      <p id="recLbl" class="sub" style="text-align:center;min-height:24px;margin-top:10px">Tap the button and speak.</p>`,
+      `<button class="btn" id="recBtn">🎙️ Record</button><button class="btn ghost" id="skipBtn" style="margin-top:8px">Skip this line</button>`);
+    wireHear(); focusNow();
+    const clips = L.impro.clips; let rec = null, tm = null, meter = null, busy = false;
+    const btn = $("#recBtn"), lbl = $("#recLbl"), skip = $("#skipBtn");
+    const finish = async () => {
+      if (!rec || busy) return; busy = true; clearTimeout(tm); clearInterval(meter);
+      const r = rec; rec = null; let blob = null; try { blob = await r.stop(); } catch(_){}
+      busy = false;
+      if (blob && blob.size > 2000){ clips[ex.i] = blob; lbl.textContent = "Got it! 🎉"; btn.textContent = "Next"; btn.onclick = advance; skip.textContent = "🎙️ Record again"; skip.onclick = () => { delete clips[ex.i]; start(); }; sfx.good(); }
+      else { lbl.textContent = "I didn’t hear anything. Try again!"; btn.textContent = "🎙️ Record"; btn.onclick = start; skip.textContent = "Skip this line"; skip.onclick = advance; }
+    };
+    const start = async () => {
+      if (rec || busy) return; busy = true;
+      try { stopAudio(); rec = await startRec(); } catch(e){ busy = false; lbl.textContent = "The microphone is not allowed. Allow it in the phone settings, or skip this line."; return; }
+      busy = false; btn.textContent = "⏹ Stop"; btn.onclick = finish; skip.textContent = "Skip this line"; skip.onclick = () => { try { rec && rec.kill && 0; } catch(_){} if (liveRec){ liveRec.kill(); liveRec = null; } rec = null; clearTimeout(tm); clearInterval(meter); advance(); };
+      lbl.textContent = "🔴 Recording… tap Stop when you are done.";
+      meter = setInterval(() => { if (!rec) return; const v = rec.level(); lbl.textContent = "🔴 Recording " + "▮".repeat(Math.max(1, Math.round(v * 8))); }, 150);
+      tm = setTimeout(finish, 25000);
+    };
+    btn.onclick = start; skip.onclick = advance;
+  },
+  improShow(ex){
+    const first = !!ex.fresh;
+    lessonShell(`<p class="prompt">🎭 Your show!</p><div class="dlg" id="show"></div><div class="dpad"></div>`,
+      `<button class="btn" id="again">▶ Watch again</button><button class="btn ghost" id="redo" style="margin-top:8px">🎙️ Record again</button><button class="btn" id="done" style="margin-top:8px">Done</button>`);
+    const box = $("#show"), clips = ex.fresh ? L.impro.clips : (ex.saved || {});
+    const run = () => improShow(box, ex.lines, clips);
+    if (ex.fresh){ const rec = {key:ex.key, roles:ex.roles, clips:{...clips}, t:Date.now()}; improSave(rec); }
+    $("#again").onclick = run;
+    $("#redo").onclick = () => { improGen++; stopAudio(); const q = L.queue.slice(0, L.i + 1); const pk = ex.pick || {type:"improPick", key:ex.key, lines:ex.lines, roles:[...new Set(ex.lines.map(l => l.who))]}; L.queue.splice(L.i + 1, 0, pk); L.total = L.queue.length; next(); };
+    $("#done").onclick = () => { improGen++; stopAudio(); advance(); };
+    setTimeout(run, 500);
   }
 });
 { const _sp = RENDER.speak; RENDER.speak = ex => { _sp(ex); if (ex.ctx){ wireHear(); if (/dfocus/.test(ex.ctx)) focusNow(); if (ex.ctxRu) speak(ex.ctxRu, false, ex.ctxWho); setTimeout(() => { const f = $("#footer"), r = $("#recNote") || $("#recLbl"); if (!f || !r || !r.isConnected) return; const over = r.getBoundingClientRect().bottom - (f.getBoundingClientRect().top - 10); if (over > 0) window.scrollBy(0, over); }, 300); } }; }
