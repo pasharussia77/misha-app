@@ -50,7 +50,7 @@ with sync_playwright() as p:
     pg.route("**/*", lambda r: r.abort() if any(x in r.request.url for x in ["firebase","gstatic","googleapis"]) else r.continue_())
     pg.goto("http://localhost:8774/index.html"); pg.wait_for_timeout(800)
     pg.evaluate("""()=>{P.profiles.push({id:'pt',name:'T',avatar:'🦊',course:'ru'}); P.current='pt'; COURSE='ru'; useCourse('ru'); S=ensureFieldsEarly(withAz(clone(DEFAULT))); NOSAVE=true; home();}""")
-    pg.wait_for_timeout(300); pg.click(".seasontab"); pg.wait_for_timeout(500)
+    pg.wait_for_timeout(300); pg.click(".seasontab"); pg.wait_for_function("COURSE==='xm'", timeout=90000); pg.wait_for_timeout(500)
     units=pg.evaluate("UNIT_IDS")
     allv={}
     for u in units:

@@ -7965,11 +7965,12 @@ function learnedSentences(){ return UNIT_IDS.flatMap(learnedS); }
 function lessonKey(){ if (!L || L.practice || L.kind==="practice") return null; return L.kind==="alpha" ? "a:" + L.n : `u${L.unit||1}:${L.level}:${L.n}`; }
 function saveResume(){
   const k = lessonKey(); if (!k || L.i <= 0) return;
+  if (COURSE === "xm" && L.level === 3) return;   /* Christmas "Say it" always starts again with choosing a part */
   S.resume = S.resume || {};
   S.resume[k] = {q:L.queue, i:L.i, firstTry:L.firstTry, graded:L.graded, requeued:[...(L.requeued||[])], storyShown:L.storyShown||[], combo:L.combo||0, maxCombo:L.maxCombo||0, pronList:L.pronList||[], el:Date.now()-L.start, t:Date.now()};
   save();
 }
-function resumeFor(k){ const r = (S.resume||{})[k]; if (!r) return null; if (Date.now() - r.t > 30*864e5 || !Array.isArray(r.q) || r.i >= r.q.length){ delete S.resume[k]; return null; } return r; }
+function resumeFor(k){ const r = (S.resume||{})[k]; if (!r) return null; if (COURSE === "xm" && /^u\d+:3:/.test(k)){ delete S.resume[k]; return null; } if (Date.now() - r.t > 30*864e5 || !Array.isArray(r.q) || r.i >= r.q.length){ delete S.resume[k]; return null; } return r; }
 const resumeFrac = k => { const r = resumeFor(k); return r ? Math.min(0.99, r.i / r.q.length) : 0; };
 /* saved lessons are plain copies: link words, letters and sentences back to the originals so every answer check works */
 function intern(x){
@@ -8413,8 +8414,9 @@ function showExercise(){
 function checkFooter(){ return `<button class="btn" id="checkBtn" disabled>Check</button>`; }
 function setReady(on){ const b = $("#checkBtn"); if (b) b.disabled = !on; }
 
-function feedback(ok, correctText, note){
+function feedback(ok, correctText, note, o = {}){
   const ex = L.queue[L.i];
+  if (!o.noGrade){
   if (!ex.retry){ L.graded++; if (ok) L.firstTry++; }
   bump(ok);
   const mk = mKey(ex);
@@ -8426,6 +8428,7 @@ function feedback(ok, correctText, note){
   }
   if (ok && ex.l){ S.mastery = S.mastery || {}; S.mastery[ex.l.u] = Math.min(5, (S.mastery[ex.l.u]||0) + 1); }
   if (!ok && !L.requeued.has(L.i) && !ex.wk){ L.requeued.add(L.i); L.queue.push({...ex, retry:true}); L.total++; }
+  }
   ok ? sfx.good() : sfx.bad(); buzz(ok ? 25 : [45,35,45]);
   const f = $("#footer");
   f.className = "footer " + (ok ? "ok" : "no");
@@ -8434,9 +8437,9 @@ function feedback(ok, correctText, note){
   if (ok && /[а-яё¡]/i.test(cheer)){ const g = sayGen, p = lastSay; setTimeout(() => p.then(() => { if (sayGen === g && L && L.queue[L.i] === ex && !document.hidden) setTimeout(() => { if (sayGen === g && L && L.queue[L.i] === ex) say(cheer, false, "misha"); }, 250); }), 300); }
   f.innerHTML = `<div class="inner">
     <div class="fb">${chip(ok ? "good" : "bad", ok ? "hop" : "wobble")}<div><h3>${ok ? cheer : "Not quite"}</h3>${correctText ? `<p>${ok ? "" : "Correct answer: "}${correctText}</p>` : ""}${note ? `<p>${note}</p>` : ""}</div></div>
-    <button class="btn ${ok?"good":"bad"}" id="nextBtn">Continue</button></div>`;
+    <button class="btn ${ok?"good":"bad"}" id="nextBtn">${!ok && o.again ? "Try again" : "Continue"}</button></div>`;
   app.querySelectorAll(".body button, .body .opt, .body .tile").forEach(b => b.disabled = true);
-  const nb = $("#nextBtn"); nb.focus(); nb.onclick = next;
+  const nb = $("#nextBtn"); nb.focus(); nb.onclick = !ok && o.again ? o.again : next;
 }
 function bump(ok){
   L.combo = ok ? L.combo+1 : 0;
@@ -8825,14 +8828,28 @@ function tiles(ex, title, top, isRu){
     setReady(order.length > 0);
   };
   app.querySelectorAll("#bank .tile").forEach(b => b.onclick = () => { const k = +b.dataset.k; if (order.includes(k)) return; order.push(k); sfx.place(); if (isRu) speakQ(ex.tiles[k]); draw(); });
-  $("#checkBtn").onclick = () => {
+  /* Christmas special: after a mistake the right answer is shown, then the learner builds it again until it is right (the mistake still counts once) */
+  const xmRedo = COURSE === "xm"; let missed = false;
+  const again = () => {
+    order.length = 0; $("#ans").classList.remove("ok", "no");
+    app.querySelectorAll(".body .tile").forEach(b => b.disabled = false);
+    const f = $("#footer"); f.className = "footer"; f.innerHTML = `<div class="inner">${checkFooter()}</div>`; $("#checkBtn").onclick = check; draw();
+  };
+  const check = () => {
     const given = order.map(k => ex.tiles[k]).join(" ");
     const target = isRu ? ex.s.ru : ex.s.en;
     const ok = isRu ? norm(given)===norm(target) : given.toLowerCase().replace(/[.,!?]/g,"")===target.toLowerCase().replace(/[.,!?]/g,"");
     $("#ans").classList.add(ok ? "ok" : "no");
     if (isRu) speak(ex.s.ru, false, COURSE === "xm" ? ex.who : undefined);   /* a Christmas line is said by its own character */
+    if (xmRedo){
+      if (!ok && !missed) L.requeued.add(L.i);   /* it is redone right now, so it is not asked again at the end */
+      feedback(ok, isRu ? ex.s.ru : esc(ex.s.en), ok && isRu ? esc(ex.s.en) : "", {noGrade: missed, again});
+      if (!ok) missed = true;
+      return;
+    }
     feedback(ok, isRu ? ex.s.ru : esc(ex.s.en), ok && isRu ? esc(ex.s.en) : "");
   };
+  $("#checkBtn").onclick = check;
 }
 
 /* ---------- End of lesson ---------- */
@@ -9565,7 +9582,7 @@ new MutationObserver(stripHostBadges).observe(document.documentElement, {childLi
 new MutationObserver(stripHostBadges).observe(document.body, {childList:true});
 setTimeout(stripHostBadges, 500); setTimeout(stripHostBadges, 2500);
 
-const APP_VERSION = "16.31.0 (December 12, 2026, 12:41 PM EST)";
+const APP_VERSION = "16.32.0 (December 12, 2026, 1:05 PM EST)";
 /* ---------- Full screen in the installed app: hides the phone’s bars after the first tap ---------- */
 function goFull(force){
   if (matchMedia("(display-mode: fullscreen)").matches) return;   /* Android opened it full screen: nothing to do, no message */
@@ -14870,7 +14887,9 @@ Object.assign(RENDER, {
     L.xmSkip = false; next();
   },
   dlgRole(ex){
-    S.xmRoles = S.xmRoles || {}; const done = (S.xmRoles[ex.key] = S.xmRoles[ex.key] || {});
+    S.xmRoles = S.xmRoles || {};
+    if (!L.xmRolesInit){ L.xmRolesInit = true; S.xmRoles[ex.key] = {}; }   /* every time the level starts, no part counts as done yet: the ✓ marks only show what was done in this run */
+    const done = (S.xmRoles[ex.key] = S.xmRoles[ex.key] || {});
     const nDone = ex.roles.filter(r => done[r]).length, all = nDone === ex.roles.length;
     lessonShell(`<p class="prompt">${all ? "You know every part! 🎉" : "Now speak a part!"}</p>
       <p class="sub" style="text-align:center">${all ? "Practise any part again, or finish." : "Pick who you will be. For your lines you only see the English. Say them in Russian from memory!"}</p>
