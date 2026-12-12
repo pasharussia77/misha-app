@@ -47,22 +47,38 @@ with sync_playwright() as p:
     clips=pg.evaluate("()=>Object.keys(L.impro.clips).length")
     if clips!=rec: fail(f"{clips} clips kept, {rec} recorded")
     pg.wait_for_timeout(500)
-    saved=pg.evaluate("""async()=>{const r=await improLoad(); return r?Object.keys(r.clips).length:-1}""")
+    saved=pg.evaluate("""async()=>{const r=await improList(); return r.length?Object.keys(r[0].clips).length:-1}""")
     if saved!=rec: fail(f"saved on phone: {saved} instead of {rec}")
     pg.screenshot(path="/tmp/impro_show.png")
+    # video export
+    pg.click("#vid"); pg.wait_for_function("window.__lastVideo", timeout=90000)
+    vid=pg.evaluate("async()=>{const v=window.__lastVideo; const buf=new Uint8Array(await v.blob.arrayBuffer()); return {name:v.name,size:v.blob.size,type:v.blob.type,head:Array.from(buf.slice(0,4))}}")
+    print("video",vid)
+    if vid["size"]<8000: fail(f"video too small {vid['size']}")
+    open("/tmp/impro_video."+vid["name"].split(".")[-1],"wb").write(bytes(pg.evaluate("async()=>Array.from(new Uint8Array(await window.__lastVideo.blob.arrayBuffer()))")))
     # record again goes back to the picker
     pg.click("#redo"); pg.wait_for_timeout(500)
     if pg.evaluate("()=>L.queue[L.i].type")!="improPick": fail("Record again did not return to the picker")
-    # leave and come back: last show is offered
+    # only the newest 10 shows are kept
+    n=pg.evaluate("""async()=>{for(let i=0;i<12;i++) await improAdd({unit:'1',title:'t'+i,roles:['tikhon'],lines:[{who:'tikhon',t:'а',e:'a'}],clips:{},t:Date.now()+i+1000}); return (await improList()).length}""")
+    if n!=10: fail(f"{n} shows kept, expected 10")
+    # leave and come back: the shows are listed, watching works
     pg.evaluate("()=>{home()}"); pg.wait_for_timeout(300)
     pg.evaluate("()=>{const u=UNIT_IDS[0]; setUnit(u); startLesson(5,u);}"); pg.wait_for_timeout(1500)
-    if not pg.query_selector("#lastBtn"): fail("saved last show not offered after returning")
+    if not pg.query_selector("[data-w]"): fail("saved shows not listed after returning")
     else:
-        pg.click("#lastBtn"); pg.wait_for_timeout(1200)
-        if pg.evaluate("()=>L.queue[L.i].type")!="improShow": fail("last show did not open")
+        cnt=pg.evaluate("()=>document.querySelectorAll('[data-w]').length")
+        if cnt!=10: fail(f"{cnt} shows listed")
+        pg.click("[data-w] >> nth=0"); pg.wait_for_timeout(1200)
+        if pg.evaluate("()=>L.queue[L.i].type")!="improShow": fail("saved show did not open")
         pg.click("#done"); pg.wait_for_timeout(1500)
         d=pg.evaluate("()=>D(UNIT_IDS[0])[5]")
         if d!=1: fail(f"Fun impro not marked done ({d})")
+    # audio keep-alive follows the lesson
+    pg.evaluate("()=>{const u=UNIT_IDS[0]; setUnit(u); startLesson(1,u);}"); pg.wait_for_timeout(800)
+    if not pg.evaluate("()=>!!wakeSrc"): fail("audio keep-alive not running in a lesson")
+    pg.evaluate("()=>home()"); pg.wait_for_timeout(200)
+    if pg.evaluate("()=>!!wakeSrc"): fail("audio keep-alive still running at home")
     if errs: fail("page errors "+"; ".join(errs[:3]))
     b.close()
 srv.terminate()

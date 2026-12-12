@@ -6863,6 +6863,21 @@ function voicesAuto(){
   vAutoDone[c] = true;
   setTimeout(() => { const go = () => imgsDownload().then(() => voicesDownload(c)); window.requestIdleCallback ? requestIdleCallback(go, {timeout:5000}) : go(); }, 15000);
 }
+/* The phone's speaker/Bluetooth goes to sleep between sounds and fades the first word in slowly, which cut off short words ("а", "э"). While a lesson is open a barely-there signal (-64 dB) keeps the output awake, and the first word waits a moment after it starts. */
+let wakeCtx = null, wakeSrc = null, wakeSince = 0;
+function wakeOn(){
+  try {
+    if (document.hidden) return;
+    const C = window.AudioContext || window.webkitAudioContext; if (!C) return;
+    if (!wakeCtx) wakeCtx = new C();
+    if (wakeCtx.state === "suspended") wakeCtx.resume();
+    if (wakeSrc) return;
+    const sr = wakeCtx.sampleRate, buf = wakeCtx.createBuffer(1, sr, sr), d = buf.getChannelData(0);
+    for (let i = 0; i < sr; i++) d[i] = (Math.random() * 2 - 1) * 0.0006;
+    wakeSrc = wakeCtx.createBufferSource(); wakeSrc.buffer = buf; wakeSrc.loop = true; wakeSrc.connect(wakeCtx.destination); wakeSrc.start(); wakeSince = performance.now();
+  } catch(_){}
+}
+function wakeOff(){ try { if (wakeSrc){ wakeSrc.stop(); wakeSrc.disconnect(); } } catch(_){} wakeSrc = null; try { if (wakeCtx && wakeCtx.state === "running") wakeCtx.suspend(); } catch(_){} }
 let curDone = null;
 function stopAudio(){ if (curAudio){ curAudio.pause(); curAudio = null; } if (curDone){ const d = curDone; curDone = null; d(); } }
 /* Moving on while a voice is still talking: fade it out quickly instead of letting it run on or cutting it dead */
@@ -6926,6 +6941,9 @@ async function sayInner(text, slow, who){
   if (!VP[CC]) vpLoad(CC);
   if (VP[CC] && !VP[CC].maps) await VP[CC].ready;
   if (my !== sayGen || document.hidden) return;
+  if (!wakeSrc) wakeOn();
+  if (wakeSrc && performance.now() - wakeSince < 380) await new Promise(r => setTimeout(r, 380 - (performance.now() - wakeSince)));   /* first word after the output woke up */
+  if (my !== sayGen || document.hidden) return;
   const vid = vpFind(text, slow, who);
   if (vid){
     const ok = await playUrl(vUrl(CC, vid), 1);
@@ -6955,7 +6973,7 @@ function clearQueue(){ sayQueue.length = 0; }
 let liveRec = null, hiddenAt = 0;
 function hush(){
   try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch(_){}
-  clearQueue(); stopAudio(); setTalking(false);
+  clearQueue(); stopAudio(); setTalking(false); wakeOff();
   if (liveRec){ const r = liveRec; liveRec = null; r.kill(); window.dispatchEvent(new Event("mishahush")); }
   try { if (actx && actx.state === "running") actx.suspend(); } catch(_){}
   clearTimeout(homeTimer);
@@ -6964,6 +6982,7 @@ document.addEventListener("visibilitychange", () => {
   if (document.hidden){ hiddenAt = Date.now(); hush(); return; }
   if (hiddenAt && L && L.start) L.start += Date.now() - hiddenAt;   /* time away doesn't count as learning time */
   hiddenAt = 0;
+  if (L) wakeOn();
   setTimeout(checkUpdate, 1500);   /* back in front: look for a new version */
   if (document.querySelector(".greet .live")) homeIdle();
 });
@@ -7393,7 +7412,7 @@ function unitBlock(u){
 /* ---------- Home ---------- */
 function home(){
   if (liveRec){ try { liveRec.kill(); } catch(_){} liveRec = null; }   /* leaving a recording screen switches the microphone off */
-  improGen++;
+  improGen++; wakeOff();
   if (L) L = null;
   document.body.classList.remove("popopen");
   document.body.classList.toggle("xmode", COURSE==="xm");
@@ -8426,7 +8445,7 @@ function wireSay(){
 }
 
 function showExercise(){
-  fadeAudio(); speaker = "misha";
+  fadeAudio(); speaker = "misha"; wakeOn();
   if (L.i >= L.queue.length) return finishLesson();
   saveResume();
   while (L.queue[L.i] && L.queue[L.i].type==="lread") L.i++;
@@ -9608,7 +9627,7 @@ new MutationObserver(stripHostBadges).observe(document.documentElement, {childLi
 new MutationObserver(stripHostBadges).observe(document.body, {childList:true});
 setTimeout(stripHostBadges, 500); setTimeout(stripHostBadges, 2500);
 
-const APP_VERSION = "16.35.0 (December 12, 2026, 5:07 PM EST)";
+const APP_VERSION = "16.36.0 (December 12, 2026, 5:33 PM EST)";
 /* ---------- Full screen in the installed app: hides the phone’s bars after the first tap ---------- */
 function goFull(force){
   if (matchMedia("(display-mode: fullscreen)").matches) return;   /* Android opened it full screen: nothing to do, no message */
@@ -14948,10 +14967,28 @@ Object.assign(RENDER, {
   }
 });
 /* ---------- Fun impro: pick parts, record every line your own way (nothing is corrected), then watch the whole show ---------- */
-const IMPRO_DB = () => new Promise((res, rej) => { try { const r = indexedDB.open("mishaling-impro", 1); r.onupgradeneeded = () => r.result.createObjectStore("last"); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); } catch(e){ rej(e); } });
-let improMem = {};   /* fallback when the phone cannot store it */
-async function improSave(rec){ improMem[P.current] = rec; try { const db = await IMPRO_DB(); await new Promise((ok, no) => { const t = db.transaction("last", "readwrite"); t.objectStore("last").put(rec, P.current); t.oncomplete = ok; t.onerror = () => no(t.error); }); } catch(_){} }
-async function improLoad(){ try { const db = await IMPRO_DB(); const v = await new Promise((ok, no) => { const r = db.transaction("last").objectStore("last").get(P.current); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); }); if (v) return v; } catch(_){} return improMem[P.current] || null; }
+/* The last 10 shows of each learner are kept on this phone only (IndexedDB "mishaling-impro", store "shows"). A show: {id, profile, unit, title, roles, lines:[{who,t,e}], clips:{lineIndex:Blob}, t} */
+const IMPRO_KEEP = 10;
+const IMPRO_DB = () => new Promise((res, rej) => { try { const r = indexedDB.open("mishaling-impro", 2); r.onupgradeneeded = () => { const db = r.result; if (!db.objectStoreNames.contains("last")) db.createObjectStore("last"); if (!db.objectStoreNames.contains("shows")) db.createObjectStore("shows", {keyPath:"id", autoIncrement:true}); }; r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); } catch(e){ rej(e); } });
+let improMem = [];   /* fallback when the phone cannot store it */
+const idbReq = r => new Promise((ok, no) => { r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
+async function improList(){
+  let all = null;
+  try { const db = await IMPRO_DB(); all = await idbReq(db.transaction("shows").objectStore("shows").getAll()); } catch(_){}
+  if (!all) all = improMem;
+  return all.filter(x => x.profile === P.current).sort((a, b) => b.t - a.t);
+}
+async function improAdd(rec){
+  rec.profile = P.current; improMem.push(rec); improMem = improMem.slice(-IMPRO_KEEP * 3);
+  try {
+    const db = await IMPRO_DB(), st = () => db.transaction("shows", "readwrite").objectStore("shows");
+    rec.id = await idbReq(st().add({...rec}));
+    const mine = (await idbReq(db.transaction("shows").objectStore("shows").getAll())).filter(x => x.profile === P.current).sort((a, b) => b.t - a.t);
+    for (const old of mine.slice(IMPRO_KEEP)) await idbReq(st().delete(old.id));   /* only the newest 10 stay */
+  } catch(_){}
+  return rec;
+}
+async function improDel(rec){ improMem = improMem.filter(x => x !== rec && (rec.id == null || x.id !== rec.id)); try { const db = await IMPRO_DB(); await idbReq(db.transaction("shows", "readwrite").objectStore("shows").delete(rec.id)); } catch(_){} }
 let improGen = 0;
 async function improShow(box, lines, clips, onRow){
   const my = ++improGen, alive = () => my === improGen && !document.hidden && box.isConnected;
@@ -14970,13 +15007,89 @@ async function improShow(box, lines, clips, onRow){
   }
   return alive();
 }
+/* ---- Save the show as a video (the app draws the show itself and records it together with the sound) ---- */
+const loadImg = src => new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src; });
+async function improVideo(rec, onProgress){
+  if (!window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream) throw new Error("This phone cannot make videos here.");
+  const lines = rec.lines, W = 480, H = 854, FPS = 30;
+  const AC = window.AudioContext || window.webkitAudioContext, ctx = new AC(); try { await ctx.resume(); } catch(_){}
+  const dest = ctx.createMediaStreamDestination();
+  if (!VP[CC]) vpLoad(CC); if (VP[CC] && !VP[CC].maps) await VP[CC].ready;
+  const bufs = [];
+  for (let i = 0; i < lines.length; i++){
+    const l = lines[i]; let buf = null;
+    try {
+      let ab = null;
+      if (rec.clips && rec.clips[i]) ab = await rec.clips[i].arrayBuffer();
+      else { const vid = vpFind(l.t, false, l.who); if (vid){ const r = await fetch(vUrl(CC, vid)); if (r.ok) ab = await r.arrayBuffer(); } }
+      if (ab) buf = await ctx.decodeAudioData(ab);
+    } catch(_){}
+    bufs.push(buf);
+  }
+  const imgs = {}; for (const who of [...new Set(lines.map(l => l.who))]) imgs[who] = await Promise.all([0, 1, 2].map(k => loadImg(`img/xb_${who === "dedushka" ? "dedushka3" : who}_${k}.webp`)));
+  let t = 0.6; const ev = lines.map((l, i) => { const d = bufs[i] ? bufs[i].duration : Math.max(1.6, l.t.length * 0.07); const e = {i, start:t, dur:d}; t += d + 0.5; return e; });
+  const total = t + 1.2;
+  const cv = document.createElement("canvas"); cv.width = W; cv.height = H; const g = cv.getContext("2d");
+  const wrap = (txt, maxW, font) => { g.font = font; const out = []; let cur = ""; for (const w of txt.split(" ")){ const tr = cur ? cur + " " + w : w; if (g.measureText(tr).width > maxW && cur){ out.push(cur); cur = w; } else cur = tr; } if (cur) out.push(cur); return out; };
+  const rr = (x, y, w, h, r) => { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); };
+  const sides = lines.map((l, i) => sideOf(lines, i));
+  const draw = now => {
+    g.fillStyle = "#FCF5E8"; g.fillRect(0, 0, W, H);
+    g.fillStyle = "#F0D9C8"; for (let k = -2; k < 8; k++){ g.save(); g.translate(0, 0); g.beginPath(); g.moveTo(k * 140, 0); g.lineTo(k * 140 + 60, 0); g.lineTo(k * 140 + 60 + H * 0.6, H); g.lineTo(k * 140 + H * 0.6, H); g.fill(); g.restore(); }
+    g.fillStyle = "#B3261E"; rr(20, 22, W - 40, 56, 18); g.fill(); g.fillStyle = "#fff"; g.font = "bold 24px sans-serif"; g.textAlign = "center"; g.fillText("🎭 Fun impro · " + rec.title, W / 2, 58, W - 70);
+    const shown = ev.filter(e => e.start <= now).map(e => e.i), vis = shown.slice(-4), rowH = 190;
+    vis.forEach((i, k) => {
+      const l = lines[i], e = ev[i], y = 110 + k * rowH, left = sides[i] === 1, speaking = now >= e.start && now <= e.start + e.dur;
+      const im = imgs[l.who] || [], frame = speaking ? (Math.floor(now * 9) % 2 ? 2 : 1) : 0, fig = im[frame] || im[0];
+      const fx = left ? 14 : W - 14 - 120; if (fig) g.drawImage(fig, fx, y + 10, 120, 150);
+      const bx = left ? 144 : 20, bw = W - 164;
+      const ru = wrap(l.t, bw - 28, "bold 25px sans-serif"), en = wrap(l.e, bw - 28, "16px sans-serif"), bh = 40 + ru.length * 30 + en.length * 20 + 10;
+      g.fillStyle = "#fff"; rr(bx, y + 4, bw, Math.min(bh, rowH - 8), 20); g.fill(); g.lineWidth = speaking ? 4 : 1.5; g.strokeStyle = speaking ? "#D9622B" : "#E2C98A"; g.stroke();
+      g.textAlign = "left"; g.fillStyle = "#7A6A5A"; g.font = "bold 14px sans-serif"; g.fillText(WHO[l.who], bx + 14, y + 26);
+      g.fillStyle = "#2B2118"; g.font = "bold 25px sans-serif"; ru.forEach((ln, q) => g.fillText(ln, bx + 14, y + 56 + q * 30));
+      g.fillStyle = "#8A7C6C"; g.font = "16px sans-serif"; en.forEach((ln, q) => g.fillText(ln, bx + 14, y + 56 + ru.length * 30 + 6 + q * 20));
+    });
+    g.textAlign = "center"; g.fillStyle = "#8A7C6C"; g.font = "14px sans-serif"; g.fillText("Mishaling", W / 2, H - 16);
+  };
+  const types = ["video/mp4;codecs=avc1,mp4a.40.2", "video/mp4", "video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm"];
+  const mime = types.find(m => MediaRecorder.isTypeSupported(m)) || "";
+  const stream = new MediaStream([...cv.captureStream(FPS).getVideoTracks(), ...dest.stream.getAudioTracks()]);
+  const mr = new MediaRecorder(stream, mime ? {mimeType:mime, videoBitsPerSecond:1800000} : {}), parts = [];
+  mr.ondataavailable = e => { if (e.data && e.data.size) parts.push(e.data); };
+  const stopped = new Promise(r => mr.onstop = r);
+  const t0 = ctx.currentTime + 0.15;
+  ev.forEach(e => { if (!bufs[e.i]) return; const src = ctx.createBufferSource(); src.buffer = bufs[e.i]; src.connect(dest); src.start(t0 + e.start); });
+  draw(0); mr.start(250);
+  await new Promise(done => { const tick = () => { const now = ctx.currentTime - t0; draw(Math.max(0, now)); if (onProgress) onProgress(Math.min(1, now / total), cv); if (now >= total) return done(); requestAnimationFrame(tick); }; tick(); });
+  mr.stop(); await stopped; try { await ctx.close(); } catch(_){}
+  const type = (mr.mimeType || mime || "video/webm").split(";")[0];
+  return {blob:new Blob(parts, {type}), ext:type.includes("mp4") ? "mp4" : "webm"};
+}
+async function improExport(rec, onProgress){
+  const {blob, ext} = await improVideo(rec, onProgress);
+  const name = `fun-impro-${(rec.title || "show").replace(/[^\p{L}\p{N}]+/gu, "-").slice(0, 30)}-${todayKey()}.${ext}`;
+  const file = new File([blob], name, {type:blob.type});
+  try { if (navigator.canShare && navigator.canShare({files:[file]})){ await navigator.share({files:[file], title:"Fun impro"}); return {name, shared:true, blob}; } } catch(e){ if (e && e.name === "AbortError") return {name, aborted:true, blob}; }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(file); a.download = name; document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+  return {name, shared:false, blob};
+}
+const improDate = t => new Date(t).toLocaleDateString(undefined, {month:"short", day:"numeric"}) + " " + new Date(t).toLocaleTimeString(undefined, {hour:"numeric", minute:"2-digit"});
+function improVideoUI(rec, btn){
+  const lab = btn.textContent; btn.disabled = true;
+  const wrap = document.createElement("div"); wrap.id = "vidprev"; wrap.style.cssText = "text-align:center;margin:8px 0"; const body = app.querySelector(".body"); if (body) body.appendChild(wrap);
+  improExport(rec, (p, cv) => { btn.textContent = `🎬 Making your video… ${Math.round(p * 100)}%`; if (!wrap.firstChild){ cv.style.cssText = "width:60%;max-width:240px;border-radius:14px;box-shadow:0 2px 10px #0003"; wrap.appendChild(cv); } })
+    .then(r => { toast(r.aborted ? "Video ready, not shared." : r.shared ? "Video ready to send!" : "Video saved to Downloads."); window.__lastVideo = r; })
+    .catch(e => toast(e && e.message ? e.message : "The video could not be made."))
+    .finally(() => { btn.disabled = false; btn.textContent = lab; wrap.remove(); });
+}
 Object.assign(RENDER, {
   improPick(ex){
     const picked = new Set();
     lessonShell(`<p class="prompt">Fun impro! 🎭</p>
       <p class="sub" style="text-align:center">Pick one or more parts. Say your lines in Russian your own way. Nothing is corrected. Everything is recorded, and then you watch the whole show!</p>
       <div class="rolegrid">${ex.roles.map(r => `<button class="rolebtn" data-r="${r}" aria-pressed="false"><span class="rfig">${bodyHTML(r)}</span><b>${WHO[r]}</b><i class="dn"></i><em class="pk">Selected</em></button>`).join("")}</div>
-      <div id="lastShow" style="text-align:center;margin-top:8px"></div>`,
+      <div id="lastShow" style="margin-top:12px"></div>`,
       `<button class="btn" id="play" disabled>Pick a part to start</button>`);
     const play = $("#play");
     const sync = () => {
@@ -14985,11 +15098,14 @@ Object.assign(RENDER, {
       app.querySelectorAll(".rolebtn").forEach(b => { const on = picked.has(b.dataset.r); b.classList.toggle("picked", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
     };
     app.querySelectorAll(".rolebtn").forEach(b => b.onclick = () => { const r = b.dataset.r; picked.has(r) ? picked.delete(r) : picked.add(r); sfx.pop(); sync(); });
-    improLoad().then(rec => {
-      const box = $("#lastShow"); if (!box || !rec || rec.key !== ex.key) return;
-      box.innerHTML = `<button class="btn ghost" id="lastBtn">▶ Watch my last show</button>`;
-      $("#lastBtn").onclick = () => { L.queue.splice(L.i + 1, 0, {type:"improShow", key:ex.key, lines:ex.lines, roles:rec.roles, saved:rec.clips}); L.total = L.queue.length; next(); };
-    });
+    const fill = async () => {
+      const box = $("#lastShow"); if (!box) return; const list = await improList(); if (!box.isConnected) return;
+      box.innerHTML = list.length ? `<p class="sub" style="font-weight:800;margin:6px 0">My shows (last ${IMPRO_KEEP})</p>` + list.map((r, k) => `<div class="card" style="display:flex;align-items:center;gap:8px;padding:8px 10px;margin:6px 0"><div style="flex:1;min-width:0"><b>${esc(r.title)}</b><br><small>${esc(r.roles.map(x => WHO[x]).join(", "))} · ${esc(improDate(r.t))}</small></div><button class="btn small ghost" data-w="${k}" aria-label="Watch">▶</button><button class="btn small ghost" data-v="${k}" aria-label="Save as video">🎬</button><button class="btn small ghost" data-x="${k}" aria-label="Delete">🗑</button></div>`).join("") : "";
+      box.querySelectorAll("[data-w]").forEach(b => b.onclick = () => { const r = list[+b.dataset.w]; L.queue.splice(L.i + 1, 0, {type:"improShow", saved:r}); L.total = L.queue.length; next(); });
+      box.querySelectorAll("[data-v]").forEach(b => b.onclick = () => improVideoUI(list[+b.dataset.v], b));
+      box.querySelectorAll("[data-x]").forEach(b => b.onclick = async () => { if (b.textContent !== "Sure?"){ b.textContent = "Sure?"; setTimeout(() => { if (b.isConnected) b.textContent = "🗑"; }, 3000); return; } await improDel(list[+b.dataset.x]); fill(); });
+    };
+    fill();
     play.onclick = () => {
       const mine = ex.roles.filter(r => picked.has(r)); if (!mine.length) return;
       L.impro = {clips:{}, roles:mine}; const steps = [];
@@ -14998,7 +15114,7 @@ Object.assign(RENDER, {
         if (!mine.includes(l.who)) steps.push({type:"dlgHear", who:l.who, t:l.t, e:l.e, hist:i ? hist : "", row:rowHTML(ex.lines, i, {act:true, tr:true})});
         else steps.push({type:"improSay", i, n:ex.lines.length, who:l.who, t:l.t, e:l.e, side:sideOf(ex.lines, i), hist:i ? hist : ""});
       });
-      steps.push({type:"improShow", key:ex.key, lines:ex.lines, roles:mine, fresh:true, pick:{...ex}});
+      steps.push({type:"improShow", fresh:true, key:ex.key, lines:ex.lines, roles:mine, title:UNITS[CU].dtitle || UNITS[CU].title, pick:{...ex}});
       L.queue.splice(L.i + 1, 0, ...steps); L.total = L.queue.length; sfx.pop(); next();
     };
   },
@@ -15029,14 +15145,14 @@ Object.assign(RENDER, {
     btn.onclick = start; skip.onclick = advance;
   },
   improShow(ex){
-    const first = !!ex.fresh;
     lessonShell(`<p class="prompt">🎭 Your show!</p><div class="dlg" id="show"></div><div class="dpad"></div>`,
-      `<button class="btn" id="again">▶ Watch again</button><button class="btn ghost" id="redo" style="margin-top:8px">🎙️ Record again</button><button class="btn" id="done" style="margin-top:8px">Done</button>`);
-    const box = $("#show"), clips = ex.fresh ? L.impro.clips : (ex.saved || {});
-    const run = () => improShow(box, ex.lines, clips);
-    if (ex.fresh){ const rec = {key:ex.key, roles:ex.roles, clips:{...clips}, t:Date.now()}; improSave(rec); }
+      `<button class="btn" id="again">▶ Watch again</button><button class="btn ghost" id="vid" style="margin-top:8px">🎬 Save as video</button><button class="btn ghost" id="redo" style="margin-top:8px">🎙️ Record again</button><button class="btn" id="done" style="margin-top:8px">Done</button>`);
+    const box = $("#show"); let rec = ex.saved;
+    if (ex.fresh){ rec = {unit:ex.key, title:ex.title, roles:ex.roles, lines:ex.lines.map(l => ({who:l.who, t:l.t, e:l.e})), clips:{...L.impro.clips}, t:Date.now()}; improAdd(rec); }
+    const run = () => improShow(box, rec.lines, rec.clips);
     $("#again").onclick = run;
-    $("#redo").onclick = () => { improGen++; stopAudio(); const q = L.queue.slice(0, L.i + 1); const pk = ex.pick || {type:"improPick", key:ex.key, lines:ex.lines, roles:[...new Set(ex.lines.map(l => l.who))]}; L.queue.splice(L.i + 1, 0, pk); L.total = L.queue.length; next(); };
+    $("#vid").onclick = () => improVideoUI(rec, $("#vid"));
+    $("#redo").onclick = () => { improGen++; stopAudio(); const pk = ex.pick || {type:"improPick", key:rec.unit, lines:rec.lines, roles:[...new Set(rec.lines.map(l => l.who))]}; L.queue.splice(L.i + 1, 0, pk); L.total = L.queue.length; next(); };
     $("#done").onclick = () => { improGen++; stopAudio(); advance(); };
     setTimeout(run, 500);
   }
