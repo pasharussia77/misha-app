@@ -53,7 +53,7 @@ with sync_playwright() as p:
         roles=pg.evaluate("()=>[...document.querySelectorAll('.rolebtn')].map(b=>b.dataset.r)")
         if pg.evaluate("()=>document.querySelectorAll('.rolebtn.done').length")!=0: fail("fresh start shows ticks")
         # pick first role, play 2 steps, quit
-        pg.click(f".rolebtn[data-r='{roles[0]}']"); pg.wait_for_timeout(500)
+        pg.click(f".rolebtn[data-r='{roles[0]}']"); pg.click("#play"); pg.wait_for_timeout(500)
         pg.evaluate("()=>{L.i+=2; showExercise(); saveResume();}"); pg.wait_for_timeout(300)
         pg.evaluate("()=>home()"); pg.wait_for_timeout(300)
         pg.evaluate(f"()=>{{const u=UNIT_IDS[{u}]; startLesson(3,u);}}"); pg.wait_for_timeout(1200)
@@ -61,7 +61,7 @@ with sync_playwright() as p:
         if pg.evaluate("()=>document.querySelectorAll('.rolebtn.done').length")!=0: fail(f"unit {u}: ticks after return")
         # pick role 1 and finish it (jump to dlgDone), then role 2
         for r in roles[:2]:
-            pg.click(f".rolebtn[data-r='{r}']"); pg.wait_for_timeout(400)
+            pg.click(f".rolebtn[data-r='{r}']"); pg.click("#play"); pg.wait_for_timeout(400)
             n=pg.evaluate("()=>L.queue.slice(L.i).filter(e=>e.type==='speak'||e.type==='dlgHear'||e.type==='dlgBuild').length")
             pg.evaluate("()=>{while(L.queue[L.i].type!=='dlgDone'){L.i++;} showExercise();}"); pg.wait_for_timeout(500)
             if pg.evaluate("()=>L.queue[L.i].type")!="dlgRole" and not pg.query_selector(".rolebtn"):
@@ -71,7 +71,7 @@ with sync_playwright() as p:
         nd=pg.evaluate("()=>document.querySelectorAll('.rolebtn.done').length")
         if nd!=2: fail(f"unit {u}: expected 2 ticks, got {nd}")
         # ticked role still tappable
-        pg.click(f".rolebtn[data-r='{roles[0]}']"); pg.wait_for_timeout(300)
+        pg.click(f".rolebtn[data-r='{roles[0]}']"); pg.click("#play"); pg.wait_for_timeout(300)
         if pg.evaluate("()=>L.queue[L.i].type")=="dlgRole": fail(f"unit {u}: ticked role not tappable")
         print("unit",u,"say-it journey checked")
     if errs: fail("page errors: "+"; ".join(errs[:3]))

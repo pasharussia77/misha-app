@@ -77,7 +77,8 @@ with sync_playwright() as p:
                         if nd>=2 or (nd>=1 and random.random()<.5):
                             pg.evaluate(FB); pg.wait_for_timeout(200); continue
                         todo=pg.evaluate("()=>[...document.querySelectorAll('.rolebtn:not(.done)')].map(b=>b.dataset.r)")
-                        pg.click(f".rolebtn[data-r='{random.choice(todo)}']"); pg.wait_for_timeout(300); continue
+                        for r in random.sample(todo, random.randint(1,min(2,len(todo)))): pg.click(f".rolebtn[data-r='{r}']")
+                        pg.click("#play"); pg.wait_for_timeout(300); continue
                     try: act(info)
                     except Exception as ex: fail(f"{tag}: {info['t']} step {info['i']}: {str(ex).splitlines()[0][:80]}"); break
                 if steps>=400: fail(f"{tag}: did not finish in 400 steps; last {info}; text {pg.evaluate('()=>document.body.innerText.slice(0,160)')!r}")

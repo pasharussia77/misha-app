@@ -37,7 +37,7 @@ async (u) => {
     startLesson(3, u); await sleep(250);
     const rb = document.querySelector(`.rolebtn[data-r="${role}"]`); if (!rb){ add("no-role-button", {role}); continue; }
     if (!rb.querySelector(".xmbody img")) add("role-without-body", {role});
-    rb.click(); await sleep(200);
+    rb.click(); document.querySelector('#play').click(); await sleep(200);
     for (let i = 0; i < 60 && L && L.queue[L.i] && L.queue[L.i].type !== "dlgRole"; i++){ await check(3, role+":"+L.i); advance(); await sleep(60); }
   }
   /* every line must have its own character clip, otherwise the phone voice would speak it */

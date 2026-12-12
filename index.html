@@ -956,7 +956,7 @@ body.xmode #app{background:transparent}
 .dwho{display:flex;align-items:center;gap:8px;justify-content:center;margin-bottom:6px;color:var(--muted)}
 .rolegrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:8px 0}
 .rolebtn{appearance:none;border:2px solid #E2C98A;background:#fff;border-radius:18px;padding:14px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;font:inherit;font-size:18px;position:relative;cursor:pointer}
-.rolebtn .dav{width:56px;height:56px}.rolebtn.done{border-color:#1F7A4D;background:#EAF6EE}.rolebtn i{position:absolute;top:6px;right:10px;color:#1F7A4D;font-style:normal;font-weight:800}
+.rolebtn .dav{width:56px;height:56px}.rolebtn.done{border-color:#1F7A4D;background:#EAF6EE}.rolebtn .pk{display:none;position:absolute;bottom:6px;font-style:normal;font-size:12px;font-weight:800;color:#fff;background:#C0392B;border-radius:10px;padding:1px 8px}.rolebtn.picked{border-color:#C0392B;background:#FDECEA;box-shadow:0 0 0 3px #C0392B55;transform:scale(1.03)}.rolebtn.picked .pk{display:block}.rolebtn{padding-bottom:26px}.footer .btn[hidden]{display:none}.rolebtn i{position:absolute;top:6px;right:10px;color:#1F7A4D;font-style:normal;font-weight:800}
 .dav{font-size:30px;line-height:1;align-items:center;justify-content:center}.rolebtn .dav{font-size:48px}
 /* talking faces and dialogue screens */
 .xmface{position:relative;display:block;width:100%;height:100%;border-radius:22%;overflow:hidden;background:#fff}
@@ -5725,8 +5725,8 @@ const shuffle = a => { a = a.slice(); for (let i=a.length-1;i>0;i--){const j=Mat
 const sample = (a,n) => shuffle(a).slice(0,n);
 const plain = s => s.replace(/\u0301/g,"");
 const norm = s => plain(s).normalize("NFD").replace(/[\u0300\u0301\u0308]/g,"").normalize("NFC").toLowerCase().replace(/ё/g,"е").replace(/[.,!?¿¡«»“”"’']/g,"").replace(/\s+/g," ").trim();
-const tokensRu = s => s.split(/\s+/).map(t => t.replace(/[.,!?¿¡«»]/g,"")).filter(Boolean);
-const tokensEn = s => s.split(/\s+/).map(t => t.replace(/[.,!?]/g,"")).filter(Boolean);
+const tokensRu = s => s.split(/\s+/).map(t => COURSE==="xm" ? t.replace(/[.«»]/g,"") : t.replace(/[.,!?¿¡«»]/g,"")).filter(Boolean);   /* Christmas: , ! ? stay on the tile, the period never does (it would show which word is last) */
+const tokensEn = s => s.split(/\s+/).map(t => COURSE==="xm" ? t.replace(/[.]/g,"") : t.replace(/[.,!?]/g,"")).filter(Boolean);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const dayKey = d => d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
 const todayKey = () => dayKey(new Date());
@@ -8846,7 +8846,7 @@ function tiles(ex, title, top, isRu){
     app.querySelectorAll("#ans .tile").forEach(b => b.onclick = () => { order.splice(order.indexOf(+b.dataset.a),1); sfx.remove(); draw(); });
     setReady(order.length > 0);
   };
-  app.querySelectorAll("#bank .tile").forEach(b => b.onclick = () => { const k = +b.dataset.k; if (order.includes(k)) return; order.push(k); sfx.place(); if (isRu) speakQ(ex.tiles[k]); draw(); });
+  app.querySelectorAll("#bank .tile").forEach(b => b.onclick = () => { const k = +b.dataset.k; if (order.includes(k)) return; order.push(k); sfx.place(); if (isRu) speakQ(ex.tiles[k].replace(/[.,!?]/g,"")); draw(); });
   /* Christmas special: after a mistake the right answer is shown, then the learner builds it again until it is right (the mistake still counts once) */
   const xmRedo = COURSE === "xm"; let missed = false;
   const again = () => {
@@ -9601,7 +9601,7 @@ new MutationObserver(stripHostBadges).observe(document.documentElement, {childLi
 new MutationObserver(stripHostBadges).observe(document.body, {childList:true});
 setTimeout(stripHostBadges, 500); setTimeout(stripHostBadges, 2500);
 
-const APP_VERSION = "16.33.0 (December 12, 2026, 3:47 PM EST)";
+const APP_VERSION = "16.34.0 (December 12, 2026, 4:45 PM EST)";
 /* ---------- Full screen in the installed app: hides the phone’s bars after the first tap ---------- */
 function goFull(force){
   if (matchMedia("(display-mode: fullscreen)").matches) return;   /* Android opened it full screen: nothing to do, no message */
@@ -14902,32 +14902,41 @@ Object.assign(RENDER, {
     wireHear(); wireTr(); if (ex.hist) focusNow(); speak(ex.t, false, ex.who); $("#go").onclick = advance;
   },
   dlgDone(ex){
-    if (!L.xmSkip){ S.xmRoles = S.xmRoles || {}; (S.xmRoles[ex.key] = S.xmRoles[ex.key] || {})[ex.role] = true; save(); sfx.good(); }   /* a part with a skipped line gets no check mark */
+    if (!L.xmSkip){ S.xmRoles = S.xmRoles || {}; const m = (S.xmRoles[ex.key] = S.xmRoles[ex.key] || {}); (ex.roles || [ex.role]).forEach(r => m[r] = true); save(); sfx.good(); }   /* a part with a skipped line gets no check mark */
     L.xmSkip = false; next();
   },
   dlgRole(ex){
     S.xmRoles = S.xmRoles || {};
     if (!L.xmRolesInit){ L.xmRolesInit = true; S.xmRoles[ex.key] = {}; }   /* every time the level starts, no part counts as done yet: the ✓ marks only show what was done in this run */
-    const done = (S.xmRoles[ex.key] = S.xmRoles[ex.key] || {});
+    const done = (S.xmRoles[ex.key] = S.xmRoles[ex.key] || {}), picked = new Set();
     const nDone = ex.roles.filter(r => done[r]).length, all = nDone === ex.roles.length;
     lessonShell(`<p class="prompt">${all ? "You know every part! 🎉" : "Now speak a part!"}</p>
-      <p class="sub" style="text-align:center">${all ? "Practise any part again, or finish." : "Pick who you will be. For your lines you only see the English. Say them in Russian from memory!"}</p>
-      <div class="rolegrid">${ex.roles.map(r => `<button class="rolebtn ${done[r] ? "done" : ""}" data-r="${r}"><span class="rfig">${bodyHTML(r)}</span><b>${WHO[r]}</b>${done[r] ? "<i>✓</i>" : ""}</button>`).join("")}</div>`,
-      `<button class="btn" id="fin" ${nDone ? "" : "disabled"}>${nDone ? "Finish" : "Speak one part to finish"}</button>`);
-    $("#fin").onclick = () => { if (nDone) advance(); };
-    app.querySelectorAll(".rolebtn").forEach(b => b.onclick = () => {
-      const role = b.dataset.r, steps = []; L.xmSkip = false;
+      <p class="sub" style="text-align:center">${all ? "Practise any part again, or finish." : "Tap one or more parts you will be. For your lines you only see the English. Say them in Russian from memory!"}</p>
+      <div class="rolegrid">${ex.roles.map(r => `<button class="rolebtn ${done[r] ? "done" : ""}" data-r="${r}" aria-pressed="false"><span class="rfig">${bodyHTML(r)}</span><b>${WHO[r]}</b><i class="dn">${done[r] ? "✓" : ""}</i><em class="pk">Selected</em></button>`).join("")}</div>`,
+      `<button class="btn" id="fin" ${nDone ? "" : "disabled"}>${nDone ? "Finish" : "Pick a part to start"}</button><button class="btn" id="play" hidden>Play</button>`);
+    const fin = $("#fin"), play = $("#play");
+    fin.onclick = () => { if (nDone) advance(); };
+    const sync = () => {
+      const n = picked.size;
+      play.hidden = !n; fin.hidden = !!n;
+      play.textContent = n > 1 ? `Play ${n} parts` : "Play this part";
+      app.querySelectorAll(".rolebtn").forEach(b => { const on = picked.has(b.dataset.r); b.classList.toggle("picked", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
+    };
+    app.querySelectorAll(".rolebtn").forEach(b => b.onclick = () => { const r = b.dataset.r; picked.has(r) ? picked.delete(r) : picked.add(r); sfx.pop(); sync(); });
+    play.onclick = () => {
+      const mine = ex.roles.filter(r => picked.has(r)); if (!mine.length) return;
+      const steps = []; L.xmSkip = false;
       ex.lines.forEach((l, i) => {
         const prev = i ? ex.lines[i-1] : null;
         const hist = histHTML(ex.lines, i, true);
-        if (l.who !== role) steps.push({type:"dlgHear", who:l.who, t:l.t, e:l.e, hist:i ? hist : "", row:rowHTML(ex.lines, i, {act:true, tr:true})});
+        if (!mine.includes(l.who)) steps.push({type:"dlgHear", who:l.who, t:l.t, e:l.e, hist:i ? hist : "", row:rowHTML(ex.lines, i, {act:true, tr:true})});
         else if (S.speakOn === false) steps.push({type:"dlgBuild", i, n:ex.lines.length, who:l.who, ln:{t:l.t, e:l.e}, prev, hist:i ? hist : "", tiles:shuffle(tokensRu(l.t))});
-        else steps.push({type:"speak", mode:"recall", text:l.t, en:l.e, who:l.who, title:`Say it as ${WHO[role]} · ${i + 1} of ${ex.lines.length}`, side:sideOf(ex.lines, i), ctx:i ? hist : dlgCtxHTML(null)});   /* the line before was just heard (or just said), so it is not played again */
+        else steps.push({type:"speak", mode:"recall", text:l.t, en:l.e, who:l.who, title:`Say it as ${mine.map(r => WHO[r]).join(" and ")} · ${i + 1} of ${ex.lines.length}`, side:sideOf(ex.lines, i), ctx:i ? hist : dlgCtxHTML(null)});   /* the line before was just heard (or just said), so it is not played again */
       });
-      steps.push({type:"dlgDone", key:ex.key, role});
+      steps.push({type:"dlgDone", key:ex.key, role:mine[0], roles:mine});
       steps.push({...ex});
       L.queue.splice(L.i + 1, 0, ...steps); L.total = L.queue.length; sfx.pop(); next();
-    });
+    };
   }
 });
 { const _sp = RENDER.speak; RENDER.speak = ex => { _sp(ex); if (ex.ctx){ wireHear(); if (/dfocus/.test(ex.ctx)) focusNow(); if (ex.ctxRu) speak(ex.ctxRu, false, ex.ctxWho); setTimeout(() => { const f = $("#footer"), r = $("#recNote") || $("#recLbl"); if (!f || !r || !r.isConnected) return; const over = r.getBoundingClientRect().bottom - (f.getBoundingClientRect().top - 10); if (over > 0) window.scrollBy(0, over); }, 300); } }; }

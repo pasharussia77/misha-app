@@ -73,3 +73,4 @@ Per-clip generation records (seed, request id, voice) are in voices/<lang>/gen-l
 | 46 | 16.32.0 | Say it: picker could show stale ticks / resume mid-role; fixed (always starts at the picker). Tile redo rule added. journey.py is now a release check. |
 | 47 | 16.32.1 | Hear again dead after a wrong check / Try again (feedback disabled all buttons). Fixed; repeat_button.py added. Earlier tests stubbed say(), so they could not see it. |
 | 48 | 16.33.0 | Christmas warm-up now includes sentences and uses character voices (before it was words only with the teacher voice). gatetest.py added. |
+| 49 | 16.34.0 | Say-it picker had no visible selection and played only one part per round; now a real multi-pick. Tiles keep , ! ? but not the period. pickertest.py added. |
