@@ -216,3 +216,10 @@ Before every release run `python3 assets_check.py` (copy in tools/ for reference
 
 ### tools/ folder (Dec 12 2026)
 The working scripts of the Christmas special (voice generation, portrait to talking-face frames, tests incl. assets_check.py, the Christmas module source xm_module.js / xm.css) are saved in tools/ with a README. No keys inside. The app does not use this folder.
+
+### Christmas screens after the Dec 12 2026 screen recording (16.27.0)
+- Every Christmas screen that shows a speaker uses the whole-body figure (`bodyHTML` / `rowHTML`), never the head: Dialogue, history above a task, current line, Hear & repeat, Say it, role picker. One row component keeps the figure on the same side before and after a line settles.
+- English is hidden by default and appears INSIDE the bubble behind "Tap to see translation". Tapping that line only shows the English (no second playing); tapping the rest of the bubble plays the line again.
+- On the learner's own turn, 🔊 / 🐌 / "Show me" / "Can't speak now" play the CHARACTER voice (pass `who`). "Can't speak now" shows the line, plays it, then the button becomes Continue; a part with a skipped line gets no check mark.
+- The previous line is not replayed when the learner's turn starts (it was just heard). The mic label is scrolled above the bottom bar after the text appears.
+

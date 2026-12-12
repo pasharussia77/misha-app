@@ -986,6 +986,12 @@ body.xmode #app{background:transparent}
 .dhl{display:flex;align-items:flex-end;gap:8px}.dhl.sr{flex-direction:row-reverse}
 .dhl .dav{width:38px;height:38px}.dhl .dbub{flex:0 1 auto;max-width:78%}.dhl .dbub b{font-size:17px}
 .dfocus{height:0}
+/* whole-body figures outside the dialogue list */
+.dfig.lone{width:96px;height:118px;align-self:auto;flex:none}.dfig.lone.sm{width:64px;height:78px}.dfig.lone.sm .xmbody{width:78px;height:78px}
+.dctx .dfig.lone{margin-right:2px}
+.rfig{position:relative;display:block;width:96px;height:112px}.rolebtn .xmbody{width:112px;height:112px}
+.dhist .dline{min-height:76px}
+body.xmode .prompt,body.xmode .body>.sub{text-shadow:0 0 5px #FBF3E4,0 0 5px #FBF3E4,0 0 9px #FBF3E4}   /* hanging ornaments never make a text line hard to read */
 
 .dline .den[hidden],#dhe[hidden]{display:none!important}
 .dline .dtap{display:block;font-style:italic;font-size:13px;color:var(--muted);opacity:.75;margin-top:4px;border-top:1px dashed #E2C98A;padding-top:4px}.dline .dtap[hidden],#dht[hidden]{display:none!important}
@@ -8382,10 +8388,10 @@ function lessonShell(inner, footerHTML, soft){
 }
 const trHTML = w => S.translit && !L.queue[L.i].review ? `<div class="tr">${esc(w.tr)}</div>` : "";
 const sayBtn1 = text => `<button class="speaker" data-say="${esc(text)}" aria-label="Play">🔊</button>`;   /* letter sounds: never slowed */
-const sayBtns = text => `<button class="speaker" data-say="${esc(text)}" aria-label="Play">🔊</button><button class="speaker slow" data-slow="${esc(text)}" aria-label="Play slowly">🐌</button>`;
+const sayBtns = (text, who) => { const w = who ? ` data-who="${who}"` : ""; return `<button class="speaker" data-say="${esc(text)}"${w} aria-label="Play">🔊</button><button class="speaker slow" data-slow="${esc(text)}"${w} aria-label="Play slowly">🐌</button>`; };
 function wireSay(){
-  app.querySelectorAll("[data-say]").forEach(b => b.onclick = () => speak(b.dataset.say));
-  app.querySelectorAll("[data-slow]").forEach(b => b.onclick = () => speak(b.dataset.slow, true));
+  app.querySelectorAll("[data-say]").forEach(b => b.onclick = () => speak(b.dataset.say, false, b.dataset.who || undefined));
+  app.querySelectorAll("[data-slow]").forEach(b => b.onclick = () => speak(b.dataset.slow, true, b.dataset.who || undefined));
 }
 
 function showExercise(){
@@ -8538,14 +8544,15 @@ const RENDER = {
   tilesEn(ex){ tiles(ex, `Write this in English`, `<div class="card"><div class="say">${sayBtns(ex.s.ru)}<div class="ru" style="font-size:26px">${ex.review ? ex.s.ru : tapify(ex.s.ru)}</div></div></div>`, false); speak(ex.s.ru); },
   dictation(ex){ tiles(ex, `Tap what you hear`, `<div class="say" style="justify-content:center">${sayBtns(ex.s.ru)}</div>`, true); speak(ex.s.ru); },
   speak(ex){
+    const W = COURSE === "xm" && ex.who ? ex.who : undefined;   /* Christmas lines are spoken by their own character, never the phone voice */
     const mode = ex.mode || "repeat", hidden = ["recall","picture","answer"].includes(mode);
     const title = ex.title ? ex.title : ex.lt ? (ex.lt==="name" ? "Say the letter’s name" : "Say the sound") : {repeat: ex.wk && ex.wk.fix ? "Here’s the right word. Listen, then say it" : "Listen, then say it", read: ex.after ? "Now say it!" : "Read it aloud", recall:`Say it in ${LN()}`, picture:`What is this? Say it in ${LN()}`, answer:`Answer ${MN()}`}[mode];
     const big = `<div class="ru big" style="font-size:${plain(ex.text).length > 16 ? 28 : 36}px">${ex.text}</div>`;
     const hid = `<div id="hid"><div style="font-size:26px;letter-spacing:.3em;color:var(--muted)">• • •</div><button class="btn small ghost" id="hintBtn" style="margin-top:6px">💡 Show me</button></div>`;
     let top;
-    if (ex.lt) top = `<div class="card"><div class="bigletter" style="font-size:60px">${LP(ex.l)}</div><div class="say" style="justify-content:center">${ex.lt==="sound" ? sayBtn1(ex.text) : sayBtns(ex.text)}<div class="ru" style="font-size:28px">${ex.text}</div></div><div class="sub" style="margin:0">${ex.lt==="name" ? "This is the letter’s name." : esc(ex.l.hint)}</div></div>`;
-    else if (mode==="repeat") top = `<div class="card"><div class="say">${sayBtns(ex.text)}</div>${big}${ex.en ? `<div class="sub" style="margin:0">${esc(ex.en)}</div>` : ""}</div>`;
-    else if (mode==="read") top = `<div class="card">${big}${ex.en ? `<div class="sub" style="margin:0">${esc(ex.en)}</div>` : ""}<div class="say hidden" id="revealSay">${sayBtns(ex.text)}</div></div>`;
+    if (ex.lt) top = `<div class="card"><div class="bigletter" style="font-size:60px">${LP(ex.l)}</div><div class="say" style="justify-content:center">${ex.lt==="sound" ? sayBtn1(ex.text) : sayBtns(ex.text, W)}<div class="ru" style="font-size:28px">${ex.text}</div></div><div class="sub" style="margin:0">${ex.lt==="name" ? "This is the letter’s name." : esc(ex.l.hint)}</div></div>`;
+    else if (mode==="repeat") top = `<div class="card"><div class="say">${sayBtns(ex.text, W)}</div>${big}${ex.en ? `<div class="sub" style="margin:0">${esc(ex.en)}</div>` : ""}</div>`;
+    else if (mode==="read") top = `<div class="card">${big}${ex.en ? `<div class="sub" style="margin:0">${esc(ex.en)}</div>` : ""}<div class="say hidden" id="revealSay">${sayBtns(ex.text, W)}</div></div>`;
     else if (mode==="recall") top = `${ex.ctx||""}<div class="card"><div style="font-family:var(--font-head);font-weight:700;font-size:26px">${esc(ex.en)}</div>${hid}</div>`;
     else if (mode==="picture") top = `<div class="card"><div class="bigpic">${ex.pic||"❓"}</div>${hid}</div>`;
     else top = `<div class="card"><div style="display:flex;align-items:center;gap:10px;justify-content:center">${liveMisha()}<div class="bubble" style="margin:0"><b class="ru" style="font-size:24px">${ex.review ? ex.q : tapify(ex.q)}</b></div></div><div class="bigpic" style="font-size:60px">${ex.pic||""}</div>${ex.hint ? `<div class="sub" style="margin:0">${esc(ex.hint)}</div>` : ""}${hid}</div>`;
@@ -8560,16 +8567,18 @@ const RENDER = {
        <div class="row hidden" id="judgeAz" style="flex-wrap:nowrap"><button class="btn ghost" id="againAz">Try again</button><button class="btn good" id="nextAz">Continue</button></div>
        <button class="btn ghost" id="skip">Can’t speak now</button>`);
     wireSay();
-    if (mode==="repeat") speak(ex.text);
+    if (mode==="repeat") speak(ex.text, false, W);
     if (mode==="answer"){ speaker = "misha"; speak(ex.q, false, "misha"); }
     let rec = null, wav = null, url = null, timer = null, tries = 0, graded = false, best = 0, revealed = false;
     const note = $("#recNote"), btn = $("#rec");
     const reveal = (play) => {
       if (revealed) return; revealed = true;
       if (mode==="read"){ const r = $("#revealSay"); if (r) r.classList.remove("hidden"); }
-      if (hidden){ $("#hid").innerHTML = `${big}<div class="say" style="justify-content:center">${sayBtns(ex.text)}</div>`; }
-      wireSay(); if (play) setTimeout(() => speak(ex.text), 500);
+      if (hidden){ $("#hid").innerHTML = `${big}<div class="say" style="justify-content:center">${sayBtns(ex.text, W)}</div>`; }
+      wireSay(); if (play) setTimeout(() => speak(ex.text, false, W), 500);
+      keepMic();
     };
+    const keepMic = () => setTimeout(() => { const f = $("#footer"), r = $("#recNote") || $("#recLbl"); if (!f || !r || !r.isConnected) return; const over = r.getBoundingClientRect().bottom - (f.getBoundingClientRect().top - 10); if (over > 0) window.scrollBy({top: over, behavior: "smooth"}); }, 90);
     let peeked = false;
     const hb = $("#hintBtn"); if (hb) hb.onclick = () => { peeked = true; reveal(true); sfx.pop(); };
     const isWk = ex.wk && ex.wk.id;
@@ -8633,12 +8642,17 @@ const RENDER = {
     const onHush = () => { if (!btn.isConnected){ window.removeEventListener("mishahush", onHush); return; } if (!rec) return; rec = null; clearTimeout(timer); recUI(false); note.textContent = "Tap the microphone and try again."; };
     window.addEventListener("mishahush", onHush);
     $("#mine").onclick = () => { if (url) playUrl(url); };
-    $("#both").onclick = async () => { if (!url) return; await say(ex.text); const g = sayGen; setTimeout(() => { if (sayGen === g) playUrl(url); }, 250); };
+    $("#both").onclick = async () => { if (!url) return; await say(ex.text, false, W); const g = sayGen; setTimeout(() => { if (sayGen === g) playUrl(url); }, 250); };
     const again = () => { $("#recLbl").textContent = "Tap to speak"; $("#result").innerHTML = ""; ["#judge","#judgeAz","#playRow"].forEach(s => $(s).classList.add("hidden")); $("#skip").classList.remove("hidden"); note.textContent = "Tap the microphone and try again."; };
     $("#again").onclick = again; $("#againAz").onclick = again;
     $("#right").onclick = () => { grade(true); sfx.good(); advance(); };
     $("#nextAz").onclick = () => { grade(best >= 60); advance(); };
-    $("#skip").onclick = async () => { if (rec){ const r = rec; rec = null; clearTimeout(timer); await r.stop(); } if (isWk){ reveal(true); grade(false); } advance(); };
+    $("#skip").onclick = async () => {
+      if (rec){ const r = rec; rec = null; clearTimeout(timer); await r.stop(); }
+      if (isWk){ reveal(true); grade(false); }
+      if (W && mode === "recall" && !isWk){ L.xmSkip = true; if (!revealed){ reveal(true); $("#skip").textContent = "Continue"; return; } }   /* a skipped line: show it and say it, then go on (no check mark for this part) */
+      advance();
+    };
     if (isWk){ const nb = document.createElement("button"); nb.className = "btn ghost"; nb.id = "notYet"; nb.textContent = "Not yet"; $("#judge").insertBefore(nb, $("#right")); nb.onclick = () => { grade(false); advance(); }; }
   },
   lintro(ex){
@@ -9544,7 +9558,7 @@ new MutationObserver(stripHostBadges).observe(document.documentElement, {childLi
 new MutationObserver(stripHostBadges).observe(document.body, {childList:true});
 setTimeout(stripHostBadges, 500); setTimeout(stripHostBadges, 2500);
 
-const APP_VERSION = "16.26.0 (December 11, 2026, 10:38 PM EST)";
+const APP_VERSION = "16.27.0 (December 12, 2026, 10:13 AM EST)";
 /* ---------- Full screen in the installed app: hides the phone’s bars after the first tap ---------- */
 function goFull(force){
   if (matchMedia("(display-mode: fullscreen)").matches) return;   /* Android opened it full screen: nothing to do, no message */
@@ -14579,7 +14593,11 @@ COURSES.xm = {units:XM_UNITS, unitIds:[1,2,3,4,5,6,7], gloss:XM_GLOSS, letters:C
 const dlgCtxHTML = p => p ? `<div class="dctx"><span class="dav">${faceHTML(p.who, true)}</span><button class="dbub" data-hear="${esc(p.t)}" data-who="${p.who}"><small>${WHO[p.who]}</small><b class="ru">${esc(p.t)}</b></button></div>` : `<div class="dctx"><small>You start the conversation!</small></div>`;
 const sideOf = (ls, i) => { let s = 1; for (let k = 1; k <= i; k++) if (ls[k].who !== ls[k - 1].who) s = 1 - s; return s; };
 /* the lines already spoken stay above, one under the other, and the current step sits a little above the middle of the screen */
-const histHTML = (ls, upTo, act) => `<div class="dhist">${ls.slice(0, upTo).map((l, k) => `<div class="dhl ${sideOf(ls, k) ? "sl" : "sr"}"><span class="dav">${faceHTML(l.who, act && k === upTo - 1)}</span><button class="dbub" data-hear="${esc(l.t)}" data-who="${l.who}"><small>${WHO[l.who]}</small><b class="ru">${esc(l.t)}</b></button></div>`).join("")}</div><div class="dfocus"></div>`;
+/* one dialogue row: the whole-body figure on the same side it always has, so a line never jumps sideways when it settles; with tr the English sits inside the bubble behind "Tap to see translation" */
+const rowHTML = (ls, i, o = {}) => { const l = ls[i]; return `<div class="dline ${sideOf(ls, i) ? "sl" : "sr"}"><span class="dfig">${bodyHTML(l.who, o.act)}</span><button class="dbub" data-hear="${esc(l.t)}" data-who="${l.who}"><small>${WHO[l.who]}</small><b class="ru">${esc(l.t)}</b>${o.tr ? `<em class="den" hidden>${esc(l.e)}</em><span class="dtap" role="button" tabindex="0">Tap to see translation</span>` : ""}</button></div>`; };
+const histHTML = (ls, upTo, act) => `<div class="dhist">${ls.slice(0, upTo).map((l, k) => rowHTML(ls, k, {act: act && k === upTo - 1})).join("")}</div><div class="dfocus"></div>`;
+/* "Tap to see translation" only shows the English (no second playing); tapping the rest of the bubble plays the line again and shows it too */
+const wireTr = () => app.querySelectorAll(".dbub").forEach(b => { const t = b.querySelector(".dtap"), d = b.querySelector(".den"); if (!t || !d) return; const show = () => { d.hidden = false; t.hidden = true; }; t.onclick = e => { e.stopPropagation(); show(); }; b.addEventListener("click", show); });
 const scrollTo38 = (el, f = .36) => { const go = () => { if (el) window.scrollTo(0, Math.max(0, el.getBoundingClientRect().top + window.scrollY - innerHeight * f)); }; go(); requestAnimationFrame(go); setTimeout(go, 160); };
 const focusNow = () => scrollTo38(document.querySelector(".dfocus"), .24);
 const wireHear = () => app.querySelectorAll("[data-hear]").forEach(b => b.onclick = () => speak(b.dataset.hear, false, b.dataset.who));
@@ -14694,7 +14712,7 @@ buildLesson = function(level, n){
     const q = [];
     ls.forEach((l, i) => {
       q.push({type:"dlgHearBuild", i, n:ls.length, who:l.who, t:l.t, e:l.e, hl:ls.map(x => ({who:x.who, t:x.t})), tiles:dlgTiles(l, ls)});
-      q.push({type:"speak", mode:"repeat", text:l.t, en:l.e, who:l.who, title:`Now say it · ${i + 1} of ${ls.length}`, ctx:`${histHTML(ls, i)}<div class="dctx"><span class="dav big">${faceHTML(l.who, true)}</span><small>${WHO[l.who]} says:</small></div>`});
+      q.push({type:"speak", mode:"repeat", text:l.t, en:l.e, who:l.who, title:`Now say it · ${i + 1} of ${ls.length}`, ctx:`${histHTML(ls, i)}<div class="dctx"><span class="dfig lone">${bodyHTML(l.who, true)}</span><small>${WHO[l.who]} says:</small></div>`});
     });
     return q;
   }
@@ -14717,6 +14735,7 @@ Object.assign(RENDER, {
       box.insertAdjacentHTML("beforeend", `<div class="dline ${side ? "sl" : "sr"} fresh"><span class="dfig">${bodyHTML(l.who)}</span><button class="dbub"><small>${WHO[l.who]}</small><b class="ru">${esc(l.t)}</b><em class="den" hidden>${esc(l.e)}</em><em class="dtap">Tap to see translation</em></button></div>`);
       const r = box.lastElementChild;
       r.querySelector(".dbub").onclick = () => { r.querySelector(".den").hidden = false; r.querySelector(".dtap").hidden = true; mark(r); speak(l.t, false, l.who); };
+      r.querySelector(".dtap").onclick = e => { e.stopPropagation(); r.querySelector(".den").hidden = false; r.querySelector(".dtap").hidden = true; };   /* only the English, no second playing */
       mark(r); requestAnimationFrame(() => { const y = Math.max(0, r.getBoundingClientRect().top + window.scrollY - innerHeight * .36); window.scrollTo({top:y, behavior:"smooth"}); }); speak(l.t, false, l.who);   /* one calm scroll, no slide-in, so nothing jumps */
       $("#go").textContent = i === n - 1 ? "Continue" : "Next line";
     };
@@ -14725,40 +14744,39 @@ Object.assign(RENDER, {
   },
   dlgHearBuild(ex){
     tiles({tiles:ex.tiles, s:{ru:ex.t, en:ex.e}}, `Listen, then build it · ${ex.i + 1} of ${ex.n}`,
-      `${histHTML(ex.hl, ex.i)}<div class="card dhear"><span class="dav huge">${faceHTML(ex.who, true)}</span><div><small>${WHO[ex.who]} says…</small><br><button class="btn ghost" id="rep" type="button">🔊 Hear again</button></div></div>`, true);
+      `${histHTML(ex.hl, ex.i)}<div class="card dhear"><span class="dfig lone">${bodyHTML(ex.who, true)}</span><div><small>${WHO[ex.who]} says…</small><br><button class="btn ghost" id="rep" type="button">🔊 Hear again</button></div></div>`, true);
     $("#rep").onclick = () => speak(ex.t, false, ex.who);
     wireHear(); focusNow(); speak(ex.t, false, ex.who);
   },
   dlgBuild(ex){
-    tiles({tiles:ex.tiles, s:{ru:ex.ln.t, en:ex.ln.e}}, `Build the dialogue · ${ex.i + 1} of ${ex.n}`, `${ex.hist || dlgCtxHTML(ex.prev)}<div class="card"><div class="dwho"><span class="dav">${AV[ex.who]()}</span><b>${WHO[ex.who]} says:</b></div><div class="ru" style="font-size:24px;font-family:var(--font-head)">${esc(ex.ln.e)}</div></div>`, true);
+    tiles({tiles:ex.tiles, s:{ru:ex.ln.t, en:ex.ln.e}}, `Build the dialogue · ${ex.i + 1} of ${ex.n}`, `${ex.hist || dlgCtxHTML(ex.prev)}<div class="card"><div class="dwho"><span class="dfig lone sm">${bodyHTML(ex.who, true)}</span><b>${WHO[ex.who]} says:</b></div><div class="ru" style="font-size:24px;font-family:var(--font-head)">${esc(ex.ln.e)}</div></div>`, true);
     wireHear(); if (ex.hist) focusNow();
     if (ex.prev) speak(ex.prev.t, false, ex.prev.who);
   },
   dlgHear(ex){
-    lessonShell(`<p class="prompt">${WHO[ex.who]} says…</p>${ex.hist ? ex.hist : ""}${dlgCtxHTML({who:ex.who, t:ex.t})}<div class="sub" id="dhe" hidden style="text-align:center">${esc(ex.e)}</div><div class="sub" id="dht" style="text-align:center;font-style:italic;opacity:.65">Tap to see translation</div>`, `<button class="btn" id="go">Continue</button>`);
-    app.querySelectorAll(".dbub").forEach(b => b.addEventListener("click", () => { const d = $("#dhe"), t = $("#dht"); if (d) d.hidden = false; if (t) t.hidden = true; }));
-    wireHear(); if (ex.hist) focusNow(); speak(ex.t, false, ex.who); $("#go").onclick = advance;
+    lessonShell(`<p class="prompt">${WHO[ex.who]} says…</p>${ex.hist ? ex.hist : ""}${ex.row || dlgCtxHTML({who:ex.who, t:ex.t})}`, `<button class="btn" id="go">Continue</button>`);
+    wireHear(); wireTr(); if (ex.hist) focusNow(); speak(ex.t, false, ex.who); $("#go").onclick = advance;
   },
   dlgDone(ex){
-    S.xmRoles = S.xmRoles || {}; (S.xmRoles[ex.key] = S.xmRoles[ex.key] || {})[ex.role] = true; save();
-    sfx.good(); next();
+    if (!L.xmSkip){ S.xmRoles = S.xmRoles || {}; (S.xmRoles[ex.key] = S.xmRoles[ex.key] || {})[ex.role] = true; save(); sfx.good(); }   /* a part with a skipped line gets no check mark */
+    L.xmSkip = false; next();
   },
   dlgRole(ex){
     S.xmRoles = S.xmRoles || {}; const done = (S.xmRoles[ex.key] = S.xmRoles[ex.key] || {});
     const nDone = ex.roles.filter(r => done[r]).length, all = nDone === ex.roles.length;
     lessonShell(`<p class="prompt">${all ? "You know every part! 🎉" : "Now speak a part!"}</p>
       <p class="sub" style="text-align:center">${all ? "Practise any part again, or finish." : "Pick who you will be. For your lines you only see the English. Say them in Russian from memory!"}</p>
-      <div class="rolegrid">${ex.roles.map(r => `<button class="rolebtn ${done[r] ? "done" : ""}" data-r="${r}"><span class="dav">${AV[r]()}</span><b>${WHO[r]}</b>${done[r] ? "<i>✓</i>" : ""}</button>`).join("")}</div>`,
+      <div class="rolegrid">${ex.roles.map(r => `<button class="rolebtn ${done[r] ? "done" : ""}" data-r="${r}"><span class="rfig">${bodyHTML(r)}</span><b>${WHO[r]}</b>${done[r] ? "<i>✓</i>" : ""}</button>`).join("")}</div>`,
       `<button class="btn" id="fin" ${nDone ? "" : "disabled"}>${nDone ? "Finish" : "Speak one part to finish"}</button>`);
     $("#fin").onclick = () => { if (nDone) advance(); };
     app.querySelectorAll(".rolebtn").forEach(b => b.onclick = () => {
-      const role = b.dataset.r, steps = [];
+      const role = b.dataset.r, steps = []; L.xmSkip = false;
       ex.lines.forEach((l, i) => {
         const prev = i ? ex.lines[i-1] : null;
         const hist = histHTML(ex.lines, i, true);
-        if (l.who !== role) steps.push({type:"dlgHear", who:l.who, t:l.t, e:l.e, hist:i ? hist : ""});
+        if (l.who !== role) steps.push({type:"dlgHear", who:l.who, t:l.t, e:l.e, hist:i ? hist : "", row:rowHTML(ex.lines, i, {act:true, tr:true})});
         else if (S.speakOn === false) steps.push({type:"dlgBuild", i, n:ex.lines.length, who:l.who, ln:{t:l.t, e:l.e}, prev, hist:i ? hist : "", tiles:shuffle(tokensRu(l.t))});
-        else steps.push({type:"speak", mode:"recall", text:l.t, en:l.e, who:l.who, title:`Say it as ${WHO[role]} · ${i + 1} of ${ex.lines.length}`, ctx:i ? hist : dlgCtxHTML(null), ctxRu:prev ? prev.t : "", ctxWho:prev ? prev.who : ""});
+        else steps.push({type:"speak", mode:"recall", text:l.t, en:l.e, who:l.who, title:`Say it as ${WHO[role]} · ${i + 1} of ${ex.lines.length}`, ctx:i ? hist : dlgCtxHTML(null)});   /* the line before was just heard (or just said), so it is not played again */
       });
       steps.push({type:"dlgDone", key:ex.key, role});
       steps.push({...ex});
@@ -14766,7 +14784,7 @@ Object.assign(RENDER, {
     });
   }
 });
-{ const _sp = RENDER.speak; RENDER.speak = ex => { _sp(ex); if (ex.ctx){ wireHear(); if (/dfocus/.test(ex.ctx)) focusNow(); if (ex.ctxRu) speak(ex.ctxRu, false, ex.ctxWho); } }; }
+{ const _sp = RENDER.speak; RENDER.speak = ex => { _sp(ex); if (ex.ctx){ wireHear(); if (/dfocus/.test(ex.ctx)) focusNow(); if (ex.ctxRu) speak(ex.ctxRu, false, ex.ctxWho); setTimeout(() => { const f = $("#footer"), r = $("#recNote") || $("#recLbl"); if (!f || !r || !r.isConnected) return; const over = r.getBoundingClientRect().bottom - (f.getBoundingClientRect().top - 10); if (over > 0) window.scrollBy(0, over); }, 300); } }; }
 
 /* ---------- Tablet: when installed on a big screen, the whole layout scales up to fill it (phones stay as they are) ---------- */
 function fitScreen(force){
