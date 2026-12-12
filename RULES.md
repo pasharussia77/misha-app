@@ -209,3 +209,6 @@ Recorded Nov 26 2026 from the earlier picture-redesign chats (how the existing ~
 
 ### Christmas loading screen (16.25.1)
 Shown when a Christmas level opens and the unit's voices are not yet on the phone. Drawn with gpt-image-2 (low, magenta background keyed out, saved as hash-named webp so they stay in the permanent picture store): a Christmas tree and FIVE aligned sleigh pictures (empty, then 1, 2, 3, 4 presents, each made by editing the previous one so the pile is drawn as a whole, never layered); flying presents are the single gift pictures; Misha uses the existing poses cheer-jump, dancing, wave-dance. Gifts hop into the sleigh as the progress grows, then the sleigh drives off. Cost about 3 low-quality images.
+
+### Release check for Christmas assets (16.25.3)
+Before every release run `python3 assets_check.py` (copy in tools/ for reference; needs the build folder's Playwright setup): it opens all 49 Christmas lessons on an empty cache and FAILS if any picture or voice they use is not in the "get ready" list (xmImages / xmIds: loading screen + background download). The word pictures were once missing from that list (first-view delay), so every new kind of file a lesson can show or play must be added to xmImages or xmIds.

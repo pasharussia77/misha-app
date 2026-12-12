@@ -9544,7 +9544,7 @@ new MutationObserver(stripHostBadges).observe(document.documentElement, {childLi
 new MutationObserver(stripHostBadges).observe(document.body, {childList:true});
 setTimeout(stripHostBadges, 500); setTimeout(stripHostBadges, 2500);
 
-const APP_VERSION = "16.25.2 (December 11, 2026, 6:23 PM EST)";
+const APP_VERSION = "16.25.3 (December 11, 2026, 10:02 PM EST)";
 /* ---------- Full screen in the installed app: hides the phone’s bars after the first tap ---------- */
 function goFull(force){
   if (matchMedia("(display-mode: fullscreen)").matches) return;   /* Android opened it full screen: nothing to do, no message */
@@ -14594,6 +14594,7 @@ function sentenceLesson(list, un){
   return ex;
 }
 /* The Christmas voices are loaded when the app opens (into memory and the saved copy), so a tap plays at once */
+const XL_IMGS = ["ea0da725c241","4b058ca3a5ac","f673e34e06e3","5355d92d428f","c3165ca00726","65d7e7d78fee","b15d206ac1fc","14725eeb0dbe","1a95b137934a","9c90c05ae283","0bb7c3cf1422","3c822a51cf86","587b12b425f1"];
 const xmMem = new Map(), xmImgs = [], xmFetching = new Map(), xmReady = new Set();
 let xmWarmStarted = false, xmImgP = null;
 const xmOnline = () => /^https?:/.test(location.protocol) && navigator.onLine;
@@ -14601,6 +14602,9 @@ function xmImages(){
   if (xmImgP) return xmImgP;
   const imgs = [];
   FACE_WHO.forEach(w => [0, 1, 2].forEach(k => ["xf", "xb"].forEach(t => imgs.push(`img/${t}_${FACE_IMG[w] || w}_${k}.webp`))));
+  /* the little pictures of the words, and everything the loading screen draws */
+  Object.values(COURSES.xm.units).forEach(un => un.words.forEach(w => { const s = (/src='([^']+)'/.exec(w.pic || "") || [])[1]; if (s) imgs.push(s); }));
+  XL_IMGS.forEach(h => imgs.push(`img/${h}.webp`));
   return xmImgP = Promise.all(imgs.map(u => { const im = new Image(); xmImgs.push(im); im.src = u; return im.decode ? im.decode().catch(() => {}) : Promise.resolve(); }));
 }
 /* every clip a unit can speak: story lines, words, sentences, and each single word of them (the word-bank taps) */
@@ -14612,6 +14616,9 @@ async function xmIds(un){
   un.lines.forEach(l => { add(l.t, false, l.who); tokensRu(l.t).forEach(k => add(k)); });
   un.sentences.forEach(x => { add(x.ru); add(x.ru, true); tokensRu(x.ru).forEach(k => add(k)); });
   un.words.forEach(x => { add(x.ru); add(x.ru, true); });
+  /* anything else Russian that a unit shows (tips, chat, notes) and could be tapped */
+  const cyr = /[\u0400-\u04FF]/, walk = o => { if (typeof o === "string"){ if (cyr.test(o)){ add(o); tokensRu(o).forEach(k => add(k)); } } else if (o && typeof o === "object") for (const k in o) walk(o[k]); };
+  walk(un);
   return ids;
 }
 const xmGet = id => {
