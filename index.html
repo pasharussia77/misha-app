@@ -9560,7 +9560,7 @@ new MutationObserver(stripHostBadges).observe(document.documentElement, {childLi
 new MutationObserver(stripHostBadges).observe(document.body, {childList:true});
 setTimeout(stripHostBadges, 500); setTimeout(stripHostBadges, 2500);
 
-const APP_VERSION = "16.29.0 (December 12, 2026, 11:59 AM EST)";
+const APP_VERSION = "16.30.0 (December 12, 2026, 12:19 PM EST)";
 /* ---------- Full screen in the installed app: hides the phone’s bars after the first tap ---------- */
 function goFull(force){
   if (matchMedia("(display-mode: fullscreen)").matches) return;   /* Android opened it full screen: nothing to do, no message */
@@ -14623,7 +14623,11 @@ const xmOnline = () => /^https?:/.test(location.protocol) && navigator.onLine;
    when something is really missing, and everything we download is written to that storage by us (not only by the service worker). */
 const xmAbs = u => new URL(u, location.href).href;
 const xmCacheOf = name => ("caches" in window) ? caches.open(name).catch(() => null) : Promise.resolve(null);
-const xmKeys = async c => { try { return c ? new Set((await c.keys()).map(r => r.url.split("?")[0])) : null; } catch(_){ return null; } };
+/* which of these files are saved? Each one is looked up by name (a phone with the whole Russian and Spanish courses saved holds thousands of files; listing them all took seconds) */
+const xmHas = async (c, urls) => { if (!c) return null; const out = new Set(); await xmPool(urls, async u => { try { if (await c.match(u)) out.add(u); } catch(_){} }, 24); return out; };
+const XM_MARK = "mishaling-xm-saved";   /* set once the whole special is saved; cleared if the quiet check ever finds something missing */
+const xmMarked = () => { try { return localStorage.getItem(XM_MARK) === APP_VERSION; } catch(_){ return false; } };
+const xmMark = on => { try { on ? localStorage.setItem(XM_MARK, APP_VERSION) : localStorage.removeItem(XM_MARK); } catch(_){} };
 const xmPool = async (list, fn, n = 4) => { let k = 0; await Promise.all(Array.from({length:n}, async () => { while (k < list.length) await fn(list[k++]); })); };
 function xmImageList(){
   if (xmImgList) return xmImgList;
@@ -14639,7 +14643,7 @@ function xmImages(){
   const imgs = xmImageList();
   return xmImgP = (async () => {
     try {
-      const c = await xmCacheOf(ICACHE), have = await xmKeys(c);
+      const c = await xmCacheOf(ICACHE), have = await xmHas(c, imgs.map(xmAbs));
       if (c && xmOnline()) await xmPool(imgs.filter(u => !have || !have.has(xmAbs(u))), async u => { try { const r = await fetch(u); if (r.ok) await c.put(xmAbs(u), r); } catch(_){} }, 10);
     } catch(_){}
     await Promise.all(imgs.map(u => { const im = new Image(); xmImgs.push(im); im.src = u; return im.decode ? im.decode().catch(() => {}) : Promise.resolve(); }));
@@ -14673,18 +14677,19 @@ const xmGet = (id, cache) => {
   return xmFetching.get(u);
 };
 /* what a unit still needs: clips and pictures that are not saved on the phone yet */
-async function xmNeed(un){
-  const ids = await xmIds(un), c = await xmCacheOf(VCACHE), have = await xmKeys(c);
-  const ci = await xmCacheOf(ICACHE), hi = await xmKeys(ci);
+async function xmNeedFor(ids){
+  const c = await xmCacheOf(VCACHE), ci = await xmCacheOf(ICACHE), imgs = xmImageList();
+  const [have, hi] = await Promise.all([xmHas(c, ids.map(id => vUrl("ru", id))), xmHas(ci, imgs.map(xmAbs))]);
   return {ids, c, canStore: !!(c && have && ci && hi),
     miss: have ? ids.filter(id => !have.has(vUrl("ru", id))) : ids,
-    imgs: hi ? xmImageList().filter(u => !hi.has(xmAbs(u))) : xmImageList()};
+    imgs: hi ? imgs.filter(u => !hi.has(xmAbs(u))) : imgs};
 }
+const xmNeed = async un => xmNeedFor(await xmIds(un));
 /* the whole special at once: every clip and picture of all units */
 async function xmNeedAll(){
-  const all = await Promise.all(Object.values(COURSES.xm.units).map(un => xmNeed(un)));
-  const ids = [...new Set(all.flatMap(n => n.ids))], miss = [...new Set(all.flatMap(n => n.miss))];
-  return {ids, miss, imgs: all[0].imgs, c: all[0].c, canStore: all.every(n => n.canStore)};
+  const lists = [];
+  for (const un of Object.values(COURSES.xm.units)) lists.push(await xmIds(un));
+  return xmNeedFor([...new Set(lists.flat())]);
 }
 async function xmEnsure(un, onProg, nd){
   nd = nd || await xmNeed(un);
@@ -14702,8 +14707,15 @@ async function xmWarmAll(){
   try {
     if (xmWarmStarted || !xmOnline()) return;
     xmWarmStarted = true; try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch(_){}   /* ask the phone not to throw the saved copies away */
-    await xmImages();
-    for (const un of Object.values(COURSES.xm.units)) await xmEnsure(un);
+    await xmQuietWarm();
+  } catch(_){}
+}
+/* in the background: save whatever is missing, read the saved clips into memory; keeps the "saved" mark honest */
+async function xmQuietWarm(){
+  try {
+    const nd = await xmNeedAll();
+    if (nd.miss.length || nd.imgs.length){ xmMark(false); await xmEnsure(null, null, nd); if (nd.canStore && !(await xmNeedAll()).miss.length) xmMark(true); }
+    else { if (nd.canStore) xmMark(true); await xmEnsure(null, null, nd); }
   } catch(_){}
 }
 setTimeout(xmWarmAll, 1200);
@@ -14717,20 +14729,22 @@ startLesson = function(level, u = CU){
     xmChecking = false;
     if (!nd.miss.length && !nd.imgs.length){
       /* everything is already saved on the phone: no loading screen at all, only a quick read into memory (never more than 1.5 s) */
-      Promise.race([xmEnsure(un, null, nd), new Promise(r => setTimeout(r, 1500))]).then(() => { xmReady.add(un); _startLesson(level, u); });
+      xmEnsure(un, null, nd); xmReady.add(un); _startLesson(level, u);
     } else xmLoadScreen(nd, cb => xmEnsure(un, cb, nd), () => { xmReady.add(un); _startLesson(level, u); });
   }, () => { xmChecking = false; _startLesson(level, u); });
 };
 /* tapping the Christmas tab: save everything once, with the loading screen, so every level afterwards opens at once */
 function xmEnter(s){
   if (s.course !== "xm" || !xmOnline() || xmChecking) return enterSeason(s);
-  xmChecking = true;
   const go = () => { Object.values(COURSES.xm.units).forEach(un => xmReady.add(un)); enterSeason(s); };
-  xmNeedAll().then(nd => {
-    xmChecking = false;
-    if (!nd.miss.length && !nd.imgs.length) Promise.race([xmEnsure(null, null, nd), new Promise(r => setTimeout(r, 1500))]).then(go);
-    else xmLoadScreen(nd, cb => xmEnsure(null, cb, nd), go);
-  }, () => { xmChecking = false; enterSeason(s); });
+  if (xmMarked()){ go(); xmWarmStarted = true; xmQuietWarm(); return; }   /* saved on an earlier visit: open at once, the quiet check runs behind it */
+  xmChecking = true; const busy = setTimeout(() => { try { toast("Opening the Christmas special…"); } catch(_){} }, 400);
+  Promise.race([xmNeedAll(), new Promise(r => setTimeout(() => r(null), 4000))]).then(nd => {
+    clearTimeout(busy); xmChecking = false;
+    if (!nd){ go(); xmWarmStarted = true; xmQuietWarm(); return; }   /* the check itself was slow: never keep the learner waiting */
+    if (!nd.miss.length && !nd.imgs.length){ if (nd.canStore) xmMark(true); go(); xmEnsure(null, null, nd); return; }
+    xmLoadScreen(nd, cb => xmEnsure(null, cb, nd), () => { if (nd.canStore) xmMark(true); go(); });
+  }, () => { clearTimeout(busy); xmChecking = false; enterSeason(s); });
 }
 const xmLoadScreen = (nd, ensureFn, thenFn) => {
   const ov = document.createElement("div"); ov.className = "xmload";
