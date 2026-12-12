@@ -223,3 +223,7 @@ The working scripts of the Christmas special (voice generation, portrait to talk
 - On the learner's own turn, 🔊 / 🐌 / "Show me" / "Can't speak now" play the CHARACTER voice (pass `who`). "Can't speak now" shows the line, plays it, then the button becomes Continue; a part with a skipped line gets no check mark.
 - The previous line is not replayed when the learner's turn starts (it was just heard). The mic label is scrolled above the bottom bar after the text appears.
 
+### Christmas loading and audit (16.28.0)
+- The loading screen appears only when a clip or picture of the unit is really missing from the phone's storage (checked with Cache Storage, not memory). Missing files are downloaded and saved by the app itself. Restart test: tools/build/loadtest.py (1st open shows the screen, 2nd and 3rd show none and download nothing).
+- Every screen of the special passes tools/build/audit.py: no wrong voice (every line plays its own character, also after building a line from tiles), no double play at open, no head-only figures, translation tap never replays, English hidden until tap (except the English prompt of the learner's own turn), word bank and mic never under the bottom bar. Run it (about 10 minutes) after any change to the Christmas screens.
+

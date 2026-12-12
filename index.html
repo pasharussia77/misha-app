@@ -986,6 +986,7 @@ body.xmode #app{background:transparent}
 .dhl{display:flex;align-items:flex-end;gap:8px}.dhl.sr{flex-direction:row-reverse}
 .dhl .dav{width:38px;height:38px}.dhl .dbub{flex:0 1 auto;max-width:78%}.dhl .dbub b{font-size:17px}
 .dfocus{height:0}
+.trx{font-style:italic;color:var(--muted)}.trx .dtap2{opacity:.75;font-size:14px;cursor:pointer}.trx .den2{font-style:normal}.trx [hidden]{display:none!important}
 /* whole-body figures outside the dialogue list */
 .dfig.lone{width:96px;height:118px;align-self:auto;flex:none}.dfig.lone.sm{width:64px;height:78px}.dfig.lone.sm .xmbody{width:78px;height:78px}
 .dctx .dfig.lone{margin-right:2px}
@@ -8551,7 +8552,7 @@ const RENDER = {
     const hid = `<div id="hid"><div style="font-size:26px;letter-spacing:.3em;color:var(--muted)">• • •</div><button class="btn small ghost" id="hintBtn" style="margin-top:6px">💡 Show me</button></div>`;
     let top;
     if (ex.lt) top = `<div class="card"><div class="bigletter" style="font-size:60px">${LP(ex.l)}</div><div class="say" style="justify-content:center">${ex.lt==="sound" ? sayBtn1(ex.text) : sayBtns(ex.text, W)}<div class="ru" style="font-size:28px">${ex.text}</div></div><div class="sub" style="margin:0">${ex.lt==="name" ? "This is the letter’s name." : esc(ex.l.hint)}</div></div>`;
-    else if (mode==="repeat") top = `<div class="card"><div class="say">${sayBtns(ex.text, W)}</div>${big}${ex.en ? `<div class="sub" style="margin:0">${esc(ex.en)}</div>` : ""}</div>`;
+    else if (mode==="repeat") top = `<div class="card"><div class="say">${sayBtns(ex.text, W)}</div>${big}${ex.en ? (W ? `<div class="sub trx" style="margin:0"><span class="dtap2" role="button" tabindex="0">Tap to see translation</span><span class="den2" hidden>${esc(ex.en)}</span></div>` : `<div class="sub" style="margin:0">${esc(ex.en)}</div>`) : ""}</div>`;
     else if (mode==="read") top = `<div class="card">${big}${ex.en ? `<div class="sub" style="margin:0">${esc(ex.en)}</div>` : ""}<div class="say hidden" id="revealSay">${sayBtns(ex.text, W)}</div></div>`;
     else if (mode==="recall") top = `${ex.ctx||""}<div class="card"><div style="font-family:var(--font-head);font-weight:700;font-size:26px">${esc(ex.en)}</div>${hid}</div>`;
     else if (mode==="picture") top = `<div class="card"><div class="bigpic">${ex.pic||"❓"}</div>${hid}</div>`;
@@ -8567,6 +8568,7 @@ const RENDER = {
        <div class="row hidden" id="judgeAz" style="flex-wrap:nowrap"><button class="btn ghost" id="againAz">Try again</button><button class="btn good" id="nextAz">Continue</button></div>
        <button class="btn ghost" id="skip">Can’t speak now</button>`);
     wireSay();
+    app.querySelectorAll(".trx").forEach(t => t.onclick = () => { t.querySelector(".den2").hidden = false; t.querySelector(".dtap2").hidden = true; });   /* Christmas: English only on tap (no sound) */
     if (mode==="repeat") speak(ex.text, false, W);
     if (mode==="answer"){ speaker = "misha"; speak(ex.q, false, "misha"); }
     let rec = null, wav = null, url = null, timer = null, tries = 0, graded = false, best = 0, revealed = false;
@@ -8823,7 +8825,7 @@ function tiles(ex, title, top, isRu){
     const target = isRu ? ex.s.ru : ex.s.en;
     const ok = isRu ? norm(given)===norm(target) : given.toLowerCase().replace(/[.,!?]/g,"")===target.toLowerCase().replace(/[.,!?]/g,"");
     $("#ans").classList.add(ok ? "ok" : "no");
-    if (isRu) speak(ex.s.ru);
+    if (isRu) speak(ex.s.ru, false, COURSE === "xm" ? ex.who : undefined);   /* a Christmas line is said by its own character */
     feedback(ok, isRu ? ex.s.ru : esc(ex.s.en), ok && isRu ? esc(ex.s.en) : "");
   };
 }
@@ -9558,7 +9560,7 @@ new MutationObserver(stripHostBadges).observe(document.documentElement, {childLi
 new MutationObserver(stripHostBadges).observe(document.body, {childList:true});
 setTimeout(stripHostBadges, 500); setTimeout(stripHostBadges, 2500);
 
-const APP_VERSION = "16.27.0 (December 12, 2026, 10:13 AM EST)";
+const APP_VERSION = "16.28.0 (December 12, 2026, 11:03 AM EST)";
 /* ---------- Full screen in the installed app: hides the phone’s bars after the first tap ---------- */
 function goFull(force){
   if (matchMedia("(display-mode: fullscreen)").matches) return;   /* Android opened it full screen: nothing to do, no message */
@@ -14615,16 +14617,33 @@ function sentenceLesson(list, un){
 /* The Christmas voices are loaded when the app opens (into memory and the saved copy), so a tap plays at once */
 const XL_IMGS = ["ea0da725c241","4b058ca3a5ac","f673e34e06e3","5355d92d428f","c3165ca00726","65d7e7d78fee","b15d206ac1fc","14725eeb0dbe","1a95b137934a","9c90c05ae283","0bb7c3cf1422","3c822a51cf86","587b12b425f1"];
 const xmMem = new Map(), xmImgs = [], xmFetching = new Map(), xmReady = new Set();
-let xmWarmStarted = false, xmImgP = null;
+let xmWarmStarted = false, xmImgP = null, xmImgList = null, xmChecking = false;
 const xmOnline = () => /^https?:/.test(location.protocol) && navigator.onLine;
-function xmImages(){
-  if (xmImgP) return xmImgP;
+/* What is already saved on the phone is looked up in the phone's own storage (never guessed from memory), so the loading screen only appears
+   when something is really missing, and everything we download is written to that storage by us (not only by the service worker). */
+const xmAbs = u => new URL(u, location.href).href;
+const xmCacheOf = name => ("caches" in window) ? caches.open(name).catch(() => null) : Promise.resolve(null);
+const xmKeys = async c => { try { return c ? new Set((await c.keys()).map(r => r.url.split("?")[0])) : null; } catch(_){ return null; } };
+const xmPool = async (list, fn, n = 4) => { let k = 0; await Promise.all(Array.from({length:n}, async () => { while (k < list.length) await fn(list[k++]); })); };
+function xmImageList(){
+  if (xmImgList) return xmImgList;
   const imgs = [];
   FACE_WHO.forEach(w => [0, 1, 2].forEach(k => ["xf", "xb"].forEach(t => imgs.push(`img/${t}_${FACE_IMG[w] || w}_${k}.webp`))));
   /* the little pictures of the words, and everything the loading screen draws */
   Object.values(COURSES.xm.units).forEach(un => un.words.forEach(w => { const s = (/src='([^']+)'/.exec(w.pic || "") || [])[1]; if (s) imgs.push(s); }));
   XL_IMGS.forEach(h => imgs.push(`img/${h}.webp`));
-  return xmImgP = Promise.all(imgs.map(u => { const im = new Image(); xmImgs.push(im); im.src = u; return im.decode ? im.decode().catch(() => {}) : Promise.resolve(); }));
+  return xmImgList = [...new Set(imgs)];
+}
+function xmImages(){
+  if (xmImgP) return xmImgP;
+  const imgs = xmImageList();
+  return xmImgP = (async () => {
+    try {
+      const c = await xmCacheOf(ICACHE), have = await xmKeys(c);
+      if (c && xmOnline()) await xmPool(imgs.filter(u => !have || !have.has(xmAbs(u))), async u => { try { const r = await fetch(u); if (r.ok) await c.put(xmAbs(u), r); } catch(_){} });
+    } catch(_){}
+    await Promise.all(imgs.map(u => { const im = new Image(); xmImgs.push(im); im.src = u; return im.decode ? im.decode().catch(() => {}) : Promise.resolve(); }));
+  })();
 }
 /* every clip a unit can speak: story lines, words, sentences, and each single word of them (the word-bank taps) */
 async function xmIds(un){
@@ -14640,23 +14659,44 @@ async function xmIds(un){
   walk(un);
   return ids;
 }
-const xmGet = id => {
+/* one clip: the saved copy first; only if it is not saved is it downloaded, and then saved by us */
+const xmGet = (id, cache) => {
   const u = vUrl("ru", id); if (xmMem.has(u)) return Promise.resolve();
-  if (!xmFetching.has(u)) xmFetching.set(u, fetch(u).then(async r => { if (r.ok) xmMem.set(u, URL.createObjectURL(await r.blob())); }).catch(() => {}).then(() => xmFetching.delete(u)));
+  if (!xmFetching.has(u)) xmFetching.set(u, (async () => {
+    try {
+      let r = cache ? await cache.match(u) : null;
+      if (!r){ r = await fetch(u); if (r && r.ok && cache){ try { await cache.put(u, r.clone()); } catch(_){} } }
+      if (r && r.ok) xmMem.set(u, URL.createObjectURL(await r.blob()));
+    } catch(_){}
+    xmFetching.delete(u);
+  })());
   return xmFetching.get(u);
 };
-async function xmEnsure(un, onProg){
-  await xmImages(); const ids = await xmIds(un); let done = 0, k = 0;
-  const tick = () => { done++; if (onProg) onProg(done, ids.length); };
-  const worker = async () => { while (k < ids.length){ await xmGet(ids[k++]); tick(); } };
-  if (onProg) onProg(0, ids.length);
-  await Promise.all([worker(), worker(), worker(), worker()]);
+/* what a unit still needs: clips and pictures that are not saved on the phone yet */
+async function xmNeed(un){
+  const ids = await xmIds(un), c = await xmCacheOf(VCACHE), have = await xmKeys(c);
+  const ci = await xmCacheOf(ICACHE), hi = await xmKeys(ci);
+  return {ids, c, canStore: !!(c && have && ci && hi),
+    miss: have ? ids.filter(id => !have.has(vUrl("ru", id))) : ids,
+    imgs: hi ? xmImageList().filter(u => !hi.has(xmAbs(u))) : xmImageList()};
+}
+async function xmEnsure(un, onProg, nd){
+  nd = nd || await xmNeed(un);
+  const total = nd.miss.length + (nd.imgs.length ? 1 : 0); let done = 0;
+  const tick = () => { done++; if (onProg) onProg(done, total); };
+  if (onProg) onProg(0, total);
+  if (nd.imgs.length){ await xmImages(); tick(); }
+  await xmPool(nd.miss, async id => { await xmGet(id, nd.c); tick(); });
+  /* then the clips that were already saved are read into memory (local, quick), so a tap plays at once */
+  await xmPool(nd.ids.filter(id => !xmMem.has(vUrl("ru", id))), id => xmGet(id, nd.c), 6);
+  if (!nd.imgs.length) xmImages();
 }
 /* the rest of the course, quietly, after the app opens */
 async function xmWarmAll(){
   try {
     if (xmWarmStarted || !xmOnline()) return;
-    xmWarmStarted = true; await xmImages();
+    xmWarmStarted = true; try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch(_){}   /* ask the phone not to throw the saved copies away */
+    await xmImages();
     for (const un of Object.values(COURSES.xm.units)) await xmEnsure(un);
   } catch(_){}
 }
@@ -14666,6 +14706,16 @@ const _startLesson = startLesson;
 startLesson = function(level, u = CU){
   if (COURSE !== "xm" || !xmOnline()) return _startLesson(level, u);
   const un = UNITS[u]; if (!un || xmReady.has(un)) return _startLesson(level, u);
+  if (xmChecking) return; xmChecking = true;
+  xmNeed(un).then(nd => {
+    xmChecking = false;
+    if (!nd.miss.length && !nd.imgs.length){
+      /* everything is already saved on the phone: no loading screen at all, only a quick read into memory (never more than 1.5 s) */
+      Promise.race([xmEnsure(un, null, nd), new Promise(r => setTimeout(r, 1500))]).then(() => { xmReady.add(un); _startLesson(level, u); });
+    } else xmLoadScreen(level, u, un, nd);
+  }, () => { xmChecking = false; _startLesson(level, u); });
+};
+const xmLoadScreen = (level, u, un, nd) => {
   const ov = document.createElement("div"); ov.className = "xmload";
   const im = (h, c) => `<img class="${c}" src="img/${h}.webp" alt="" draggable="false">`;
   ov.innerHTML = `<div class="xl-box"><div class="xl-scene">
@@ -14673,7 +14723,7 @@ startLesson = function(level, u = CU){
     ${im("9c90c05ae283", "xl-t t1")}<div class="xl-ground"></div>
     <div class="xl-sled">${["ea0da725c241", "4b058ca3a5ac", "f673e34e06e3", "5355d92d428f", "c3165ca00726"].map((h, k) => im(h, "xl-st" + (k ? "" : " on"))).join("")}</div>
     <div class="xl-mish">${["0bb7c3cf1422", "3c822a51cf86", "587b12b425f1", "3c822a51cf86"].map((h, k) => `<img src="img/${h}.webp" alt="" draggable="false" style="animation-delay:${(k * .3 - 1.2).toFixed(1)}s">`).join("")}</div>
-  </div><b>Misha is packing your voices…</b><small>Only the first time. Next time it opens at once!</small><div class="xl-bar"><i></i></div><div class="xl-cnt"></div></div>`;
+  </div><b>Misha is packing your voices…</b><small>${nd.canStore ? "Only the first time. Next time it opens at once!" : "This phone can’t save them, so they load each time."}</small><div class="xl-bar"><i></i></div><div class="xl-cnt"></div></div>`;
   document.body.appendChild(ov);
   const bar = ov.querySelector(".xl-bar i"), cnt = ov.querySelector(".xl-cnt"), sled = ov.querySelector(".xl-sled"), scene = ov.querySelector(".xl-scene"), stages = [...ov.querySelectorAll(".xl-st")];
   const GIFTS = ["65d7e7d78fee", "b15d206ac1fc", "14725eeb0dbe", "1a95b137934a"];
@@ -14694,7 +14744,7 @@ startLesson = function(level, u = CU){
     chain = chain.then(() => new Promise(r => setTimeout(r, 450))).then(() => { sled.classList.add("go"); return new Promise(r => setTimeout(r, 850)); }).then(() => { ov.remove(); _startLesson(level, u); });
   };
   setTimeout(fin, 40000);   /* never trap the learner on a bad connection */
-  xmEnsure(un, (d, n) => { const f = n ? d / n : 1; bar.style.width = Math.round(100 * f) + "%"; cnt.textContent = n ? `${d} of ${n}` : ""; if (!finished) fill(f); }).then(fin, fin);
+  xmEnsure(un, (d, n) => { const f = n ? d / n : 1; bar.style.width = Math.round(100 * f) + "%"; cnt.textContent = n ? `${d} of ${n}` : ""; if (!finished) fill(f); }, nd).then(fin, fin);
 };
 const _buildLessonBase = buildLesson;
 buildLesson = function(level, n){
@@ -14743,15 +14793,15 @@ Object.assign(RENDER, {
     $("#go").onclick = () => { if (shown < n - 1) add(++shown); else advance(); };
   },
   dlgHearBuild(ex){
-    tiles({tiles:ex.tiles, s:{ru:ex.t, en:ex.e}}, `Listen, then build it · ${ex.i + 1} of ${ex.n}`,
+    tiles({tiles:ex.tiles, who:ex.who, s:{ru:ex.t, en:ex.e}}, `Listen, then build it · ${ex.i + 1} of ${ex.n}`,
       `${histHTML(ex.hl, ex.i)}<div class="card dhear"><span class="dfig lone">${bodyHTML(ex.who, true)}</span><div><small>${WHO[ex.who]} says…</small><br><button class="btn ghost" id="rep" type="button">🔊 Hear again</button></div></div>`, true);
     $("#rep").onclick = () => speak(ex.t, false, ex.who);
     wireHear(); focusNow(); speak(ex.t, false, ex.who);
+    setTimeout(() => { const f = $("#footer"), r = $("#bank"); if (!f || !r || !r.isConnected) return; const over = r.getBoundingClientRect().bottom - (f.getBoundingClientRect().top - 10); if (over > 0) window.scrollBy(0, over); }, 320);   /* the word bank is never left under the bottom bar */
   },
   dlgBuild(ex){
-    tiles({tiles:ex.tiles, s:{ru:ex.ln.t, en:ex.ln.e}}, `Build the dialogue · ${ex.i + 1} of ${ex.n}`, `${ex.hist || dlgCtxHTML(ex.prev)}<div class="card"><div class="dwho"><span class="dfig lone sm">${bodyHTML(ex.who, true)}</span><b>${WHO[ex.who]} says:</b></div><div class="ru" style="font-size:24px;font-family:var(--font-head)">${esc(ex.ln.e)}</div></div>`, true);
+    tiles({tiles:ex.tiles, who:ex.who, s:{ru:ex.ln.t, en:ex.ln.e}}, `Build the dialogue · ${ex.i + 1} of ${ex.n}`, `${ex.hist || dlgCtxHTML(ex.prev)}<div class="card"><div class="dwho"><span class="dfig lone sm">${bodyHTML(ex.who, true)}</span><b>${WHO[ex.who]} says:</b></div><div class="ru" style="font-size:24px;font-family:var(--font-head)">${esc(ex.ln.e)}</div></div>`, true);
     wireHear(); if (ex.hist) focusNow();
-    if (ex.prev) speak(ex.prev.t, false, ex.prev.who);
   },
   dlgHear(ex){
     lessonShell(`<p class="prompt">${WHO[ex.who]} says…</p>${ex.hist ? ex.hist : ""}${ex.row || dlgCtxHTML({who:ex.who, t:ex.t})}`, `<button class="btn" id="go">Continue</button>`);
