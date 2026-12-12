@@ -232,3 +232,4 @@ The working scripts of the Christmas special (voice generation, portrait to talk
 
 
 - 16.32.0 (Dec 12 2026): Christmas tile exercises (Write this in Russian/English, Hear & build, Build the dialogue, review) now make the learner REDO the same exercise after a mistake until the order is right (footer button "Try again"; the mistake counts once, the item is not asked again at the end). Christmas "Say it" never resumes mid-lesson: it always starts at the part picker, and the ticks on the picker show only parts done in the current run. Release check: run `tools/build/journey.py` (tile redo, picker every time, quit+return, two parts in a row) before every push.
+- Release check: `tools/build/fullplay.py <seed>` plays every level of all 7 Christmas units through the real buttons (wrong-then-right tiles, match pairs, random quit + resume, role picker). Run in the background (~8 min), expect "FULLPLAY PASS". A spoken answer is simulated with advance() (no microphone).
