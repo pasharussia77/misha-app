@@ -212,3 +212,7 @@ Shown when a Christmas level opens and the unit's voices are not yet on the phon
 
 ### Release check for Christmas assets (16.25.3)
 Before every release run `python3 assets_check.py` (copy in tools/ for reference; needs the build folder's Playwright setup): it opens all 49 Christmas lessons on an empty cache and FAILS if any picture or voice they use is not in the "get ready" list (xmImages / xmIds: loading screen + background download). The word pictures were once missing from that list (first-view delay), so every new kind of file a lesson can show or play must be added to xmImages or xmIds.
+
+
+### tools/ folder (Dec 12 2026)
+The working scripts of the Christmas special (voice generation, portrait to talking-face frames, tests incl. assets_check.py, the Christmas module source xm_module.js / xm.css) are saved in tools/ with a README. No keys inside. The app does not use this folder.

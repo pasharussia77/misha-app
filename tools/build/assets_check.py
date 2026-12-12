@@ -8,7 +8,7 @@ try:
     b=p.chromium.launch(); ctx=b.new_context(viewport={"width":390,"height":780}); pg=ctx.new_page(); errs=[]; pg.on("pageerror",lambda e:errs.append(str(e)))
     pg.goto("http://localhost:8769/index.html"); pg.wait_for_timeout(500)
     pg.evaluate("""()=>{P.profiles.push({id:'pt',name:'T',avatar:'🦊',course:'ru'}); P.current='pt'; COURSE='ru'; useCourse('ru'); S=ensureFieldsEarly(withAz(clone(DEFAULT))); NOSAVE=true; home();}""")
-    pg.wait_for_timeout(300); pg.click(".seasontab"); pg.fill("#sgIn","$7791"); pg.click("#sgOk"); pg.wait_for_timeout(500)
+    pg.wait_for_timeout(300); pg.click(".seasontab"); pass; pg.wait_for_timeout(500)
     res=pg.evaluate("""async()=>{
       xmWarmStarted=true; await xmImages(); const warmIds=new Set();
       for(const un of Object.values(COURSES.xm.units)){ (await xmIds(un)).forEach(i=>warmIds.add(i)); await xmEnsure(un); xmReady.add(un); }

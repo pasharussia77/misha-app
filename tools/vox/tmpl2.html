@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Christmas special voices</title>
+<meta name="claude:search" content="A listening and review page for the voices of a children's Russian-learning Christmas course. It lists seven short family dialogues line by line with a play button, an OK or Fix mark and a note box for each line, plus the words and sentences with normal and slow audio, and a voice audition for one character. Notes are saved in the browser and can be copied.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--bg:#FBF4E6;--card:#fff;--ink:#2B2118;--mut:#7A6A58;--red:#B5352E;--grn:#1F7A4D;--line:#E8D9B8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding-bottom:120px}
+h1{font-size:22px;margin:0}h2{font-size:19px;margin:0}header{padding:14px 14px 6px}.sub{color:var(--mut);font-size:14px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 14px;border-bottom:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:9px 14px;background:var(--red);color:#fff;font-weight:700}
+button.g{background:#fff;color:var(--ink);border:2px solid var(--line)}button.on{background:var(--grn);color:#fff;border-color:var(--grn)}button.fx.on{background:#D9822B;border-color:#D9822B}
+section{margin:14px;background:var(--card);border-radius:16px;padding:12px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap}
+.ln{border-top:1px solid var(--line);padding:9px 0;display:flex;gap:8px;align-items:flex-start}.ln.cur{background:#FFF4CF;border-radius:10px}
+.pl{flex:none;width:44px;height:44px;border-radius:50%;padding:0;font-size:18px}.pl.na{background:#ccc}
+.tx{flex:1;min-width:0}.who{font-size:12px;font-weight:800;color:var(--mut);text-transform:uppercase}.ru{font-size:19px;font-weight:700}.en{font-size:13.5px;color:var(--mut)}
+.mk{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}.mk button{padding:5px 10px;font-size:13px}.note{width:100%;margin-top:6px;border:1px solid var(--line);border-radius:8px;padding:6px;font:inherit;display:none}.note.show{display:block}
+.slow{background:#4B5BD1}.pill{font-size:11px;padding:1px 7px;border-radius:9px;background:#EEE;color:#555;margin-left:6px}.pill.chk{background:#FBD9A8;color:#7A4300}
+.aud{display:grid;grid-template-columns:1fr 1fr;gap:8px}.card{border:2px solid var(--line);border-radius:12px;padding:8px}.card.pick{border-color:var(--grn);background:#EAF6EE}
+details>summary{cursor:pointer;font-weight:800;padding:4px 0}
+#sum{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:2px solid var(--line);padding:10px 14px;z-index:9;display:flex;gap:8px;align-items:center;justify-content:space-between}
+#out{display:none;margin:14px}#out textarea{width:100%;height:240px;font:13px/1.3 ui-monospace,monospace;border:2px solid var(--line);border-radius:10px;padding:8px}
+</style></head><body>
+<header><h1>🎄 Christmas special: voices</h1><div class="sub">Tap ▶ to listen. Yeva and Grandma are new: please listen to those lines. Everything is OK unless you press <b>🔧 Fix</b> and write what is wrong. Your marks are saved on this device.</div></header>
+<div class="bar"><button id="stop" class="g">⏹ Stop</button><button id="all">▶ Play all dialogues</button><span class="sub" id="cnt"></span></div>
+<div id="root"></div>
+<div id="out"><b>Your notes (copy and paste them to me):</b><textarea id="ta" readonly></textarea></div>
+<div id="sum"><span id="s1" class="sub"></span><button id="cp">Copy my notes</button></div>
+<script>
+const D=__DATA__;
+const NAME={sasha:"Sasha (Oleg)",tikhon:"Tikhon (Tima's voice, higher)",babushka:"Grandma (Elena Gromova) · NEW",dedushka:"Grandpa (Alexei)",yeva:"Yeva (Nataly) · NEW"};
+let st={};try{st=JSON.parse(localStorage.getItem("xmvox1")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("xmvox1",JSON.stringify(st))}catch(e){}};
+const au=new Audio();let queue=[],qi=-1,curEl=null;
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+function play(id,el,done){au.onended=null;au.pause();if(!id)return;au.src="data:audio/mpeg;base64,"+D.aud[id];au.onended=()=>{mark(null);done&&done()};mark(el);au.play().catch(()=>{});}
+function mark(el){document.querySelectorAll(".cur").forEach(x=>x.classList.remove("cur"));curEl=el;if(el){el.classList.add("cur");el.scrollIntoView({block:"center",behavior:"smooth"})}}
+function runQ(){qi++;if(qi>=queue.length){mark(null);return}const q=queue[qi];play(q.id,q.el,()=>setTimeout(runQ,350))}
+function startQ(list){queue=list;qi=-1;runQ()}
+document.getElementById("stop").onclick=()=>{queue=[];au.pause();mark(null)};
+const root=document.getElementById("root");let h="";
+D.units.forEach(U=>{
+ h+=`<section data-u="${U.u}"><div class="head"><h2>${U.u}. ${esc(U.title)}</h2><button data-pu="${U.u}">▶ Play this dialogue</button></div>`;
+ U.lines.forEach((l,i)=>{const k=`d${U.u}_${i}`;h+=`<div class="ln" id="${k}"><button class="pl ${l.a?"":"na"}" data-l="${k}" data-a="${l.a||""}">▶</button><div class="tx"><div class="who">${NAME[l.who]||l.who}</div><div class="ru">${esc(l.t)}</div><div class="en">${esc(l.e)}</div>
+ <div class="mk">${l.a?`<button class="g fx" data-fx="${k}">🔧 Fix</button>`:`<span class="sub">no audio yet</span>`}</div><textarea class="note" data-n="${k}" placeholder="What is wrong? (voice, word, stress, speed…)"></textarea></div></div>`});
+ h+=`<details><summary>Words and sentences (${U.items.length})</summary>`;
+ U.items.forEach((it,i)=>{const k=`w${U.u}_${i}`;h+=`<div class="ln" id="${k}"><div class="tx"><div class="ru">${esc(it.t)}${it.st==="check"?'<span class="pill chk">please listen closely</span>':""}</div><div class="en">${esc(it.e)} · ${it.k}</div>
+ <div class="mk">${it.n?`<button class="pl" data-a="${it.n}" data-l="${k}">▶</button>`:""}${it.s?`<button class="pl slow" data-a="${it.s}" data-l="${k}" title="slow">🐢</button>`:""}<button class="g fx" data-fx="${k}">🔧 Fix</button></div><textarea class="note" data-n="${k}" placeholder="What is wrong?"></textarea></div></div>`});
+ h+=`</details></section>`;
+});
+root.innerHTML=h;
+root.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.p){play(b.dataset.p,b.closest(".card"));return}
+ if(b.dataset.pickb){st.bab=b.dataset.pickb;save();document.querySelectorAll("[data-b]").forEach(c=>{const on=c.dataset.b===st.bab;c.classList.toggle("pick",on);const x=c.querySelector(".pk");x.classList.toggle("on",on);x.textContent=on?"✓ My pick":"Pick this one"});sum();return}
+ if(b.dataset.pick){st.yeva=b.dataset.pick;save();document.querySelectorAll(".card").forEach(c=>{const on=c.dataset.v===st.yeva;c.classList.toggle("pick",on);const x=c.querySelector(".pk");x.classList.toggle("on",on);x.textContent=on?"✓ My pick":"Pick "+c.querySelector("b").textContent});sum();return}
+ if(b.dataset.l&&b.dataset.a){const el=document.getElementById(b.dataset.l);queue=[];play(b.dataset.a,el);return}
+ if(b.dataset.pu){const U=D.units.find(x=>x.u==b.dataset.pu);startQ(U.lines.map((l,i)=>l.a?{id:l.a,el:document.getElementById(`d${U.u}_${i}`)}:null).filter(Boolean));return}
+ if(b.dataset.fx){const k=b.dataset.fx;st.f=st.f||{};if(st.f[k]!==undefined)delete st.f[k];else st.f[k]=st.f[k]||"";b.classList.toggle("on");const n=document.querySelector(`[data-n="${k}"]`);n.classList.toggle("show",k in st.f);save();sum();}
+});
+root.addEventListener("input",e=>{const n=e.target.dataset.n;if(n){st.f=st.f||{};st.f[n]=e.target.value;save();sum()}});
+document.getElementById("all").onclick=()=>{const q=[];D.units.forEach(U=>U.lines.forEach((l,i)=>l.a&&q.push({id:l.a,el:document.getElementById(`d${U.u}_${i}`)})));startQ(q)};
+// restore
+Object.keys(st.f||{}).forEach(k=>{const b=document.querySelector(`[data-fx="${k}"]`),n=document.querySelector(`[data-n="${k}"]`);if(b){b.classList.add("on");n.classList.add("show");n.value=st.f[k]}});
+function label(k){const m=k.match(/^([dw])(\d+)_(\d+)$/);const U=D.units.find(x=>x.u==m[2]);return m[1]=="d"?`Dialogue ${U.u} line ${+m[3]+1}: «${U.lines[m[3]].t}» (${U.lines[m[3]].who})`:`Unit ${U.u} ${U.items[m[3]].k} «${U.items[m[3]].t}»`}
+function notes(){let o=["CHRISTMAS VOICES NOTES"];const f=st.f||{};const ks=Object.keys(f);o.push(ks.length?"Needs fixing ("+ks.length+"):":"Nothing marked for fixing.");ks.forEach(k=>o.push("- "+label(k)+" -> "+(f[k]||"(no note)")));return o.join("\n")}
+function sum(){const n=Object.keys(st.f||{}).length;document.getElementById("s1").textContent=`${n} to fix`}
+document.getElementById("cp").onclick=async()=>{const t=notes();const ta=document.getElementById("ta");ta.value=t;document.getElementById("out").style.display="block";try{await navigator.clipboard.writeText(t);document.getElementById("cp").textContent="Copied ✓"}catch(e){ta.select();document.getElementById("cp").textContent="Select and copy"}setTimeout(()=>document.getElementById("cp").textContent="Copy my notes",2500);ta.scrollIntoView({behavior:"smooth"})};
+sum();document.getElementById("cnt").textContent=D.units.reduce((a,u)=>a+u.lines.filter(l=>l.a).length,0)+" dialogue lines with audio";
+</script></body></html>

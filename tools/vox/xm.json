@@ -1,0 +1,904 @@
+{
+ "1": {
+  "title": "Breakfast",
+  "words": [
+   {
+    "id": "xm_kasha",
+    "ru": "ка́ша",
+    "en": "oatmeal (kasha)"
+   },
+   {
+    "id": "xm_borsch",
+    "ru": "борщ",
+    "en": "borscht"
+   },
+   {
+    "id": "xm_blinchiki",
+    "ru": "бли́нчики",
+    "en": "little pancakes"
+   },
+   {
+    "id": "xm_smetana",
+    "ru": "смета́на",
+    "en": "sour cream"
+   },
+   {
+    "id": "xm_golodny",
+    "ru": "голо́дный",
+    "en": "hungry (boy)"
+   },
+   {
+    "id": "xm_vkusnaya",
+    "ru": "вку́сная",
+    "en": "yummy (fem.)"
+   },
+   {
+    "id": "xm_podozhdi",
+    "ru": "подожди́",
+    "en": "wait"
+   }
+  ],
+  "sentences": [
+   {
+    "ru": "Ба́бушка, я голо́дный!",
+    "en": "Grandma, I’m hungry!"
+   },
+   {
+    "ru": "Хорошо́, иди́те ку́шать!",
+    "en": "OK, come and eat!"
+   },
+   {
+    "ru": "Уже́ иду́!",
+    "en": "I’m coming!"
+   },
+   {
+    "ru": "Вот ка́ша.",
+    "en": "Here is kasha."
+   },
+   {
+    "ru": "Я хочу́ борщ!",
+    "en": "I want borscht!"
+   },
+   {
+    "ru": "Подожди́, э́то не борщ, э́то ка́ша.",
+    "en": "Wait, this isn’t borscht, it’s kasha."
+   },
+   {
+    "ru": "А ка́ша то́же о́чень вку́сная!",
+    "en": "But kasha is very yummy too!"
+   },
+   {
+    "ru": "И я хочу́ ку́шать!",
+    "en": "I want to eat too!"
+   },
+   {
+    "ru": "Вот бли́нчики и смета́на.",
+    "en": "Here are blinchiki and sour cream."
+   },
+   {
+    "ru": "Хо́чешь, Е́ва?",
+    "en": "Do you want some, Yeva?"
+   },
+   {
+    "ru": "Да, хочу́!",
+    "en": "Yes, I do!"
+   },
+   {
+    "ru": "Спаси́бо, де́душка!",
+    "en": "Thank you, Grandpa!"
+   }
+  ],
+  "lines": [
+   {
+    "who": "tikhon",
+    "t": "Ба́бушка, я голо́дный!",
+    "e": "Grandma, I’m hungry!"
+   },
+   {
+    "who": "babushka",
+    "t": "Хорошо́, иди́те ку́шать!",
+    "e": "OK, come and eat!"
+   },
+   {
+    "who": "tikhon",
+    "t": "Уже́ иду́!",
+    "e": "I’m coming!"
+   },
+   {
+    "who": "babushka",
+    "t": "Вот ка́ша. Хо́чешь?",
+    "e": "Here is kasha. Do you want some?"
+   },
+   {
+    "who": "tikhon",
+    "t": "Нет. Я хочу́ борщ!",
+    "e": "No. I want borscht!"
+   },
+   {
+    "who": "babushka",
+    "t": "Борщ? Хорошо́. Подожди́, э́то не борщ, э́то ка́ша.",
+    "e": "Borscht? OK. Wait, this isn’t borscht, it’s kasha."
+   },
+   {
+    "who": "tikhon",
+    "t": "А ка́ша то́же о́чень вку́сная!",
+    "e": "But kasha is very yummy too!"
+   },
+   {
+    "who": "yeva",
+    "t": "И я хочу́ ку́шать!",
+    "e": "I want to eat too!"
+   },
+   {
+    "who": "dedushka",
+    "t": "Вот бли́нчики и смета́на. Хо́чешь, Е́ва?",
+    "e": "Here are blinchiki and sour cream. Do you want some, Yeva?"
+   },
+   {
+    "who": "yeva",
+    "t": "Бли́нчики! Да, хочу́! Спаси́бо, де́душка!",
+    "e": "Blinchiki! Yes, I do! Thank you, Grandpa!"
+   }
+  ]
+ },
+ "2": {
+  "title": "Lunch",
+  "words": [
+   {
+    "id": "xm_sup",
+    "ru": "суп",
+    "en": "soup"
+   },
+   {
+    "id": "xm_chyorny_hleb",
+    "ru": "чёрный хлеб",
+    "en": "dark rye bread"
+   },
+   {
+    "id": "xm_golodnaya",
+    "ru": "голо́дная",
+    "en": "hungry (girl)"
+   },
+   {
+    "id": "xm_vkusny",
+    "ru": "вку́сный",
+    "en": "yummy (masc.)"
+   }
+  ],
+  "sentences": [
+   {
+    "ru": "Ба́бушка, я голо́дная!",
+    "en": "Grandma, I’m hungry!"
+   },
+   {
+    "ru": "Хорошо́, вот суп.",
+    "en": "OK, here is soup."
+   },
+   {
+    "ru": "И вот чёрный хлеб.",
+    "en": "And here is dark bread."
+   },
+   {
+    "ru": "А смета́на?",
+    "en": "What about sour cream?"
+   },
+   {
+    "ru": "Вот смета́на.",
+    "en": "Here is the sour cream."
+   },
+   {
+    "ru": "Смета́на! Смета́на! Смета́на!",
+    "en": "Sour cream! Sour cream! Sour cream!"
+   },
+   {
+    "ru": "Ти́хон, э́то суп, а не смета́на!",
+    "en": "Tikhon, this is soup, not sour cream!"
+   },
+   {
+    "ru": "Суп о́чень вку́сный!",
+    "en": "The soup is very yummy!"
+   },
+   {
+    "ru": "Спаси́бо, ба́бушка!",
+    "en": "Thank you, Grandma!"
+   },
+   {
+    "ru": "И чёрный хлеб о́чень вку́сный!",
+    "en": "And the dark bread is very yummy too!"
+   }
+  ],
+  "lines": [
+   {
+    "who": "yeva",
+    "t": "Ба́бушка, я голо́дная!",
+    "e": "Grandma, I’m hungry!"
+   },
+   {
+    "who": "babushka",
+    "t": "Хорошо́, вот суп. И вот чёрный хлеб.",
+    "e": "OK, here is soup. And here is dark bread."
+   },
+   {
+    "who": "tikhon",
+    "t": "А смета́на?",
+    "e": "What about sour cream?"
+   },
+   {
+    "who": "babushka",
+    "t": "Вот смета́на.",
+    "e": "Here is the sour cream."
+   },
+   {
+    "who": "tikhon",
+    "t": "Смета́на! Смета́на! Смета́на!",
+    "e": "Sour cream! Sour cream! Sour cream!"
+   },
+   {
+    "who": "babushka",
+    "t": "Ти́хон, э́то суп, а не смета́на!",
+    "e": "Tikhon, this is soup, not sour cream!"
+   },
+   {
+    "who": "yeva",
+    "t": "Суп о́чень вку́сный! Спаси́бо, ба́бушка!",
+    "e": "The soup is very yummy! Thank you, Grandma!"
+   },
+   {
+    "who": "sasha",
+    "t": "Да! И чёрный хлеб о́чень вку́сный!",
+    "e": "Yes! And the dark bread is very yummy too!"
+   }
+  ]
+ },
+ "3": {
+  "title": "Dinner",
+  "words": [
+   {
+    "id": "xm_golubtsy",
+    "ru": "голубцы́",
+    "en": "stuffed cabbage rolls"
+   },
+   {
+    "id": "xm_umnitsa",
+    "ru": "у́мница",
+    "en": "clever one, good job"
+   },
+   {
+    "id": "xm_hochesh",
+    "ru": "хо́чешь",
+    "en": "you want (do you want)"
+   }
+  ],
+  "sentences": [
+   {
+    "ru": "Что э́то?",
+    "en": "What is this?"
+   },
+   {
+    "ru": "Э́то голубцы́.",
+    "en": "These are stuffed cabbage rolls."
+   },
+   {
+    "ru": "А э́то борщ?",
+    "en": "Is this borscht?"
+   },
+   {
+    "ru": "Нет, Ти́хон, э́то не борщ.",
+    "en": "No, Tikhon, this isn’t borscht."
+   },
+   {
+    "ru": "Де́душка, я то́же хочу́ голубцы́!",
+    "en": "Grandpa, I want stuffed cabbage rolls too!"
+   },
+   {
+    "ru": "Вот голубцы́, Ти́хон.",
+    "en": "Here are your stuffed cabbage rolls, Tikhon."
+   },
+   {
+    "ru": "Ба́бушка, ты у́мница!",
+    "en": "Grandma, you’re so clever!"
+   },
+   {
+    "ru": "О́чень вку́сно!",
+    "en": "It’s so yummy!"
+   },
+   {
+    "ru": "Спаси́бо, Е́ва!",
+    "en": "Thank you, Yeva!"
+   }
+  ],
+  "lines": [
+   {
+    "who": "dedushka",
+    "t": "Что э́то?",
+    "e": "What is this?"
+   },
+   {
+    "who": "babushka",
+    "t": "Э́то голубцы́. Хо́чешь?",
+    "e": "These are stuffed cabbage rolls. Do you want some?"
+   },
+   {
+    "who": "dedushka",
+    "t": "Да, хочу́!",
+    "e": "Yes, I do!"
+   },
+   {
+    "who": "tikhon",
+    "t": "А э́то борщ?",
+    "e": "Is this borscht?"
+   },
+   {
+    "who": "babushka",
+    "t": "Нет, Ти́хон, э́то не борщ. Э́то голубцы́.",
+    "e": "No, Tikhon, this isn’t borscht. These are stuffed cabbage rolls."
+   },
+   {
+    "who": "tikhon",
+    "t": "Де́душка, я то́же хочу́ голубцы́!",
+    "e": "Grandpa, I want stuffed cabbage rolls too!"
+   },
+   {
+    "who": "dedushka",
+    "t": "Хорошо́! Вот голубцы́, Ти́хон.",
+    "e": "OK! Here are your stuffed cabbage rolls, Tikhon."
+   },
+   {
+    "who": "yeva",
+    "t": "Ба́бушка, ты у́мница! О́чень вку́сно!",
+    "e": "Grandma, you’re so clever! It’s so yummy!"
+   },
+   {
+    "who": "babushka",
+    "t": "Спаси́бо, Е́ва!",
+    "e": "Thank you, Yeva!"
+   }
+  ]
+ },
+ "4": {
+  "title": "After dinner",
+  "words": [
+   {
+    "id": "xm_naelsya",
+    "ru": "нае́лся",
+    "en": "I’m full (boy)"
+   },
+   {
+    "id": "xm_naelas",
+    "ru": "наела́сь",
+    "en": "I’m full (girl)"
+   },
+   {
+    "id": "xm_molodets",
+    "ru": "молоде́ц",
+    "en": "well done, good job"
+   },
+   {
+    "id": "xm_posuda",
+    "ru": "посу́да",
+    "en": "dishes"
+   }
+  ],
+  "sentences": [
+   {
+    "ru": "Я нае́лся!",
+    "en": "I’m full!"
+   },
+   {
+    "ru": "И я наела́сь!",
+    "en": "I’m full too!"
+   },
+   {
+    "ru": "О́чень вку́сно, ба́бушка!",
+    "en": "It was so yummy, Grandma!"
+   },
+   {
+    "ru": "Я уберу́ со стола́.",
+    "en": "I’ll clear the table."
+   },
+   {
+    "ru": "А я помо́ю посу́ду.",
+    "en": "And I’ll wash the dishes."
+   },
+   {
+    "ru": "А я подмету́!",
+    "en": "And I’ll sweep!"
+   },
+   {
+    "ru": "Де́душка, ты молоде́ц!",
+    "en": "Grandpa, good job!"
+   },
+   {
+    "ru": "Спаси́бо, Са́ша!",
+    "en": "Thank you, Sasha!"
+   },
+   {
+    "ru": "А Ти́хон?",
+    "en": "And Tikhon?"
+   },
+   {
+    "ru": "А я нае́лся!",
+    "en": "And I’m full!"
+   }
+  ],
+  "lines": [
+   {
+    "who": "tikhon",
+    "t": "Я нае́лся!",
+    "e": "I’m full!"
+   },
+   {
+    "who": "yeva",
+    "t": "И я наела́сь! О́чень вку́сно, ба́бушка!",
+    "e": "I’m full too! It was so yummy, Grandma!"
+   },
+   {
+    "who": "sasha",
+    "t": "Спаси́бо, ба́бушка!",
+    "e": "Thank you, Grandma!"
+   },
+   {
+    "who": "yeva",
+    "t": "Я уберу́ со стола́.",
+    "e": "I’ll clear the table."
+   },
+   {
+    "who": "sasha",
+    "t": "А я помо́ю посу́ду.",
+    "e": "And I’ll wash the dishes."
+   },
+   {
+    "who": "dedushka",
+    "t": "А я подмету́!",
+    "e": "And I’ll sweep!"
+   },
+   {
+    "who": "tikhon",
+    "t": "Де́душка, ты молоде́ц!",
+    "e": "Grandpa, good job!"
+   },
+   {
+    "who": "babushka",
+    "t": "Спаси́бо, Са́ша! Спаси́бо, Е́ва! Спаси́бо, де́душка! А Ти́хон?",
+    "e": "Thank you, Sasha! Thank you, Yeva! Thank you, Grandpa! And Tikhon?"
+   },
+   {
+    "who": "tikhon",
+    "t": "А я нае́лся!",
+    "e": "And I’m full!"
+   }
+  ]
+ },
+ "5": {
+  "title": "Christmas morning",
+  "words": [
+   {
+    "id": "xm_rozhdestvo",
+    "ru": "Рождество́",
+    "en": "Christmas"
+   },
+   {
+    "id": "xm_podarok",
+    "ru": "пода́рок",
+    "en": "present"
+   },
+   {
+    "id": "xm_podarki",
+    "ru": "пода́рки",
+    "en": "presents"
+   },
+   {
+    "id": "xm_klassno",
+    "ru": "кла́ссно",
+    "en": "cool, awesome"
+   },
+   {
+    "id": "xm_bolshoe",
+    "ru": "большо́е спаси́бо",
+    "en": "thank you very much"
+   }
+  ],
+  "sentences": [
+   {
+    "ru": "Са́ша, Е́ва, Ти́хон, с Рождество́м!",
+    "en": "Sasha, Yeva, Tikhon, Merry Christmas!"
+   },
+   {
+    "ru": "Ба́бушка, де́душка, с Рождество́м!",
+    "en": "Grandma, Grandpa, Merry Christmas!"
+   },
+   {
+    "ru": "Э́то пода́рки?",
+    "en": "Are these presents?"
+   },
+   {
+    "ru": "Да, э́то пода́рки!",
+    "en": "Yes, these are presents!"
+   },
+   {
+    "ru": "Вот твой пода́рок, Ти́хон.",
+    "en": "Here is your present, Tikhon."
+   },
+   {
+    "ru": "О́чень кла́ссно!",
+    "en": "That’s so cool!"
+   },
+   {
+    "ru": "А э́то мой пода́рок?",
+    "en": "And is this my present?"
+   },
+   {
+    "ru": "Да, Е́ва.",
+    "en": "Yes, Yeva."
+   },
+   {
+    "ru": "Де́душка, большо́е спаси́бо!",
+    "en": "Grandpa, thank you so much!"
+   }
+  ],
+  "lines": [
+   {
+    "who": "babushka",
+    "t": "Са́ша, Е́ва, Ти́хон, с Рождество́м!",
+    "e": "Sasha, Yeva, Tikhon, Merry Christmas!"
+   },
+   {
+    "who": "sasha",
+    "t": "Ба́бушка, де́душка, с Рождество́м!",
+    "e": "Grandma, Grandpa, Merry Christmas!"
+   },
+   {
+    "who": "tikhon",
+    "t": "Что э́то? Э́то пода́рки?",
+    "e": "What is this? Are these presents?"
+   },
+   {
+    "who": "babushka",
+    "t": "Да, э́то пода́рки! Вот твой пода́рок, Ти́хон.",
+    "e": "Yes, these are presents! Here is your present, Tikhon."
+   },
+   {
+    "who": "tikhon",
+    "t": "Спаси́бо, ба́бушка! О́чень кла́ссно!",
+    "e": "Thank you, Grandma! That’s so cool!"
+   },
+   {
+    "who": "yeva",
+    "t": "А э́то мой пода́рок?",
+    "e": "And is this my present?"
+   },
+   {
+    "who": "babushka",
+    "t": "Да, Е́ва.",
+    "e": "Yes, Yeva."
+   },
+   {
+    "who": "yeva",
+    "t": "Спаси́бо, ба́бушка!",
+    "e": "Thank you, Grandma!"
+   },
+   {
+    "who": "sasha",
+    "t": "Де́душка, большо́е спаси́бо!",
+    "e": "Grandpa, thank you so much!"
+   }
+  ]
+ },
+ "6": {
+  "title": "Happy New Year",
+  "words": [
+   {
+    "id": "xm_novy_god",
+    "ru": "Но́вый год",
+    "en": "New Year"
+   },
+   {
+    "id": "xm_pozdravlyayu",
+    "ru": "поздравля́ю",
+    "en": "congratulations (I congratulate you)"
+   },
+   {
+    "id": "xm_kogda",
+    "ru": "когда́",
+    "en": "when"
+   },
+   {
+    "id": "xm_spat",
+    "ru": "спать",
+    "en": "to sleep"
+   },
+   {
+    "id": "xm_seychas",
+    "ru": "сейча́с",
+    "en": "now, right now"
+   },
+   {
+    "id": "xm_eshche",
+    "ru": "ещё́",
+    "en": "still, yet"
+   }
+  ],
+  "sentences": [
+   {
+    "ru": "Ба́бушка, де́душка, с Но́вым го́дом!",
+    "en": "Grandma, Grandpa, Happy New Year!"
+   },
+   {
+    "ru": "Де́душка, поздравля́ю!",
+    "en": "Grandpa, congratulations!"
+   },
+   {
+    "ru": "С Но́вым го́дом!",
+    "en": "Happy New Year!"
+   },
+   {
+    "ru": "Когда́ мы идём спать?",
+    "en": "When are we going to sleep?"
+   },
+   {
+    "ru": "Дава́йте пойдём спать сейча́с.",
+    "en": "Let’s go to sleep now."
+   },
+   {
+    "ru": "Я ещё́ не хочу́ спать!",
+    "en": "I don’t want to sleep yet!"
+   },
+   {
+    "ru": "Хорошо́, вот бли́нчики.",
+    "en": "OK, here are blinchiki."
+   }
+  ],
+  "lines": [
+   {
+    "who": "sasha",
+    "t": "Ба́бушка, де́душка, с Но́вым го́дом!",
+    "e": "Grandma, Grandpa, Happy New Year!"
+   },
+   {
+    "who": "babushka",
+    "t": "Спаси́бо, Са́ша!",
+    "e": "Thank you, Sasha!"
+   },
+   {
+    "who": "yeva",
+    "t": "Де́душка, поздравля́ю!",
+    "e": "Grandpa, congratulations!"
+   },
+   {
+    "who": "dedushka",
+    "t": "Спаси́бо, Е́ва! С Но́вым го́дом!",
+    "e": "Thank you, Yeva! Happy New Year!"
+   },
+   {
+    "who": "yeva",
+    "t": "Когда́ мы идём спать?",
+    "e": "When are we going to sleep?"
+   },
+   {
+    "who": "dedushka",
+    "t": "Дава́йте пойдём спать сейча́с.",
+    "e": "Let’s go to sleep now."
+   },
+   {
+    "who": "tikhon",
+    "t": "Я ещё́ не хочу́ спать! Ба́бушка, я голо́дный!",
+    "e": "I don’t want to sleep yet! Grandma, I’m hungry!"
+   },
+   {
+    "who": "babushka",
+    "t": "Хорошо́, вот бли́нчики. Хо́чешь?",
+    "e": "OK, here are blinchiki. Do you want some?"
+   },
+   {
+    "who": "tikhon",
+    "t": "Да, хочу́! Спаси́бо, ба́бушка!",
+    "e": "Yes, I do! Thank you, Grandma!"
+   }
+  ]
+ },
+ "7": {
+  "title": "Christmas dinner",
+  "words": [
+   {
+    "id": "xm_konfety",
+    "ru": "конфе́ты",
+    "en": "candy"
+   },
+   {
+    "id": "xm_kushay",
+    "ru": "ку́шай",
+    "en": "eat! (say it to one person)"
+   },
+   {
+    "id": "xm_potom",
+    "ru": "пото́м",
+    "en": "later, after"
+   },
+   {
+    "id": "xm_davay",
+    "ru": "дава́й",
+    "en": "let’s, come on"
+   },
+   {
+    "id": "xm_pomenyaemsya",
+    "ru": "поменя́емся",
+    "en": "let’s swap"
+   },
+   {
+    "id": "xm_beri",
+    "ru": "бери́",
+    "en": "take!"
+   },
+   {
+    "id": "xm_day",
+    "ru": "дай",
+    "en": "give!"
+   },
+   {
+    "id": "xm_est",
+    "ru": "есть",
+    "en": "(I) have, there is"
+   }
+  ],
+  "sentences": [
+   {
+    "ru": "Ба́бушка, э́то голубцы́?",
+    "en": "Grandma, are these stuffed cabbage rolls?"
+   },
+   {
+    "ru": "Да, Са́ша.",
+    "en": "Yes, Sasha."
+   },
+   {
+    "ru": "И вот борщ.",
+    "en": "And here is borscht."
+   },
+   {
+    "ru": "Ба́бушка, я не хочу́ борщ!",
+    "en": "Grandma, I don’t want borscht!"
+   },
+   {
+    "ru": "Я хочу́ конфе́ты!",
+    "en": "I want candy!"
+   },
+   {
+    "ru": "Нет, Ти́хон.",
+    "en": "No, Tikhon."
+   },
+   {
+    "ru": "Вот борщ.",
+    "en": "Here is borscht."
+   },
+   {
+    "ru": "А конфе́ты?",
+    "en": "What about the candy?"
+   },
+   {
+    "ru": "Ку́шай борщ.",
+    "en": "Eat your borscht."
+   },
+   {
+    "ru": "Конфе́ты пото́м.",
+    "en": "Candy comes later."
+   },
+   {
+    "ru": "Я сейча́с хочу́ конфе́ты!",
+    "en": "I want candy right now!"
+   },
+   {
+    "ru": "Е́ва, у тебя́ есть конфе́ты?",
+    "en": "Yeva, do you have any candy?"
+   },
+   {
+    "ru": "Дава́й поменя́емся.",
+    "en": "Let’s swap."
+   },
+   {
+    "ru": "Бери́ мой борщ и дай мне конфе́ты.",
+    "en": "Take my borscht and give me candy."
+   },
+   {
+    "ru": "Нет, я уже́ наела́сь.",
+    "en": "No, I’m already full."
+   },
+   {
+    "ru": "Вот конфе́ты, Ти́хон.",
+    "en": "Here is candy, Tikhon."
+   },
+   {
+    "ru": "Де́душка, ты не молоде́ц!",
+    "en": "Grandpa, that’s not good!"
+   },
+   {
+    "ru": "Де́душка молоде́ц!",
+    "en": "Grandpa is great!"
+   },
+   {
+    "ru": "А ба́бушка у́мница!",
+    "en": "And Grandma is so smart!"
+   }
+  ],
+  "lines": [
+   {
+    "who": "sasha",
+    "t": "Ба́бушка, э́то голубцы́?",
+    "e": "Grandma, are these stuffed cabbage rolls?"
+   },
+   {
+    "who": "babushka",
+    "t": "Да, Са́ша. И вот борщ.",
+    "e": "Yes, Sasha. And here is borscht."
+   },
+   {
+    "who": "tikhon",
+    "t": "Ба́бушка, я не хочу́ борщ! Я хочу́ конфе́ты!",
+    "e": "Grandma, I don’t want borscht! I want candy!"
+   },
+   {
+    "who": "babushka",
+    "t": "Нет, Ти́хон. Вот борщ.",
+    "e": "No, Tikhon. Here is borscht."
+   },
+   {
+    "who": "tikhon",
+    "t": "Борщ? А конфе́ты?",
+    "e": "Borscht? What about the candy?"
+   },
+   {
+    "who": "yeva",
+    "t": "Ку́шай борщ. Конфе́ты пото́м.",
+    "e": "Eat your borscht. Candy comes later."
+   },
+   {
+    "who": "tikhon",
+    "t": "Я сейча́с хочу́ конфе́ты!",
+    "e": "I want candy right now!"
+   },
+   {
+    "who": "tikhon",
+    "t": "Е́ва, у тебя́ есть конфе́ты?",
+    "e": "Yeva, do you have any candy?"
+   },
+   {
+    "who": "yeva",
+    "t": "Есть.",
+    "e": "I do."
+   },
+   {
+    "who": "tikhon",
+    "t": "Дава́й поменя́емся. Бери́ мой борщ и дай мне конфе́ты.",
+    "e": "Let’s swap. Take my borscht and give me candy."
+   },
+   {
+    "who": "yeva",
+    "t": "Нет, я уже́ наела́сь.",
+    "e": "No, I’m already full."
+   },
+   {
+    "who": "dedushka",
+    "t": "Вот конфе́ты, Ти́хон.",
+    "e": "Here is candy, Tikhon."
+   },
+   {
+    "who": "tikhon",
+    "t": "Спаси́бо, де́душка!",
+    "e": "Thank you, Grandpa!"
+   },
+   {
+    "who": "babushka",
+    "t": "Де́душка, ты не молоде́ц!",
+    "e": "Grandpa, that’s not good!"
+   },
+   {
+    "who": "tikhon",
+    "t": "Де́душка молоде́ц!",
+    "e": "Grandpa is great!"
+   },
+   {
+    "who": "yeva",
+    "t": "А ба́бушка у́мница!",
+    "e": "And Grandma is so smart!"
+   }
+  ]
+ }
+}
