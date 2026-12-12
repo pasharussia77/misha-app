@@ -929,7 +929,8 @@ html.tab .sheet-bg.typing .sheet{max-height:calc(52vh / var(--z))}
 .popcard.ux2{background:#1F7A4D;box-shadow:0 6px 0 #14573A}.popcard.ux2::before{background:#1F7A4D}.popcard.ux2 button{color:#14573A}
 .wp.xm{border-radius:16%;object-fit:cover}
 .xmav{display:flex;align-items:center;justify-content:center;width:100%;height:100%;border-radius:50%;color:#fff;font-weight:800;font-family:var(--font-head);font-size:1.1em}
-body.xmode #whoBtn,body.xmode #settingsBtn,body.xmode #streakStat,body.xmode .today,body.xmode .fam,body.xmode .fade,body.xmode #whoChip,body.xmode .ublk:has(.unitcard.alpha){display:none!important}
+body.xmode #settingsBtn,body.xmode #streakStat,body.xmode .today,body.xmode .fam,body.xmode .fade,body.xmode .ublk:has(.unitcard.alpha){display:none!important}
+body.xmode #whoBtn,body.xmode #whoChip{pointer-events:none}body.xmode #whoBtn .cflag,body.xmode #whoChip .cflag{display:none}   /* the learner's picture and name stay at the top; it shows who is playing, it does not switch learners */
 .seasontab{position:fixed;right:0;top:0;bottom:0;margin:auto 0;height:fit-content;z-index:9;appearance:none;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 6px 16px;border-radius:20px 0 0 20px;color:#fff;font:inherit;
   background:linear-gradient(180deg,rgba(60,185,116,.72),rgba(20,100,64,.66));-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
   box-shadow:0 0 14px 3px rgba(255,226,120,.55),0 0 34px 8px rgba(70,200,120,.35),inset 0 0 0 2px rgba(255,255,255,.28);overflow:visible;animation:xmGlow 3.4s ease-in-out infinite}
@@ -986,6 +987,9 @@ body.xmode #app{background:transparent}
 .dhl{display:flex;align-items:flex-end;gap:8px}.dhl.sr{flex-direction:row-reverse}
 .dhl .dav{width:38px;height:38px}.dhl .dbub{flex:0 1 auto;max-width:78%}.dhl .dbub b{font-size:17px}
 .dfocus{height:0}
+.xmcardrow{margin:6px 0}.xmcardcol{flex:1;min-width:0}.xmcardrow .card{margin:0}
+.body.xmhide{opacity:0!important;animation:none!important}.body.xmin{animation:xmFadeIn .4s ease-out both!important}@keyframes xmFadeIn{from{opacity:0}to{opacity:1}}
+#footer.xmwait{pointer-events:none}
 .trx{font-style:italic;color:var(--muted)}.trx .dtap2{opacity:.75;font-size:14px;cursor:pointer}.trx .den2{font-style:normal}.trx [hidden]{display:none!important}
 /* whole-body figures outside the dialogue list */
 .dfig.lone{width:96px;height:118px;align-self:auto;flex:none}.dfig.lone.sm{width:64px;height:78px}.dfig.lone.sm .xmbody{width:78px;height:78px}
@@ -8548,13 +8552,14 @@ const RENDER = {
     const W = COURSE === "xm" && ex.who ? ex.who : undefined;   /* Christmas lines are spoken by their own character, never the phone voice */
     const mode = ex.mode || "repeat", hidden = ["recall","picture","answer"].includes(mode);
     const title = ex.title ? ex.title : ex.lt ? (ex.lt==="name" ? "Say the letter’s name" : "Say the sound") : {repeat: ex.wk && ex.wk.fix ? "Here’s the right word. Listen, then say it" : "Listen, then say it", read: ex.after ? "Now say it!" : "Read it aloud", recall:`Say it in ${LN()}`, picture:`What is this? Say it in ${LN()}`, answer:`Answer ${MN()}`}[mode];
+    const xr = html => W ? `<div class="dline xmcardrow ${ex.side ? "sl" : "sr"}"><span class="dfig">${bodyHTML(W, true)}</span><div class="xmcardcol">${html}</div></div>` : html;   /* Christmas: the whole character stands beside the card it is speaking for */
     const big = `<div class="ru big" style="font-size:${plain(ex.text).length > 16 ? 28 : 36}px">${ex.text}</div>`;
     const hid = `<div id="hid"><div style="font-size:26px;letter-spacing:.3em;color:var(--muted)">• • •</div><button class="btn small ghost" id="hintBtn" style="margin-top:6px">💡 Show me</button></div>`;
     let top;
     if (ex.lt) top = `<div class="card"><div class="bigletter" style="font-size:60px">${LP(ex.l)}</div><div class="say" style="justify-content:center">${ex.lt==="sound" ? sayBtn1(ex.text) : sayBtns(ex.text, W)}<div class="ru" style="font-size:28px">${ex.text}</div></div><div class="sub" style="margin:0">${ex.lt==="name" ? "This is the letter’s name." : esc(ex.l.hint)}</div></div>`;
-    else if (mode==="repeat") top = `<div class="card"><div class="say">${sayBtns(ex.text, W)}</div>${big}${ex.en ? (W ? `<div class="sub trx" style="margin:0"><span class="dtap2" role="button" tabindex="0">Tap to see translation</span><span class="den2" hidden>${esc(ex.en)}</span></div>` : `<div class="sub" style="margin:0">${esc(ex.en)}</div>`) : ""}</div>`;
+    else if (mode==="repeat") top = xr(`<div class="card"><div class="say">${sayBtns(ex.text, W)}</div>${big}${ex.en ? (W ? `<div class="sub trx" style="margin:0"><span class="dtap2" role="button" tabindex="0">Tap to see translation</span><span class="den2" hidden>${esc(ex.en)}</span></div>` : `<div class="sub" style="margin:0">${esc(ex.en)}</div>`) : ""}</div>`);
     else if (mode==="read") top = `<div class="card">${big}${ex.en ? `<div class="sub" style="margin:0">${esc(ex.en)}</div>` : ""}<div class="say hidden" id="revealSay">${sayBtns(ex.text, W)}</div></div>`;
-    else if (mode==="recall") top = `${ex.ctx||""}<div class="card"><div style="font-family:var(--font-head);font-weight:700;font-size:26px">${esc(ex.en)}</div>${hid}</div>`;
+    else if (mode==="recall") top = `${ex.ctx||""}${xr(`<div class="card"><div style="font-family:var(--font-head);font-weight:700;font-size:26px">${esc(ex.en)}</div>${hid}</div>`)}`;
     else if (mode==="picture") top = `<div class="card"><div class="bigpic">${ex.pic||"❓"}</div>${hid}</div>`;
     else top = `<div class="card"><div style="display:flex;align-items:center;gap:10px;justify-content:center">${liveMisha()}<div class="bubble" style="margin:0"><b class="ru" style="font-size:24px">${ex.review ? ex.q : tapify(ex.q)}</b></div></div><div class="bigpic" style="font-size:60px">${ex.pic||""}</div>${ex.hint ? `<div class="sub" style="margin:0">${esc(ex.hint)}</div>` : ""}${hid}</div>`;
     lessonShell(`<p class="prompt">${title}</p>${top}
@@ -9560,7 +9565,7 @@ new MutationObserver(stripHostBadges).observe(document.documentElement, {childLi
 new MutationObserver(stripHostBadges).observe(document.body, {childList:true});
 setTimeout(stripHostBadges, 500); setTimeout(stripHostBadges, 2500);
 
-const APP_VERSION = "16.30.1 (December 12, 2026, 12:20 PM EST)";
+const APP_VERSION = "16.31.0 (December 12, 2026, 12:41 PM EST)";
 /* ---------- Full screen in the installed app: hides the phone’s bars after the first tap ---------- */
 function goFull(force){
   if (matchMedia("(display-mode: fullscreen)").matches) return;   /* Android opened it full screen: nothing to do, no message */
@@ -14590,6 +14595,28 @@ COURSES.xm = {units:XM_UNITS, unitIds:[1,2,3,4,5,6,7], gloss:XM_GLOSS, letters:C
   };
 }
 
+/* ---------- A calm opening: when a level opens or is continued, the background and bars come first, a moment later the bubbles fade in, and the voice starts after that ---------- */
+const XM_REVEAL = 300, XM_VOICE = 900;   /* milliseconds after the screen appears; tune here */
+let xmHold = false, xmHeld = null, xmOpenGen = 0, xmLastL = null;
+{
+  const _s2 = say;
+  say = function(t, s, w){
+    if (COURSE === "xm" && xmHold){ return new Promise(res => { xmHeld = () => _s2(t, s, w).then(res, res); }); }   /* the voice waits for its moment (only the latest request is kept) */
+    return _s2(t, s, w);
+  };
+  const _se = showExercise;
+  showExercise = function(){
+    const first = COURSE === "xm" && L && L !== xmLastL; xmLastL = L;
+    const my = ++xmOpenGen; xmHold = false; xmHeld = null;
+    if (!first) return _se();
+    xmHold = true;
+    _se();
+    const body = document.querySelector("#app .body"), foot = document.querySelector("#footer");
+    if (body) body.classList.add("xmhide"); if (foot) foot.classList.add("xmwait");
+    setTimeout(() => { if (my !== xmOpenGen) return; if (body){ body.classList.remove("xmhide"); body.classList.add("xmin"); } }, XM_REVEAL);
+    setTimeout(() => { if (my !== xmOpenGen) return; xmHold = false; if (foot) foot.classList.remove("xmwait"); const h = xmHeld; xmHeld = null; if (h) h(); }, XM_VOICE);
+  };
+}
 /* ---------- One unit = one dialogue ----------
    1 Dialogue (listen, tap a line to see English) · 2 New words and sentences · 3 Hear it, build it, repeat it · 4 Say it from English · 5 Review */
 const dlgCtxHTML = p => p ? `<div class="dctx"><span class="dav">${faceHTML(p.who, true)}</span><button class="dbub" data-hear="${esc(p.t)}" data-who="${p.who}"><small>${WHO[p.who]}</small><b class="ru">${esc(p.t)}</b></button></div>` : `<div class="dctx"><small>You start the conversation!</small></div>`;
@@ -14793,7 +14820,7 @@ buildLesson = function(level, n){
     const q = [];
     ls.forEach((l, i) => {
       q.push({type:"dlgHearBuild", i, n:ls.length, who:l.who, t:l.t, e:l.e, hl:ls.map(x => ({who:x.who, t:x.t})), tiles:dlgTiles(l, ls)});
-      q.push({type:"speak", mode:"repeat", text:l.t, en:l.e, who:l.who, title:`Now say it · ${i + 1} of ${ls.length}`, ctx:`${histHTML(ls, i)}<div class="dctx"><span class="dfig lone">${bodyHTML(l.who, true)}</span><small>${WHO[l.who]} says:</small></div>`});
+      q.push({type:"speak", mode:"repeat", text:l.t, en:l.e, who:l.who, title:`Now say it · ${i + 1} of ${ls.length}`, side:sideOf(ls, i), ctx:histHTML(ls, i)});
     });
     return q;
   }
@@ -14857,7 +14884,7 @@ Object.assign(RENDER, {
         const hist = histHTML(ex.lines, i, true);
         if (l.who !== role) steps.push({type:"dlgHear", who:l.who, t:l.t, e:l.e, hist:i ? hist : "", row:rowHTML(ex.lines, i, {act:true, tr:true})});
         else if (S.speakOn === false) steps.push({type:"dlgBuild", i, n:ex.lines.length, who:l.who, ln:{t:l.t, e:l.e}, prev, hist:i ? hist : "", tiles:shuffle(tokensRu(l.t))});
-        else steps.push({type:"speak", mode:"recall", text:l.t, en:l.e, who:l.who, title:`Say it as ${WHO[role]} · ${i + 1} of ${ex.lines.length}`, ctx:i ? hist : dlgCtxHTML(null)});   /* the line before was just heard (or just said), so it is not played again */
+        else steps.push({type:"speak", mode:"recall", text:l.t, en:l.e, who:l.who, title:`Say it as ${WHO[role]} · ${i + 1} of ${ex.lines.length}`, side:sideOf(ex.lines, i), ctx:i ? hist : dlgCtxHTML(null)});   /* the line before was just heard (or just said), so it is not played again */
       });
       steps.push({type:"dlgDone", key:ex.key, role});
       steps.push({...ex});
