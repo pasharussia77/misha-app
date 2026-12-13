@@ -9640,7 +9640,7 @@ new MutationObserver(stripHostBadges).observe(document.documentElement, {childLi
 new MutationObserver(stripHostBadges).observe(document.body, {childList:true});
 setTimeout(stripHostBadges, 500); setTimeout(stripHostBadges, 2500);
 
-const APP_VERSION = "16.36.1 (December 12, 2026, 5:41 PM EST)";
+const APP_VERSION = "16.36.2 (December 12, 2026, 7:29 PM EST)";
 /* ---------- Full screen in the installed app: hides the phone’s bars after the first tap ---------- */
 function goFull(force){
   if (matchMedia("(display-mode: fullscreen)").matches) return;   /* Android opened it full screen: nothing to do, no message */
@@ -14987,7 +14987,19 @@ let improMem = [];   /* fallback when the phone cannot store it */
 const idbReq = r => new Promise((ok, no) => { r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
 async function improList(){
   let all = null;
-  try { const db = await IMPRO_DB(); all = await idbReq(db.transaction("shows").objectStore("shows").getAll()); } catch(_){}
+  try {
+    const db = await IMPRO_DB();
+    /* a show saved by version 16.35 (one slot, store "last") moves into the list of shows */
+    const old = await idbReq(db.transaction("last").objectStore("last").get(P.current));
+    if (old && old.clips && old.key != null){
+      const u = UNITS[old.key];
+      if (u && u.lines){
+        await idbReq(db.transaction("shows", "readwrite").objectStore("shows").add({profile:P.current, unit:old.key, title:u.dtitle || u.title, roles:old.roles, lines:u.lines.map(l => ({who:l.who, t:l.t, e:l.e})), clips:old.clips, t:old.t || Date.now()}));
+        await idbReq(db.transaction("last", "readwrite").objectStore("last").delete(P.current));
+      }
+    }
+    all = await idbReq(db.transaction("shows").objectStore("shows").getAll());
+  } catch(_){}
   if (!all) all = improMem;
   return all.filter(x => x.profile === P.current).sort((a, b) => b.t - a.t);
 }
