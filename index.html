@@ -9640,7 +9640,7 @@ new MutationObserver(stripHostBadges).observe(document.documentElement, {childLi
 new MutationObserver(stripHostBadges).observe(document.body, {childList:true});
 setTimeout(stripHostBadges, 500); setTimeout(stripHostBadges, 2500);
 
-const APP_VERSION = "16.36.2 (December 12, 2026, 7:29 PM EST)";
+const APP_VERSION = "16.36.3 (December 17, 2026, 8:22 AM EST)";
 /* ---------- Full screen in the installed app: hides the phone’s bars after the first tap ---------- */
 function goFull(force){
   if (matchMedia("(display-mode: fullscreen)").matches) return;   /* Android opened it full screen: nothing to do, no message */
@@ -9664,7 +9664,7 @@ function wordStats(s, w){
   let score;
   if (accuracy == null && pron == null) score = null;
   else if (pron == null) score = Math.round(0.55*memory + 0.45*(accuracy ?? memory));
-  else score = Math.round(0.4*pron + 0.35*memory + 0.25*(accuracy ?? memory));
+  else score = Math.round(0.35*pron + 0.40*memory + 0.25*(accuracy ?? memory));   /* weights set by Galina Dec 17 2026: pronunciation 35, memory 40, accuracy 25 */
   return {memory, accuracy, pron, score, right:it.r, wrong:it.w};
 }
 const gradeOf = sc => sc == null ? "N" : sc >= 90 ? "A" : sc >= 80 ? "B" : sc >= 70 ? "C" : sc >= 60 ? "D" : "F";
