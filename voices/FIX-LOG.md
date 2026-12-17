@@ -79,3 +79,4 @@ Per-clip generation records (seed, request id, voice) are in voices/<lang>/gen-l
 | 52 | 16.36.1 | Fun impro replay silent on Galina's phone after 16.36.0: keep-alive no longer runs with the microphone / impro screens; clips normalized. Cause not confirmed. |
 | 53 | 16.36.2 | Fun impro made on 16.35 disappeared after 16.36 (new storage list, old slot not read). Migration added; migratetest.py. |
 | 54 | 16.36.3 | Word score weights: pron 35 / memory 40 / accuracy 25 (was 40/35/25). |
+| 55 | 16.37.0 | New: report for Claude (state + diagnostics + weakest lists + backup) in Settings → Backup. reporttest.py. |

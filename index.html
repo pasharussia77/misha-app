@@ -7755,7 +7755,8 @@ function grownSettings(){
     <div class="fam" style="margin:12px 0 6px"><div class="row1"><span style="flex:1">🎙️ Speech scoring this month</span><small>${mins} of 300 free minutes</small></div><div class="qbar"><i style="width:${pct}%;background:${pct>=90 ? "var(--bad)" : pct>=70 ? "var(--sun)" : "var(--good)"}"></i></div><small>${pct>=90 ? "Almost used up. If it runs out, speaking switches to “compare it yourself” until the 1st." : "Resets on the 1st of each month."}</small></div>
     <p class="note" style="text-align:left;margin:0">${(CC==="es" ? esVoice : ruVoice) ? "Phone voice: " + esc((CC==="es" ? esVoice : ruVoice).name) : ("speechSynthesis" in window ? `No ${LN()} phone voice found on this device.` : "This browser can’t speak aloud.")}</p>`;
   const backupHTML = `<p class="note" style="text-align:left;margin:0">A backup file holds every learner, both courses, the family goal and the rewards. Keep it somewhere safe, like Google Drive.</p>
-    <div style="display:grid;gap:10px;margin-top:10px"><button class="btn" id="bkBtn">💾 Back up now</button><button class="btn ghost" id="rsBtn">📂 Restore from a backup</button></div>
+    <div style="display:grid;gap:10px;margin-top:10px"><button class="btn" id="bkBtn">💾 Back up now</button><button class="btn ghost" id="rsBtn">📂 Restore from a backup</button><button class="btn ghost" id="rpBtn">📤 Make a report and send it to Claude</button></div>
+    <p class="note" style="text-align:left;margin:8px 0 0">The report holds the app version, the phone’s details, any recent errors, every learner’s progress and weakest words, and the backup. No Microsoft key, no family code, no photos. Choose Claude in the share list, or attach the saved file in a chat.</p>
     <p class="note" style="text-align:left;margin:8px 0 0">${lastBk ? "Last backup from this phone: " + lastBk + "." : "No backup made from this phone yet."} Restoring shows what the file contains before anything is replaced.</p>
     <input type="file" id="rsFile" accept=".json,application/json" hidden>${noteHTML("backup")}`;
   const tryF = P.tryFor || {};
@@ -7838,6 +7839,8 @@ function grownSettings(){
   const azO = $("#azOff"); if (azO) azO.onclick = () => askConfirm("Microsoft voice and pronunciation scoring stop working until you save a key again.", "Yes, disconnect", () => { azStore({key:""}); setNote("speech", "✓ Microsoft disconnected. Using the phone’s voice."); gRedo(); });
   /* backup */
   $("#bkBtn").onclick = async e => { busy(e.currentTarget, "Working…"); const ok = await exportBackup(); setNote("backup", ok ? "✓ Backup made. Keep the file somewhere safe." : "Backup cancelled. Nothing was saved.", !ok); gRedo(); };
+  $("#rpBtn").onclick = async e => { busy(e.currentTarget, "Making the report…"); let r = "error"; try { r = await sendReport(); } catch(err){ logErr("report", err && err.message); }
+    setNote("backup", r === "shared" ? "✓ Report ready. Pick Claude to send it." : r === "downloaded" ? "✓ Report saved to Downloads. Attach it in your chat with Claude." : r === "cancelled" ? "Report cancelled. Nothing was sent." : "The report could not be made. Try again.", r === "error"); gRedo(); };
   $("#rsBtn").onclick = () => $("#rsFile").click();
   $("#rsFile").onchange = e => { const f = e.target.files[0]; if (f) importBackup(f, () => { setNote("backup", "✓ Restored from the backup file"); dashOpen["g:backup"] = true; grownSettings(); }); };
   /* testing */
@@ -9510,6 +9513,52 @@ function progressManager(pid, c, back){
 }
 
 /* ---------- Back up and restore (grown-ups) ---------- */
+/* ---------- Report for Claude: app state + backup + diagnostics in one file ---------- */
+const ERRLOG_KEY = "mishaling-errlog";
+function logErr(kind, msg){ try { const a = JSON.parse(localStorage.getItem(ERRLOG_KEY) || "[]"); a.push({t:new Date().toISOString(), kind, msg:String(msg).slice(0, 300), v:APP_VERSION.split(" ")[0]}); localStorage.setItem(ERRLOG_KEY, JSON.stringify(a.slice(-30))); } catch(_){} }
+window.addEventListener("error", e => logErr("error", (e.message || "") + " @" + String(e.filename || "").split("/").pop() + ":" + (e.lineno || "")));
+window.addEventListener("unhandledrejection", e => logErr("promise", e.reason && (e.reason.stack || e.reason.message) || e.reason));
+async function weakListsFor(){
+  /* for every learner and course: the 20 words the warm-up would pick first, with the numbers behind them, plus the weakest sentences */
+  const out = {}, oldS = S, oldP = P.current;
+  try {
+    for (const p of P.profiles){
+      out[p.name] = {};
+      for (const c of COURSES_ALL()){
+        try {
+          withContent(c, () => {
+            S = ensureFieldsEarly(clone(p.id === oldP && c === COURSE ? oldS : stateOf(p.id, c)));   /* the open learner+course: the live state */
+            const words = weakestWords(20).map(w => { const st = wordStats(S, w) || {}; return {ru:w.ru, en:w.en, score:st.score ?? null, memory:st.memory ?? null, accuracy:st.accuracy ?? null, pron:st.pron ?? null, right:st.right ?? 0, wrong:st.wrong ?? 0, failedInWorkout:(S.wkFirst||[]).includes(w.id), recentMistake:(S.mistakes||[]).includes("w:" + w.id)}; });
+            const sents = learnedSentences().map(x => { const it = (S.mem||{})["s:" + x.ru]; return {ru:x.ru, en:x.en, recall:it ? Math.round(100*recall(it)) : null, right:it ? it.r : 0, wrong:it ? it.w : 0}; }).sort((a, b) => (a.recall ?? 40) - (b.recall ?? 40)).slice(0, 10);
+            out[p.name][c] = {learnedWords:learnedWords().length, learnedSentences:learnedSentences().length, weakestWords:words, weakestSentences:sents};
+          });
+        } catch(e){ out[p.name][c] = {error:String(e && e.message || e)}; }
+      }
+    }
+  } finally { S = oldS; P.current = oldP; }
+  return out;
+}
+async function reportData(){
+  save();
+  const nav = navigator, rep = {app:"misha-russian", kind:"claude-report", made:new Date().toISOString(), version:APP_VERSION};
+  rep.device = {userAgent:nav.userAgent, platform:nav.platform, language:nav.language, timezone:Intl.DateTimeFormat().resolvedOptions().timeZone, screen:`${screen.width}x${screen.height}@${devicePixelRatio}`, online:nav.onLine, standalone:matchMedia("(display-mode: standalone)").matches, inAppWebView:/; wv\)/.test(nav.userAgent)};
+  try { const e = await nav.storage.estimate(); rep.storage = {usedMB:Math.round(e.usage/1048576), quotaMB:Math.round(e.quota/1048576), persisted:nav.storage.persisted ? await nav.storage.persisted() : null}; } catch(_){}
+  try { rep.caches = {}; for (const k of await caches.keys()){ const c = await caches.open(k); rep.caches[k] = (await c.keys()).length; } } catch(_){}
+  try { rep.serviceWorker = (await nav.serviceWorker.getRegistrations()).map(r => ({scope:r.scope, active:!!r.active, waiting:!!r.waiting})); } catch(_){}
+  rep.settings = {theme:P.theme||"light", currentLearner:(P.profiles.find(x => x.id === P.current)||{}).name, course:COURSE, sound:S.sound, speakOn:S.speakOn, listenOn:S.listenOn, microsoftVoiceConnected:!!(P.az && P.az.key), syncOn:syncOn(), lastBackup:P.lastBackup||null, christmasSaved:localStorage.getItem("mishaling-xm-saved")};
+  try { const l = await improList(); rep.funImpro = {showsOnThisPhone:l.length, newest:l.slice(0, 3).map(x => ({title:x.title, roles:x.roles, when:new Date(x.t).toISOString()}))}; } catch(_){}
+  rep.recentErrors = JSON.parse(localStorage.getItem(ERRLOG_KEY) || "[]");
+  rep.weakLists = await weakListsFor();
+  rep.backup = backupData();   /* every learner, all courses, no keys, no photos */
+  return rep;
+}
+async function sendReport(){
+  const data = JSON.stringify(await reportData());
+  const name = `mishaling-report-${todayKey()}.json`, file = new File([data], name, {type:"application/json"});
+  try { if (navigator.canShare && navigator.canShare({files:[file]})){ await navigator.share({files:[file], title:"Mishaling report for Claude", text:"Mishaling report"}); return "shared"; } } catch(e){ if (e && e.name === "AbortError") return "cancelled"; }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(file); a.download = name; document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000); return "downloaded";
+}
 function backupData(){
   save();
   const learners = P.profiles.map(p => { const s = clone(stateOf(p.id, "ru")), es = clone(stateOf(p.id, "es")), xm = clone(stateOf(p.id, "xm")); delete s.azKey; delete es.azKey; delete xm.azKey; return {profile:p, state:s, stateEs:es, stateXm:xm}; });
@@ -9640,7 +9689,7 @@ new MutationObserver(stripHostBadges).observe(document.documentElement, {childLi
 new MutationObserver(stripHostBadges).observe(document.body, {childList:true});
 setTimeout(stripHostBadges, 500); setTimeout(stripHostBadges, 2500);
 
-const APP_VERSION = "16.36.3 (December 17, 2026, 8:22 AM EST)";
+const APP_VERSION = "16.37.0 (December 17, 2026, 8:31 AM EST)";
 /* ---------- Full screen in the installed app: hides the phone’s bars after the first tap ---------- */
 function goFull(force){
   if (matchMedia("(display-mode: fullscreen)").matches) return;   /* Android opened it full screen: nothing to do, no message */
