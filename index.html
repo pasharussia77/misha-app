@@ -7907,7 +7907,8 @@ function exForKey(k){
 function speakKey(ex){ if (ex.l) return "l:" + ex.l.u; const w = ALLWORDS.find(x => x.ru===ex.text); if (w) return "w:" + w.id; const s = ALLSENT.find(x => x.ru===ex.text); return s ? "s:" + s.ru : null; }
 
 /* ---------- Stars: spendable (stars) and lifetime (earned) ---------- */
-function ensureFields(s){ if (s.earned == null) s.earned = s.stars || 0; s.cnt = s.cnt || {}; s.starLog = s.starLog || {}; if (!s.goalMin) s.goalMin = 10; return s; }
+function ensureFields(s){ if (s.mem && s.mem["w:undefined"]) delete s.mem["w:undefined"]; if (s.mistakes && s.mistakes.includes("w:undefined")) s.mistakes = s.mistakes.filter(k => k !== "w:undefined");   /* leftovers of the fill-in-the-blank bug (fixed 16.38.0) */
+  if (s.earned == null) s.earned = s.stars || 0; s.cnt = s.cnt || {}; s.starLog = s.starLog || {}; if (!s.goalMin) s.goalMin = 10; return s; }
 function addStars(n){
   ensureFields(S); S.stars = (S.stars||0) + n; S.earned += n;
   const k = todayKey(); S.starLog[k] = (S.starLog[k]||0) + n;
@@ -7978,10 +7979,24 @@ function checkBadges(){
 }
 
 function mKey(ex){
-  if (ex.word) return "w:" + ex.word.id;
+  if (ex.word && ex.word.id) return "w:" + ex.word.id;     /* the fill-in-the-blank exercise holds the word as plain text: it practices its sentence */
   if (ex.s) return "s:" + ex.s.ru;
   if (ex.l && ex.type!=="lintro" && ex.type!=="ltrace") return "l:" + ex.l.u;
   return null;
+}
+/* Christmas lines hold 1-3 sentences, but memory is kept per taught sentence ("s:" + ru): a practiced line counts for each of its sentences */
+function xmLineKeys(text){
+  if (COURSE !== "xm" || !text) return null;
+  for (const u of UNIT_IDS){ const ln = (UNITS[u].lines || []).find(l => l.t === text); if (ln) return ln.p.filter(x => plainRu(x.ru).split(" ").length >= 2).map(x => "s:" + x.ru); }
+  return null;
+}
+function mKeys(ex){
+  if (COURSE === "xm"){ const k = xmLineKeys((ex.s && ex.s.ru) || ex.t || (ex.ln && ex.ln.t)); if (k) return k; }   /* Christmas tile steps carry the line as t / ln.t */
+  const k = mKey(ex); return k ? [k] : [];
+}
+function speakKeys(ex){
+  const k = xmLineKeys(ex.text); if (k) return k;
+  const sk = speakKey(ex); return sk ? [sk] : [];
 }
 const LISTEN_T = ["listen","heard","dictation","lhear"];
 function filterQ(q){
@@ -8479,9 +8494,9 @@ function feedback(ok, correctText, note, o = {}){
   if (!o.noGrade){
   if (!ex.retry){ L.graded++; if (ok) L.firstTry++; }
   bump(ok);
-  const mk = mKey(ex);
-  memUpdate(mk, ok);
-  if (mk){ S.mistakes = (S.mistakes||[]).filter(k => k!==mk); if (!ok && !L.practice) S.mistakes.unshift(mk); else if (!ok) S.mistakes.unshift(mk); S.mistakes = S.mistakes.slice(0,30); }
+  const mks = mKeys(ex);
+  mks.forEach(mk => { memUpdate(mk, ok); S.mistakes = (S.mistakes||[]).filter(k => k!==mk); if (!ok) S.mistakes.unshift(mk); });
+  if (mks.length) S.mistakes = S.mistakes.slice(0,30);
   if (ok){
     if (["tilesRu","tilesEn","blank","dictation"].includes(ex.type)) bumpCnt("tiles");
     if (["listen","heard","dictation","lhear"].includes(ex.type)){ bumpCnt("listen"); questProgress("listen", 1); }
@@ -8652,7 +8667,7 @@ const RENDER = {
     let peeked = false;
     const hb = $("#hintBtn"); if (hb) hb.onclick = () => { peeked = true; reveal(true); sfx.pop(); };
     const isWk = ex.wk && ex.wk.id;
-    const grade = ok => { if (graded) return; graded = true; if (isWk && peeked) ok = false; if (ok && ex.l){ S.mastery = S.mastery || {}; S.mastery[ex.l.u] = Math.min(5, (S.mastery[ex.l.u]||0) + 1); } if (!ex.retry){ L.graded++; if (ok) L.firstTry++; } bump(ok); memUpdate(speakKey(ex), ok); if (isWk) wkResult(ex, ok); };
+    const grade = ok => { if (graded) return; graded = true; if (isWk && peeked) ok = false; if (ok && ex.l){ S.mastery = S.mastery || {}; S.mastery[ex.l.u] = Math.min(5, (S.mastery[ex.l.u]||0) + 1); } if (!ex.retry){ L.graded++; if (ok) L.firstTry++; } bump(ok); speakKeys(ex).forEach(k => memUpdate(k, ok)); if (isWk) wkResult(ex, ok); };
     if (isWk){ $("#skip").textContent = "I don’t know it"; }
     let raf = null;
     const recUI = on => {
@@ -9689,7 +9704,7 @@ new MutationObserver(stripHostBadges).observe(document.documentElement, {childLi
 new MutationObserver(stripHostBadges).observe(document.body, {childList:true});
 setTimeout(stripHostBadges, 500); setTimeout(stripHostBadges, 2500);
 
-const APP_VERSION = "16.37.0 (December 17, 2026, 8:31 AM EST)";
+const APP_VERSION = "16.38.0 (December 18, 2026, 10:46 AM EST)";
 /* ---------- Full screen in the installed app: hides the phone’s bars after the first tap ---------- */
 function goFull(force){
   if (matchMedia("(display-mode: fullscreen)").matches) return;   /* Android opened it full screen: nothing to do, no message */
