@@ -1,4 +1,4 @@
-"""Christmas warm-up review: appears on the first lesson of the day and of each new circle, covers words AND sentences, plays with real say()."""
+"""Christmas warm-up review: appears before every new lesson (16.40.0), covers words AND sentences, plays with real say()."""
 import subprocess,time,json
 from playwright.sync_api import sync_playwright
 srv=subprocess.Popen(["python3","-m","http.server","8795"],cwd="/home/claude/misha-app",stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL); time.sleep(1)
@@ -16,7 +16,7 @@ with sync_playwright() as p:
     r=pg.evaluate("()=>{S.revDay=null;S.revCirc=[];S.lvStarted=[];const u=UNIT_IDS[0];setUnit(u);return gateNeeded(u,0)}")
     if r: fail("warm-up before anything is learned")
     # 2. new day, words learned: warm-up shows, with words and sentences
-    pg.evaluate("()=>{const u=UNIT_IDS[0]; D(u).splice(0,5,1,3,0,0,0); S.revDay=null; S.revCirc=[]; S.lvStarted=[]; setUnit(u); startLesson(2,u);}"); pg.wait_for_timeout(2500)
+    pg.evaluate("()=>{const u=UNIT_IDS[0]; D(u).splice(0,5,1,3,0,0,0); UNITS[u].sentences.forEach(x=>{S.mem['s:'+x.ru]={r:2,w:0,t:Date.now()}}); S.revDay=null; S.revCirc=[]; S.lvStarted=[]; setUnit(u); startLesson(2,u);}"); pg.wait_for_timeout(2500)
     info=pg.evaluate("()=>[L&&L.practice, L&&L.queue.map(e=>e.type+(e.mode?':'+e.mode:'')).join(',')]"); print(info)
     if info[0]!="gate": fail("no warm-up on a new day")
     types=info[1]

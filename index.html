@@ -8067,9 +8067,13 @@ function filterQ(q){
 }
 function learnedW(u){
   const un = UNITS[u], d = D(u), n = Math.min(un.groups.length, d[0] + (S.unlockAll ? 3 : 0));
+  /* Christmas (16.40.0): hearing the dialogue unlocks nothing; a word group counts once its New-words lesson is finished */
+  if (COURSE === "xm") return un.groups.slice(0, Math.min(un.groups.length, (d[1]||0) + (S.unlockAll ? 3 : 0))).flat().map(W);
   return un.groups.slice(0, (d[1]||d[2]) ? un.groups.length : n).flat().map(W);
 }
 function learnedS(u){
+  /* Christmas (16.40.0): a line counts as learned only after the learner has really answered it (it has a right or wrong count) */
+  if (COURSE === "xm"){ const un = UNITS[u]; return S.unlockAll ? un.sentences : un.sentences.filter(s => { const m = (S.mem||{})["s:" + s.ru]; return m && (m.r + m.w) > 0; }); }
   const un = UNITS[u], d = D(u)[1] + (S.unlockAll ? 3 : 0);
   if (d <= 0) return []; const set = Math.min(2, d-1);
   return set===2 ? un.sentences : un.sentences.filter(s => s.set <= set);
@@ -8443,6 +8447,7 @@ function gateNeeded(u, i){
   if (S.unlockAll || circleDone(u, i)) return false;            /* replays and testing mode skip it */
   if (resumeFor(nextKey(u, i))) return false;                    /* a lesson already in progress just continues */
   if (learnedWords().length + (COURSE==="xm" ? learnedSentences().length : 0) < 3) return false;
+  if (COURSE === "xm") return !(S.revCirc||[]).includes(nextKey(u, i));   /* Christmas (16.40.0): a warm-up before EVERY new lesson (not replays, resumes, Fun impro) */
   const newDay = S.revDay !== todayKey();
   const newCircle = !lvStarted(u, i) && !(S.revCirc||[]).includes(lvKey(u, i));
   return newDay || newCircle;
@@ -8457,16 +8462,38 @@ function gateLogStart(words, ss){
   } catch(_){}
 }
 /* Christmas warm-up: the weakest learned WORDS and SENTENCES (lines of the dialogues), heard/built first, then said from memory in the character's own voice */
+/* Christmas warm-up (16.40.0): 4 words + 2 sentences before every new lesson, chosen by ROTATION, not by score.
+   Pronunciation scores and old workout flags play no part. Each item remembers the warm-up number it was last shown in (S.xmg.shown).
+   - Never-shown items come first, then the ones shown longest ago.
+   - Nothing shown in the previous 2 warm-ups comes back (relaxed step by step only when there are too few other items).
+   - At most 1 word and 1 sentence that was missed (in a warm-up or a lesson) is brought back, not in the very next warm-up;
+     the other places always go to rotating items, so a stubborn miss cannot take over. */
+const XMG_WORDS = 4, XMG_SENTS = 2, XMG_REST = 2;
+function xmPick(keyed, need, urgentMax, seq){
+  const g = S.xmg, mist = new Set(S.mistakes||[]);
+  const last = k => (k in g.shown) ? g.shown[k] : -Infinity;
+  const byOld = (a, b) => last(a.k) - last(b.k) || a.i - b.i;
+  const items = keyed.map((x, i) => ({...x, i}));
+  const picked = [];
+  const urgent = items.filter(x => (g.miss[x.k] || mist.has(x.k)) && seq - last(x.k) >= 2).sort(byOld).slice(0, urgentMax);
+  urgent.forEach(x => picked.push(x));
+  for (let rest = XMG_REST; rest >= 0 && picked.length < need; rest--){
+    items.filter(x => !picked.includes(x) && seq - last(x.k) > rest).sort(byOld).slice(0, need - picked.length).forEach(x => picked.push(x));
+  }
+  return picked;
+}
 function xmGate(next, ck){
   const sents = learnedSentences(), pool = UNIT_IDS.flatMap(u => UNITS[u].sentences || []);
-  const rank = s => { const it = (S.mem||{})["s:" + s.ru]; return it ? recall(it) : 0.4; };
-  const ss = sents.map(s => ({s, r:rank(s) + Math.random()*0.05})).sort((a,b) => a.r - b.r).map(x => x.s).slice(0, Math.min(sents.length, 4));
-  const words = weakestWords(GATE_N - ss.length);
+  const g = S.xmg = S.xmg || {n:0, shown:{}, miss:{}}; g.shown = g.shown || {}; g.miss = g.miss || {};
+  const seq = g.n + 1;
+  const words = xmPick(learnedWords().map(w => ({k:"w:" + w.id, v:w})), XMG_WORDS, 1, seq).map(x => x.v);
+  const ss = xmPick(sents.map(s => ({k:"s:" + s.ru, v:s})), XMG_SENTS, 1, seq).map(x => x.v);
   const whoOf = ru => { for (const u of UNIT_IDS){ const l = (UNITS[u].lines || []).find(l => VKEY(l.t) === VKEY(ru)); if (l) return l.who; } return undefined; };
   if (words.length + ss.length < 3){ S.revDay = todayKey(); S.revCirc = (S.revCirc||[]).concat(ck).slice(-200); save(); return next(); }
+  g.n = seq; words.forEach(w => { g.shown["w:" + w.id] = seq; }); ss.forEach(s => { g.shown["s:" + s.ru] = seq; });
   const all = learnedWords(), wp = all.length > 3 ? all : ALLWORDS, q = [];
-  words.forEach((w, i) => q.push({...(i % 2 ? listenEx(w, wp) : meaningEx(w, wp)), practice:true}));
-  ss.forEach((s, i) => q.push({...(i % 2 ? tilesEnEx(s, pool) : tilesRuEx(s, pool)), who:whoOf(s.ru), practice:true}));
+  words.forEach((w, i) => q.push({...((i + seq) % 2 ? listenEx(w, wp) : meaningEx(w, wp)), practice:true}));
+  ss.forEach((s, i) => q.push({...((i + seq) % 2 ? tilesEnEx(s, pool) : tilesRuEx(s, pool)), who:whoOf(s.ru), practice:true}));
   words.forEach(w => q.push({...speakEx(w.ru, w.en, "recall"), practice:true}));
   ss.forEach(s => q.push({...speakEx(s.ru, s.en, "recall", {who:whoOf(s.ru)}), practice:true}));
   const fq = filterQ(q);
@@ -8493,6 +8520,9 @@ function gateDone(){
   S.stats = S.stats || {lessons:0, practice:0, answers:0, correct:0}; S.stats.practice++; S.stats.answers += L.graded; S.stats.correct += L.firstTry;
   S.time = S.time || {}; const tk = todayKey(); S.time[tk] = (S.time[tk]||0) + Math.min(secs, 1800);
   S.revDay = tk; S.revCirc = (S.revCirc||[]).concat(g.ck).slice(-200);
+  if (COURSE === "xm" && S.xmg && L.gateLogE){   /* remember which items were missed on the first try, so one of them can come back soon */
+    Object.keys(L.gateLogE.res).forEach(k => { if (/^[ws]:/.test(k)){ if (L.gateLogE.res[k]) delete S.xmg.miss[k]; else S.xmg.miss[k] = S.xmg.n; } });
+  }
   addStars(stars); questProgress("practice", 1); save();
   L = null; sfx.done(); toast(`Warm-up done! ⭐ +${stars}. Your new lesson is next.`);
   g.next();
@@ -8500,7 +8530,7 @@ function gateDone(){
 function startLesson(level, u=CU){
   lastSpot = {u, i:level};
   if (!lessonOk(u, level)) return sleepySheet(() => startLesson(level, u), lvKey(u, level));
-  if (gateNeeded(u, level)) return reviewGate(() => startLesson(level, u), lvKey(u, level));
+  if (gateNeeded(u, level)) return reviewGate(() => startLesson(level, u), COURSE === "xm" ? nextKey(u, level) : lvKey(u, level));
   noteLesson(u, level);
   setUnit(u);
   const n = Math.min(D(u)[level], LEVELS[level].lessons-1);
@@ -8576,7 +8606,7 @@ function feedback(ok, correctText, note, o = {}){
     if (["listen","heard","dictation","lhear"].includes(ex.type)){ bumpCnt("listen"); questProgress("listen", 1); }
   }
   if (ok && ex.l){ S.mastery = S.mastery || {}; S.mastery[ex.l.u] = Math.min(5, (S.mastery[ex.l.u]||0) + 1); }
-  if (!ok && !L.requeued.has(L.i) && !ex.wk){ L.requeued.add(L.i); L.queue.push({...ex, retry:true}); L.total++; }
+  if (!ok && !L.requeued.has(L.i) && !ex.wk && !(COURSE === "xm" && ex.retry)){ L.requeued.add(L.i);   /* Christmas: a missed retry is not asked again and again (16.40.0) */ L.queue.push({...ex, retry:true}); L.total++; }
   }
   ok ? sfx.good() : sfx.bad(); buzz(ok ? 25 : [45,35,45]);
   const f = $("#footer");
@@ -9778,7 +9808,7 @@ new MutationObserver(stripHostBadges).observe(document.documentElement, {childLi
 new MutationObserver(stripHostBadges).observe(document.body, {childList:true});
 setTimeout(stripHostBadges, 500); setTimeout(stripHostBadges, 2500);
 
-const APP_VERSION = "16.39.0 (December 18, 2026, 1:18 PM EST)";
+const APP_VERSION = "16.40.0 (December 18, 2026, 5:00 PM EST)";
 /* ---------- Full screen in the installed app: hides the phone’s bars after the first tap ---------- */
 function goFull(force){
   if (matchMedia("(display-mode: fullscreen)").matches) return;   /* Android opened it full screen: nothing to do, no message */
