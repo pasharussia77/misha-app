@@ -102,6 +102,8 @@ button{font:inherit;color:inherit}
 .speaker.slow{width:46px;height:46px;font-size:20px;background:var(--chip);color:var(--primary);box-shadow:0 4px 0 var(--line)}
 .speaker:active{transform:translateY(4px);box-shadow:none}
 .updbar{position:fixed;left:50%;transform:translateX(-50%);width:min(536px, calc(100% - 24px));box-sizing:border-box;bottom:calc(84px + var(--sab,0px));z-index:60;display:flex;align-items:center;gap:10px;padding:10px 12px 10px 16px;border-radius:16px;background:var(--ink);color:var(--bg);font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.updov{position:fixed;inset:0;z-index:300;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;background:var(--bg,#fcf5e8);color:var(--ink,#4a2c14)}
+.updov img{width:200px;max-width:60vw;height:auto}.updov b{font-size:22px}.updov small{font-size:15px;opacity:.8;max-width:320px;line-height:1.4}
 .updbar span{flex:1}.updbar button{border:0;border-radius:12px;padding:9px 14px;font:inherit;font-weight:800;background:var(--primary);color:#fff}
 .ru{font-family:var(--font-body);font-weight:800;font-size:28px;line-height:1.2}
 .ru.big{font-size:44px}
@@ -421,7 +423,7 @@ img.chip.papa{filter:brightness(.8) saturate(.85)}
 .offbadge{display:inline-block;margin-left:6px;background:rgba(255,255,255,.25);border-radius:8px;padding:0 6px;font-size:12px}
 /* Hide anything the web host injects (badges, toolbars) */
 netlify-badge,[id*="netlify" i],[class*="netlify" i]{display:none!important}
-body > *:not(#app):not(.sheet-bg):not(.updbar):not(.toast):not(.wpop):not(.confetti):not(.flystar):not(.peek):not(.perfect):not(.party):not(.badstart):not(.seasongate):not(.xmload):not(script):not(style):not(link){display:none!important;visibility:hidden!important;pointer-events:none!important}
+body > *:not(#app):not(.sheet-bg):not(.updbar):not(.updov):not(.toast):not(.wpop):not(.confetti):not(.flystar):not(.peek):not(.perfect):not(.party):not(.badstart):not(.seasongate):not(.xmload):not(script):not(style):not(link){display:none!important;visibility:hidden!important;pointer-events:none!important}
 html > *:not(head):not(body){display:none!important}
 /* Living Миша */
 img.chip{transform-origin:50% 100%;animation:breathe 3.4s ease-in-out infinite}
@@ -6845,16 +6847,76 @@ function checkUpdate(){
   try { navigator.serviceWorker.getRegistration().then(r => r && r.update()).catch(() => {}); } catch(_){}
   fetch("./index.html?fresh=" + Date.now(), {cache:"no-store"}).then(r => r.ok ? r.text() : "").then(t => {
     const m = t.match(/APP_VERSION = "(\d[^"]*)"/);   /* a digit first, so this line never matches itself */
-    if (m && m[1] !== APP_VERSION){ updReady = true; updateBar(); }
+    if (m && m[1] !== APP_VERSION){ updReady = true; updSet({target:m[1]}); updateBar(); }
   }).catch(() => {});
 }
+/* ONE press of Update does everything. Misha dances (img/d4a7ce0f10ac.webp, the floss) while the new version is fetched,
+   saved on the phone and checked; the screen stays up through every phase, even if the page has to reload more than once.
+   After that first press, any newer version found in the same session installs by itself (on the home screen, never in a lesson). */
+const UPD_KEY = "mishaling-upd", UPD_IMG = "img/d4a7ce0f10ac.webp";
+function updState(){ try { return JSON.parse(sessionStorage.getItem(UPD_KEY) || "{}") || {}; } catch(_){ return {}; } }
+function updSet(o){ try { sessionStorage.setItem(UPD_KEY, JSON.stringify(Object.assign(updState(), o))); } catch(_){} }
+function updReload(){ location.reload(); }
+const updSleep = ms => new Promise(r => setTimeout(r, ms));
+let updBusy = false;
+function updOverlay(msg){
+  let o = document.querySelector(".updov");
+  if (!o){
+    o = document.createElement("div"); o.className = "updov";
+    o.innerHTML = `<img src="${UPD_IMG}" alt="" width="200"><b>Updating Mishaling…</b><small id="updmsg">Misha is dancing while the new version arrives. Please keep this screen open.</small>`;
+    document.body.appendChild(o);
+  }
+  if (msg){ const m = o.querySelector("#updmsg"); if (m) m.textContent = msg; }
+  return o;
+}
+function updServerVersion(){
+  return fetch("./index.html?fresh=" + Date.now(), {cache:"no-store"}).then(r => r.ok ? r.text() : "").then(t => (t.match(/APP_VERSION = "(\d[^"]*)"/) || [])[1] || null).catch(() => null);
+}
+async function updSavedVersion(){
+  /* the copy this phone would open next: the same request the browser makes when the app starts */
+  try { const t = await (await fetch("./index.html", {cache:"force-cache"})).text(); return (t.match(/APP_VERSION = "(\d[^"]*)"/) || [])[1] || null; } catch(_){ return null; }
+}
+async function updApply(target){
+  if (updBusy) return; updBusy = true;
+  updSet({ok:1, target:target || updState().target || null});
+  updOverlay();
+  const t0 = Date.now();
+  try {
+    for (let i = 0; i < 60; i++){
+      if (!navigator.onLine){ updOverlay("No internet right now. Misha will keep trying."); await updSleep(3000); continue; }
+      let reg = null;
+      try { reg = await navigator.serviceWorker.getRegistration(); if (reg) await reg.update(); } catch(_){}
+      try {   /* wait while a new helper is installing: it replaces the saved copy of the app */
+        const w = reg && (reg.installing || reg.waiting);
+        if (w && w.state !== "activated" && w.state !== "redundant") await new Promise(res => { const f = () => { if (w.state === "activated" || w.state === "redundant"){ w.removeEventListener("statechange", f); res(); } }; w.addEventListener("statechange", f); setTimeout(res, 15000); });
+      } catch(_){}
+      const latest = await updServerVersion();
+      if (latest){ updSet({target:latest}); const saved = await updSavedVersion(); if (saved === latest){ updSet({reloads:(updState().reloads || 0) + 1}); updReload(); return; } }
+      await updSleep(2500);
+      if (Date.now() - t0 > 150000) break;
+    }
+    updOverlay("This is taking longer than usual. Please close Mishaling completely and open it again.");
+  } catch(_){ updOverlay("Please close Mishaling completely and open it again."); }
+  updBusy = false;
+}
 function updateBar(){
-  if (document.querySelector(".updbar") || L) return;   /* never in the middle of a lesson: it shows on the home screen */
+  if (L) return;   /* never in the middle of a lesson: it shows on the home screen */
+  if (updState().ok){ updApply(updState().target); return; }   /* already confirmed once this session */
+  if (document.querySelector(".updbar") || updBusy) return;
   const b = document.createElement("div"); b.className = "updbar";
   b.innerHTML = `<span>A new version of Mishaling is ready.</span><button>Update</button>`;
-  b.querySelector("button").onclick = () => location.reload();
+  b.querySelector("button").onclick = () => { b.remove(); updSet({ok:1}); updApply(updState().target); };
   document.body.appendChild(b);
+  try { new Image().src = UPD_IMG; } catch(_){}   /* the dance is ready before it is needed */
 }
+/* after a reload in the middle of an update: keep the dance up until the running version is the new one */
+window.addEventListener("load", () => {
+  const u = updState();
+  if (!u.target){ return; }
+  if (u.target === APP_VERSION){ updSet({target:null, reloads:0}); return; }
+  if (u.ok && (u.reloads || 0) < 4) updApply(u.target);
+  else updSet({target:null, reloads:0});
+});
 let vAutoDone = {};
 function voicesAuto(){
   setTimeout(checkUpdate, 1500);
@@ -8385,6 +8447,15 @@ function gateNeeded(u, i){
   const newCircle = !lvStarted(u, i) && !(S.revCirc||[]).includes(lvKey(u, i));
   return newDay || newCircle;
 }
+/* Warm-up log: what every warm-up showed (the word/sentence, its score at that moment) and whether it was right on the first try, last 40 warm-ups; it travels with the learner's saved state and the report, so the review can be checked later */
+function gateLogStart(words, ss){
+  try {
+    S.gateLog = S.gateLog || [];
+    const e = {d:todayKey(), t:Date.now(), n:learnedWords().length + (COURSE === "xm" ? learnedSentences().length : 0),
+      items:words.map(w => { const st = wordStats(S, w); return {k:"w:" + w.id, sc:st && st.score != null ? Math.round(st.score) : null}; }).concat((ss || []).map(x => ({k:"s:" + x.ru}))), res:{}};
+    S.gateLog.push(e); S.gateLog = S.gateLog.slice(-40); if (L) L.gateLogE = e;
+  } catch(_){}
+}
 /* Christmas warm-up: the weakest learned WORDS and SENTENCES (lines of the dialogues), heard/built first, then said from memory in the character's own voice */
 function xmGate(next, ck){
   const sents = learnedSentences(), pool = UNIT_IDS.flatMap(u => UNITS[u].sentences || []);
@@ -8401,6 +8472,7 @@ function xmGate(next, ck){
   const fq = filterQ(q);
   L = Object.assign({level:0, n:0, queue:fq, i:0, total:fq.length, firstTry:0, graded:0, requeued:new Set(), start:Date.now(), storyShown:[], combo:0, pendingCombo:0, reviewShown:true},
     {kind:"practice", practice:"gate", gate:{next, ck}});
+  gateLogStart(words, ss);
   splash(chip("teach"), "Warm-up first!", `Let’s check your ${words.length ? "words" : "sentences"}${words.length && ss.length ? " and sentences" : ""}. Then your next part opens.`);
 }
 function reviewGate(next, ck){
@@ -8413,6 +8485,7 @@ function reviewGate(next, ck){
   const fq = filterQ(q);
   L = Object.assign({level:0, n:0, queue:fq, i:0, total:fq.length, firstTry:0, graded:0, requeued:new Set(), start:Date.now(), storyShown:[], combo:0, pendingCombo:0, reviewShown:true},
     {kind:"practice", practice:"gate", gate:{next, ck}});
+  gateLogStart(words, []);
   splash(chip("teach"), "Warm-up first!", `Let’s check your ${words.length} trickiest words. Then your new lesson opens.`);
 }
 function gateDone(){
@@ -8497,6 +8570,7 @@ function feedback(ok, correctText, note, o = {}){
   const mks = mKeys(ex);
   mks.forEach(mk => { memUpdate(mk, ok); S.mistakes = (S.mistakes||[]).filter(k => k!==mk); if (!ok) S.mistakes.unshift(mk); });
   if (mks.length) S.mistakes = S.mistakes.slice(0,30);
+  if (L.gateLogE) mks.forEach(mk => { if (!(mk in L.gateLogE.res)) L.gateLogE.res[mk] = ok ? 1 : 0; });
   if (ok){
     if (["tilesRu","tilesEn","blank","dictation"].includes(ex.type)) bumpCnt("tiles");
     if (["listen","heard","dictation","lhear"].includes(ex.type)){ bumpCnt("listen"); questProgress("listen", 1); }
@@ -8667,7 +8741,7 @@ const RENDER = {
     let peeked = false;
     const hb = $("#hintBtn"); if (hb) hb.onclick = () => { peeked = true; reveal(true); sfx.pop(); };
     const isWk = ex.wk && ex.wk.id;
-    const grade = ok => { if (graded) return; graded = true; if (isWk && peeked) ok = false; if (ok && ex.l){ S.mastery = S.mastery || {}; S.mastery[ex.l.u] = Math.min(5, (S.mastery[ex.l.u]||0) + 1); } if (!ex.retry){ L.graded++; if (ok) L.firstTry++; } bump(ok); speakKeys(ex).forEach(k => memUpdate(k, ok)); if (isWk) wkResult(ex, ok); };
+    const grade = ok => { if (graded) return; graded = true; if (isWk && peeked) ok = false; if (ok && ex.l){ S.mastery = S.mastery || {}; S.mastery[ex.l.u] = Math.min(5, (S.mastery[ex.l.u]||0) + 1); } if (!ex.retry){ L.graded++; if (ok) L.firstTry++; } bump(ok); speakKeys(ex).forEach(k => { memUpdate(k, ok); if (L && L.gateLogE && !(("say " + k) in L.gateLogE.res)) L.gateLogE.res["say " + k] = ok ? 1 : 0; }); if (isWk) wkResult(ex, ok); };
     if (isWk){ $("#skip").textContent = "I don’t know it"; }
     let raf = null;
     const recUI = on => {
@@ -9696,7 +9770,7 @@ window.addEventListener("appinstalled", () => { installPrompt = null; toast("М�
 /* ---------- Remove host-injected badges (e.g. “Powered by Netlify”) ---------- */
 function stripHostBadges(){
   /* The app only ever puts these directly on the page; anything else was added by the web host. */
-  const ours = el => el.id==="app" || (el.matches && el.matches(".sheet-bg,.updbar,.toast,.wpop,.confetti,.flystar,.peek,.perfect,.party,.badstart,.seasongate,.xmload,script,style,link,noscript,meta,title"));
+  const ours = el => el.id==="app" || (el.matches && el.matches(".sheet-bg,.updbar,.updov,.toast,.wpop,.confetti,.flystar,.peek,.perfect,.party,.badstart,.seasongate,.xmload,script,style,link,noscript,meta,title"));
   [...document.body.children].forEach(el => { if (!ours(el)) el.remove(); });
   [...document.documentElement.children].forEach(el => { if (el!==document.head && el!==document.body) el.remove(); });
 }
@@ -9704,7 +9778,7 @@ new MutationObserver(stripHostBadges).observe(document.documentElement, {childLi
 new MutationObserver(stripHostBadges).observe(document.body, {childList:true});
 setTimeout(stripHostBadges, 500); setTimeout(stripHostBadges, 2500);
 
-const APP_VERSION = "16.38.0 (December 18, 2026, 10:46 AM EST)";
+const APP_VERSION = "16.39.0 (December 18, 2026, 1:18 PM EST)";
 /* ---------- Full screen in the installed app: hides the phone’s bars after the first tap ---------- */
 function goFull(force){
   if (matchMedia("(display-mode: fullscreen)").matches) return;   /* Android opened it full screen: nothing to do, no message */
