@@ -8463,8 +8463,8 @@ function gateLogStart(words, ss, info){
     const wy = k => (info.why && info.why[k]) || {};
     const e = {v:APP_VERSION.split(" ")[0], d:todayKey(), t:Date.now(), n:learnedWords().length + (COURSE === "xm" ? learnedSentences().length : 0), course:COURSE,
       seq:info.seq || null, ck:info.ck || null, pool:info.pool || null, rule:info.rule || "rotation", done:false,
-      items:words.map(w => { const st = wordStats(S, w), k = "w:" + w.id; return {k, ru:plain(w.ru), en:w.en, sc:st && st.score != null ? Math.round(st.score) : null, why:wy(k).why || null, ago:wy(k).ago == null ? null : wy(k).ago}; })
-        .concat((ss || []).map(x => { const k = "s:" + x.ru; return {k, ru:plain(x.ru), en:x.en, why:wy(k).why || null, ago:wy(k).ago == null ? null : wy(k).ago}; })),
+      items:words.map(w => { const st = wordStats(S, w), k = "w:" + w.id; return {k, ru:plain(w.ru), en:w.en, sc:st && st.score != null ? Math.round(st.score) : null, why:wy(k).why || null, u:wy(k).u || null, ago:wy(k).ago == null ? null : wy(k).ago}; })
+        .concat((ss || []).map(x => { const k = "s:" + x.ru; return {k, ru:plain(x.ru), en:x.en, why:wy(k).why || null, u:wy(k).u || null, ago:wy(k).ago == null ? null : wy(k).ago}; })),
       res:{}, ev:[]};
     S.gateLog.push(e); S.gateLog = S.gateLog.slice(-60); if (L) L.gateLogE = e;
   } catch(_){}
@@ -8490,16 +8490,25 @@ function xmRest(k){
   const it = (S.mem || {})[k]; if (!it) return 0;
   try { return recall(it) >= 0.9 && !((S.mistakes || []).includes(k)) && (it.w === 0 || it.r / (it.r + it.w) >= 0.85) ? 1 : 0; } catch(_){ return 0; }
 }
-function xmPick(keyed, need, urgentMax, seq, overlaps){
+const XMG_TILT = 1.5;   /* 16.43.0: every later unit counts as if its items had waited 1.5 warm-ups longer, so the last units are practiced as much as the first */
+function xmPick(keyed, need, urgentMax, seq, overlaps, fresh){
   const g = S.xmg, mist = new Set(S.mistakes||[]);
   const last = k => (k in g.shown) ? g.shown[k] : -Infinity;
   const ov = x => overlaps && overlaps(x) ? 1 : 0;
-  const byPref = (a, b) => ov(a) - ov(b) || xmRest(a.k) - xmRest(b.k) || last(a.k) - last(b.k) || a.i - b.i;
+  const eff = x => last(x.k) - XMG_TILT * (x.u || 0);
+  const byPref = (a, b) => ov(a) - ov(b) || xmRest(a.k) - xmRest(b.k) || eff(a) - eff(b) || (b.u || 0) - (a.u || 0) || a.i - b.i;
   const items = keyed.map((x, i) => ({...x, i}));
   const picked = [];
   const backed = k => (g.back && g.back[k] != null && seq - g.back[k] < 8);   /* a missed item comes back ONCE, then rotates like the rest */
   const urgent = items.filter(x => (g.miss[x.k] || mist.has(x.k)) && !backed(x.k) && seq - last(x.k) >= 2).sort(byPref).slice(0, urgentMax);
   urgent.forEach(x => { x.why = "missed-return"; x.ago = isFinite(last(x.k)) ? seq - last(x.k) : null; picked.push(x); });
+  /* a reserved place for the newest units (the last two units that have learned items) */
+  if (fresh && need > picked.length && !picked.some(fresh)){
+    for (let rest = XMG_REST; rest >= 0; rest--){
+      const f = items.filter(x => !picked.includes(x) && fresh(x) && !xmRest(x.k) && seq - last(x.k) > rest).sort(byPref)[0];   /* only newest-unit items that still need a look; well-known ones rest even there */
+      if (f){ f.why = (!isFinite(last(f.k)) ? "never-shown" : "longest-ago") + "+newest-unit" + (xmRest(f.k) ? "+rests" : "+needs-review"); f.ago = isFinite(last(f.k)) ? seq - last(f.k) : null; picked.push(f); break; }
+    }
+  }
   for (let rest = XMG_REST; rest >= 0 && picked.length < need; rest--){
     items.filter(x => !picked.includes(x) && seq - last(x.k) > rest).sort(byPref).slice(0, need - picked.length).forEach(x => { x.why = (!isFinite(last(x.k)) ? "never-shown" : rest < XMG_REST ? "relaxed(" + rest + ")" : "longest-ago") + (xmRest(x.k) ? "+rests" : "+needs-review") + (ov(x) ? "+shares-a-word" : ""); x.ago = isFinite(last(x.k)) ? seq - last(x.k) : null; picked.push(x); });
   }
@@ -8519,11 +8528,13 @@ function xmGate(next, ck){
   const g = S.xmg = S.xmg || {n:0, shown:{}, miss:{}}; g.shown = g.shown || {}; g.miss = g.miss || {};
   const seq = g.n + 1;
   g.back = g.back || {};
-  const wPick = xmPick(learnedWords().map(w => ({k:"w:" + w.id, v:w})), XMG_WORDS, 1, seq);
+  const wKeyed = UNIT_IDS.flatMap((u, ui) => learnedW(u).map(w => ({k:"w:" + w.id, v:w, u:ui}))), sKeyed = UNIT_IDS.flatMap((u, ui) => learnedS(u).map(x => ({k:"s:" + x.ru, v:x, u:ui})));
+  const maxU = Math.max(-1, ...wKeyed.concat(sKeyed).map(x => x.u)), isNew = x => x.u >= maxU - 1;
+  const wPick = xmPick(wKeyed, XMG_WORDS, 1, seq, null, isNew);
   const wStems = new Set(); wPick.forEach(x => xmStems(x.v.ru).forEach(t => wStems.add(t)));
-  const sPick = xmPick(sents.map(s => ({k:"s:" + s.ru, v:s})), XMG_SENTS, 1, seq, x => [...xmStems(x.v.ru)].some(t => wStems.has(t)));
+  const sPick = xmPick(sKeyed, XMG_SENTS, 1, seq, x => [...xmStems(x.v.ru)].some(t => wStems.has(t)), isNew);
   const words = wPick.map(x => x.v), ss = sPick.map(x => x.v);
-  const why = {}; wPick.concat(sPick).forEach(x => { why[x.k] = {why:x.why, ago:x.ago}; });
+  const why = {}; wPick.concat(sPick).forEach(x => { why[x.k] = {why:x.why, ago:x.ago, u:x.u + 1}; });
   const whoOf = ru => { for (const u of UNIT_IDS){ const l = (UNITS[u].lines || []).find(l => VKEY(l.t) === VKEY(ru)); if (l) return l.who; } return undefined; };
   if (words.length + ss.length < 3){ S.revDay = todayKey(); S.revCirc = (S.revCirc||[]).concat(ck).slice(-200); save(); return next(); }
   g.n = seq;   /* items are marked as shown one by one, when they are answered (xmMarkShown) */
@@ -9856,7 +9867,7 @@ new MutationObserver(stripHostBadges).observe(document.documentElement, {childLi
 new MutationObserver(stripHostBadges).observe(document.body, {childList:true});
 setTimeout(stripHostBadges, 500); setTimeout(stripHostBadges, 2500);
 
-const APP_VERSION = "16.42.0 (December 19, 2026, 1:28 PM EST)";
+const APP_VERSION = "16.43.0 (December 19, 2026, 1:46 PM EST)";
 /* ---------- Full screen in the installed app: hides the phone’s bars after the first tap ---------- */
 function goFull(force){
   if (matchMedia("(display-mode: fullscreen)").matches) return;   /* Android opened it full screen: nothing to do, no message */

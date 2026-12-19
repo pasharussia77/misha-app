@@ -40,7 +40,7 @@ with sync_playwright() as p:
         const types=L.queue.map(q=>q.type+(q.mode?':'+q.mode:''));
         (out.types=out.types||[]).push(types.join(','));
         keys.forEach(k=>{ e.res[k]= (mode==='miss' && k===hardKey) ? 0 : 1; xmMarkShown(k) });
-        (out.whys=out.whys||[]).push(e.items.map(x=>x.k+'|'+x.why)); (out.ovl=out.ovl||[]).push(e.items.filter(x=>x.k[0]=='s').some(x=>e.items.filter(y=>y.k[0]=='w').some(y=>[...xmStems(x.ru)].some(t=>xmStems(y.ru).has(t)))));
+        (out.whys=out.whys||[]).push(e.items.map(x=>x.k+'|'+x.why)); (out.us=out.us||[]).push(e.items.map(x=>x.k[0]+(x.u||0)));  (out.ovl=out.ovl||[]).push(e.items.filter(x=>x.k[0]=='s').some(x=>e.items.filter(y=>y.k[0]=='w').some(y=>[...xmStems(x.ru)].some(t=>xmStems(y.ru).has(t)))));
         gateDone();
       }
       out.hardKey=hardKey; return out}"""
@@ -63,6 +63,12 @@ with sync_playwright() as p:
         dw=len([k for k in cnt if k.startswith("w:")]); mx=max(v for k,v in cnt.items() if k!=o["hardKey"]) if mode=="miss" else max(cnt.values())
         print(mode,"gates where a sentence shares a word with a chosen word:",sum(o["ovl"]),"of",len(o["ovl"]))
         if sum(o["ovl"])>len(o["ovl"])*0.25: fail("%s: too many sentences repeat a chosen word"%mode)
+        U=o["us"]; noW=sum(1 for g in U if not any(x[0]=="w" and int(x[1:])>=2 for x in g)); noS=sum(1 for g in U if not any(x[0]=="s" and int(x[1:])>=2 for x in g))
+        print(mode,"gates without a word / sentence from the newest two units:",noW,noS)
+        if noW: fail("%s: a warm-up had no word from the newest two units (%d)"%(mode,noW))
+        import collections
+        cu=collections.Counter(int(x[1:]) for g in U[:4] for x in g if x[0]=="w"); print(mode,"word picks by unit in the first 4 warm-ups",dict(cu))
+        if mode=="ok" and not (cu.get(3,0)>cu.get(1,0)): fail("later unit words are not shown more than the first unit in the first 4 warm-ups: %s"%dict(cu))
         print(mode,"distinct words",dw,"of",o["pool"][0],"distinct sentences",len([k for k in cnt if k.startswith('s:')]),"of",o["pool"][1],"max appearances",mx,"hard word",cnt.get(o["hardKey"]))
         if dw<min(o["pool"][0],12): fail("%s: only %d distinct words in 14 warm-ups"%(mode,dw))
         if mx>6: fail("%s: one item appeared %d times in 14 warm-ups"%(mode,mx))
