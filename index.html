@@ -103,7 +103,7 @@ button{font:inherit;color:inherit}
 .speaker:active{transform:translateY(4px);box-shadow:none}
 .updbar{position:fixed;left:50%;transform:translateX(-50%);width:min(536px, calc(100% - 24px));box-sizing:border-box;bottom:calc(84px + var(--sab,0px));z-index:60;display:flex;align-items:center;gap:10px;padding:10px 12px 10px 16px;border-radius:16px;background:var(--ink);color:var(--bg);font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.25)}
 .updov{position:fixed;inset:0;z-index:300;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;background:var(--bg,#fcf5e8);color:var(--ink,#4a2c14)}
-.updov img{width:200px;max-width:60vw;height:auto}.updov b{font-size:22px}.updov small{font-size:15px;opacity:.8;max-width:320px;line-height:1.4}
+.updov img,.updov video{width:200px;max-width:60vw;height:auto}.updov b{font-size:22px}.updov small{font-size:15px;opacity:.8;max-width:320px;line-height:1.4}
 .updbar span{flex:1}.updbar button{border:0;border-radius:12px;padding:9px 14px;font:inherit;font-weight:800;background:var(--primary);color:#fff}
 .ru{font-family:var(--font-body);font-weight:800;font-size:28px;line-height:1.2}
 .ru.big{font-size:44px}
@@ -6851,10 +6851,28 @@ function checkUpdate(){
     if (m && m[1] !== APP_VERSION){ updReady = true; updSet({target:m[1]}); updateBar(); }
   }).catch(() => {});
 }
-/* ONE press of Update does everything. Misha dances (img/d4a7ce0f10ac.webp, the floss) while the new version is fetched,
+/* ONE press of Update does everything. Misha dances (img/cd6c9b83ec23.webm, looping video, Galina's video Dec 19 2026) while the new version is fetched,
    saved on the phone and checked; the screen stays up through every phase, even if the page has to reload more than once.
    After that first press, any newer version found in the same session installs by itself (on the home screen, never in a lesson). */
-const UPD_KEY = "mishaling-upd", UPD_IMG = "img/d4a7ce0f10ac.webp";
+const UPD_KEY = "mishaling-upd", UPD_VID = "img/cd6c9b83ec23.webm";
+/* The dance is saved on the phone ahead of time (picture store, kept across updates) and played from memory,
+   so it starts the moment Update is pressed, with no download wait. */
+let updVidURL = null, updVidP = null;
+function updVidPrep(){
+  if (updVidURL) return Promise.resolve(updVidURL);
+  if (updVidP) return updVidP;
+  updVidP = (async () => {
+    const full = new URL(UPD_VID, location.href).href;
+    let r = null;
+    try {
+      if ("caches" in window){ r = await caches.match(full); if (!r){ const n = await fetch(full); if (n.ok){ try { await (await caches.open(ICACHE)).put(full, n.clone()); } catch(_){} r = n; } } }
+      else { const n = await fetch(full); if (n.ok) r = n; }
+      if (r) updVidURL = URL.createObjectURL(await r.blob());
+    } catch(_){}
+    updVidP = null; return updVidURL;
+  })();
+  return updVidP;
+}
 function updState(){ try { return JSON.parse(sessionStorage.getItem(UPD_KEY) || "{}") || {}; } catch(_){ return {}; } }
 function updSet(o){ try { sessionStorage.setItem(UPD_KEY, JSON.stringify(Object.assign(updState(), o))); } catch(_){} }
 function updReload(){ location.reload(); }
@@ -6864,8 +6882,11 @@ function updOverlay(msg){
   let o = document.querySelector(".updov");
   if (!o){
     o = document.createElement("div"); o.className = "updov";
-    o.innerHTML = `<img src="${UPD_IMG}" alt="" width="200"><b>Updating Mishaling…</b><small id="updmsg">Misha is dancing while the new version arrives. Please keep this screen open.</small>`;
+    o.innerHTML = `<video autoplay loop muted playsinline width="200" ${updVidURL ? `src="${updVidURL}"` : ""}></video><b>Updating Mishaling…</b><small id="updmsg">Misha is dancing while the new version arrives. Please keep this screen open.</small>`;
     document.body.appendChild(o);
+    const v = o.querySelector("video");
+    if (updVidURL) v.play().catch(() => {});
+    else updVidPrep().then(u => { if (u && !v.getAttribute("src")){ v.src = u; v.play().catch(() => {}); } else if (!u) v.src = UPD_VID; });
   }
   if (msg){ const m = o.querySelector("#updmsg"); if (m) m.textContent = msg; }
   return o;
@@ -6908,7 +6929,7 @@ function updateBar(){
   b.innerHTML = `<span>A new version of Mishaling is ready.</span><button>Update</button>`;
   b.querySelector("button").onclick = () => { b.remove(); updSet({ok:1}); updApply(updState().target); };
   document.body.appendChild(b);
-  try { new Image().src = UPD_IMG; } catch(_){}   /* the dance is ready before it is needed */
+  updVidPrep();   /* the dance is ready before it is needed */
 }
 /* after a reload in the middle of an update: keep the dance up until the running version is the new one */
 window.addEventListener("load", () => {
@@ -6921,6 +6942,7 @@ window.addEventListener("load", () => {
 let vAutoDone = {};
 function voicesAuto(){
   setTimeout(checkUpdate, 1500);
+  setTimeout(updVidPrep, 6000);   /* save the update dance on the phone and keep it ready */
   const c = CC; if (vAutoDone[c] || !navigator.onLine || !/^https?:/.test(location.protocol)) return;
   /* wait until the app has settled, then pictures first, then voices, a few at a time */
   vAutoDone[c] = true;
@@ -9869,7 +9891,7 @@ new MutationObserver(stripHostBadges).observe(document.documentElement, {childLi
 new MutationObserver(stripHostBadges).observe(document.body, {childList:true});
 setTimeout(stripHostBadges, 500); setTimeout(stripHostBadges, 2500);
 
-const APP_VERSION = "16.44.1 (December 19, 2026, 5:34 PM EST)";
+const APP_VERSION = "16.45.0 (December 19, 2026, 6:50 PM EST)";
 /* ---------- Full screen in the installed app: hides the phone’s bars after the first tap ---------- */
 function goFull(force){
   if (matchMedia("(display-mode: fullscreen)").matches) return;   /* Android opened it full screen: nothing to do, no message */

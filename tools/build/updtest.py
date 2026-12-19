@@ -29,11 +29,13 @@ with sync_playwright() as p:
     pg.evaluate("()=>{L=null; updateBar(); updateBar();}")
     if len(pg.query_selector_all(".updbar")) != 1: fail("update bar should appear exactly once")
     # 2. one press: dance overlay, stays up, reload only once the saved copy is the new one
-    pg.click(".updbar button"); pg.wait_for_selector(".updov", timeout=3000)
+    pg.wait_for_function("()=>!!updVidURL", timeout=5000)   # the bar already got the dance ready from the phone's store
+    t_click = time.time(); pg.click(".updbar button"); pg.wait_for_selector(".updov", timeout=3000)
     if pg.query_selector(".updbar"): fail("bar still there after the press")
-    img = pg.evaluate("()=>{const i=document.querySelector('.updov img'); return [i.getAttribute('src'), i.complete, i.naturalWidth]}")
-    print("overlay image", img)
-    if img[0] != "img/d4a7ce0f10ac.webp" or not img[2]: fail("dance image missing " + json.dumps(img))
+    pg.wait_for_function("()=>{const v=document.querySelector('.updov video'); return v && v.currentTime > 0.05}", timeout=3000)
+    vid = pg.evaluate("async()=>{const v=document.querySelector('.updov video'); return [v.getAttribute('src').slice(0,5), v.loop, v.muted, !!(await caches.match(new URL(UPD_VID, location.href).href))]}")
+    print("overlay video", vid, "playing %.2f s after the press" % (time.time() - t_click))
+    if vid != ["blob:", True, True, True]: fail("dance video not played from the phone's store " + json.dumps(vid))
     pg.wait_for_function("window.__reloads >= 1", timeout=8000)
     saved_calls = pg.evaluate("()=>window.__calls.filter(c=>c==='saved').length")
     print("saved-copy checks before reload:", saved_calls, "reloads:", pg.evaluate("()=>window.__reloads"))
