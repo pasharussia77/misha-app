@@ -7848,9 +7848,11 @@ function grownSettings(){
       ${fcard("g:copy", "📲", "Copy settings to another phone", copyHTML, "")}
       ${dgroup("Testing", "Tools for checking the app. Not part of normal use.")}
       ${fcard("g:test", "🧪", "Testing tools", testHTML, chip2(testingOn ? "Testing is on" : "Off", testingOn ? "warn" : ""))}
+      <button class="linkcard" id="goPreview"><span aria-hidden="true" style="font-size:22px">🧪</span><span>Try the ChatGPT preview (17.0). A separate test copy: it never changes the real progress. Use the phone’s Back button to come back.</span><span aria-hidden="true">→</span></button>
       <button class="linkcard" id="goDash"><span aria-hidden="true" style="font-size:22px">👨‍👩‍👦</span><span>Learners, progress, daily limits, exercises, family goal, rewards and orders are in the Parent dashboard</span><span aria-hidden="true">→</span></button></div>`;
   $("#back").onclick = home;
   $("#goDash").onclick = () => askPin(() => { resetUI(); parentDash(); }, "Parent dashboard");
+  $("#goPreview").onclick = () => { location.href = "preview/"; };
   wireFolds(app);
   const H = {
     syncCode: {label:"Family code", reveal:true, get: () => (P.sync && P.sync.code) || "", save: v => syncJoin(v)},
@@ -9867,7 +9869,7 @@ new MutationObserver(stripHostBadges).observe(document.documentElement, {childLi
 new MutationObserver(stripHostBadges).observe(document.body, {childList:true});
 setTimeout(stripHostBadges, 500); setTimeout(stripHostBadges, 2500);
 
-const APP_VERSION = "16.43.0 (December 19, 2026, 1:46 PM EST)";
+const APP_VERSION = "16.44.0 (December 19, 2026, 5:05 PM EST)";
 /* ---------- Full screen in the installed app: hides the phone’s bars after the first tap ---------- */
 function goFull(force){
   if (matchMedia("(display-mode: fullscreen)").matches) return;   /* Android opened it full screen: nothing to do, no message */
