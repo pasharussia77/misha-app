@@ -1,4 +1,4 @@
-"""Christmas warm-up 16.40.0: unlocking, a gate before EVERY new lesson, 4 words + 2 sentences by rotation (no repeats in the last 2 warm-ups,
+"""Christmas warm-up 16.40.0: unlocking, a gate before EVERY new lesson, 3 words + 2 sentences (16.41.0) by rotation (no repeats in the last 2 warm-ups,
 at most 1 missed word and 1 missed sentence per warm-up), speaking part, bounded retry."""
 import subprocess,time,json
 from playwright.sync_api import sync_playwright
@@ -48,7 +48,7 @@ with sync_playwright() as p:
         words=lambda g:[k for k in g if k.startswith("w:")]; sents=lambda g:[k for k in g if k.startswith("s:")]
         print(mode,"pool",o["pool"],"gate sizes",[ (len(words(g)),len(sents(g))) for g in G][:4],"...")
         for i,g in enumerate(G):
-            if len(words(g))!=4 or len(sents(g))!=2: fail("%s: gate %d has %d words %d sentences"%(mode,i,len(words(g)),len(sents(g))))
+            if len(words(g))!=3 or len(sents(g))!=2: fail("%s: gate %d has %d words %d sentences"%(mode,i,len(words(g)),len(sents(g))))
             if len(set(g))!=len(g): fail("%s: duplicate inside gate %d"%(mode,i))
             for back in (1,2):
                 if i>=back:
@@ -67,7 +67,16 @@ with sync_playwright() as p:
             hits=[i for i,g in enumerate(G) if o["hardKey"] in g]
             if len(hits)<2: fail("a missed word never came back")
             if any(b-a<2 for a,b in zip(hits,hits[1:])): fail("a missed word came back in two warm-ups in a row")
-        if "speak:recall" not in o["types"][0] or o["types"][0].count("speak:recall")!=6: fail("warm-up speaking part is not 6 say-it items: "+o["types"][0])
+        if "speak:recall" not in o["types"][0] or o["types"][0].count("speak:recall")!=5: fail("warm-up speaking part is not 5 say-it items: "+o["types"][0])
+
+    # 2b. the warm-up log says what was shown, why, and when (16.41.0)
+    lg=pg.evaluate("S.gateLog.slice(-3)")
+    print("log sample",lg[-1])
+    for e in lg:
+        if not (e.get("ck") and e.get("pool") and e.get("seq") and e.get("done") is True and e.get("v")): fail("log entry misses ck/pool/seq/done/v: %s"%list(e))
+        for it in e["items"]:
+            if not (it.get("ru") and it.get("en") and it.get("why")): fail("log item without text or reason: %s"%it)
+        if len(e["items"])!=5: fail("log entry has %d items"%len(e["items"]))
 
     # 3. a warm-up before EVERY new lesson (and not for replays, optional circle, or a lesson already gated)
     r=pg.evaluate("""()=>{

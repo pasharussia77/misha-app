@@ -8456,13 +8456,22 @@ function gateNeeded(u, i){
   return newDay || newCircle;
 }
 /* Warm-up log: what every warm-up showed (the word/sentence, its score at that moment) and whether it was right on the first try, last 40 warm-ups; it travels with the learner's saved state and the report, so the review can be checked later */
-function gateLogStart(words, ss){
+function gateLogStart(words, ss, info){
   try {
+    info = info || {};
     S.gateLog = S.gateLog || [];
-    const e = {d:todayKey(), t:Date.now(), n:learnedWords().length + (COURSE === "xm" ? learnedSentences().length : 0),
-      items:words.map(w => { const st = wordStats(S, w); return {k:"w:" + w.id, sc:st && st.score != null ? Math.round(st.score) : null}; }).concat((ss || []).map(x => ({k:"s:" + x.ru}))), res:{}};
-    S.gateLog.push(e); S.gateLog = S.gateLog.slice(-40); if (L) L.gateLogE = e;
+    const wy = k => (info.why && info.why[k]) || {};
+    const e = {v:APP_VERSION.split(" ")[0], d:todayKey(), t:Date.now(), n:learnedWords().length + (COURSE === "xm" ? learnedSentences().length : 0), course:COURSE,
+      seq:info.seq || null, ck:info.ck || null, pool:info.pool || null, rule:info.rule || "rotation", done:false,
+      items:words.map(w => { const st = wordStats(S, w), k = "w:" + w.id; return {k, ru:plain(w.ru), en:w.en, sc:st && st.score != null ? Math.round(st.score) : null, why:wy(k).why || null, ago:wy(k).ago == null ? null : wy(k).ago}; })
+        .concat((ss || []).map(x => { const k = "s:" + x.ru; return {k, ru:plain(x.ru), en:x.en, why:wy(k).why || null, ago:wy(k).ago == null ? null : wy(k).ago}; })),
+      res:{}, ev:[]};
+    S.gateLog.push(e); S.gateLog = S.gateLog.slice(-60); if (L) L.gateLogE = e;
   } catch(_){}
+}
+/* one line per answer: which item, tap or say, right or wrong on the first try, seconds since the warm-up began */
+function gateLogEv(keys, kind, ok){
+  try { const e = L && L.gateLogE; if (!e) return; keys.forEach(k => e.ev.push({k, a:kind, ok:ok ? 1 : 0, at:Math.round((Date.now() - e.t)/1000)})); e.ev = e.ev.slice(-40); } catch(_){}
 }
 /* Christmas warm-up: the weakest learned WORDS and SENTENCES (lines of the dialogues), heard/built first, then said from memory in the character's own voice */
 /* Christmas warm-up (16.40.0): 4 words + 2 sentences before every new lesson, chosen by ROTATION, not by score.
@@ -8471,7 +8480,7 @@ function gateLogStart(words, ss){
    - Nothing shown in the previous 2 warm-ups comes back (relaxed step by step only when there are too few other items).
    - At most 1 word and 1 sentence that was missed (in a warm-up or a lesson) is brought back, not in the very next warm-up;
      the other places always go to rotating items, so a stubborn miss cannot take over. */
-const XMG_WORDS = 4, XMG_SENTS = 2, XMG_REST = 2;
+const XMG_WORDS = 3, XMG_SENTS = 2, XMG_REST = 2;   /* 16.41.0: 3 words + 2 sentences (was 4 + 2) */
 function xmPick(keyed, need, urgentMax, seq){
   const g = S.xmg, mist = new Set(S.mistakes||[]);
   const last = k => (k in g.shown) ? g.shown[k] : -Infinity;
@@ -8479,9 +8488,9 @@ function xmPick(keyed, need, urgentMax, seq){
   const items = keyed.map((x, i) => ({...x, i}));
   const picked = [];
   const urgent = items.filter(x => (g.miss[x.k] || mist.has(x.k)) && seq - last(x.k) >= 2).sort(byOld).slice(0, urgentMax);
-  urgent.forEach(x => picked.push(x));
+  urgent.forEach(x => { x.why = "missed-return"; x.ago = isFinite(last(x.k)) ? seq - last(x.k) : null; picked.push(x); });
   for (let rest = XMG_REST; rest >= 0 && picked.length < need; rest--){
-    items.filter(x => !picked.includes(x) && seq - last(x.k) > rest).sort(byOld).slice(0, need - picked.length).forEach(x => picked.push(x));
+    items.filter(x => !picked.includes(x) && seq - last(x.k) > rest).sort(byOld).slice(0, need - picked.length).forEach(x => { x.why = !isFinite(last(x.k)) ? "never-shown" : rest < XMG_REST ? "relaxed(" + rest + ")" : "longest-ago"; x.ago = isFinite(last(x.k)) ? seq - last(x.k) : null; picked.push(x); });
   }
   return picked;
 }
@@ -8489,8 +8498,9 @@ function xmGate(next, ck){
   const sents = learnedSentences(), pool = UNIT_IDS.flatMap(u => UNITS[u].sentences || []);
   const g = S.xmg = S.xmg || {n:0, shown:{}, miss:{}}; g.shown = g.shown || {}; g.miss = g.miss || {};
   const seq = g.n + 1;
-  const words = xmPick(learnedWords().map(w => ({k:"w:" + w.id, v:w})), XMG_WORDS, 1, seq).map(x => x.v);
-  const ss = xmPick(sents.map(s => ({k:"s:" + s.ru, v:s})), XMG_SENTS, 1, seq).map(x => x.v);
+  const wPick = xmPick(learnedWords().map(w => ({k:"w:" + w.id, v:w})), XMG_WORDS, 1, seq), sPick = xmPick(sents.map(s => ({k:"s:" + s.ru, v:s})), XMG_SENTS, 1, seq);
+  const words = wPick.map(x => x.v), ss = sPick.map(x => x.v);
+  const why = {}; wPick.concat(sPick).forEach(x => { why[x.k] = {why:x.why, ago:x.ago}; });
   const whoOf = ru => { for (const u of UNIT_IDS){ const l = (UNITS[u].lines || []).find(l => VKEY(l.t) === VKEY(ru)); if (l) return l.who; } return undefined; };
   if (words.length + ss.length < 3){ S.revDay = todayKey(); S.revCirc = (S.revCirc||[]).concat(ck).slice(-200); save(); return next(); }
   g.n = seq; words.forEach(w => { g.shown["w:" + w.id] = seq; }); ss.forEach(s => { g.shown["s:" + s.ru] = seq; });
@@ -8502,7 +8512,7 @@ function xmGate(next, ck){
   const fq = filterQ(q);
   L = Object.assign({level:0, n:0, queue:fq, i:0, total:fq.length, firstTry:0, graded:0, requeued:new Set(), start:Date.now(), storyShown:[], combo:0, pendingCombo:0, reviewShown:true},
     {kind:"practice", practice:"gate", gate:{next, ck}});
-  gateLogStart(words, ss);
+  gateLogStart(words, ss, {ck, why, pool:{w:learnedWords().length, s:sents.length}, seq});
   splash(chip("teach"), "Warm-up first!", `Let’s check your ${words.length ? "words" : "sentences"}${words.length && ss.length ? " and sentences" : ""}. Then your next part opens.`);
 }
 function reviewGate(next, ck){
@@ -8515,7 +8525,7 @@ function reviewGate(next, ck){
   const fq = filterQ(q);
   L = Object.assign({level:0, n:0, queue:fq, i:0, total:fq.length, firstTry:0, graded:0, requeued:new Set(), start:Date.now(), storyShown:[], combo:0, pendingCombo:0, reviewShown:true},
     {kind:"practice", practice:"gate", gate:{next, ck}});
-  gateLogStart(words, []);
+  gateLogStart(words, [], {ck, pool:{w:learnedWords().length}, rule:"weakest-score"});
   splash(chip("teach"), "Warm-up first!", `Let’s check your ${words.length} trickiest words. Then your new lesson opens.`);
 }
 function gateDone(){
@@ -8523,6 +8533,7 @@ function gateDone(){
   S.stats = S.stats || {lessons:0, practice:0, answers:0, correct:0}; S.stats.practice++; S.stats.answers += L.graded; S.stats.correct += L.firstTry;
   S.time = S.time || {}; const tk = todayKey(); S.time[tk] = (S.time[tk]||0) + Math.min(secs, 1800);
   S.revDay = tk; S.revCirc = (S.revCirc||[]).concat(g.ck).slice(-200);
+  if (L.gateLogE){ L.gateLogE.done = true; L.gateLogE.secs = secs; L.gateLogE.acc = acc; }
   if (COURSE === "xm" && S.xmg && L.gateLogE){   /* remember which items were missed on the first try, so one of them can come back soon */
     Object.keys(L.gateLogE.res).forEach(k => { if (/^[ws]:/.test(k)){ if (L.gateLogE.res[k]) delete S.xmg.miss[k]; else S.xmg.miss[k] = S.xmg.n; } });
   }
@@ -8603,7 +8614,7 @@ function feedback(ok, correctText, note, o = {}){
   const mks = mKeys(ex);
   mks.forEach(mk => { memUpdate(mk, ok); S.mistakes = (S.mistakes||[]).filter(k => k!==mk); if (!ok) S.mistakes.unshift(mk); });
   if (mks.length) S.mistakes = S.mistakes.slice(0,30);
-  if (L.gateLogE) mks.forEach(mk => { if (!(mk in L.gateLogE.res)) L.gateLogE.res[mk] = ok ? 1 : 0; });
+  if (L.gateLogE) { mks.forEach(mk => { if (!(mk in L.gateLogE.res)) L.gateLogE.res[mk] = ok ? 1 : 0; }); if (!ex.retry) gateLogEv(mks, "tap", ok); }
   if (ok){
     if (["tilesRu","tilesEn","blank","dictation"].includes(ex.type)) bumpCnt("tiles");
     if (["listen","heard","dictation","lhear"].includes(ex.type)){ bumpCnt("listen"); questProgress("listen", 1); }
@@ -8774,7 +8785,7 @@ const RENDER = {
     let peeked = false;
     const hb = $("#hintBtn"); if (hb) hb.onclick = () => { peeked = true; reveal(true); sfx.pop(); };
     const isWk = ex.wk && ex.wk.id;
-    const grade = ok => { if (graded) return; graded = true; if (isWk && peeked) ok = false; if (ok && ex.l){ S.mastery = S.mastery || {}; S.mastery[ex.l.u] = Math.min(5, (S.mastery[ex.l.u]||0) + 1); } if (!ex.retry){ L.graded++; if (ok) L.firstTry++; } bump(ok); speakKeys(ex).forEach(k => { memUpdate(k, ok); if (L && L.gateLogE && !(("say " + k) in L.gateLogE.res)) L.gateLogE.res["say " + k] = ok ? 1 : 0; }); if (isWk) wkResult(ex, ok); };
+    const grade = ok => { if (graded) return; graded = true; if (isWk && peeked) ok = false; if (ok && ex.l){ S.mastery = S.mastery || {}; S.mastery[ex.l.u] = Math.min(5, (S.mastery[ex.l.u]||0) + 1); } if (!ex.retry){ L.graded++; if (ok) L.firstTry++; } bump(ok); speakKeys(ex).forEach(k => { memUpdate(k, ok); if (L && L.gateLogE && !(("say " + k) in L.gateLogE.res)){ L.gateLogE.res["say " + k] = ok ? 1 : 0; gateLogEv([k], "say", ok); } }); if (isWk) wkResult(ex, ok); };
     if (isWk){ $("#skip").textContent = "I don’t know it"; }
     let raf = null;
     const recUI = on => {
@@ -9822,7 +9833,7 @@ new MutationObserver(stripHostBadges).observe(document.documentElement, {childLi
 new MutationObserver(stripHostBadges).observe(document.body, {childList:true});
 setTimeout(stripHostBadges, 500); setTimeout(stripHostBadges, 2500);
 
-const APP_VERSION = "16.40.1 (December 18, 2026, 8:28 PM EST)";
+const APP_VERSION = "16.41.0 (December 19, 2026, 12:53 PM EST)";
 /* ---------- Full screen in the installed app: hides the phone’s bars after the first tap ---------- */
 function goFull(force){
   if (matchMedia("(display-mode: fullscreen)").matches) return;   /* Android opened it full screen: nothing to do, no message */
