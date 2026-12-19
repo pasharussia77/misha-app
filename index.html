@@ -6727,6 +6727,7 @@ async function azFail(kind, r){
   return new Error(kind + " " + r.status + (b ? " " + b : ""));
 }
 function azExplain(e, kind){
+  if (e && e.name === "ScoreTimeout") return "Checking took too long (slow connection). Tap Try again, or tap Can’t speak now.";
   const m = String(e && e.message || e);
   const st = (m.match(/^(?:stt|tts) (\d{3})/) || [])[1], body = m.replace(/^(?:stt|tts) \d{3}\s*/, "").slice(0, 140);
   const tail = st ? ` (Microsoft error ${st}${body && body !== m ? ": " + body : ""})` : "";
@@ -7051,9 +7052,11 @@ document.addEventListener("visibilitychange", () => {
 });
 window.addEventListener("pagehide", hush);
 /* ---------- Recording (raw sound, so Microsoft can score it) ---------- */
+let MIC_START_MS = 10000, ASSESS_MS = 15000;   /* 16.40.1: nothing waits forever any more */
 async function startRec(){
   wakeOff();
-  const stream = await navigator.mediaDevices.getUserMedia({audio:{channelCount:1, echoCancellation:true, noiseSuppression:true}});
+  const gum = navigator.mediaDevices.getUserMedia({audio:{channelCount:1, echoCancellation:true, noiseSuppression:true}});
+  let tm; const stream = await Promise.race([gum, new Promise((_, rej) => { tm = setTimeout(() => { gum.then(s => s.getTracks().forEach(t => t.stop()), () => {}); rej(Object.assign(new Error("The microphone took too long to start"), {name:"MicTimeout"})); }, MIC_START_MS); })]).finally(() => clearTimeout(tm));
   const ctx = new (window.AudioContext || window.webkitAudioContext)();
   const src = ctx.createMediaStreamSource(stream);
   const proc = ctx.createScriptProcessor(4096, 1, 1);
@@ -7067,7 +7070,7 @@ async function startRec(){
     async stop(){
     liveRec = null;
     proc.disconnect(); src.disconnect(); stream.getTracks().forEach(t => t.stop());
-    const rate = ctx.sampleRate; await ctx.close();
+    const rate = ctx.sampleRate; try { await Promise.race([ctx.close(), new Promise(r => setTimeout(r, 1500))]); } catch(_){}
     const len = chunks.reduce((a,c) => a + c.length, 0), all = new Float32Array(len); let o = 0;
     for (const c of chunks){ all.set(c, o); o += c.length; }
     return toWav16k(all, rate);
@@ -7100,13 +7103,13 @@ function toWav16k(samples, rate){
 }
 
 /* ---------- Microsoft pronunciation assessment (Russian, sound by sound) ---------- */
-async function assess(wav, refText){
+async function assess(wav, refText, signal){
   const cfg = {ReferenceText: plain(refText).replace(/[«»]/g,""), GradingSystem:"HundredMark", Granularity:"Phoneme", Dimension:"Comprehensive", EnableMiscue:true};
   const hdr = btoa(unescape(encodeURIComponent(JSON.stringify(cfg))));
   const sttCall = () => fetch(`https://${S.azRegion}.stt.speech.microsoft.com/speech/recognition/conversation/cognitiveservices/v1?language=${COURSE_LANG[CC]}&format=detailed`, {
     method:"POST",
     headers:{"Ocp-Apim-Subscription-Key":S.azKey, "Content-Type":"audio/wav; codecs=audio/pcm; samplerate=16000", "Accept":"application/json", "Pronunciation-Assessment":hdr},
-    body:wav
+    body:wav, signal
   });
   let r = await sttCall();
   if (r.status === 429){ await new Promise(res => setTimeout(res, 3000)); r = await sttCall(); }   /* short rate limit: one quiet retry */
@@ -8783,10 +8786,11 @@ const RENDER = {
       if (on){ const loop = () => { if (!rec) return; const lv = rec.level ? rec.level() : 0; bars.forEach((b,i) => { const w = 1 - Math.abs(i - 5)/6; b.style.height = (6 + 34*lv*w*(0.6 + Math.random()*0.4)) + "px"; }); raf = requestAnimationFrame(loop); }; loop(); }
       else bars.forEach(b => b.style.height = "6px");
     };
+    let ctl = null;   /* 16.40.1: the pending scoring call of THIS card (cancelled when the card is skipped) */
     const finish = async () => {
       clearTimeout(timer); recUI(false); if (rec) $("#recLbl").textContent = "Checking…";
       if (!rec) return; const r = rec; rec = null;
-      wav = await r.stop(); if (url) URL.revokeObjectURL(url); url = URL.createObjectURL(wav);
+      wav = await r.stop(); if (!btn.isConnected) return; if (url) URL.revokeObjectURL(url); url = URL.createObjectURL(wav);
       $("#playRow").classList.remove("hidden");
       if (!azOn() || !navigator.onLine){
         reveal(hidden || mode==="read");
@@ -8794,8 +8798,10 @@ const RENDER = {
         $("#judge").classList.remove("hidden"); $("#recLbl").textContent = ""; return;
       }
       note.textContent = ""; $("#result").innerHTML = `<div class="spin" aria-label="Checking"></div><p class="note">${MN()} is listening…</p>`;
+      ctl = new AbortController(); let timedOut = false; const killer = setTimeout(() => { timedOut = true; ctl.abort(); }, ASSESS_MS);
       try {
-        const res = await assess(wav, ex.text);
+        const res = await assess(wav, ex.text, ctl.signal); clearTimeout(killer);
+        if (!btn.isConnected) return;   /* the child has moved on: a late answer must never land on another card */
         if (!res.heard){ $("#result").innerHTML = `<p class="note" style="font-weight:800">I couldn’t hear the words. Try again a little closer to the phone.</p>${S.dbg ? `<pre style="text-align:left;white-space:pre-wrap;font-size:11px">${esc(dbgText(res))}</pre>` : ""}`; $("#judgeAz").classList.remove("hidden"); return; }
         tries++; best = Math.max(best, res.score); trackPron(res);
         const ok = res.score >= 60, b = band(res.score);
@@ -8811,6 +8817,12 @@ const RENDER = {
         $("#judgeAz").classList.remove("hidden"); $("#skip").classList.add("hidden"); $("#recLbl").textContent = "";
         if (tries >= 3) $("#againAz").classList.add("hidden");
       } catch(e){
+        clearTimeout(killer); if (!btn.isConnected) return;
+        if (timedOut || (e && e.name === "AbortError" && ctl && ctl.signal.aborted)){
+          if (!timedOut) return;
+          $("#recLbl").textContent = ""; $("#result").innerHTML = `<p class="note" style="font-weight:800">${esc(azExplain({name:"ScoreTimeout"}, "score"))}</p>`;
+          $("#judgeAz").classList.remove("hidden"); $("#nextAz").classList.add("hidden"); $("#againAz").classList.remove("hidden"); return;
+        }
         reveal(hidden); $("#recLbl").textContent = "";
         $("#result").innerHTML = `<p class="note" style="font-weight:800">${esc(azExplain(e, "score"))}</p>`;
         $("#judge").classList.remove("hidden");
@@ -8821,10 +8833,11 @@ const RENDER = {
       $("#result").innerHTML = ""; ["#judge","#judgeAz","#playRow"].forEach(s => $(s).classList.add("hidden"));
       try {
         if (window.speechSynthesis) speechSynthesis.cancel(); stopAudio();
-        rec = await startRec(); recUI(true); sfx.mic(); buzz(20);
+        rec = await startRec(); if (!btn.isConnected){ try { rec.stop(); } catch(_){} rec = null; return; } recUI(true); sfx.mic(); buzz(20);
         note.textContent = ""; timer = setTimeout(finish, 8000);
       } catch(e){
         rec = null;
+        if (e && e.name === "MicTimeout"){ recUI(false); note.textContent = "The microphone is slow to start. Tap it again, or tap “Can’t speak now”."; return; }
         note.textContent = "The microphone isn’t available here. Open this page in the phone’s browser and allow the microphone, or tap “Can’t speak now”.";
       }
     };
@@ -8832,11 +8845,12 @@ const RENDER = {
     window.addEventListener("mishahush", onHush);
     $("#mine").onclick = () => { if (url) playUrl(url); };
     $("#both").onclick = async () => { if (!url) return; await say(ex.text, false, W); const g = sayGen; setTimeout(() => { if (sayGen === g) playUrl(url); }, 250); };
-    const again = () => { $("#recLbl").textContent = "Tap to speak"; $("#result").innerHTML = ""; ["#judge","#judgeAz","#playRow"].forEach(s => $(s).classList.add("hidden")); $("#skip").classList.remove("hidden"); note.textContent = "Tap the microphone and try again."; };
+    const again = () => { $("#nextAz").classList.remove("hidden"); $("#recLbl").textContent = "Tap to speak"; $("#result").innerHTML = ""; ["#judge","#judgeAz","#playRow"].forEach(s => $(s).classList.add("hidden")); $("#skip").classList.remove("hidden"); note.textContent = "Tap the microphone and try again."; };
     $("#again").onclick = again; $("#againAz").onclick = again;
     $("#right").onclick = () => { grade(true); sfx.good(); advance(); };
     $("#nextAz").onclick = () => { grade(best >= 60); advance(); };
     $("#skip").onclick = async () => {
+      if (ctl){ try { ctl.abort(); } catch(_){} }
       if (rec){ const r = rec; rec = null; clearTimeout(timer); await r.stop(); }
       if (isWk){ reveal(true); grade(false); }
       if (W && mode === "recall" && !isWk){ L.xmSkip = true; if (!revealed){ reveal(true); $("#skip").textContent = "Continue"; return; } }   /* a skipped line: show it and say it, then go on (no check mark for this part) */
@@ -9808,7 +9822,7 @@ new MutationObserver(stripHostBadges).observe(document.documentElement, {childLi
 new MutationObserver(stripHostBadges).observe(document.body, {childList:true});
 setTimeout(stripHostBadges, 500); setTimeout(stripHostBadges, 2500);
 
-const APP_VERSION = "16.40.0 (December 18, 2026, 5:18 PM EST)";
+const APP_VERSION = "16.40.1 (December 18, 2026, 8:28 PM EST)";
 /* ---------- Full screen in the installed app: hides the phone’s bars after the first tap ---------- */
 function goFull(force){
   if (matchMedia("(display-mode: fullscreen)").matches) return;   /* Android opened it full screen: nothing to do, no message */
