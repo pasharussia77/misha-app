@@ -8480,30 +8480,53 @@ function gateLogEv(keys, kind, ok){
    - Nothing shown in the previous 2 warm-ups comes back (relaxed step by step only when there are too few other items).
    - At most 1 word and 1 sentence that was missed (in a warm-up or a lesson) is brought back, not in the very next warm-up;
      the other places always go to rotating items, so a stubborn miss cannot take over. */
-const XMG_WORDS = 3, XMG_SENTS = 2, XMG_REST = 2;   /* 16.41.0: 3 words + 2 sentences (was 4 + 2) */
-function xmPick(keyed, need, urgentMax, seq){
+const XMG_WORDS = 2, XMG_SENTS = 2, XMG_REST = 2;   /* 16.42.0: 2 words + 2 sentences (16.40: 4 + 2, 16.41: 3 + 2) */
+/* 16.42.0 helpers. xmStems: the word-stems of a text, so "голодный" and "голодная" count as the same word, "каша" and "кашу" too. */
+function xmStems(text){
+  return new Set(plain(String(text || "")).toLowerCase().replace(/[^а-яёa-záéíóúñü\s-]/g, " ").split(/\s+/).filter(t => t.length >= 3).map(t => t.slice(0, Math.max(3, Math.min(5, t.length - 1)))));
+}
+/* tier 0 = needs a look (never practiced, or the memory estimate says it is fading, or it has had wrong answers lately); tier 1 = known well and practiced recently, rests longer */
+function xmRest(k){
+  const it = (S.mem || {})[k]; if (!it) return 0;
+  try { return recall(it) >= 0.9 && !((S.mistakes || []).includes(k)) && (it.w === 0 || it.r / (it.r + it.w) >= 0.85) ? 1 : 0; } catch(_){ return 0; }
+}
+function xmPick(keyed, need, urgentMax, seq, overlaps){
   const g = S.xmg, mist = new Set(S.mistakes||[]);
   const last = k => (k in g.shown) ? g.shown[k] : -Infinity;
-  const byOld = (a, b) => last(a.k) - last(b.k) || a.i - b.i;
+  const ov = x => overlaps && overlaps(x) ? 1 : 0;
+  const byPref = (a, b) => ov(a) - ov(b) || xmRest(a.k) - xmRest(b.k) || last(a.k) - last(b.k) || a.i - b.i;
   const items = keyed.map((x, i) => ({...x, i}));
   const picked = [];
-  const urgent = items.filter(x => (g.miss[x.k] || mist.has(x.k)) && seq - last(x.k) >= 2).sort(byOld).slice(0, urgentMax);
+  const backed = k => (g.back && g.back[k] != null && seq - g.back[k] < 8);   /* a missed item comes back ONCE, then rotates like the rest */
+  const urgent = items.filter(x => (g.miss[x.k] || mist.has(x.k)) && !backed(x.k) && seq - last(x.k) >= 2).sort(byPref).slice(0, urgentMax);
   urgent.forEach(x => { x.why = "missed-return"; x.ago = isFinite(last(x.k)) ? seq - last(x.k) : null; picked.push(x); });
   for (let rest = XMG_REST; rest >= 0 && picked.length < need; rest--){
-    items.filter(x => !picked.includes(x) && seq - last(x.k) > rest).sort(byOld).slice(0, need - picked.length).forEach(x => { x.why = !isFinite(last(x.k)) ? "never-shown" : rest < XMG_REST ? "relaxed(" + rest + ")" : "longest-ago"; x.ago = isFinite(last(x.k)) ? seq - last(x.k) : null; picked.push(x); });
+    items.filter(x => !picked.includes(x) && seq - last(x.k) > rest).sort(byPref).slice(0, need - picked.length).forEach(x => { x.why = (!isFinite(last(x.k)) ? "never-shown" : rest < XMG_REST ? "relaxed(" + rest + ")" : "longest-ago") + (xmRest(x.k) ? "+rests" : "+needs-review") + (ov(x) ? "+shares-a-word" : ""); x.ago = isFinite(last(x.k)) ? seq - last(x.k) : null; picked.push(x); });
   }
   return picked;
+}
+/* 16.42.0: an item counts as "shown" only when the child really answered it in the warm-up (per item, not per warm-up) */
+function xmMarkShown(k){
+  try {
+    const e = L && L.gateLogE, g = S.xmg; if (!e || !g || COURSE !== "xm" || !e.seq) return;
+    const it = e.items.find(x => x.k === k); if (!it) return;
+    g.shown = g.shown || {}; g.back = g.back || {};
+    g.shown[k] = e.seq; if (it.why && it.why.startsWith("missed-return")) g.back[k] = e.seq;
+  } catch(_){}
 }
 function xmGate(next, ck){
   const sents = learnedSentences(), pool = UNIT_IDS.flatMap(u => UNITS[u].sentences || []);
   const g = S.xmg = S.xmg || {n:0, shown:{}, miss:{}}; g.shown = g.shown || {}; g.miss = g.miss || {};
   const seq = g.n + 1;
-  const wPick = xmPick(learnedWords().map(w => ({k:"w:" + w.id, v:w})), XMG_WORDS, 1, seq), sPick = xmPick(sents.map(s => ({k:"s:" + s.ru, v:s})), XMG_SENTS, 1, seq);
+  g.back = g.back || {};
+  const wPick = xmPick(learnedWords().map(w => ({k:"w:" + w.id, v:w})), XMG_WORDS, 1, seq);
+  const wStems = new Set(); wPick.forEach(x => xmStems(x.v.ru).forEach(t => wStems.add(t)));
+  const sPick = xmPick(sents.map(s => ({k:"s:" + s.ru, v:s})), XMG_SENTS, 1, seq, x => [...xmStems(x.v.ru)].some(t => wStems.has(t)));
   const words = wPick.map(x => x.v), ss = sPick.map(x => x.v);
   const why = {}; wPick.concat(sPick).forEach(x => { why[x.k] = {why:x.why, ago:x.ago}; });
   const whoOf = ru => { for (const u of UNIT_IDS){ const l = (UNITS[u].lines || []).find(l => VKEY(l.t) === VKEY(ru)); if (l) return l.who; } return undefined; };
   if (words.length + ss.length < 3){ S.revDay = todayKey(); S.revCirc = (S.revCirc||[]).concat(ck).slice(-200); save(); return next(); }
-  g.n = seq; words.forEach(w => { g.shown["w:" + w.id] = seq; }); ss.forEach(s => { g.shown["s:" + s.ru] = seq; });
+  g.n = seq;   /* items are marked as shown one by one, when they are answered (xmMarkShown) */
   const all = learnedWords(), wp = all.length > 3 ? all : ALLWORDS, q = [];
   words.forEach((w, i) => q.push({...((i + seq) % 2 ? listenEx(w, wp) : meaningEx(w, wp)), practice:true}));
   ss.forEach((s, i) => q.push({...((i + seq) % 2 ? tilesEnEx(s, pool) : tilesRuEx(s, pool)), who:whoOf(s.ru), practice:true}));
@@ -8535,7 +8558,7 @@ function gateDone(){
   S.revDay = tk; S.revCirc = (S.revCirc||[]).concat(g.ck).slice(-200);
   if (L.gateLogE){ L.gateLogE.done = true; L.gateLogE.secs = secs; L.gateLogE.acc = acc; }
   if (COURSE === "xm" && S.xmg && L.gateLogE){   /* remember which items were missed on the first try, so one of them can come back soon */
-    Object.keys(L.gateLogE.res).forEach(k => { if (/^[ws]:/.test(k)){ if (L.gateLogE.res[k]) delete S.xmg.miss[k]; else S.xmg.miss[k] = S.xmg.n; } });
+    Object.keys(L.gateLogE.res).forEach(k => { if (/^[ws]:/.test(k)){ if (L.gateLogE.res[k]){ delete S.xmg.miss[k]; if (S.xmg.back) delete S.xmg.back[k]; } else if (S.xmg.back && S.xmg.back[k] === L.gateLogE.seq) delete S.xmg.miss[k]; else S.xmg.miss[k] = S.xmg.n; } });
   }
   addStars(stars); questProgress("practice", 1); save();
   L = null; sfx.done(); toast(`Warm-up done! ⭐ +${stars}. Your new lesson is next.`);
@@ -8614,7 +8637,7 @@ function feedback(ok, correctText, note, o = {}){
   const mks = mKeys(ex);
   mks.forEach(mk => { memUpdate(mk, ok); S.mistakes = (S.mistakes||[]).filter(k => k!==mk); if (!ok) S.mistakes.unshift(mk); });
   if (mks.length) S.mistakes = S.mistakes.slice(0,30);
-  if (L.gateLogE) { mks.forEach(mk => { if (!(mk in L.gateLogE.res)) L.gateLogE.res[mk] = ok ? 1 : 0; }); if (!ex.retry) gateLogEv(mks, "tap", ok); }
+  if (L.gateLogE) { mks.forEach(mk => { if (!(mk in L.gateLogE.res)) L.gateLogE.res[mk] = ok ? 1 : 0; }); if (!ex.retry){ gateLogEv(mks, "tap", ok); mks.forEach(xmMarkShown); } }
   if (ok){
     if (["tilesRu","tilesEn","blank","dictation"].includes(ex.type)) bumpCnt("tiles");
     if (["listen","heard","dictation","lhear"].includes(ex.type)){ bumpCnt("listen"); questProgress("listen", 1); }
@@ -8785,7 +8808,7 @@ const RENDER = {
     let peeked = false;
     const hb = $("#hintBtn"); if (hb) hb.onclick = () => { peeked = true; reveal(true); sfx.pop(); };
     const isWk = ex.wk && ex.wk.id;
-    const grade = ok => { if (graded) return; graded = true; if (isWk && peeked) ok = false; if (ok && ex.l){ S.mastery = S.mastery || {}; S.mastery[ex.l.u] = Math.min(5, (S.mastery[ex.l.u]||0) + 1); } if (!ex.retry){ L.graded++; if (ok) L.firstTry++; } bump(ok); speakKeys(ex).forEach(k => { memUpdate(k, ok); if (L && L.gateLogE && !(("say " + k) in L.gateLogE.res)){ L.gateLogE.res["say " + k] = ok ? 1 : 0; gateLogEv([k], "say", ok); } }); if (isWk) wkResult(ex, ok); };
+    const grade = ok => { if (graded) return; graded = true; if (isWk && peeked) ok = false; if (ok && ex.l){ S.mastery = S.mastery || {}; S.mastery[ex.l.u] = Math.min(5, (S.mastery[ex.l.u]||0) + 1); } if (!ex.retry){ L.graded++; if (ok) L.firstTry++; } bump(ok); speakKeys(ex).forEach(k => { memUpdate(k, ok); if (L && L.gateLogE && !(("say " + k) in L.gateLogE.res)){ L.gateLogE.res["say " + k] = ok ? 1 : 0; gateLogEv([k], "say", ok); xmMarkShown(k); } }); if (isWk) wkResult(ex, ok); };
     if (isWk){ $("#skip").textContent = "I don’t know it"; }
     let raf = null;
     const recUI = on => {
@@ -9833,7 +9856,7 @@ new MutationObserver(stripHostBadges).observe(document.documentElement, {childLi
 new MutationObserver(stripHostBadges).observe(document.body, {childList:true});
 setTimeout(stripHostBadges, 500); setTimeout(stripHostBadges, 2500);
 
-const APP_VERSION = "16.41.0 (December 19, 2026, 12:53 PM EST)";
+const APP_VERSION = "16.42.0 (December 19, 2026, 1:28 PM EST)";
 /* ---------- Full screen in the installed app: hides the phone’s bars after the first tap ---------- */
 function goFull(force){
   if (matchMedia("(display-mode: fullscreen)").matches) return;   /* Android opened it full screen: nothing to do, no message */

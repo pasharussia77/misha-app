@@ -1,4 +1,4 @@
-"""Christmas warm-up 16.40.0: unlocking, a gate before EVERY new lesson, 3 words + 2 sentences (16.41.0) by rotation (no repeats in the last 2 warm-ups,
+"""Christmas warm-up 16.40.0: unlocking, a gate before EVERY new lesson, 2 words + 2 sentences (16.42.0) by rotation (no repeats in the last 2 warm-ups,
 at most 1 missed word and 1 missed sentence per warm-up), speaking part, bounded retry."""
 import subprocess,time,json
 from playwright.sync_api import sync_playwright
@@ -39,7 +39,8 @@ with sync_playwright() as p:
         out.gates.push(keys);
         const types=L.queue.map(q=>q.type+(q.mode?':'+q.mode:''));
         (out.types=out.types||[]).push(types.join(','));
-        keys.forEach(k=>{ e.res[k]= (mode==='miss' && k===hardKey) ? 0 : 1 });
+        keys.forEach(k=>{ e.res[k]= (mode==='miss' && k===hardKey) ? 0 : 1; xmMarkShown(k) });
+        (out.whys=out.whys||[]).push(e.items.map(x=>x.k+'|'+x.why)); (out.ovl=out.ovl||[]).push(e.items.filter(x=>x.k[0]=='s').some(x=>e.items.filter(y=>y.k[0]=='w').some(y=>[...xmStems(x.ru)].some(t=>xmStems(y.ru).has(t)))));
         gateDone();
       }
       out.hardKey=hardKey; return out}"""
@@ -48,7 +49,7 @@ with sync_playwright() as p:
         words=lambda g:[k for k in g if k.startswith("w:")]; sents=lambda g:[k for k in g if k.startswith("s:")]
         print(mode,"pool",o["pool"],"gate sizes",[ (len(words(g)),len(sents(g))) for g in G][:4],"...")
         for i,g in enumerate(G):
-            if len(words(g))!=3 or len(sents(g))!=2: fail("%s: gate %d has %d words %d sentences"%(mode,i,len(words(g)),len(sents(g))))
+            if len(words(g))!=2 or len(sents(g))!=2: fail("%s: gate %d has %d words %d sentences"%(mode,i,len(words(g)),len(sents(g))))
             if len(set(g))!=len(g): fail("%s: duplicate inside gate %d"%(mode,i))
             for back in (1,2):
                 if i>=back:
@@ -60,14 +61,19 @@ with sync_playwright() as p:
         for g in G:
             for k in g: cnt[k]=cnt.get(k,0)+1
         dw=len([k for k in cnt if k.startswith("w:")]); mx=max(v for k,v in cnt.items() if k!=o["hardKey"]) if mode=="miss" else max(cnt.values())
+        print(mode,"gates where a sentence shares a word with a chosen word:",sum(o["ovl"]),"of",len(o["ovl"]))
+        if sum(o["ovl"])>len(o["ovl"])*0.25: fail("%s: too many sentences repeat a chosen word"%mode)
         print(mode,"distinct words",dw,"of",o["pool"][0],"distinct sentences",len([k for k in cnt if k.startswith('s:')]),"of",o["pool"][1],"max appearances",mx,"hard word",cnt.get(o["hardKey"]))
         if dw<min(o["pool"][0],12): fail("%s: only %d distinct words in 14 warm-ups"%(mode,dw))
         if mx>6: fail("%s: one item appeared %d times in 14 warm-ups"%(mode,mx))
         if mode=="miss":
+            back=[i for i,w in enumerate(o["whys"]) if any(x.startswith(o["hardKey"]+"|missed-return") for x in w)]
+            print("missed word returned as a miss-return in gates",back)
+            if len(back)>2: fail("a missed word returned as urgent more than once per 8 warm-ups: %s"%back)
             hits=[i for i,g in enumerate(G) if o["hardKey"] in g]
             if len(hits)<2: fail("a missed word never came back")
             if any(b-a<2 for a,b in zip(hits,hits[1:])): fail("a missed word came back in two warm-ups in a row")
-        if "speak:recall" not in o["types"][0] or o["types"][0].count("speak:recall")!=5: fail("warm-up speaking part is not 5 say-it items: "+o["types"][0])
+        if "speak:recall" not in o["types"][0] or o["types"][0].count("speak:recall")!=4: fail("warm-up speaking part is not 4 say-it items: "+o["types"][0])
 
     # 2b. the warm-up log says what was shown, why, and when (16.41.0)
     lg=pg.evaluate("S.gateLog.slice(-3)")
@@ -76,7 +82,27 @@ with sync_playwright() as p:
         if not (e.get("ck") and e.get("pool") and e.get("seq") and e.get("done") is True and e.get("v")): fail("log entry misses ck/pool/seq/done/v: %s"%list(e))
         for it in e["items"]:
             if not (it.get("ru") and it.get("en") and it.get("why")): fail("log item without text or reason: %s"%it)
-        if len(e["items"])!=5: fail("log entry has %d items"%len(e["items"]))
+        if len(e["items"])!=4: fail("log entry has %d items"%len(e["items"]))
+
+    # 2c. per-item marking, easy items rest, soft no-overlap
+    r=pg.evaluate("""()=>{
+      S.unlockAll=false; S.mistakes=[]; S.xmg=null; S.revCirc=[]; S.mem={};
+      UNIT_IDS.slice(0,3).forEach(u=>{D(u).splice(0,5,1,3,3,0,0); UNITS[u].sentences.forEach(s=>{S.mem['s:'+s.ru]={r:3,w:0,t:Date.now()}})});
+      const out={}; const ws=learnedWords();
+      /* unfinished: answer only the first item, then leave */
+      xmGate(()=>{}, 'u1'); const first=L.gateLogE.items[0].k; xmMarkShown(first); const planned=L.gateLogE.items.map(x=>x.k);
+      out.shownAfterQuit=Object.keys(S.xmg.shown); out.first=first; out.planned=planned; L=null;
+      /* easy rests: one word known very well and practiced now, one fading */
+      S.xmg=null; S.mem={}; ws.forEach(w=>{S.mem['w:'+w.id]={r:30,w:0,t:Date.now()}}); UNIT_IDS.slice(0,3).forEach(u=>{UNITS[u].sentences.forEach(s=>{S.mem['s:'+s.ru]={r:3,w:0,t:Date.now()}})});
+      S.mem['w:'+ws[3].id]={r:2,w:1,t:Date.now()-12*864e5}; S.mem['w:'+ws[5].id]={r:1,w:1,t:Date.now()-9*864e5};
+      xmGate(()=>{}, 'u2'); out.weakFirst=L.gateLogE.items.filter(x=>x.k[0]=='w').map(x=>x.k); out.expect=['w:'+ws[3].id,'w:'+ws[5].id]; L=null;
+      /* a word and a sentence that share a word: the sentence is avoided when there is another choice */
+      S.xmg=null; S.mem={}; S.mistakes=[]; UNIT_IDS.slice(0,3).forEach(u=>{UNITS[u].sentences.forEach(s=>{S.mem['s:'+s.ru]={r:3,w:0,t:Date.now()}})}); xmGate(()=>{}, 'u3'); const e=L.gateLogE; out.ovl=e.items.filter(x=>x.k[0]=='s').filter(x=>e.items.filter(y=>y[0]=='w').length>=0 && e.items.filter(y=>y.k[0]=='w').some(y=>[...xmStems(x.ru)].some(t=>xmStems(y.ru).has(t)))).length; L=null;
+      return out}""")
+    print("2c",r)
+    if r["shownAfterQuit"]!=[r["first"]]: fail("an unfinished warm-up marked items it never reached: %s"%r["shownAfterQuit"])
+    if sorted(r["weakFirst"])!=sorted(r["expect"]): fail("fading items were not chosen before well-known ones: %s vs %s"%(r["weakFirst"],r["expect"]))
+    if r["ovl"]: fail("a sentence shares a word with a chosen word although alternatives exist")
 
     # 3. a warm-up before EVERY new lesson (and not for replays, optional circle, or a lesson already gated)
     r=pg.evaluate("""()=>{
