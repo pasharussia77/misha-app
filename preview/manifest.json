@@ -1,7 +1,7 @@
 {
   "name": "Mishaling Preview",
   "short_name": "Preview",
-  "description": "Test copy of Mishaling 17 (ChatGPT preview). Not the real app.",
+  "description": "Test copy of Mishaling 17 (ChatGPT preview 2). Not the real app.",
   "start_url": "./",
   "scope": "./",
   "display": "fullscreen",

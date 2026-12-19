@@ -1,5 +1,5 @@
-/* Offline shell v125. Keep one previous app shell and all user media. */
-const CACHE="misha-preview-v1",VCACHE="mishaling-voices-v2",ICACHE="mishaling-img-v1";
+/* Offline shell v130. Keep one previous app shell and all user media. */
+const CACHE="misha-preview-v2",VCACHE="mishaling-voices-v2",ICACHE="mishaling-img-v1";
 const path=s=>new URL(s,self.registration.scope).href;
 const shell=path("./index.html"),root=path("./");
 async function checkedPage(response){
