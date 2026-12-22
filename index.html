@@ -6948,7 +6948,7 @@ function voicesAuto(){
   vAutoDone[c] = true;
   setTimeout(() => { const go = () => imgsDownload().then(() => voicesDownload(c)); window.requestIdleCallback ? requestIdleCallback(go, {timeout:5000}) : go(); }, 15000);
 }
-/* The phone's speaker/Bluetooth goes to sleep between sounds and fades the first word in slowly, which cut off short words ("а", "э"). While a lesson is open a barely-there signal (-64 dB) keeps the output awake, and the first word waits a moment after it starts. */
+/* The phone's speaker/Bluetooth goes to sleep between sounds and fades the first word in slowly, which cut off short words ("а", "э"). While a lesson is open an inaudible signal (1 step, at half the sample rate) keeps the output awake, and the first word waits a moment after it starts. */
 let wakeCtx = null, wakeSrc = null, wakeSince = 0;
 function wakeOn(){
   try {
@@ -6959,7 +6959,7 @@ function wakeOn(){
     if (wakeCtx.state === "suspended") wakeCtx.resume();
     if (wakeSrc) return;
     const sr = wakeCtx.sampleRate, buf = wakeCtx.createBuffer(1, sr, sr), d = buf.getChannelData(0);
-    for (let i = 0; i < sr; i++) d[i] = (Math.random() * 2 - 1) * 0.0006;
+    for (let i = 0; i < sr; i++) d[i] = (i & 1 ? 1 : -1) * 0.0000306;   /* 16.46.1: the smallest possible signal (1 step of 16-bit sound) at a pitch too high to hear; the -64 dB hiss was audible */
     wakeSrc = wakeCtx.createBufferSource(); wakeSrc.buffer = buf; wakeSrc.loop = true; wakeSrc.connect(wakeCtx.destination); wakeSrc.start(); wakeSince = performance.now();
   } catch(_){}
 }
@@ -9891,7 +9891,7 @@ new MutationObserver(stripHostBadges).observe(document.documentElement, {childLi
 new MutationObserver(stripHostBadges).observe(document.body, {childList:true});
 setTimeout(stripHostBadges, 500); setTimeout(stripHostBadges, 2500);
 
-const APP_VERSION = "16.46.0 (December 21, 2026, 10:22 PM EST)";
+const APP_VERSION = "16.46.1 (December 22, 2026, 12:25 AM EST)";
 /* ---------- Full screen in the installed app: hides the phone’s bars after the first tap ---------- */
 function goFull(force){
   if (matchMedia("(display-mode: fullscreen)").matches) return;   /* Android opened it full screen: nothing to do, no message */

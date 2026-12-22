@@ -7155,7 +7155,7 @@ function wakeOn(){
     if (wakeCtx.state === "suspended") wakeCtx.resume();
     if (wakeSrc) return;
     const sr = wakeCtx.sampleRate, buf = wakeCtx.createBuffer(1, sr, sr), d = buf.getChannelData(0);
-    for (let i = 0; i < sr; i++) d[i] = (Math.random() * 2 - 1) * 0.0006;
+    for (let i = 0; i < sr; i++) d[i] = (i & 1 ? 1 : -1) * 0.0000306;   /* inaudible: the smallest possible signal, at a pitch too high to hear (16.46.1) */
     wakeSrc = wakeCtx.createBufferSource(); wakeSrc.buffer = buf; wakeSrc.loop = true; wakeSrc.connect(wakeCtx.destination); wakeSrc.start(); wakeSince = performance.now();
   } catch(_){}
 }
@@ -10163,7 +10163,7 @@ new MutationObserver(stripHostBadges).observe(document.documentElement, {childLi
 new MutationObserver(stripHostBadges).observe(document.body, {childList:true});
 setTimeout(stripHostBadges, 500); setTimeout(stripHostBadges, 2500);
 
-const APP_VERSION = "17.0.0-preview.3 + Claude fixes 1";
+const APP_VERSION = "17.0.0-preview.3 + Claude fixes 2";
 /* ---------- Full screen in the installed app: hides the phone’s bars after the first tap ---------- */
 function goFull(force){
   if (matchMedia("(display-mode: fullscreen)").matches) return;   /* Android opened it full screen: nothing to do, no message */
@@ -27912,6 +27912,9 @@ Object.assign(PATH_DATA.ru[2], {
   yesno: [["Да, хочу́.","Yes, I do.","7d0376fef03e","teacher"],["Нет, спаси́бо.","No, thank you.","c8e3d51d0c7d","teacher"]],
   end: [["Вот чай!","Here’s the tea!","c8fce3f98986","misha"],["Нет? А я хочу́ чай!","No? Well, I want tea!","19853afef023","misha"]]
 });
+/* Story preview, Unit 3: start where the story starts, and ask a question the lines lead to (Galina, Dec 22) */
+PATH_DATA.ru[2].preview.unshift(["Приве́т, Ми́ша! Что это?","Hi, Misha! What is this?","1f16c675e902","tima"]);
+PATH_DATA.ru[2].hook.question = "Misha wants an apple. He grabs something round from the basket. What do you think it is?";
 const WPIC17 = {};
 function wpic17(id){
   if (!(CONTENT + id in WPIC17)){ let p = ""; for (const u of UNIT_IDS){ const w = (UNITS[u].words||[]).find(x => x.id === id); if (w){ p = w.pic || ""; break; } } WPIC17[CONTENT + id] = p; }
