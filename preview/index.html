@@ -1125,6 +1125,7 @@ body.xmode .prompt,body.xmode .body>.sub{text-shadow:0 0 5px #FBF3E4,0 0 5px #FB
 .nx [hidden]{display:none!important}
 .nx .nxears .nxface img.chip{width:84px}
 .nx .nxtwo img.wp{margin:0 auto!important;display:block}
+.line .av img.chip.tima{width:40px;animation:none}.nx .nxears .nxface img.chip.tima{width:70px}
 </style>
 <script>
 /* While Android's bars slide in and out the window resizes many times a second. The page used to re-lay itself out on every
@@ -6916,7 +6917,7 @@ const AV = {
   misha: () => liveMisha(),
   mama: () => chip("happy-sitting","mama"),
   papa: () => chip("neutral","papa"),
-  tima: () => "🦔",
+  tima: () => `<img class="chip tima" src="../img/27bde3829f6e.webp" alt="Tima the hedgehog">`,
   teacher: () => "🧑‍🏫"
 };
 let WHO = {misha:"Ми́ша", mama:"Ма́ма", papa:"Па́па", tima:"Ти́ма", teacher:"Учи́тель"};
@@ -10163,7 +10164,7 @@ new MutationObserver(stripHostBadges).observe(document.documentElement, {childLi
 new MutationObserver(stripHostBadges).observe(document.body, {childList:true});
 setTimeout(stripHostBadges, 500); setTimeout(stripHostBadges, 2500);
 
-const APP_VERSION = "17.0.0-preview.3 + Claude fixes 2";
+const APP_VERSION = "17.0.0-preview.3 + Claude fixes 3";
 /* ---------- Full screen in the installed app: hides the phone’s bars after the first tap ---------- */
 function goFull(force){
   if (matchMedia("(display-mode: fullscreen)").matches) return;   /* Android opened it full screen: nothing to do, no message */
@@ -27997,7 +27998,8 @@ function gap17(ex){
 /* ---- circles 4 and 9: our word bank. Tap a word to place it, tap it again to send it back ---- */
 const bare17 = w => w.replace(/[^\p{L}\p{M}-]/gu, "");
 buildLine17 = function(ex){
-  const retell = ex.kind === "retell", line = ex.line, p = pack17(CU);
+  const p = pack17(CU); if (ex.kind === "retell" && p.change && ex.line && ex.line[2] !== p.change[2]){ ex.line = p.change; ex.bank = null; }
+  const retell = ex.kind === "retell", line = ex.line;
   const names = /^(Ми́ша|Ти́ма|Misha|Tima|Lena|А́ня|Ana)$/;
   const need = line[0].split(/\s+/).map(bare17).filter(Boolean).map(w => names.test(w) ? w : w.toLowerCase());
   if (!ex.bank){
@@ -28044,12 +28046,13 @@ function ears17(ex){
 }
 /* ---- circle 7: Yesterday's Story ---- */
 function past17(ex){
-  const p = pack17(CU), t = p.tale;
+  const p = pack17(CU), t = p.tale; if (p.past) ex.lines = p.past;   /* a lesson saved before an update keeps old lines: always use the current ones */
   screen17("Yesterday’s Story", `<p class="nxhead">Remember this ${t ? "from " + t.from : "scene"}?</p><p class="sub">Listen carefully. Next time, one thing will be different!</p><div class="story">${ex.lines.map((l,i) => talk17(l, i, "show")).join("")}</div>`);
   wire17(ex.lines); storyButton("What’s different?", next);
 }
 function change17(ex){
-  const p = pack17(CU), t = p.tale, opts = t ? opts17(t.o) : opts17([ex.choices[0], ...ex.choices.slice(1).filter(x => x !== ex.lines[0][1])]);
+  const p0 = pack17(CU); if (p0.change && p0.past) ex.lines = [p0.past[0], p0.change];
+  const p = p0, t = p.tale, opts = t ? opts17(t.o) : opts17([ex.choices[0], ...ex.choices.slice(1).filter(x => x !== ex.lines[0][1])]);
   screen17("What changed?", `<div class="nxtwo"><div><b class="t">BEFORE</b>${t ? wpic17(t.before) : ""}<div class="ru">${esc(p.past[1][0])}</div></div><div><b class="t">NOW</b><div style="font-size:44px;height:${t ? 64 : 50}px">❓</div><div class="sub" style="margin:6px 0 0">Listen to Misha</div></div></div>
     <div class="story">${ex.lines.map((l,i) => talk17(l, i, "none")).join("")}</div>${options17(opts)}`, checkFooter());
   wire17(ex.lines); choice(opts, o => o.ok, () => esc(opts.find(o => o.ok).t));
