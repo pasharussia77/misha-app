@@ -7870,11 +7870,9 @@ function grownSettings(){
       ${fcard("g:copy", "📲", "Copy settings to another phone", copyHTML, "")}
       ${dgroup("Testing", "Tools for checking the app. Not part of normal use.")}
       ${fcard("g:test", "🧪", "Testing tools", testHTML, chip2(testingOn ? "Testing is on" : "Off", testingOn ? "warn" : ""))}
-      <button class="linkcard" id="goPreview"><span aria-hidden="true" style="font-size:22px">🧪</span><span>Try the ChatGPT preview (17.0). A separate test copy: it never changes the real progress. Use the phone’s Back button to come back.</span><span aria-hidden="true">→</span></button>
       <button class="linkcard" id="goDash"><span aria-hidden="true" style="font-size:22px">👨‍👩‍👦</span><span>Learners, progress, daily limits, exercises, family goal, rewards and orders are in the Parent dashboard</span><span aria-hidden="true">→</span></button></div>`;
   $("#back").onclick = home;
   $("#goDash").onclick = () => askPin(() => { resetUI(); parentDash(); }, "Parent dashboard");
-  $("#goPreview").onclick = () => { location.href = "preview/"; };
   wireFolds(app);
   const H = {
     syncCode: {label:"Family code", reveal:true, get: () => (P.sync && P.sync.code) || "", save: v => syncJoin(v)},
@@ -9376,12 +9374,14 @@ function whoScreen(){
         <button class="pcard" id="addP"><span class="av" style="width:78px;height:78px;font-size:40px;background:var(--chip);color:var(--primary)">＋</span><span>Add learner</span><small>New child</small></button>
       </div>
       <div style="margin-top:22px"><button class="btn ghost" id="parentBtn" style="position:relative">👨‍👩‍👦 Parent dashboard${wsUnseen() ? `<i class="dot" style="position:absolute;top:6px;right:10px"></i>` : ""}</button></div>
+      <div style="margin-top:12px"><button class="btn ghost" id="goPreview">🧪 Switch to the ChatGPT version</button><p class="sub" style="text-align:center;margin:8px 0 0">Test version. Practice there doesn’t count here.</p></div>
     </div>`;
   app.querySelectorAll("[data-id]").forEach(b => b.onclick = () => switchTo(b.dataset.id));
   app.querySelectorAll("[data-ct]").forEach(b => b.onclick = () => { const [id, c] = b.dataset.ct.split(":"); const p = P.profiles.find(x => x.id===id); if (!p) return;
     p.course = c; saveP(); if (id===P.current){ save(); COURSE = c; useCourse(c); S = withAz(loadS(id, c)); } sfx.pop(); whoScreen(); toast(`${p.name}: ${COURSE_FLAGS[c]} ${COURSE_NAMES[c]}`); });
   $("#addP").onclick = () => editLearner(null);
   $("#parentBtn").onclick = parentGate;
+  $("#goPreview").onclick = () => { save(); location.href = "preview/"; };
 }
 function editLearner(id, back){
   const p = id ? P.profiles.find(x => x.id===id) : null;
@@ -9891,7 +9891,7 @@ new MutationObserver(stripHostBadges).observe(document.documentElement, {childLi
 new MutationObserver(stripHostBadges).observe(document.body, {childList:true});
 setTimeout(stripHostBadges, 500); setTimeout(stripHostBadges, 2500);
 
-const APP_VERSION = "16.45.0 (December 19, 2026, 6:50 PM EST)";
+const APP_VERSION = "16.46.0 (December 21, 2026, 10:22 PM EST)";
 /* ---------- Full screen in the installed app: hides the phone’s bars after the first tap ---------- */
 function goFull(force){
   if (matchMedia("(display-mode: fullscreen)").matches) return;   /* Android opened it full screen: nothing to do, no message */
