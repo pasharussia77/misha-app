@@ -1071,6 +1071,60 @@ body.xmode .prompt,body.xmode .body>.sub{text-shadow:0 0 5px #FBF3E4,0 0 5px #FB
 .pathLesson summary{cursor:pointer;font-weight:700;padding:12px}
 .pathLesson form{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px}
 .pathLesson h2{font-size:22px;line-height:1.28}
+.peekCast{display:flex;align-items:center;justify-content:center;gap:18px;margin:10px auto 14px}
+.peekFace{display:grid;justify-items:center;gap:4px;font-weight:700}
+.peekFace>span{display:grid;place-items:center;font-size:46px;width:76px;height:76px;border-radius:50%;background:#fff0cf}
+.peekFace img,.peekFace .chip{width:70px;height:70px;object-fit:contain}
+#peekAnswers .option17{text-align:left;padding-inline:18px}
+#peekStatus{min-height:1.5em}
+#peekWords .bubble17{text-align:left}
+/* ---- 17 preview, polished by Claude: the new routines use the app's own look ---- */
+.pathLesson{width:100%;max-width:none;margin:0;text-align:left;padding:0 0 20px}
+.pathLesson .tag{position:static;display:block;width:max-content;margin:2px 0 8px;font-size:13px}
+.pathLesson h2{font-family:var(--font-head);font-size:23px;margin:10px 0 12px;line-height:1.25}
+.pathLesson p{margin:6px 0 12px}
+.pathLesson .option17,.pathLesson .piece17,.pathLesson #input17{background:var(--surface);color:var(--ink);border:2px solid var(--line);border-bottom-width:5px;border-radius:18px;font:800 19px/1.3 var(--font-body)}
+.pathLesson .option17{text-align:center;min-height:60px;margin:0 0 12px}
+.pathLesson .bubble17{background:var(--surface);color:var(--ink);border:2px solid var(--line);border-radius:18px;text-align:left}
+.pathLesson .bubble17>button{border:0;background:var(--primary);border-radius:12px;padding:8px 10px;margin-right:6px;font-size:18px}
+.pathLesson small{color:var(--muted)}
+.nx{display:grid;gap:14px}
+.nx .nxpic{width:100%;border-radius:20px;border:2px solid var(--line);display:block}
+.nx .nxhead{font-family:var(--font-head);font-weight:700;font-size:21px;margin:0;line-height:1.25}
+.nx .sub{margin:0}
+.nx .story{gap:8px}
+.nx .line .bub{min-height:44px;font-family:inherit;color:var(--ink)}
+.nx .line.on .bub{border-color:var(--primary);background:var(--chip)}
+.nx .line .av{width:44px;height:44px}
+.nx .nxdots{letter-spacing:.25em;color:var(--muted);font-weight:800}
+.nx .opts{gap:10px}
+.nx .opts .wp,.nx .nxsay .wp{width:44px;height:44px;object-fit:contain}
+.nx .opt.row{flex-direction:row;justify-content:center;gap:10px;padding:8px 12px;min-height:60px}
+.nx .nxbig{width:120px;height:96px;margin:0 auto;display:grid;place-items:center}
+.nx .nxbig .wp{max-width:120px;height:96px;object-fit:contain}
+.nx .nxgap{font-size:30px;font-weight:800;text-align:center}
+.nx .nxgap i{display:inline-block;min-width:84px;border-bottom:3px solid var(--primary);color:var(--primary);font-style:normal}
+.nx .nxears{display:flex;align-items:center;justify-content:center;gap:16px}
+.nx .nxears .nxface{width:92px;height:92px;border-radius:50%;background:var(--chip);display:grid;place-items:center;font-size:56px;overflow:hidden;flex:none}
+.nx .nxears .nxface img{width:86px}
+.nx .nxears .nxwho{font-weight:800;text-align:center;margin-top:4px}
+.nx .nxtwo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.nx .nxtwo>div{background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:10px;text-align:center}
+.nx .nxtwo b.t{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+.nx .nxtwo .wp{width:64px;height:64px;object-fit:contain}
+.nx .nxtwo .ru{font-weight:800;font-size:18px;margin-top:6px}
+.nx .nxmic{display:grid;justify-items:center;gap:8px;padding-top:6px}
+.nx .nxsay{display:grid;gap:8px}
+.nx .nxsay button{appearance:none;font:inherit;color:var(--ink);cursor:pointer;display:flex;align-items:center;gap:10px;text-align:left;background:var(--surface);border:2px solid var(--line);border-bottom-width:4px;border-radius:16px;padding:6px 12px;min-height:54px}
+.nx .nxsay b{font-size:18px}.nx .nxsay small{display:block;margin:0}
+.nx .nxlbl{font-size:14px;font-weight:800;color:var(--muted);margin:0}
+.nxlink{appearance:none;border:0;background:none;color:var(--primary);font:800 15px var(--font-body);padding:8px;cursor:pointer;justify-self:center}
+.nx img.wp{margin:0!important;flex:none}
+.nx .nxbig .wp{width:96px;height:96px}
+.nx .opt.row{justify-content:flex-start;padding:8px 16px}
+.nx [hidden]{display:none!important}
+.nx .nxears .nxface img.chip{width:84px}
+.nx .nxtwo img.wp{margin:0 auto!important;display:block}
 </style>
 <script>
 /* While Android's bars slide in and out the window resizes many times a second. The page used to re-lay itself out on every
@@ -8753,7 +8807,13 @@ function startLesson(level, u=CU){
   noteLesson(u, level);
   setUnit(u);
   const n = Math.min(D(u)[level], LEVELS[level].lessons-1);
-  const r = resumeFor(`u${u}:${level}:${n}`); if (r) return restoreLesson(r, {level, n, unit:u});
+  const r = resumeFor(`u${u}:${level}:${n}`); if (r) {
+    if(COURSE!=='xm' && level===0 && r.q.some(x=>['preview','gist'].includes(x.kind))){
+      r.q=nineBuild(0,0);r.i=0;r.firstTry=r.graded=r.combo=r.maxCombo=0;
+    }
+    if(COURSE!=='xm' && level===6 && !r.q.slice(0,r.i).some(x=>x.kind==='remember'))addStoryPayoff(r.q,u);
+    return restoreLesson(r, {level, n, unit:u});
+  }
   let q = buildLesson(level, n);
   if (COURSE==="xm" ? level > 0 && level < 3 : level===3 || level===5){
     const have = new Set(q.map(mKey).filter(Boolean));
@@ -9283,8 +9343,9 @@ function finishLesson(){
   const un = L.unit || 1, dd = D(un);
   const wasDone = isP ? true : isA ? (S.alpha||0) > L.n : dd[lv] >= LEVELS[lv].lessons;
   if (!wasDone){ if (isA) S.alpha = Math.max(S.alpha||0, L.n+1); else dd[lv] = Math.min(LEVELS[lv].lessons, dd[lv]+1); }
+  const isTeaser=COURSE!=="xm" && !isP && !isA && lv===0;
   const famBefore = familyStatus().total;
-  addStars(stars);
+  if(!isTeaser)addStars(stars);
   const t = todayKey(); let newDay = false, sInfo = {};
   if (S.lastDay !== t){
     newDay = true;
@@ -9322,6 +9383,7 @@ function finishLesson(){
   const goalHit = todayMin(S) >= (S.goalMin||10) && S.goalDay !== todayKey();
   if (goalHit) S.goalDay = todayKey();
   save();
+  if(isTeaser)return previewEnd(un);
   const levelDone = !wasDone && (isA ? true : dd[lv] >= LEVELS[lv].lessons);
   const unitDone = isA ? (!wasDone && alphaDone()) : (curLevelU(un)===-1 && levelDone && !LEVELS[lv].opt);
   const flawless = L.graded > 0 && L.firstTry===L.graded;
@@ -10101,7 +10163,7 @@ new MutationObserver(stripHostBadges).observe(document.documentElement, {childLi
 new MutationObserver(stripHostBadges).observe(document.body, {childList:true});
 setTimeout(stripHostBadges, 500); setTimeout(stripHostBadges, 2500);
 
-const APP_VERSION = "17.0.0-preview.2";
+const APP_VERSION = "17.0.0-preview.3 + Claude fixes 1";
 /* ---------- Full screen in the installed app: hides the phone’s bars after the first tap ---------- */
 function goFull(force){
   if (matchMedia("(display-mode: fullscreen)").matches) return;   /* Android opened it full screen: nothing to do, no message */
@@ -15804,6 +15866,12 @@ const PATH_DATA={
      "Hi! My name is Misha. What’s your name?",
      "b751a3f12269",
      "misha"
+    ],
+    [
+     "Меня́ зову́т Ти́ма.",
+     "My name is Tima.",
+     "7ff2cf114689",
+     "tima"
     ]
    ],
    "ears": [
@@ -15825,7 +15893,26 @@ const PATH_DATA={
      "aa42df9edbe8",
      "papa"
     ]
-   ]
+   ],
+   "hook": {
+    "title": "👋 A new friend",
+    "setup": "Misha meets a hedgehog. Listen for the name the hedgehog gives him.",
+    "question": "Who will Misha introduce first?",
+    "options": [
+     "👨 Dad",
+     "👩 Mom",
+     "👧 His sister"
+    ],
+    "answer": 1,
+    "goal": "Learn how to say hello and introduce someone.",
+    "result": "Misha introduces Mom first. Dad joins them later.",
+    "proof": [
+     "Это ма́ма.",
+     "This is Mom.",
+     "b2a2f09bffb7",
+     "misha"
+    ]
+   }
   },
   {
    "task": "Identify the mystery object",
@@ -15970,6 +16057,12 @@ const PATH_DATA={
      "Hi, Misha! What is this?",
      "1f16c675e902",
      "tima"
+    ],
+    [
+     "Это дом.",
+     "This is a house.",
+     "211197210282",
+     "misha"
     ]
    ],
    "ears": [
@@ -15991,7 +16084,26 @@ const PATH_DATA={
      "4353d7b1143b",
      "papa"
     ]
-   ]
+   ],
+   "hook": {
+    "title": "🏠 A closer look",
+    "setup": "Tima has figured out what the building is. Now he spots an animal.",
+    "question": "Which animal will Misha name?",
+    "options": [
+     "🐈 A cat",
+     "🐇 A rabbit",
+     "🐕 A dog"
+    ],
+    "answer": 2,
+    "goal": "Listen for the difference between asking about a thing and asking about someone.",
+    "result": "Misha says it’s a dog. Tima still wants to know if it’s a cat!",
+    "proof": [
+     "Это соба́ка.",
+     "This is a dog.",
+     "1edb22fc52ab",
+     "misha"
+    ]
+   }
   },
   {
    "task": "Order a snack",
@@ -16126,15 +16238,21 @@ const PATH_DATA={
    ],
    "preview": [
     [
-     "Приве́т, Ми́ша! Что это?",
-     "Hi, Misha! What is this?",
-     "1f16c675e902",
-     "tima"
-    ],
-    [
      "Это хлеб и сыр. Ты хо́чешь сок?",
      "This is bread and cheese. Do you want juice?",
      "6580fb3da934",
+     "misha"
+    ],
+    [
+     "Нет, спаси́бо. Я хочу́ чай.",
+     "No, thank you. I want tea.",
+     "beaa4a867349",
+     "tima"
+    ],
+    [
+     "Я хочу́ я́блоко!",
+     "I want an apple!",
+     "e7ced5f5be92",
      "misha"
     ]
    ],
@@ -16177,7 +16295,26 @@ const PATH_DATA={
      "137d971dc262",
      "papa"
     ]
-   ]
+   ],
+   "hook": {
+    "title": "🍎 Snack mix-up",
+    "setup": "The friends are picking snacks. Misha reaches for something round.",
+    "question": "What does Misha mistake for an apple?",
+    "options": [
+     "⚽ A ball",
+     "🍅 A tomato",
+     "🍊 An orange"
+    ],
+    "answer": 0,
+    "goal": "Learn the snack words so you can catch Tima’s warning.",
+    "result": "Tima spots the mix-up. Misha found a ball instead of an apple!",
+    "proof": [
+     "Ми́ша, это не я́блоко! Это мяч!",
+     "Misha, this is not an apple! This is a ball!",
+     "8ca1562914d9",
+     "tima"
+    ]
+   }
   },
   {
    "task": "Introduce a relative",
@@ -16312,16 +16449,22 @@ const PATH_DATA={
    ],
    "preview": [
     [
-     "Ми́ша, что это?",
-     "Misha, what is this?",
-     "61e3f43c5049",
+     "А это твой брат?",
+     "And is this your brother?",
+     "626a29f8f967",
      "tima"
     ],
     [
-     "Это моя семья́! Вот мой па́па и моя ма́ма.",
-     "This is my family! Here are my dad and my mom.",
-     "5bd1e3a458e8",
+     "Да, это мой брат. А это моя сестра́.",
+     "Yes, this is my brother. And this is my sister.",
+     "d6f984382179",
      "misha"
+    ],
+    [
+     "Кто это? Это твой па́па?",
+     "Who is this? Is this your dad?",
+     "4cbc095bddbc",
+     "tima"
     ]
    ],
    "ears": [
@@ -16343,7 +16486,26 @@ const PATH_DATA={
      "ff652e7aeb0e",
      "papa"
     ]
-   ]
+   ],
+   "hook": {
+    "title": "🖼️ Who’s who?",
+    "setup": "Tima is trying to name everyone in Misha’s family. Listen for his next guess.",
+    "question": "Who is Tima really looking at?",
+    "options": [
+     "👨 Dad",
+     "👴 Grandpa",
+     "👵 Grandma"
+    ],
+    "answer": 2,
+    "goal": "Learn the family words so you can solve the mix-up.",
+    "result": "Tima guessed Dad. Misha tells him it’s Grandma!",
+    "proof": [
+     "Нет! Это моя ба́бушка!",
+     "No! This is my grandma!",
+     "2f61e56bfd63",
+     "misha"
+    ]
+   }
   },
   {
    "task": "Identify the little animal",
@@ -16478,15 +16640,21 @@ const PATH_DATA={
    ],
    "preview": [
     [
-     "Это лиса́.",
-     "This is a fox.",
-     "29e6d4533520",
-     "misha"
-    ],
-    [
      "Лиса́ ма́ленькая!",
      "The fox is small!",
      "a110213e6281",
+     "tima"
+    ],
+    [
+     "А это за́яц.",
+     "And this is a hare.",
+     "845744e9b4cc",
+     "misha"
+    ],
+    [
+     "Ой! Кто это? Это медве́дь?!",
+     "Oh! Who is this? Is this a bear?!",
+     "c905760b6104",
      "tima"
     ]
    ],
@@ -16509,7 +16677,26 @@ const PATH_DATA={
      "1c5d0be1a715",
      "papa"
     ]
-   ]
+   ],
+   "hook": {
+    "title": "🐾 Something big",
+    "setup": "After two little animals, Tima spots something much bigger. He sounds nervous.",
+    "question": "Who just showed up?",
+    "options": [
+     "🧑 Misha’s brother",
+     "🐻 A bear",
+     "🐺 A wolf"
+    ],
+    "answer": 0,
+    "goal": "Listen for animal names and words that describe size.",
+    "result": "That big shape is Misha’s brother. No wonder Tima was surprised!",
+    "proof": [
+     "Нет! Это не медве́дь. Это мой брат!",
+     "No! This is not a bear. This is my brother!",
+     "1aa99a4bfbfd",
+     "misha"
+    ]
+   }
   },
   {
    "task": "Locate the phone",
@@ -16654,6 +16841,12 @@ const PATH_DATA={
      "Is your phone in the bag?",
      "49a2bbe3a09b",
      "tima"
+    ],
+    [
+     "Нет, в су́мке я́блоко и кни́га.",
+     "No, there’s an apple and a book in the bag.",
+     "1d4ac4c2b3e2",
+     "misha"
     ]
    ],
    "past": [
@@ -16695,7 +16888,26 @@ const PATH_DATA={
      "d76447bfa349",
      "papa"
     ]
-   ]
+   ],
+   "hook": {
+    "title": "📱 The missing phone",
+    "setup": "Misha can’t find his phone. Tima starts by checking a bag.",
+    "question": "Who will Tima find along with the phone?",
+    "options": [
+     "🐶 The dog",
+     "🐈 The cat",
+     "👩 Mom"
+    ],
+    "answer": 1,
+    "goal": "Learn how to ask where something is and follow the search.",
+    "result": "Tima finds both the phone and the cat!",
+    "proof": [
+     "Ми́ша, вот твой телефо́н! И кот!",
+     "Misha, here is your phone! And the cat!",
+     "3aaa216df504",
+     "tima"
+    ]
+   }
   },
   {
    "task": "Check in with a friend",
@@ -16830,16 +17042,16 @@ const PATH_DATA={
    ],
    "preview": [
     [
-     "До́брое у́тро, Ми́ша!",
-     "Good morning, Misha!",
-     "ad1b03e096e5",
-     "mama"
+     "Приве́т, Ти́ма! Как дела́?",
+     "Hi, Tima! How are you?",
+     "125109f95c07",
+     "misha"
     ],
     [
-     "До́брое у́тро, ма́ма!",
-     "Good morning, Mom!",
-     "8815003da634",
-     "misha"
+     "Пло́хо…",
+     "Bad…",
+     "be0269e136b7",
+     "tima"
     ]
    ],
    "ears": [
@@ -16861,7 +17073,26 @@ const PATH_DATA={
      "165db0566187",
      "papa"
     ]
-   ]
+   ],
+   "hook": {
+    "title": "💭 A rough morning",
+    "setup": "Misha checks in with Tima. Listen to the way Tima answers.",
+    "question": "What will Misha offer to cheer him up?",
+    "options": [
+     "🧃 Some juice",
+     "🧸 A toy",
+     "🍎 An apple"
+    ],
+    "answer": 2,
+    "goal": "Learn how to ask how someone feels and listen for Tima’s mood to change.",
+    "result": "Misha offers an apple. A few bites later, Tima feels great.",
+    "proof": [
+     "Ой! Хо́чешь я́блоко?",
+     "Oh! Do you want an apple?",
+     "6b9b4b19b34d",
+     "misha"
+    ]
+   }
   },
   {
    "task": "Pick a pretend age",
@@ -17027,7 +17258,26 @@ const PATH_DATA={
      "41fcb8c8e886",
      "papa"
     ]
-   ]
+   ],
+   "hook": {
+    "title": "🎂 Counting candles",
+    "setup": "Misha counts to tell Tima his age. Now it’s Tima’s turn.",
+    "question": "How old do you think Tima is?",
+    "options": [
+     "5️⃣ Five",
+     "6️⃣ Six",
+     "7️⃣ Seven"
+    ],
+    "answer": 1,
+    "goal": "Learn the numbers so you can compare their ages.",
+    "result": "Misha is five and Tima is six. Tima is one year older.",
+    "proof": [
+     "А мне шесть лет.",
+     "And I’m six.",
+     "33929495c15e",
+     "tima"
+    ]
+   }
   },
   {
    "task": "Describe the ball",
@@ -17162,15 +17412,21 @@ const PATH_DATA={
    ],
    "preview": [
     [
-     "Ми́ша, вот твоя семья́!",
-     "Misha, here is your family!",
-     "6729c1869905",
-     "tima"
-    ],
-    [
      "Ой! Па́па не зелёный!",
      "Oh! Dad isn’t green!",
      "ea23ee715deb",
+     "misha"
+    ],
+    [
+     "Па́па зелёный, ма́ма кра́сная, а ба́бушка си́няя!",
+     "Dad is green, Mom is red, and Grandma is blue!",
+     "9fc682f9cda2",
+     "tima"
+    ],
+    [
+     "Ба́бушка не си́няя! Како́го цве́та моя ба́бушка?",
+     "Grandma isn’t blue! What color is my grandma?",
+     "883d3be35f6c",
      "misha"
     ]
    ],
@@ -17213,7 +17469,26 @@ const PATH_DATA={
      "d99a47149a64",
      "papa"
     ]
-   ]
+   ],
+   "hook": {
+    "title": "🎨 A colorful family",
+    "setup": "Tima’s version of Misha’s family has some surprising colors. Misha objects to Grandma’s color.",
+    "question": "What color will Tima try next for Grandma?",
+    "options": [
+     "🟢 Green",
+     "🟣 Purple",
+     "🟠 Orange"
+    ],
+    "answer": 2,
+    "goal": "Learn the color words so you can follow the corrections.",
+    "result": "Tima tries orange. That’s Misha’s color too!",
+    "proof": [
+     "Ора́нжевая?",
+     "Orange?",
+     "2622312beb6a",
+     "tima"
+    ]
+   }
   },
   {
    "task": "Plan a fun afternoon",
@@ -17358,6 +17633,12 @@ const PATH_DATA={
      "No. I like drawing. And you?",
      "7cce4302fe8e",
      "tima"
+    ],
+    [
+     "Я люблю́ игра́ть в футбо́л.",
+     "I love playing soccer.",
+     "4b1806345322",
+     "misha"
     ]
    ],
    "ears": [
@@ -17379,7 +17660,26 @@ const PATH_DATA={
      "709c8827b5e2",
      "papa"
     ]
-   ]
+   ],
+   "hook": {
+    "title": "⚽ Finding common ground",
+    "setup": "Misha and Tima have very different ideas about soccer. One more question might change things.",
+    "question": "What will they both enjoy?",
+    "options": [
+     "📺 Cartoons",
+     "🎲 Board games",
+     "📚 Reading"
+    ],
+    "answer": 0,
+    "goal": "Listen for how each friend says what he likes.",
+    "result": "They disagree about soccer, but they both love cartoons.",
+    "proof": [
+     "Да, о́чень люблю́!",
+     "Yes, I love them!",
+     "e6b68cf7e542",
+     "misha"
+    ]
+   }
   },
   {
    "task": "Pack for school",
@@ -17524,6 +17824,12 @@ const PATH_DATA={
      "A pencil? I have a pen.",
      "763cdf8773cc",
      "tima"
+    ],
+    [
+     "Спаси́бо, Ти́ма! А у тебя́ есть тетра́дь?",
+     "Thanks, Tima! And do you have a notebook?",
+     "95cae31d1746",
+     "misha"
     ]
    ],
    "ears": [
@@ -17545,7 +17851,26 @@ const PATH_DATA={
      "d291bfb13ed0",
      "papa"
     ]
-   ]
+   ],
+   "hook": {
+    "title": "✏️ The pencil hunt",
+    "setup": "Misha needs a pencil. Tima can lend him other supplies, but the pencil is still missing.",
+    "question": "Where will Mom find it?",
+    "options": [
+     "🪑 Under a chair",
+     "🎒 In the backpack",
+     "📚 Inside a book"
+    ],
+    "answer": 1,
+    "goal": "Learn the school supplies so you can follow Mom’s clue.",
+    "result": "The pencil was in Misha’s backpack all along.",
+    "proof": [
+     "Твой каранда́ш здесь, в су́мке!",
+     "Your pencil is here, in the bag!",
+     "6e599d6c06ce",
+     "mama"
+    ]
+   }
   },
   {
    "task": "Tell a pen pal where you live",
@@ -17690,6 +18015,12 @@ const PATH_DATA={
      "My grandma lives in Russia.",
      "8d2c004742c1",
      "misha"
+    ],
+    [
+     "В Росси́и? А ты?",
+     "In Russia? And you?",
+     "9346f17cbd69",
+     "tima"
     ]
    ],
    "past": [
@@ -17731,7 +18062,26 @@ const PATH_DATA={
      "e42c06cd7ee4",
      "papa"
     ]
-   ]
+   ],
+   "hook": {
+    "title": "🌎 A long-distance hello",
+    "setup": "Tima is curious about where Misha’s family lives. Someone is about to call.",
+    "question": "Who will be on the phone?",
+    "options": [
+     "👵 Grandma",
+     "👨 Dad",
+     "👩 Mom"
+    ],
+    "answer": 0,
+    "goal": "Listen for country names and the languages the friends speak.",
+    "result": "Grandma calls, and Tima even gets to say hello.",
+    "proof": [
+     "Ой, ба́бушка звони́т! Приве́т, ба́бушка! Как дела́?",
+     "Oh, Grandma is calling! Hi, Grandma! How are you?",
+     "a9f8410b979d",
+     "misha"
+    ]
+   }
   },
   {
    "task": "Send a voice update",
@@ -17876,6 +18226,18 @@ const PATH_DATA={
      "I’m sleeping.",
      "7d14e6bb1fe9",
      "misha"
+    ],
+    [
+     "Ты спишь? Сейча́с?",
+     "You’re sleeping? Now?",
+     "3f58599093db",
+     "tima"
+    ],
+    [
+     "Да. Споко́йной но́чи!",
+     "Yes. Good night!",
+     "475ae610cfe4",
+     "misha"
     ]
    ],
    "ears": [
@@ -17897,7 +18259,26 @@ const PATH_DATA={
      "76510e6c574c",
      "papa"
     ]
-   ]
+   ],
+   "hook": {
+    "title": "😴 Wide awake",
+    "setup": "Misha says he’s asleep, but he’s still talking. One word will make him change his tune.",
+    "question": "What gets Misha’s attention?",
+    "options": [
+     "🍰 Cake",
+     "⚽ Soccer",
+     "🎸 Music"
+    ],
+    "answer": 1,
+    "goal": "Learn the action words so you can tell what everyone is doing.",
+    "result": "As soon as Misha hears about soccer, he wants to watch too!",
+    "proof": [
+     "Футбо́л? Я не сплю! Я то́же смотрю́!",
+     "Soccer? I’m not sleeping! I’m watching too!",
+     "3d854104fa2a",
+     "misha"
+    ]
+   }
   },
   {
    "task": "Set the calendar",
@@ -18042,6 +18423,12 @@ const PATH_DATA={
      "Today is Friday.",
      "43183f9ab650",
      "tima"
+    ],
+    [
+     "Пя́тница? А за́втра суббо́та? Отли́чно!",
+     "Friday? So tomorrow is Saturday? Great!",
+     "ec770bf97444",
+     "misha"
     ]
    ],
    "ears": [
@@ -18063,7 +18450,26 @@ const PATH_DATA={
      "0cacdbdc9841",
      "papa"
     ]
-   ]
+   ],
+   "hook": {
+    "title": "📅 Almost the weekend",
+    "setup": "Tima thinks it’s Friday. The friends are making weekend plans, but Mom has news.",
+    "question": "What day is it really?",
+    "options": [
+     "📆 Friday",
+     "📆 Saturday",
+     "📆 Thursday"
+    ],
+    "answer": 2,
+    "goal": "Learn the days of the week to see how close the weekend is.",
+    "result": "It’s only Thursday. The friends are a day ahead!",
+    "proof": [
+     "Ми́ша, Ти́ма! Сего́дня не пя́тница. Сего́дня четве́рг!",
+     "Misha, Tima! Today isn’t Friday. Today is Thursday!",
+     "ab3b78e4e625",
+     "mama"
+    ]
+   }
   },
   {
    "task": "Give a weather report",
@@ -18208,6 +18614,12 @@ const PATH_DATA={
      "It’s cold. It’s snowing!",
      "1d913f93cab4",
      "tima"
+    ],
+    [
+     "Снег? Отли́чно! Я люблю́ снег!",
+     "Snow? Great! I love snow!",
+     "31ac33ca49ad",
+     "misha"
     ]
    ],
    "past": [
@@ -18249,7 +18661,26 @@ const PATH_DATA={
      "c75319f50b11",
      "papa"
     ]
-   ]
+   ],
+   "hook": {
+    "title": "❄️ A snowy surprise",
+    "setup": "Snow is falling. Misha is excited, but Mom wonders how he feels outside.",
+    "question": "How will Misha say he feels?",
+    "options": [
+     "🥵 Hot",
+     "🥶 Cold",
+     "😴 Sleepy"
+    ],
+    "answer": 0,
+    "goal": "Learn how to describe the weather and how you feel.",
+    "result": "Even with snow falling, Misha says he’s hot!",
+    "proof": [
+     "Нет, ма́ма! Мне жа́рко!",
+     "No, Mom! I’m hot!",
+     "f2c7e60245b9",
+     "misha"
+    ]
+   }
   },
   {
    "task": "Help a friend get dressed",
@@ -18384,15 +18815,21 @@ const PATH_DATA={
    ],
    "preview": [
     [
-     "Ми́ша, сего́дня хо́лодно. Наде́нь ша́пку!",
-     "Misha, it’s cold today. Put on your hat!",
-     "0f2f5a738ce4",
-     "mama"
-    ],
-    [
      "Ма́ма, где моя ша́пка?",
      "Mom, where’s my hat?",
      "9b7b9f0fbe24",
+     "misha"
+    ],
+    [
+     "Твоя ша́пка на столе́.",
+     "Your hat is on the table.",
+     "ae1609fe92ca",
+     "mama"
+    ],
+    [
+     "Это не моя ша́пка! Моя ша́пка кра́сная.",
+     "That’s not my hat! My hat is red.",
+     "de21ae31b358",
      "misha"
     ]
    ],
@@ -18415,7 +18852,26 @@ const PATH_DATA={
      "c11eac26b8b9",
      "papa"
     ]
-   ]
+   ],
+   "hook": {
+    "title": "🧢 The wrong hat?",
+    "setup": "Mom tells Misha where to look. He finds a hat, but he doesn’t recognize it.",
+    "question": "Why doesn’t it look familiar?",
+    "options": [
+     "👨 It belongs to Dad",
+     "🎨 Someone painted it",
+     "✨ It’s new"
+    ],
+    "answer": 2,
+    "goal": "Learn the clothing words so you can follow Mom’s explanation.",
+    "result": "It really is Misha’s hat. It’s a new one!",
+    "proof": [
+     "Это твоя но́вая ша́пка.",
+     "It’s your new hat.",
+     "22ac6d8bcd88",
+     "mama"
+    ]
+   }
   },
   {
    "task": "Tell the doctor what hurts",
@@ -18581,7 +19037,26 @@ const PATH_DATA={
      "91d917de90e1",
      "papa"
     ]
-   ]
+   ],
+   "hook": {
+    "title": "🩺 Mom has a theory",
+    "setup": "Misha tells Mom where it hurts. She immediately thinks of something that’s missing.",
+    "question": "What will Mom ask about?",
+    "options": [
+     "🍰 A cake",
+     "🍎 An apple",
+     "🥛 A glass of milk"
+    ],
+    "answer": 0,
+    "goal": "Learn how to say what hurts and listen for Mom’s first clue.",
+    "result": "Mom asks about the missing cake. That might explain the tummy ache!",
+    "proof": [
+     "Живо́т? А где торт?",
+     "Your tummy? And where’s the cake?",
+     "f4f3af309a11",
+     "mama"
+    ]
+   }
   },
   {
    "task": "Find the cat",
@@ -18726,6 +19201,12 @@ const PATH_DATA={
      "Is Tima in the kitchen?",
      "f77f875a580d",
      "mama"
+    ],
+    [
+     "Нет, на ку́хне кот.",
+     "No, the cat’s in the kitchen.",
+     "eed221cf826b",
+     "misha"
     ]
    ],
    "past": [
@@ -18767,7 +19248,26 @@ const PATH_DATA={
      "0081ac859580",
      "papa"
     ]
-   ]
+   ],
+   "hook": {
+    "title": "🔍 Where’s Tima?",
+    "setup": "Misha is looking all over the house. The kitchen has the wrong visitor.",
+    "question": "Where is Tima hiding?",
+    "options": [
+     "🛋️ On the couch",
+     "🚪 In the closet",
+     "🛏️ Under the bed"
+    ],
+    "answer": 1,
+    "goal": "Learn the places in a home so you can follow the search.",
+    "result": "Misha finds Tima in the closet with his clothes!",
+    "proof": [
+     "В шкафу́? Моя ку́ртка, ша́пка... и Ти́ма!",
+     "In the closet? My jacket, my hat… and Tima!",
+     "5e276f1f5892",
+     "misha"
+    ]
+   }
   },
   {
    "task": "Choose a meal",
@@ -18912,6 +19412,12 @@ const PATH_DATA={
      "Oatmeal for breakfast.",
      "0db2ac016be5",
      "mama"
+    ],
+    [
+     "Ка́ша? Ой... А блины́?",
+     "Oatmeal? Oh… What about pancakes?",
+     "3abd40dd233d",
+     "misha"
     ]
    ],
    "ears": [
@@ -18933,7 +19439,26 @@ const PATH_DATA={
      "15e040d5f7ba",
      "papa"
     ]
-   ]
+   ],
+   "hook": {
+    "title": "🥣 A breakfast wish",
+    "setup": "Misha would rather have pancakes. Mom already has a plan for them.",
+    "question": "When will Mom serve pancakes?",
+    "options": [
+     "☀️ At lunch",
+     "🌅 Tomorrow morning",
+     "🌙 At dinner"
+    ],
+    "answer": 2,
+    "goal": "Learn the meal words so you can tell how long Misha has to wait.",
+    "result": "Mom saves the pancakes for dinner. Misha can hardly wait!",
+    "proof": [
+     "Блины́ на у́жин.",
+     "Pancakes are for dinner.",
+     "3d68f871fba3",
+     "mama"
+    ]
+   }
   },
   {
    "task": "Join a team",
@@ -19068,15 +19593,21 @@ const PATH_DATA={
    ],
    "preview": [
     [
-     "Ти́ма, ты уме́ешь ката́ться на конька́х?",
-     "Tima, can you skate?",
-     "94b62e68d0d2",
+     "А я уме́ю игра́ть в ша́хматы.",
+     "And I can play chess.",
+     "db5186f148e3",
+     "tima"
+    ],
+    [
+     "В ша́хматы? Это не спорт!",
+     "Chess? That’s not a sport!",
+     "115036bf05b7",
      "misha"
     ],
     [
-     "Нет. А ты?",
-     "No. Can you?",
-     "57cb5122fe3d",
+     "Это спорт!",
+     "It is a sport!",
+     "894c5859fc8a",
      "tima"
     ]
    ],
@@ -19099,7 +19630,26 @@ const PATH_DATA={
      "b1dd4a05edb3",
      "papa"
     ]
-   ]
+   ],
+   "hook": {
+    "title": "♟️ A friendly argument",
+    "setup": "Tima and Misha disagree about whether chess is a sport. They need a plan for today.",
+    "question": "What will they play first?",
+    "options": [
+     "🏒 Hockey",
+     "♟️ Chess",
+     "⚽ Soccer"
+    ],
+    "answer": 1,
+    "goal": "Learn how the friends talk about games they can play.",
+    "result": "They settle on chess today and hockey tomorrow.",
+    "proof": [
+     "Хорошо́! Сего́дня ша́хматы, а за́втра хокке́й!",
+     "OK! Chess today, and hockey tomorrow!",
+     "191b40544838",
+     "misha"
+    ]
+   }
   },
   {
    "task": "Plan a concert",
@@ -19244,6 +19794,12 @@ const PATH_DATA={
      "A concert? I can’t sing.",
      "c7c61a4f0634",
      "tima"
+    ],
+    [
+     "Я игра́ю на гита́ре, а ты игра́ешь на пиани́но.",
+     "I play the guitar, and you play the piano.",
+     "863e805c9ddd",
+     "misha"
     ]
    ],
    "past": [
@@ -19285,7 +19841,26 @@ const PATH_DATA={
      "a4e81022b3a2",
      "papa"
     ]
-   ]
+   ],
+   "hook": {
+    "title": "🎶 The missing singer",
+    "setup": "The concert is today. The friends have the instruments covered, but they still need a singer.",
+    "question": "Who will sing?",
+    "options": [
+     "🎸 Misha",
+     "🎹 Tima",
+     "🎤 Mom"
+    ],
+    "answer": 2,
+    "goal": "Learn the music words so you can follow who does what.",
+    "result": "Mom volunteers to sing her own song.",
+    "proof": [
+     "Я пою́. Э́то моя́ пе́сня.",
+     "I sing. This is my song.",
+     "8c2ad84d150f",
+     "mama"
+    ]
+   }
   },
   {
    "task": "Return a lost book",
@@ -19451,7 +20026,26 @@ const PATH_DATA={
      "3541c053b460",
      "papa"
     ]
-   ]
+   ],
+   "hook": {
+    "title": "🎒 Lost and found",
+    "setup": "Misha finds a backpack. Listen to what Tima says when Misha asks about it.",
+    "question": "Whose backpack is it?",
+    "options": [
+     "👨 Dad’s",
+     "👩 Mom’s",
+     "🦔 Tima’s"
+    ],
+    "answer": 0,
+    "goal": "Listen for how people ask who owns something.",
+    "result": "Dad recognizes his backpack right away.",
+    "proof": [
+     "Да, э́то мой рюкза́к.",
+     "Yes, this is my backpack.",
+     "b45f3237677a",
+     "papa"
+    ]
+   }
   },
   {
    "task": "Arrange a meeting",
@@ -19596,6 +20190,12 @@ const PATH_DATA={
      "I’m at the store.",
      "933c3bc165e6",
      "mama"
+    ],
+    [
+     "А па́па? Где па́па?",
+     "And Dad? Where is Dad?",
+     "ff4099e250ae",
+     "misha"
     ]
    ],
    "ears": [
@@ -19617,7 +20217,26 @@ const PATH_DATA={
      "94d5685acc79",
      "papa"
     ]
-   ]
+   ],
+   "hook": {
+    "title": "🍰 A call about cake",
+    "setup": "Misha is tracking down everyone in town. Someone is about to mention cake.",
+    "question": "Where is the person eating cake?",
+    "options": [
+     "🏛️ At a museum",
+     "☕ At a café",
+     "🛒 At the store"
+    ],
+    "answer": 1,
+    "goal": "Learn the places around town so you can follow each call.",
+    "result": "Tima is enjoying cake at the café.",
+    "proof": [
+     "Ми́ша, я в кафе́. Я ем торт!",
+     "Misha, I’m at the café. I’m eating cake!",
+     "b9bbb9d74b0b",
+     "tima"
+    ]
+   }
   },
   {
    "task": "Choose a destination",
@@ -19762,6 +20381,12 @@ const PATH_DATA={
      "I’m going to the store. And you?",
      "a0f6c69dd10d",
      "tima"
+    ],
+    [
+     "Я иду́ на стадио́н. Па́па там.",
+     "I’m going to the stadium. Dad is there.",
+     "496f1d5596ee",
+     "misha"
     ]
    ],
    "past": [
@@ -19803,7 +20428,26 @@ const PATH_DATA={
      "4d63805d07a5",
      "papa"
     ]
-   ]
+   ],
+   "hook": {
+    "title": "🚌 A change of plans",
+    "setup": "The friends are headed to different places. Tima is about to change his mind.",
+    "question": "How will Tima get to the stadium?",
+    "options": [
+     "🚌 By bus",
+     "🚶 On foot",
+     "🚲 By bike"
+    ],
+    "answer": 0,
+    "goal": "Listen for where the friends are going and how they’ll get there.",
+    "result": "Tima decides to take the bus to the stadium with Misha.",
+    "proof": [
+     "Нет, на авто́бусе.",
+     "No, I’m taking the bus.",
+     "fc74d8db08d7",
+     "tima"
+    ]
+   }
   },
   {
    "task": "Start a hobby club",
@@ -19969,7 +20613,26 @@ const PATH_DATA={
      "677559d254d3",
      "papa"
     ]
-   ]
+   ],
+   "hook": {
+    "title": "📷 A surprising hobby",
+    "setup": "Tima loves taking pictures. Now Misha wants to show off his collection.",
+    "question": "What does Misha collect?",
+    "options": [
+     "🪙 Coins",
+     "🪨 Rocks",
+     "✉️ Stamps"
+    ],
+    "answer": 1,
+    "goal": "Learn how to talk about hobbies and collections.",
+    "result": "Misha collects rocks. Tima isn’t sure that even counts as a hobby!",
+    "proof": [
+     "Отли́чно! А я собира́ю ка́мни.",
+     "Great! And I collect rocks.",
+     "b498da907557",
+     "misha"
+    ]
+   }
   },
   {
    "task": "Tell a story about Dad",
@@ -20104,15 +20767,15 @@ const PATH_DATA={
    ],
    "preview": [
     [
-     "Ми́ша, где ты был вчера́?",
-     "Misha, where were you yesterday?",
-     "ea0708324ad7",
+     "А Ти́ма?",
+     "And Tima?",
+     "8264d4edcc10",
      "mama"
     ],
     [
-     "Я был до́ма. Я чита́л.",
-     "I was at home. I read.",
-     "983777651585",
+     "Ти́ма гуля́л в па́рке.",
+     "Tima went for a walk in the park.",
+     "785cf89bc0e9",
      "misha"
     ]
    ],
@@ -20135,7 +20798,26 @@ const PATH_DATA={
      "90a5460a5d0b",
      "papa"
     ]
-   ]
+   ],
+   "hook": {
+    "title": "🕵️ Two versions of yesterday",
+    "setup": "Misha thinks he knows what Tima did yesterday. Tima remembers it differently.",
+    "question": "What did Tima actually do?",
+    "options": [
+     "🌳 Walked in the park",
+     "⚽ Played soccer",
+     "📺 Watched TV"
+    ],
+    "answer": 2,
+    "goal": "Listen for the words that tell you something already happened.",
+    "result": "Tima says he watched TV. Misha got the walk in the park wrong.",
+    "proof": [
+     "Я не гуля́л! Я смотре́л телеви́зор.",
+     "I didn’t go for a walk! I watched TV.",
+     "1c93d2cc63e0",
+     "tima"
+    ]
+   }
   },
   {
    "task": "Plan a trip",
@@ -20321,7 +21003,26 @@ const PATH_DATA={
      "9d6bd23ad18b",
      "papa"
     ]
-   ]
+   ],
+   "hook": {
+    "title": "🌊 Off to the beach",
+    "setup": "Misha is excited about tomorrow’s trip. He and Dad are traveling separately.",
+    "question": "How will Misha get there?",
+    "options": [
+     "🚆 By train",
+     "🚗 By car",
+     "🚌 By bus"
+    ],
+    "answer": 0,
+    "goal": "Learn the travel words so you can compare their rides.",
+    "result": "Misha is taking the train. Dad is going by car.",
+    "proof": [
+     "Да, на по́езде.",
+     "Yes, by train.",
+     "ccb19485848a",
+     "misha"
+    ]
+   }
   },
   {
    "task": "Describe a dog",
@@ -20456,15 +21157,21 @@ const PATH_DATA={
    ],
    "preview": [
     [
-     "Э́то моя́ ба́бушка. Ба́бушка до́брая.",
-     "This is my grandma. Grandma is kind.",
-     "5d073aacada2",
-     "misha"
-    ],
-    [
      "А э́то твой де́душка?",
      "And is this your grandpa?",
      "86b7b5d20d8f",
+     "tima"
+    ],
+    [
+     "Да. Де́душка у́мный и весёлый.",
+     "Yes. Grandpa is smart and cheerful.",
+     "8bf9b819c97e",
+     "misha"
+    ],
+    [
+     "А э́то твой велосипе́д?",
+     "And is this your bike?",
+     "abdff39213d7",
      "tima"
     ]
    ],
@@ -20487,7 +21194,26 @@ const PATH_DATA={
      "b5b6a8babfad",
      "papa"
     ]
-   ]
+   ],
+   "hook": {
+    "title": "🚲 A new set of wheels",
+    "setup": "Tima is getting to know Misha’s family. Then something with two wheels catches his eye.",
+    "question": "How will Misha describe his new bike?",
+    "options": [
+     "🪶 Light",
+     "🔔 Loud",
+     "💨 Fast"
+    ],
+    "answer": 2,
+    "goal": "Learn describing words so you can tell what makes the bike special.",
+    "result": "Misha says his new bike is fast!",
+    "proof": [
+     "Да, э́то мой но́вый велосипе́д. Бы́стрый!",
+     "Yes, it’s my new bike. Fast!",
+     "dec462d0bbcd",
+     "misha"
+    ]
+   }
   },
   {
    "task": "Find the teacher",
@@ -20622,16 +21348,16 @@ const PATH_DATA={
    ],
    "preview": [
     [
+     "Да, я пишу́.",
+     "Yes, I’m writing.",
+     "e709ec0cd146",
+     "misha"
+    ],
+    [
      "Ти́ма, что ты де́лаешь на уро́ке?",
      "Tima, what are you doing in the lesson?",
      "26589af92d8e",
      "teacher"
-    ],
-    [
-     "Я чита́ю.",
-     "I’m reading.",
-     "258e926f1f28",
-     "tima"
     ]
    ],
    "ears": [
@@ -20653,7 +21379,26 @@ const PATH_DATA={
      "c1f10c9c220c",
      "papa"
     ]
-   ]
+   ],
+   "hook": {
+    "title": "📚 A classroom mystery",
+    "setup": "Misha is writing in class. The teacher wants to know what Tima is doing.",
+    "question": "What is Tima doing instead?",
+    "options": [
+     "📖 Reading",
+     "✏️ Drawing",
+     "💤 Sleeping"
+    ],
+    "answer": 0,
+    "goal": "Listen for school activities so you can catch Tima’s answer.",
+    "result": "Tima is reading during math class. That’s why the teacher speaks up.",
+    "proof": [
+     "Я чита́ю.",
+     "I’m reading.",
+     "258e926f1f28",
+     "tima"
+    ]
+   }
   },
   {
    "task": "Plan a birthday",
@@ -20788,16 +21533,22 @@ const PATH_DATA={
    ],
    "preview": [
     [
-     "Ма́ма, когда́ у тебя́ день рожде́ния?",
-     "Mom, when is your birthday?",
-     "9613b3ff15f1",
+     "А у меня́ в январе́.",
+     "And mine is in January.",
+     "881fa437a7b0",
+     "tima"
+    ],
+    [
+     "Зимо́й хо́лодно!",
+     "It’s cold in winter!",
+     "0333fad1f21c",
      "misha"
     ],
     [
-     "У меня́ день рожде́ния в ма́е.",
-     "My birthday is in May.",
-     "4d8e7cae6c1d",
-     "mama"
+     "А когда́ у тебя́, Ми́ша?",
+     "And when is yours, Misha?",
+     "216b5b1f2db3",
+     "tima"
     ]
    ],
    "past": [
@@ -20839,7 +21590,26 @@ const PATH_DATA={
      "55fcf6fd9624",
      "papa"
     ]
-   ]
+   ],
+   "hook": {
+    "title": "🎂 One last birthday",
+    "setup": "Everyone is sharing birthday months. Now the friends turn to Misha.",
+    "question": "When is Misha’s birthday?",
+    "options": [
+     "🌷 May",
+     "❄️ December",
+     "☀️ July"
+    ],
+    "answer": 1,
+    "goal": "Learn the months and seasons to place Misha’s birthday on the calendar.",
+    "result": "Misha’s birthday is in December. He even mentions snow!",
+    "proof": [
+     "У меня́ в декабре́. Зимо́й снег!",
+     "Mine is in December. It snows in winter!",
+     "4ccb7855ae09",
+     "misha"
+    ]
+   }
   }
  ],
  "es": [
@@ -20986,6 +21756,12 @@ const PATH_DATA={
      "Hi, Misha. I’m Tima.",
      "6b614e5a63ef",
      "tima"
+    ],
+    [
+     "¡Buenos días!",
+     "Good morning!",
+     "ffdfec144ea0",
+     "mama"
     ]
    ],
    "ears": [
@@ -21007,7 +21783,26 @@ const PATH_DATA={
      "0c36e19823a2",
      "papa"
     ]
-   ]
+   ],
+   "hook": {
+    "title": "👋 A new voice",
+    "setup": "Misha and Tima have just met. Someone else joins them. Listen for the new voice.",
+    "question": "What name will Tima hear next?",
+    "options": [
+     "🌻 Ana",
+     "🌼 Lola",
+     "🌹 Rosa"
+    ],
+    "answer": 2,
+    "goal": "Listen for how people greet each other and say their names.",
+    "result": "When Tima asks her name, Mom introduces herself as Rosa.",
+    "proof": [
+     "Me llamo Rosa.",
+     "My name is Rosa.",
+     "670ffdeef43f",
+     "mama"
+    ]
+   }
   },
   {
    "task": "Identify the mystery object",
@@ -21152,6 +21947,12 @@ const PATH_DATA={
      "It’s a ball.",
      "cd912fb1f9ef",
      "misha"
+    ],
+    [
+     "¿Una pelota? No, no es una pelota.",
+     "A ball? No, it’s not a ball.",
+     "3eb51bfd8bc3",
+     "tima"
     ]
    ],
    "ears": [
@@ -21173,7 +21974,26 @@ const PATH_DATA={
      "24bb6d6319b9",
      "papa"
     ]
-   ]
+   ],
+   "hook": {
+    "title": "🔍 Look again",
+    "setup": "Misha thinks he knows what he sees. Tima is sure the first guess is wrong.",
+    "question": "What are they looking at?",
+    "options": [
+     "🐈 A cat",
+     "⚽ A ball",
+     "🐕 A dog"
+    ],
+    "answer": 0,
+    "goal": "Learn to name things so you can spot the mix-up.",
+    "result": "Misha gets it on his second try. It’s a cat!",
+    "proof": [
+     "¡Sí, es un gato!",
+     "Yes, it’s a cat!",
+     "1028965c7e64",
+     "tima"
+    ]
+   }
   },
   {
    "task": "Order a snack",
@@ -21308,15 +22128,21 @@ const PATH_DATA={
    ],
    "preview": [
     [
-     "Hola, Misha. ¿Qué es esto?",
-     "Hi, Misha. What is this?",
-     "a9cb256baa38",
-     "tima"
-    ],
-    [
      "Es pan y queso. ¿Quieres jugo?",
      "It’s bread and cheese. Do you want juice?",
      "53999e38bdc3",
+     "misha"
+    ],
+    [
+     "No, gracias. Quiero agua.",
+     "No, thank you. I want water.",
+     "0d4aeddb9b4c",
+     "tima"
+    ],
+    [
+     "Yo quiero una manzana.",
+     "I want an apple.",
+     "6b9ed457a7ca",
      "misha"
     ]
    ],
@@ -21359,7 +22185,26 @@ const PATH_DATA={
      "84657eb18eeb",
      "papa"
     ]
-   ]
+   ],
+   "hook": {
+    "title": "🍎 Snack mix-up",
+    "setup": "The friends are picking snacks. Misha reaches for something round.",
+    "question": "What does Misha mistake for an apple?",
+    "options": [
+     "🍅 A tomato",
+     "⚽ A ball",
+     "🍊 An orange"
+    ],
+    "answer": 1,
+    "goal": "Learn the snack words so you can catch Tima’s warning.",
+    "result": "Tima spots the mix-up. Misha found a ball instead of an apple!",
+    "proof": [
+     "Misha, ¡no es una manzana! ¡Es una pelota!",
+     "Misha, it’s not an apple! It’s a ball!",
+     "e7281adbb42a",
+     "tima"
+    ]
+   }
   },
   {
    "task": "Introduce a relative",
@@ -21494,16 +22339,22 @@ const PATH_DATA={
    ],
    "preview": [
     [
-     "Misha, ¿qué es esto?",
-     "Misha, what is this?",
-     "d6f7cce3c94b",
+     "¿Él es tu hermano?",
+     "Is he your brother?",
+     "3dd9bcb1cc76",
      "tima"
     ],
     [
-     "¡Es mi familia! Este es mi papá y esta es mi mamá.",
-     "It’s my family! This is my dad and this is my mom.",
-     "f054eea067be",
+     "Sí, él es mi hermano. Y ella es mi hermana.",
+     "Yes, he is my brother. And she is my sister.",
+     "e133918f1716",
      "misha"
+    ],
+    [
+     "¿Quién es? ¿Es tu papá?",
+     "Who is it? Is it your dad?",
+     "3f20d1bc8e3b",
+     "tima"
     ]
    ],
    "ears": [
@@ -21525,7 +22376,26 @@ const PATH_DATA={
      "fc0934a7944b",
      "papa"
     ]
-   ]
+   ],
+   "hook": {
+    "title": "🖼️ Who’s who?",
+    "setup": "Tima is trying to name everyone in Misha’s family. Listen for his next guess.",
+    "question": "Who is Tima really looking at?",
+    "options": [
+     "👵 Grandma",
+     "👨 Dad",
+     "👴 Grandpa"
+    ],
+    "answer": 0,
+    "goal": "Learn the family words so you can solve the mix-up.",
+    "result": "Tima guessed Dad. Misha tells him it’s Grandma!",
+    "proof": [
+     "¡No! ¡Es mi abuela!",
+     "No! It’s my grandma!",
+     "e1a264307020",
+     "misha"
+    ]
+   }
   },
   {
    "task": "Identify the little animal",
@@ -21660,15 +22530,21 @@ const PATH_DATA={
    ],
    "preview": [
     [
-     "Tima, es un zorro.",
-     "Tima, it’s a fox.",
-     "5b4de565b5ec",
-     "misha"
-    ],
-    [
      "¡El zorro es pequeño!",
      "The fox is small!",
      "1050ffb33cfc",
+     "tima"
+    ],
+    [
+     "Y es un conejo.",
+     "And it’s a rabbit.",
+     "45777678d365",
+     "misha"
+    ],
+    [
+     "¡Uy! ¿Quién es? ¿Es un oso?",
+     "Oh! Who is it? Is it a bear?",
+     "835fae9e73ca",
      "tima"
     ]
    ],
@@ -21691,7 +22567,26 @@ const PATH_DATA={
      "b8b34873d243",
      "papa"
     ]
-   ]
+   ],
+   "hook": {
+    "title": "🐾 Something big",
+    "setup": "After two little animals, Tima spots something much bigger. He sounds nervous.",
+    "question": "Who just showed up?",
+    "options": [
+     "🐻 A bear",
+     "🧑 Misha’s brother",
+     "🐺 A wolf"
+    ],
+    "answer": 1,
+    "goal": "Listen for animal names and words that describe size.",
+    "result": "That big shape is Misha’s brother. No wonder Tima was surprised!",
+    "proof": [
+     "¡No! No es un oso. ¡Es mi hermano!",
+     "No! It’s not a bear. It’s my brother!",
+     "10717c8e2af5",
+     "misha"
+    ]
+   }
   },
   {
    "task": "Locate the phone",
@@ -21836,6 +22731,12 @@ const PATH_DATA={
      "Is it in the backpack?",
      "a35504730027",
      "tima"
+    ],
+    [
+     "No, no está en la mochila.",
+     "No, it’s not in the backpack.",
+     "75e756d7a96d",
+     "misha"
     ]
    ],
    "past": [
@@ -21877,7 +22778,26 @@ const PATH_DATA={
      "0153e19538b3",
      "papa"
     ]
-   ]
+   ],
+   "hook": {
+    "title": "📱 The missing phone",
+    "setup": "Misha can’t find his phone. Tima starts by checking a bag.",
+    "question": "Who will Tima find along with the phone?",
+    "options": [
+     "🐶 The dog",
+     "👩 Mom",
+     "🐈 The cat"
+    ],
+    "answer": 2,
+    "goal": "Learn how to ask where something is and follow the search.",
+    "result": "Tima finds both the phone and the cat!",
+    "proof": [
+     "¡Misha, aquí está tu teléfono! ¡En la cama! ¡Y el gato!",
+     "Misha, here is your phone! On the bed! And the cat!",
+     "68dbc3860e11",
+     "tima"
+    ]
+   }
   },
   {
    "task": "Check in with a friend",
@@ -22012,16 +22932,16 @@ const PATH_DATA={
    ],
    "preview": [
     [
-     "Buenos días, Misha.",
-     "Good morning, Misha.",
-     "59779aab4ae6",
-     "mama"
+     "¡Hola, Tima! ¿Cómo estás?",
+     "Hi, Tima! How are you?",
+     "d084828d979b",
+     "misha"
     ],
     [
-     "Buenos días, mamá.",
-     "Good morning, Mom.",
-     "3c644e8debfe",
-     "misha"
+     "Mal…",
+     "Bad…",
+     "40df4182beb9",
+     "tima"
     ]
    ],
    "ears": [
@@ -22043,7 +22963,26 @@ const PATH_DATA={
      "f1defffda9ff",
      "papa"
     ]
-   ]
+   ],
+   "hook": {
+    "title": "💭 A rough morning",
+    "setup": "Misha checks in with Tima. Listen to the way Tima answers.",
+    "question": "What will Misha offer to cheer him up?",
+    "options": [
+     "🍎 An apple",
+     "🧃 Some juice",
+     "🧸 A toy"
+    ],
+    "answer": 0,
+    "goal": "Learn how to ask how someone feels and listen for Tima’s mood to change.",
+    "result": "Misha offers an apple. A few bites later, Tima feels great.",
+    "proof": [
+     "¡Uy! ¿Quieres una manzana?",
+     "Oh! Do you want an apple?",
+     "55f49b49c5a5",
+     "misha"
+    ]
+   }
   },
   {
    "task": "Pick a pretend age",
@@ -22209,7 +23148,26 @@ const PATH_DATA={
      "36b9cb40f442",
      "papa"
     ]
-   ]
+   ],
+   "hook": {
+    "title": "🎂 Counting candles",
+    "setup": "Misha counts to tell Tima his age. Now it’s Tima’s turn.",
+    "question": "How old do you think Tima is?",
+    "options": [
+     "5️⃣ Five",
+     "7️⃣ Seven",
+     "6️⃣ Six"
+    ],
+    "answer": 2,
+    "goal": "Learn the numbers so you can compare their ages.",
+    "result": "Misha is five and Tima is six. Tima is one year older.",
+    "proof": [
+     "Yo tengo seis años.",
+     "I’m six.",
+     "cbc4edcf6a3b",
+     "tima"
+    ]
+   }
   },
   {
    "task": "Describe the ball",
@@ -22344,15 +23302,21 @@ const PATH_DATA={
    ],
    "preview": [
     [
-     "Misha, ¡esta es tu familia!",
-     "Misha, this is your family!",
-     "353c764d0025",
-     "tima"
-    ],
-    [
      "¡Uy! ¡Papá no es verde!",
      "Oh! Dad isn’t green!",
      "38f6ed70d05c",
+     "misha"
+    ],
+    [
+     "Papá es verde, mamá es roja y la abuela es azul.",
+     "Dad is green, Mom is red and Grandma is blue.",
+     "a2d9110522ac",
+     "tima"
+    ],
+    [
+     "¡La abuela no es azul! ¿De qué color es mi abuela?",
+     "Grandma isn’t blue! What color is my grandma?",
+     "bcd0757531d7",
      "misha"
     ]
    ],
@@ -22395,7 +23359,26 @@ const PATH_DATA={
      "d0fea5b7952f",
      "papa"
     ]
-   ]
+   ],
+   "hook": {
+    "title": "🎨 A colorful family",
+    "setup": "Tima’s version of Misha’s family has some surprising colors. Misha objects to Grandma’s color.",
+    "question": "What color will Tima try next for Grandma?",
+    "options": [
+     "🟠 Orange",
+     "🟢 Green",
+     "🟣 Purple"
+    ],
+    "answer": 0,
+    "goal": "Learn the color words so you can follow the corrections.",
+    "result": "Tima tries orange. That’s Misha’s color too!",
+    "proof": [
+     "¿Naranja?",
+     "Orange?",
+     "250c84c80e5f",
+     "tima"
+    ]
+   }
   },
   {
    "task": "Plan a fun afternoon",
@@ -22540,6 +23523,12 @@ const PATH_DATA={
      "No. I like drawing. And you?",
      "07324b75bc34",
      "tima"
+    ],
+    [
+     "Me gusta jugar al fútbol.",
+     "I like playing soccer.",
+     "39b3ef3e0611",
+     "misha"
     ]
    ],
    "ears": [
@@ -22561,7 +23550,26 @@ const PATH_DATA={
      "b2c6998caeab",
      "papa"
     ]
-   ]
+   ],
+   "hook": {
+    "title": "⚽ Finding common ground",
+    "setup": "Misha and Tima have very different ideas about soccer. One more question might change things.",
+    "question": "What will they both enjoy?",
+    "options": [
+     "🎲 Board games",
+     "🎵 Music",
+     "📚 Reading"
+    ],
+    "answer": 1,
+    "goal": "Listen for how each friend says what he likes.",
+    "result": "They disagree about soccer, but they both love music.",
+    "proof": [
+     "¡Sí, me encanta!",
+     "Yes, I love it!",
+     "f270d609346e",
+     "misha"
+    ]
+   }
   },
   {
    "task": "Pack for school",
@@ -22706,6 +23714,12 @@ const PATH_DATA={
      "Your pencil? I have a pen.",
      "969da86eb5cb",
      "tima"
+    ],
+    [
+     "Gracias, Tima. ¿Tienes una goma?",
+     "Thanks, Tima. Do you have an eraser?",
+     "112da2a41f82",
+     "misha"
     ]
    ],
    "ears": [
@@ -22727,7 +23741,26 @@ const PATH_DATA={
      "49c3989361a5",
      "papa"
     ]
-   ]
+   ],
+   "hook": {
+    "title": "✏️ The pencil hunt",
+    "setup": "Misha needs a pencil. Tima can lend him other supplies, but the pencil is still missing.",
+    "question": "Where will Mom find it?",
+    "options": [
+     "🪑 Under a chair",
+     "📚 Inside a book",
+     "🎒 In the backpack"
+    ],
+    "answer": 2,
+    "goal": "Learn the school supplies so you can follow Mom’s clue.",
+    "result": "The pencil was in Misha’s backpack all along.",
+    "proof": [
+     "¡Tu lápiz está aquí, en la mochila!",
+     "Your pencil is here, in the backpack!",
+     "4bfd1e3bbc89",
+     "mama"
+    ]
+   }
   },
   {
    "task": "Tell a pen pal where you live",
@@ -22872,6 +23905,12 @@ const PATH_DATA={
      "My grandma lives in Mexico.",
      "2739b0adbc24",
      "misha"
+    ],
+    [
+     "¿En México? ¿Y tú?",
+     "In Mexico? And you?",
+     "c6edbf41d27a",
+     "tima"
     ]
    ],
    "past": [
@@ -22913,7 +23952,26 @@ const PATH_DATA={
      "30927a0f39ff",
      "papa"
     ]
-   ]
+   ],
+   "hook": {
+    "title": "🌎 A long-distance hello",
+    "setup": "Tima is curious about where Misha’s family lives. Someone is about to call.",
+    "question": "Who will be on the phone?",
+    "options": [
+     "👨 Dad",
+     "👵 Grandma",
+     "👩 Mom"
+    ],
+    "answer": 1,
+    "goal": "Listen for country names and the languages the friends speak.",
+    "result": "Grandma calls, and Tima even gets to say hello.",
+    "proof": [
+     "¡Mi abuela está al teléfono! ¡Hola, abuela! ¿Cómo estás?",
+     "Grandma is on the phone! Hi, Grandma! How are you?",
+     "975b6528107b",
+     "misha"
+    ]
+   }
   },
   {
    "task": "Send a voice update",
@@ -23058,6 +24116,18 @@ const PATH_DATA={
      "I’m sleeping.",
      "267384eebe0e",
      "misha"
+    ],
+    [
+     "¿Duermes? ¿Ahora?",
+     "You’re sleeping? Now?",
+     "52d99d3f9932",
+     "tima"
+    ],
+    [
+     "Sí. Buenas noches.",
+     "Yes. Good night.",
+     "49b0a7e6e967",
+     "misha"
     ]
    ],
    "ears": [
@@ -23079,7 +24149,26 @@ const PATH_DATA={
      "93383205ac8a",
      "papa"
     ]
-   ]
+   ],
+   "hook": {
+    "title": "😴 Wide awake",
+    "setup": "Misha says he’s asleep, but he’s still talking. One word will make him change his tune.",
+    "question": "What gets Misha’s attention?",
+    "options": [
+     "🍰 Cake",
+     "🎸 Music",
+     "⚽ Soccer"
+    ],
+    "answer": 2,
+    "goal": "Learn the action words so you can tell what everyone is doing.",
+    "result": "As soon as Misha hears about soccer, he wants to watch too!",
+    "proof": [
+     "¿Fútbol? ¡No duermo! ¡Yo también veo!",
+     "Soccer? I’m not sleeping! I’m watching too!",
+     "14f737bd7299",
+     "misha"
+    ]
+   }
   },
   {
    "task": "Set the calendar",
@@ -23224,6 +24313,12 @@ const PATH_DATA={
      "Today is Friday.",
      "4a67423486d6",
      "tima"
+    ],
+    [
+     "¿Viernes? ¡Y mañana es sábado! ¡Genial!",
+     "Friday? And tomorrow is Saturday! Great!",
+     "8990512175a4",
+     "misha"
     ]
    ],
    "ears": [
@@ -23245,7 +24340,26 @@ const PATH_DATA={
      "bf7b04a7f15f",
      "papa"
     ]
-   ]
+   ],
+   "hook": {
+    "title": "📅 Almost the weekend",
+    "setup": "Tima thinks it’s Friday. The friends are making weekend plans, but Mom has news.",
+    "question": "What day is it really?",
+    "options": [
+     "📆 Thursday",
+     "📆 Friday",
+     "📆 Saturday"
+    ],
+    "answer": 0,
+    "goal": "Learn the days of the week to see how close the weekend is.",
+    "result": "It’s only Thursday. The friends are a day ahead!",
+    "proof": [
+     "Misha, Tima, hoy no es viernes. ¡Hoy es jueves!",
+     "Misha, Tima: today isn’t Friday. Today is Thursday!",
+     "45962a09f00b",
+     "mama"
+    ]
+   }
   },
   {
    "task": "Give a weather report",
@@ -23390,6 +24504,12 @@ const PATH_DATA={
      "It’s cold. It’s snowing!",
      "410467d6213e",
      "tima"
+    ],
+    [
+     "¿Nieva? ¡Genial! ¡Me encanta el invierno!",
+     "It’s snowing? Great! I love winter!",
+     "ed2608259bb2",
+     "misha"
     ]
    ],
    "past": [
@@ -23431,7 +24551,26 @@ const PATH_DATA={
      "48be5c67cdc0",
      "papa"
     ]
-   ]
+   ],
+   "hook": {
+    "title": "❄️ A snowy surprise",
+    "setup": "Snow is falling. Misha is excited, but Mom wonders how he feels outside.",
+    "question": "How will Misha say he feels?",
+    "options": [
+     "🥶 Cold",
+     "🥵 Hot",
+     "😴 Sleepy"
+    ],
+    "answer": 1,
+    "goal": "Learn how to describe the weather and how you feel.",
+    "result": "Even with snow falling, Misha says he’s hot!",
+    "proof": [
+     "No, mamá. ¡Tengo calor!",
+     "No, Mom. I’m hot!",
+     "565cffb46e1d",
+     "misha"
+    ]
+   }
   },
   {
    "task": "Help a friend get dressed",
@@ -23566,15 +24705,21 @@ const PATH_DATA={
    ],
    "preview": [
     [
-     "Misha, hoy hace frío. ¡Ponte el gorro!",
-     "Misha, it’s cold today. Put on your hat!",
-     "7fb1ed2aba75",
-     "mama"
-    ],
-    [
      "Mamá, ¿dónde está mi gorro?",
      "Mom, where’s my hat?",
      "5d85180f59f8",
+     "misha"
+    ],
+    [
+     "Tu gorro está en la mesa.",
+     "Your hat is on the table.",
+     "210da1deddfc",
+     "mama"
+    ],
+    [
+     "Este no es mi gorro. Mi gorro es rojo.",
+     "This isn’t my hat. My hat is red.",
+     "1edc310f86c4",
      "misha"
     ]
    ],
@@ -23597,7 +24742,26 @@ const PATH_DATA={
      "dd79867cef48",
      "papa"
     ]
-   ]
+   ],
+   "hook": {
+    "title": "🧢 The wrong hat?",
+    "setup": "Mom tells Misha where to look. He finds a hat, but he doesn’t recognize it.",
+    "question": "Why doesn’t it look familiar?",
+    "options": [
+     "✨ It’s new",
+     "👨 It belongs to Dad",
+     "🎨 Someone painted it"
+    ],
+    "answer": 0,
+    "goal": "Learn the clothing words so you can follow Mom’s explanation.",
+    "result": "It really is Misha’s hat. It’s a new one!",
+    "proof": [
+     "Es tu gorro nuevo.",
+     "It’s your new hat.",
+     "596583d85f3a",
+     "mama"
+    ]
+   }
   },
   {
    "task": "Tell the doctor what hurts",
@@ -23763,7 +24927,26 @@ const PATH_DATA={
      "b63d1aab05a7",
      "papa"
     ]
-   ]
+   ],
+   "hook": {
+    "title": "🩺 Mom has a theory",
+    "setup": "Misha tells Mom where it hurts. She immediately thinks of something that’s missing.",
+    "question": "What will Mom ask about?",
+    "options": [
+     "🍎 An apple",
+     "🍰 A cake",
+     "🥛 A glass of milk"
+    ],
+    "answer": 1,
+    "goal": "Learn how to say what hurts and listen for Mom’s first clue.",
+    "result": "Mom asks about the missing cake. That might explain the tummy ache!",
+    "proof": [
+     "¿El estómago? ¿Y dónde está el pastel?",
+     "Your stomach? And where’s the cake?",
+     "b955c2165ab2",
+     "mama"
+    ]
+   }
   },
   {
    "task": "Find the cat",
@@ -23908,6 +25091,12 @@ const PATH_DATA={
      "Is Tima in the kitchen?",
      "26509beb15d3",
      "mama"
+    ],
+    [
+     "No, el gato está en la cocina.",
+     "No, the cat’s in the kitchen.",
+     "308a4cee1f5e",
+     "misha"
     ]
    ],
    "past": [
@@ -23949,7 +25138,26 @@ const PATH_DATA={
      "dd84d1bc111a",
      "papa"
     ]
-   ]
+   ],
+   "hook": {
+    "title": "🔍 Where’s Tima?",
+    "setup": "Misha is looking all over the house. The kitchen has the wrong visitor.",
+    "question": "Where is Tima hiding?",
+    "options": [
+     "🛋️ On the couch",
+     "🛏️ Under the bed",
+     "🚪 In the closet"
+    ],
+    "answer": 2,
+    "goal": "Learn the places in a home so you can follow the search.",
+    "result": "Misha finds Tima in the closet with his clothes!",
+    "proof": [
+     "¿El clóset? Mi suéter, mi gorro... ¡y Tima!",
+     "The closet? My sweater, my hat… and Tima!",
+     "5b0309f18e79",
+     "misha"
+    ]
+   }
   },
   {
    "task": "Choose a meal",
@@ -24094,6 +25302,12 @@ const PATH_DATA={
      "Eggs.",
      "58778960b112",
      "mama"
+    ],
+    [
+     "¿Huevos? Uy... ¿Y tortillas?",
+     "Eggs? Oh… What about tortillas?",
+     "daeefc019f5f",
+     "misha"
     ]
    ],
    "ears": [
@@ -24115,7 +25329,26 @@ const PATH_DATA={
      "831f57113fca",
      "papa"
     ]
-   ]
+   ],
+   "hook": {
+    "title": "🥣 A breakfast wish",
+    "setup": "Misha would rather have tortillas. Mom already has a plan for them.",
+    "question": "When will Mom serve tortillas?",
+    "options": [
+     "🌙 At dinner",
+     "☀️ At lunch",
+     "🌅 Tomorrow morning"
+    ],
+    "answer": 0,
+    "goal": "Learn the meal words so you can tell how long Misha has to wait.",
+    "result": "Mom saves the tortillas for dinner. Misha can hardly wait!",
+    "proof": [
+     "Tortillas para la cena.",
+     "Tortillas are for dinner.",
+     "b056c0586051",
+     "mama"
+    ]
+   }
   },
   {
    "task": "Join a team",
@@ -24250,15 +25483,21 @@ const PATH_DATA={
    ],
    "preview": [
     [
-     "Tima, ¿sabes patinar?",
-     "Tima, can you skate?",
-     "7e19348734aa",
+     "Y yo sé jugar al ajedrez.",
+     "And I can play chess.",
+     "1320140ccff5",
+     "tima"
+    ],
+    [
+     "¿Ajedrez? ¡No es un deporte!",
+     "Chess? It’s not a sport!",
+     "8ca8577cb16e",
      "misha"
     ],
     [
-     "No. ¿Y tú?",
-     "No. Can you?",
-     "7567b52e8e9d",
+     "¡Sí es un deporte!",
+     "Yes, it is a sport!",
+     "b5ac4a12ee4b",
      "tima"
     ]
    ],
@@ -24281,7 +25520,26 @@ const PATH_DATA={
      "b04fef7128b3",
      "papa"
     ]
-   ]
+   ],
+   "hook": {
+    "title": "♟️ A friendly argument",
+    "setup": "Tima and Misha disagree about whether chess is a sport. They need a plan for today.",
+    "question": "What will they play first?",
+    "options": [
+     "⚾ Baseball",
+     "⚽ Soccer",
+     "♟️ Chess"
+    ],
+    "answer": 2,
+    "goal": "Learn how the friends talk about games they can play.",
+    "result": "They settle on chess today and baseball tomorrow.",
+    "proof": [
+     "Está bien. ¡Hoy ajedrez y mañana béisbol!",
+     "OK. Chess today and baseball tomorrow!",
+     "ad2e56e63a2e",
+     "misha"
+    ]
+   }
   },
   {
    "task": "Plan a concert",
@@ -24426,6 +25684,12 @@ const PATH_DATA={
      "The concert? I can’t sing.",
      "45b3f8387acb",
      "tima"
+    ],
+    [
+     "Yo toco la guitarra y tú tocas el piano.",
+     "I play the guitar, and you play the piano.",
+     "793a7191bff8",
+     "misha"
     ]
    ],
    "past": [
@@ -24467,7 +25731,26 @@ const PATH_DATA={
      "e10605ada379",
      "papa"
     ]
-   ]
+   ],
+   "hook": {
+    "title": "🎶 The missing singer",
+    "setup": "The concert is today. The friends have the instruments covered, but they still need a singer.",
+    "question": "Who will sing?",
+    "options": [
+     "🎤 Mom",
+     "🎸 Misha",
+     "🎹 Tima"
+    ],
+    "answer": 0,
+    "goal": "Learn the music words so you can follow who does what.",
+    "result": "Mom volunteers to sing her own song.",
+    "proof": [
+     "Yo canto. ¡Esta es mi canción!",
+     "I sing. This is my song!",
+     "6978227e8153",
+     "mama"
+    ]
+   }
   },
   {
    "task": "Return a lost book",
@@ -24633,7 +25916,26 @@ const PATH_DATA={
      "3c5a82017e37",
      "papa"
     ]
-   ]
+   ],
+   "hook": {
+    "title": "🎒 Lost and found",
+    "setup": "Misha finds a backpack. Listen to what Tima says when Misha asks about it.",
+    "question": "Whose backpack is it?",
+    "options": [
+     "👩 Mom’s",
+     "👨 Dad’s",
+     "🦔 Tima’s"
+    ],
+    "answer": 1,
+    "goal": "Listen for how people ask who owns something.",
+    "result": "Dad recognizes his backpack right away.",
+    "proof": [
+     "Sí, es mi mochila.",
+     "Yes, it’s my backpack.",
+     "91d40244a7bc",
+     "papa"
+    ]
+   }
   },
   {
    "task": "Arrange a meeting",
@@ -24778,6 +26080,12 @@ const PATH_DATA={
      "I’m at the store.",
      "10eab316445e",
      "mama"
+    ],
+    [
+     "¿Y papá? ¿Dónde está papá?",
+     "And Dad? Where is Dad?",
+     "39ae4b9cf357",
+     "misha"
     ]
    ],
    "ears": [
@@ -24799,7 +26107,26 @@ const PATH_DATA={
      "f49e8e61cf48",
      "papa"
     ]
-   ]
+   ],
+   "hook": {
+    "title": "🍰 A call about cake",
+    "setup": "Misha is tracking down everyone in town. Someone is about to mention cake.",
+    "question": "Where is the person eating cake?",
+    "options": [
+     "🏛️ At a museum",
+     "🛒 At the store",
+     "☕ At a café"
+    ],
+    "answer": 2,
+    "goal": "Learn the places around town so you can follow each call.",
+    "result": "Dad is enjoying cake at the café.",
+    "proof": [
+     "¡Misha, estoy en el café! ¡Como pastel!",
+     "Misha, I’m at the café! I’m eating cake!",
+     "b94f641fa4d2",
+     "papa"
+    ]
+   }
   },
   {
    "task": "Choose a destination",
@@ -24944,6 +26271,12 @@ const PATH_DATA={
      "I’m going to the store. And you?",
      "8a2ea462b86a",
      "tima"
+    ],
+    [
+     "Voy al estadio. ¡Papá está allí!",
+     "I’m going to the stadium. Dad is there!",
+     "3a0371dc26a7",
+     "misha"
     ]
    ],
    "past": [
@@ -24985,7 +26318,26 @@ const PATH_DATA={
      "020d22717c54",
      "papa"
     ]
-   ]
+   ],
+   "hook": {
+    "title": "🚌 A change of plans",
+    "setup": "The friends are headed to different places. Tima is about to change his mind.",
+    "question": "How will Tima get to the stadium?",
+    "options": [
+     "🚶 On foot",
+     "🚌 By bus",
+     "🚲 By bike"
+    ],
+    "answer": 1,
+    "goal": "Listen for where the friends are going and how they’ll get there.",
+    "result": "Tima decides to take the bus to the stadium with Misha.",
+    "proof": [
+     "No, voy en autobús.",
+     "No, I’m taking the bus.",
+     "2eeab637058f",
+     "tima"
+    ]
+   }
   },
   {
    "task": "Start a hobby club",
@@ -25151,7 +26503,26 @@ const PATH_DATA={
      "86f3d8b8b60e",
      "papa"
     ]
-   ]
+   ],
+   "hook": {
+    "title": "📷 A surprising hobby",
+    "setup": "Tima loves taking pictures. Now Misha wants to show off his collection.",
+    "question": "What does Misha collect?",
+    "options": [
+     "🪙 Coins",
+     "✉️ Stamps",
+     "🪨 Rocks"
+    ],
+    "answer": 2,
+    "goal": "Learn how to talk about hobbies and collections.",
+    "result": "Misha collects rocks. Tima isn’t sure that even counts as a hobby!",
+    "proof": [
+     "¡Genial! Y yo colecciono piedras.",
+     "Great! And I collect rocks.",
+     "31edfa5f005f",
+     "misha"
+    ]
+   }
   },
   {
    "task": "Tell a story about Dad",
@@ -25286,15 +26657,15 @@ const PATH_DATA={
    ],
    "preview": [
     [
-     "Misha, ¿dónde estuviste ayer?",
-     "Misha, where were you yesterday?",
-     "ec136dfd894c",
+     "¿Y Tima?",
+     "And Tima?",
+     "d9fe7a589d8d",
      "mama"
     ],
     [
-     "Estuve en casa. Leí.",
-     "I was at home. I read.",
-     "f08c1d5d98e2",
+     "Tima caminó por el parque.",
+     "Tima walked in the park.",
+     "f9434684b30e",
      "misha"
     ]
    ],
@@ -25317,7 +26688,26 @@ const PATH_DATA={
      "fc8cde586124",
      "papa"
     ]
-   ]
+   ],
+   "hook": {
+    "title": "🕵️ Two versions of yesterday",
+    "setup": "Misha thinks he knows what Tima did yesterday. Tima remembers it differently.",
+    "question": "What did Tima actually do?",
+    "options": [
+     "📺 Watched TV",
+     "🌳 Walked in the park",
+     "⚽ Played soccer"
+    ],
+    "answer": 0,
+    "goal": "Listen for the words that tell you something already happened.",
+    "result": "Tima says he watched TV. Misha got the walk in the park wrong.",
+    "proof": [
+     "¡Yo no caminé! Vi la tele.",
+     "I didn’t go for a walk! I watched TV.",
+     "bab595689723",
+     "tima"
+    ]
+   }
   },
   {
    "task": "Plan a trip",
@@ -25503,7 +26893,26 @@ const PATH_DATA={
      "d33d551dced9",
      "papa"
     ]
-   ]
+   ],
+   "hook": {
+    "title": "🌊 Off to the beach",
+    "setup": "Misha is excited about tomorrow’s trip. He and Dad are traveling separately.",
+    "question": "How will Misha get there?",
+    "options": [
+     "🚗 By car",
+     "🚆 By train",
+     "🚌 By bus"
+    ],
+    "answer": 1,
+    "goal": "Learn the travel words so you can compare their rides.",
+    "result": "Misha is taking the train. Dad is going by car.",
+    "proof": [
+     "Sí, en tren.",
+     "Yes, by train.",
+     "d9e1a8a5e61f",
+     "misha"
+    ]
+   }
   },
   {
    "task": "Describe a dog",
@@ -25638,15 +27047,21 @@ const PATH_DATA={
    ],
    "preview": [
     [
-     "Esta es mi abuela. Mi abuela es amable.",
-     "This is my grandma. Grandma is kind.",
-     "992c1b33c8d4",
-     "misha"
-    ],
-    [
      "¿Y este es tu abuelo?",
      "And is this your grandpa?",
      "cac6b49bce85",
+     "tima"
+    ],
+    [
+     "Sí. Mi abuelo es inteligente y divertido.",
+     "Yes. Grandpa is smart and fun.",
+     "fe59a3b76e9d",
+     "misha"
+    ],
+    [
+     "¿Y esta es tu bicicleta?",
+     "And is this your bike?",
+     "85ca52cefb2a",
      "tima"
     ]
    ],
@@ -25669,7 +27084,26 @@ const PATH_DATA={
      "c12539bbc711",
      "papa"
     ]
-   ]
+   ],
+   "hook": {
+    "title": "🚲 A new set of wheels",
+    "setup": "Tima is getting to know Misha’s family. Then something with two wheels catches his eye.",
+    "question": "How will Misha describe his new bike?",
+    "options": [
+     "💨 Fast",
+     "🪶 Light",
+     "🔔 Loud"
+    ],
+    "answer": 0,
+    "goal": "Learn describing words so you can tell what makes the bike special.",
+    "result": "Misha says his new bike is fast!",
+    "proof": [
+     "Sí, es mi bicicleta nueva. ¡Rápida!",
+     "Yes, it’s my new bike. Fast!",
+     "75e400ff83a6",
+     "misha"
+    ]
+   }
   },
   {
    "task": "Find the teacher",
@@ -25804,16 +27238,16 @@ const PATH_DATA={
    ],
    "preview": [
     [
+     "Sí, escribo.",
+     "Yes, I’m writing.",
+     "9c9b78a38954",
+     "misha"
+    ],
+    [
      "Tima, ¿qué haces en clase?",
      "Tima, what are you doing in class?",
      "b921e9da4059",
      "misha"
-    ],
-    [
-     "Leo.",
-     "I’m reading.",
-     "f9f2c8d52280",
-     "tima"
     ]
    ],
    "ears": [
@@ -25835,7 +27269,26 @@ const PATH_DATA={
      "db5b957fc5c7",
      "papa"
     ]
-   ]
+   ],
+   "hook": {
+    "title": "📚 A classroom mystery",
+    "setup": "Misha is writing in class. Misha wants to know what Tima is doing.",
+    "question": "What is Tima doing instead?",
+    "options": [
+     "✏️ Drawing",
+     "📖 Reading",
+     "💤 Sleeping"
+    ],
+    "answer": 1,
+    "goal": "Listen for school activities so you can catch Tima’s answer.",
+    "result": "Tima is reading during math class. That’s why the teacher speaks up.",
+    "proof": [
+     "Leo.",
+     "I’m reading.",
+     "f9f2c8d52280",
+     "tima"
+    ]
+   }
   },
   {
    "task": "Plan a birthday",
@@ -25970,16 +27423,22 @@ const PATH_DATA={
    ],
    "preview": [
     [
-     "Mamá, ¿cuándo es tu cumpleaños?",
-     "Mom, when is your birthday?",
-     "0ab4b013ba6b",
+     "Y mi cumpleaños es en enero.",
+     "And my birthday is in January.",
+     "dfea74c9f547",
+     "tima"
+    ],
+    [
+     "¡En invierno hace frío!",
+     "It’s cold in winter!",
+     "f27cc70d63fc",
      "misha"
     ],
     [
-     "Mi cumpleaños es en mayo.",
-     "My birthday is in May.",
-     "ea7b8d945a64",
-     "mama"
+     "¿Y cuándo es tu cumpleaños, Misha?",
+     "And when is your birthday, Misha?",
+     "f669fcd340f9",
+     "tima"
     ]
    ],
    "past": [
@@ -26021,7 +27480,26 @@ const PATH_DATA={
      "2fed1ad0706d",
      "papa"
     ]
-   ]
+   ],
+   "hook": {
+    "title": "🎂 One last birthday",
+    "setup": "Everyone is sharing birthday months. Now the friends turn to Misha.",
+    "question": "When is Misha’s birthday?",
+    "options": [
+     "🌷 May",
+     "☀️ July",
+     "❄️ December"
+    ],
+    "answer": 2,
+    "goal": "Learn the months and seasons to place Misha’s birthday on the calendar.",
+    "result": "Misha’s birthday is in December. He even mentions snow!",
+    "proof": [
+     "Mi cumpleaños es en diciembre. ¡En invierno nieva!",
+     "My birthday is in December. It snows in winter!",
+     "fa810af46120",
+     "misha"
+    ]
+   }
   }
  ]
 };
@@ -26030,10 +27508,85 @@ const pack17=u=>PATH_DATA[CONTENT][u-1];
 const card17=(kind,fields={})=>({type:"path17",kind,...fields});
 const rate17=u=>Math.round((.84+.24*(u-1)/29)*100)/100;
 const clean17=t=>String(t).normalize('NFC').toLowerCase().replace(/\u0301/g,'').replace(/ё/g,'е').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+// Preview predictions belong to the learner's current course. Never grade a guess.
+function previewChoice(u){
+  const index=S.storyGuesses?.[u];
+  return Number.isInteger(index)&&index>=0&&index<3?index:null;
+}
+function addStoryPayoff(q,u){
+  if(previewChoice(u)===null || q.some(e=>e.kind==='payoff'))return;
+  const at=q.findIndex(e=>e.kind==='remember'||e.retry);
+  q.splice(at<0?q.length:at,0,card17('payoff',{topic:u}));
+}
+function storyButton(label,action){
+  $('#footer').innerHTML='<div class="inner"><button class="btn" id="storyGo">'+esc(label)+'</button></div>';
+  $('#storyGo').onclick=action;
+}
+function storyFace(who){
+  const label={misha:'Misha',tima:'Tima',mama:'Mom',papa:'Dad',teacher:'Teacher'}[who];
+  return '<span class="peekFace"><span aria-hidden="true">'+(who==='misha'?chip('happy-sitting'):AV[who]())+'</span>'+label+'</span>';
+}
+function showTeaser(ex){
+  const u=ex.topic,p=pack17(u),h=p.hook,lines=p.preview;
+  const cast=[...new Set(lines.map(l=>l[3]))].map(storyFace).join('');
+  if(ex.kind==='scene'){
+    shell17('Story preview',`<div class="peekCast">${cast}</div><h2>${esc(h.title)}</h2><p>${esc(h.setup)}</p><small>Make a guess for fun. You won’t be graded.</small>`);
+    return storyButton(S.listenOn===false?'Read the scene':'Listen to the scene',next);
+  }
+  if(ex.kind==='payoff'){
+    const guess=previewChoice(u);
+    if(guess===null)return next();
+    shell17('Back to your prediction',`<h2>${esc(h.question)}</h2><p>You picked <b>${esc(h.options[guess])}</b></p>
+      <div class="peekCast">${storyFace(h.proof[3])}</div>
+      <h2>${guess===h.answer?'You called it!':'Here’s how it turned out.'}</h2><p>${esc(h.result)}</p>${bubble17(h.proof,0)}`,[h.proof]);
+    return storyButton('Continue',next);
+  }
+  const reading=S.listenOn===false;
+  shell17('What happens next?',`<h2>${esc(h.title)}</h2>
+    <div class="peekCast">${cast}</div>
+    <button class="piece17" id="peekReplay">🔊 Play the scene</button>
+    <details id="peekWords" ${reading?'open':''}><summary>Show the words</summary>
+      ${lines.map((l,i)=>bubble17(l,i,false)).join('')}
+      <details><summary>See the English</summary>${lines.map(l=>'<p>'+esc(l[1])+'</p>').join('')}</details>
+    </details><small id="peekStatus" role="status"></small>
+    <h2>${esc(h.question)}</h2><div id="peekAnswers">${h.options.map((s,i)=>`<button class="option17" data-guess="${i}">${esc(s)}</button>`).join('')}</div>`);
+  const owner=L,pos=L.i,replay=$('#peekReplay'),status=$('#peekStatus');
+  const current=()=>owner===L && owner.i===pos;
+  async function playScene(from=0,until=lines.length){
+    const gen=++clipSequence17;
+    for(let i=from;i<until;i++){
+      if(!current()||gen!==clipSequence17||document.hidden)return;
+      status.textContent='Playing line '+(i+1)+' of '+lines.length;
+      if(!await clip17(lines[i])){
+        if(current()&&gen===clipSequence17){$('#peekWords').open=true;status.textContent='Read the scene above.';}
+        return;
+      }
+    }
+    if(current()&&gen===clipSequence17)status.textContent='Make your prediction.';
+  }
+  replay.onclick=()=>playScene();
+  app.querySelectorAll('[data-clip17]').forEach(b=>b.onclick=()=>playScene(+b.dataset.clip17,+b.dataset.clip17+1));
+  app.querySelectorAll('[data-guess]').forEach(b=>b.onclick=()=>{
+    if(!current())return;
+    ++clipSequence17;
+    (S.storyGuesses??={})[u]=+b.dataset.guess;
+    save();next();
+  });
+  if(!reading)playScene();
+}
+function previewEnd(u){
+  const h=pack17(u).hook,choice=previewChoice(u);
+  shell17('Prediction saved',`<div class="peekCast">${storyFace('misha')}</div><h2>${esc(h.options[choice]||'Ready for the story?')}</h2>
+    <p>${esc(h.goal)}</p><small>We’ll check your guess in Full story.</small>`);
+  storyButton('Back to the path',home);
+  $('#quit').onclick=home;
+  L=null;
+}
+
 function nineBuild(level,n){
   const p=pack17(CU), base=_buildLessonBase;
   switch(level){
-    case 0:return [card17('preview',{lines:p.preview}),card17('gist',{line:p.preview[1],choices:[p.preview[1][1],...sample(PATH_DATA[CONTENT].flatMap(x=>x.preview.map(z=>z[1])).filter(x=>x!==p.preview[1][1]).filter((x,i,a)=>a.indexOf(x)===i),2)]})];
+    case 0:return [card17('scene',{topic:CU}),card17('guess',{topic:CU})];
     case 1:return base(0,n).filter(x=>x.type!=='meaning' && x.mode!=='picture');
     case 2:{
       const [phrase,a,b,rule]=p.pattern;
@@ -26049,7 +27602,7 @@ function nineBuild(level,n){
     case 4:return shuffle(p.ears.map((line,i)=>card17('ears',{line,rate:rate17(CU),choices:[p.pairs[i][1],...p.pairs.filter((_,j)=>i!==j).map(x=>x[1])]})));
     case 5:return base(2,n).slice(-7);
     case 6:{
-      const q=base(3,0);
+      const q=base(3,0);addStoryPayoff(q,CU);
       if(p.change)q.push(card17('remember',{lines:p.past}),card17('change',{lines:[p.past[0],p.change],choices:[p.change[1],p.past[1][1],p.past[0][1]]}));
       return q;
     }
@@ -26169,9 +27722,10 @@ function mission17(ex){
 }
 RENDER.path17=ex=>{
   switch(ex.kind){
-    case 'preview':case 'remember':case 'reply':
-      shell17(ex.kind==='preview'?'Story preview':ex.kind==='reply'?'Misha':'Yesterday’s Story · Remember this scene?',ex.lines.map((l,i)=>bubble17(l,i)).join(''),ex.lines);return next17();
-    case 'gist':return choose17(ex,'Story preview','<h2>What did the second line mean?</h2><button class="piece17" data-clip17="0">🔊 Replay</button>',[ex.line]);
+    case 'scene':case 'guess':case 'payoff':return showTeaser(ex);
+    case 'remember':case 'reply':
+      shell17(ex.kind==='reply'?'Misha':'Yesterday’s Story · Remember this scene?',ex.lines.map((l,i)=>bubble17(l,i)).join(''),ex.lines);return next17();
+
     case 'predict':case 'apply':return choose17(ex,'Discover the Pattern',`<p>${ex.kind==='predict'?'Predict the missing word.':'Now try the pattern in a new example.'}</p><h2>${esc(ex.phrase)}</h2>`);
     case 'change':return choose17(ex,'Yesterday’s Story',ex.lines.map((l,i)=>bubble17(l,i,false)).join('')+'<h2>Which fact is different now?</h2>',ex.lines);
     case 'surprise':case 'retell':return buildLine17(ex);
@@ -26308,6 +27862,285 @@ function collection17(){
   if(!won.length)return '';
   return '<details class="bubble17" style="width:calc(100% - 32px)"><summary>Adventure collection · '+won.length+' of 7</summary>'+won.map(x=>'<p>'+esc(x[1])+'</p>').join('')+'</details>';
 }
+
+/* =====================================================================================
+   Unit routines, polished by Claude on top of ChatGPT's 17.0.0-preview.3 (Dec 21 2026).
+   Same activities and saved progress; the screens now use the app's own bubbles, word bank and microphone.
+   A unit can carry extra data (gaps, earsQ, last, tale...). Units without it keep ChatGPT's content in the new look.
+   ===================================================================================== */
+Object.assign(PATH_DATA.ru[2], {
+  scenePic: "../img/829d2dec1871.webp",
+  gaps: [
+    {t:"Я ___ сыр.", o:["хочу́","хо́чешь"], pic:"syr", line:["Я хочу́ сыр.","I want cheese.","50d5b406e042","teacher"], rule:"Talking about yourself? я → хочу́"},
+    {t:"Ты ___ чай?", o:["хо́чешь","хочу́"], pic:"chay", line:["Ты хо́чешь чай?","Do you want tea?","c0bdcc7950b8","teacher"], rule:"Talking to a friend? ты → хо́чешь"},
+    {t:"Я ___ сок.", o:["хочу́","хо́чешь"], pic:"sok", line:["Я хочу́ сок.","I want juice.","ec77eb26e725","teacher"], rule:"я → хочу́"},
+    {t:"Ма́ма, ты ___ я́блоко?", o:["хо́чешь","хочу́"], pic:"yabloko", line:["Ма́ма, ты хо́чешь я́блоко?","Mom, do you want an apple?","3768215f0921","teacher"], rule:"ты → хо́чешь"}
+  ],
+  twists: [
+    ["Па́па, ты хо́чешь чай?","Dad, do you want tea?","331a2f496842","teacher"],
+    ["Я хочу́ хлеб и молоко́.","I want bread and milk.","0fceb7383b9d","teacher"],
+    ["Нет, это не молоко́. Это сок.","No, this isn’t milk. This is juice.","650a8152d82e","teacher"],
+    ["Ма́ма, это не мяч! Это я́блоко!","Mom, this isn’t a ball! This is an apple!","632bcb769781","teacher"]
+  ],
+  ears: [
+    ["Чай? Нет, спаси́бо. Я хочу́ сок и я́блоко.","Tea? No, thank you. I want juice and an apple.","313576566a61","tima"],
+    ["Ми́ша, ты хо́чешь хлеб и сыр?","Misha, do you want bread and cheese?","65b017ac319e","mama"],
+    ["Это не сыр. Это хлеб. Вку́сно!","This isn’t cheese. This is bread. Yummy!","6f7b99184b33","papa"]
+  ],
+  earsQ: [
+    {ask:"What does Tima want?", o:["Juice and an apple","Tea and an apple","Juice and tea"], pics:[["sok","yabloko"],["chay","yabloko"],["sok","chay"]]},
+    {ask:"What is Mom offering?", o:["Bread and cheese","Bread and milk","Tea and cheese"], pics:[["hleb","syr"],["hleb","moloko"],["chay","syr"]]},
+    {ask:"What is Dad eating?", o:["Bread","Cheese","An apple"], pics:[["hleb"],["syr"],["yabloko"]]}
+  ],
+  last: {line:["Я хочу́ хлеб, сыр и чай.","I want bread, cheese, and tea.","7505121c2dd4","misha"], ask:"What does Misha want to drink?", o:["Tea","Juice","Milk"], pics:[["chay"],["sok"],["moloko"]]},
+  change: ["Это не дом. Это шко́ла!","This isn’t a house. This is a school!","8dc15991b71a","misha"],
+  tale: {from:"Unit 2", before:"dom", after:"shkola", o:["The house is a school now","The house is a phone now","The house is a book now"]},
+  pairs: [
+    ["Я хочу́ сыр.","I want cheese.","50d5b406e042","teacher","syr"],
+    ["Я хочу́ хлеб.","I want bread.","8efda03a7f1a","teacher","hleb"],
+    ["Я хочу́ сок.","I want juice.","ec77eb26e725","teacher","sok"],
+    ["Я хочу́ молоко́.","I want milk.","f68bf7dc8fac","teacher","moloko"]
+  ].map(x => x.slice(0,4)),
+  pairPics: ["syr","hleb","sok","moloko"],
+  replies: [
+    ["Сыр? Это вку́сно!","Cheese? That’s yummy!","a3270778142c","misha"],
+    ["Хлеб и сыр? Вку́сно!","Bread and cheese? Yummy!","8ef37c9d3e25","misha"],
+    ["Сок? И я хочу́ сок!","Juice? I want juice too!","5368eae6a053","misha"],
+    ["Молоко́? Да!","Milk? Sure!","043f98ce497d","misha"]
+  ],
+  follow: ["А чай хо́чешь?","And do you want tea?","6bb61441beec","misha"],
+  yesno: [["Да, хочу́.","Yes, I do.","7d0376fef03e","teacher"],["Нет, спаси́бо.","No, thank you.","c8e3d51d0c7d","teacher"]],
+  end: [["Вот чай!","Here’s the tea!","c8fce3f98986","misha"],["Нет? А я хочу́ чай!","No? Well, I want tea!","19853afef023","misha"]]
+});
+const WPIC17 = {};
+function wpic17(id){
+  if (!(CONTENT + id in WPIC17)){ let p = ""; for (const u of UNIT_IDS){ const w = (UNITS[u].words||[]).find(x => x.id === id); if (w){ p = w.pic || ""; break; } } WPIC17[CONTENT + id] = p; }
+  return WPIC17[CONTENT + id];
+}
+const face17 = who => who === "me" ? avHTML((P.profiles.find(x => x.id === P.current)||{}).avatar, 44) : AV[who]();
+const name17 = who => who === "me" ? "You" : WHO[who];
+/* one chat line, same look as the Full story. en: "show" | "tap" | "none"; hide: only dots until the words are opened */
+function talk17(l, i, en = "tap", hide, chat){
+  const who = l[3] === "teacher" ? "me" : l[3], right = who === "me" || (who === "misha" && !chat);   /* in a talk with the child, Misha sits on the left and the child on the right */
+  return `<div class="line ${right ? "right" : ""}" data-row17="${i}"><div class="av" aria-hidden="true">${face17(who)}</div>
+    <div class="bcol"><button class="bub" data-clip17="${i}" aria-label="Hear ${esc(name17(who))}"><span class="who">${name17(who)}</span>${hide ? `<span class="nxdots">🔊 • • •</span>` : `<b>${esc(l[0])}</b>${en === "show" ? `<small>${esc(l[1])}</small>` : ""}`}</button>${!hide && en === "tap" ? `<button class="trbtn" data-en17="${i}">See translation</button>` : ""}</div></div>`;
+}
+const notice17 = '<small role="status" id="missing17"></small>';
+function screen17(title, body, footer){ lessonShell(`<div class="nx"><p class="prompt">${esc(title)}</p>${body}${notice17}</div>`, footer || ""); }
+function wire17(lines, {rate = 1, auto = true, done} = {}){
+  const owner = L, pos = L.i, live = () => owner === L && L && L.i === pos;
+  const lit = i => app.querySelectorAll("[data-row17]").forEach(r => r.classList.toggle("on", +r.dataset.row17 === i));
+  async function run(from, to){
+    const gen = ++clipSequence17;
+    for (let i = from; i < to; i++){
+      if (!live() || gen !== clipSequence17 || document.hidden) return;
+      lit(i); const ok = await clip17(lines[i], rate);
+      if (!live() || gen !== clipSequence17) return;
+      if (!ok) break;
+    }
+    lit(-1); if (done && live() && gen === clipSequence17) done();
+  }
+  app.querySelectorAll("[data-clip17]").forEach(b => b.onclick = () => run(+b.dataset.clip17, +b.dataset.clip17 + 1));
+  app.querySelectorAll("[data-en17]").forEach(b => b.onclick = () => { const l = lines[+b.dataset.en17]; b.parentNode.querySelector(".bub").insertAdjacentHTML("beforeend", `<small>${esc(l[1])}</small>`); b.remove(); sfx.tap(); });
+  if (auto && S.listenOn !== false && lines.length) run(0, lines.length);
+  return {all: () => run(0, lines.length), stop: () => { ++clipSequence17; stopAudio(); lit(-1); }};
+}
+const hush17 = () => { ++clipSequence17; stopAudio(); };
+function options17(opts, grid){
+  return `<div class="opts ${grid ? "grid2" : ""}">${opts.map((o,k) => `<button class="opt ${o.pics ? "row" : ""}" data-k="${k}" aria-pressed="false">${(o.pics||[]).map(wpic17).join("")}<span>${esc(o.t)}</span></button>`).join("")}</div>`;
+}
+const opts17 = (o, pics) => shuffle(o.map((t,i) => ({t, ok: i === 0, pics: pics && pics[i]})));
+
+/* ---- circle 1: Story preview (ChatGPT's preview.3 idea and texts) ---- */
+showTeaser = function(ex){
+  const u = ex.topic, p = pack17(u), h = p.hook, lines = p.preview;
+  const cast = [...new Set(lines.map(l => l[3]))].map(storyFace).join("");
+  if (ex.kind === "scene"){
+    screen17("Story preview", `${p.scenePic ? `<img class="nxpic" src="${p.scenePic}" alt="">` : `<div class="peekCast">${cast}</div>`}
+      <p class="nxhead">${esc(h.title)}</p><p style="margin:0;font-size:18px">${esc(h.setup)}</p><p class="sub">Make a guess for fun. You won’t be graded.</p>`);
+    return storyButton(S.listenOn === false ? "Read the scene" : "Listen to the scene", next);
+  }
+  if (ex.kind === "payoff"){
+    const g = previewChoice(u); if (g === null) return next();
+    screen17("Remember your guess?", `<p class="nxhead">${esc(h.question)}</p>
+      <div class="card"><div class="sub" style="margin:0">You picked</div><div style="font-size:22px;font-weight:800">${esc(h.options[g])}</div></div>
+      <div class="story">${talk17(h.proof, 0, "show")}</div>
+      <p class="nxhead">${g === h.answer ? "🎉 You called it!" : "Here’s how it turned out"}</p><p style="margin:0;font-size:18px">${esc(h.result)}</p>`);
+    wire17([h.proof]); return storyButton("Continue", next);
+  }
+  let words = S.listenOn === false ? 1 : 0;   /* 0 = only listen, 1 = words, 2 = words and English */
+  const draw = first => {
+    screen17("What happens next?", `<div class="story">${lines.map((l,i) => talk17(l, i, words === 2 ? "show" : "none", !words)).join("")}</div>
+      <button class="nxlink" id="nxw">${["Show the words","Show the English","Hide the words"][words]}</button>
+      <p class="nxhead">${esc(h.question)}</p>
+      <div class="opts">${h.options.map((s,i) => `<button class="opt" style="min-height:54px;padding:8px" data-guess="${i}">${esc(s)}</button>`).join("")}</div>`);
+    wire17(lines, {auto: first});
+    $("#nxw").onclick = () => { hush17(); words = (words + 1) % 3; draw(false); };
+    app.querySelectorAll("[data-guess]").forEach(b => b.onclick = () => { hush17(); sfx.pop(); (S.storyGuesses ??= {})[u] = +b.dataset.guess; save(); next(); });
+  };
+  draw(true);
+};
+
+/* ---- circle 3: pattern ---- */
+function gap17(ex){
+  const g = ex.g, opts = opts17(g.o);
+  screen17(ex.n === 0 ? "Which word fits?" : "Now try this one", `<div class="card">${g.pic ? `<div class="nxbig">${wpic17(g.pic)}</div>` : ""}<div class="nxgap ru">${esc(g.t).replace("___", "<i>?</i>")}</div>${g.line ? `<div class="sub" style="margin:0;text-align:center">${esc(g.line[1])}</div>` : ""}</div>${options17(opts, true)}`, checkFooter());
+  choice(opts, o => o.ok, () => g.line ? esc(g.line[0]) : esc(g.t.replace("___", g.o[0])), null, () => {
+    const i = app.querySelector(".nxgap i"); if (i) i.textContent = g.o[0];
+    if (g.line && S.listenOn !== false) setTimeout(() => clip17(g.line), 350);
+  });
+  const chk = $("#checkBtn").onclick; $("#checkBtn").onclick = () => { chk(); const d = app.querySelector("#footer .fb div"); if (d) d.insertAdjacentHTML("beforeend", `<p>${esc(g.rule)}</p>`); };
+}
+/* ---- circles 4 and 9: our word bank. Tap a word to place it, tap it again to send it back ---- */
+const bare17 = w => w.replace(/[^\p{L}\p{M}-]/gu, "");
+buildLine17 = function(ex){
+  const retell = ex.kind === "retell", line = ex.line, p = pack17(CU);
+  const names = /^(Ми́ша|Ти́ма|Misha|Tima|Lena|А́ня|Ana)$/;
+  const need = line[0].split(/\s+/).map(bare17).filter(Boolean).map(w => names.test(w) ? w : w.toLowerCase());
+  if (!ex.bank){
+    const have = new Set(need.map(clean17)), pool = [];
+    p.twists.concat(p.pairs).forEach(l => l[0].split(/\s+/).map(bare17).forEach(w => { const k = clean17(w); if (k && !have.has(k) && !names.test(w)){ have.add(k); pool.push(w.toLowerCase()); } }));
+    ex.bank = shuffle(need.concat(sample(pool, Math.min(2, pool.length))));
+  }
+  const bank = ex.bank, order = [];
+  const top = retell ? `<div class="story">${talk17(p.past[0], 0, "show")}</div><p class="sub">What did Misha say this time? <b>${esc(line[1])}</b></p>` : `<div class="card"><div style="font-family:var(--font-head);font-weight:700;font-size:23px">${esc(line[1])}</div></div>`;
+  screen17(retell ? "Yesterday’s Story: tell it yourself" : "Surprise! Build a new sentence", `${top}<div class="answer" id="ans" aria-label="Your answer"></div><div class="bank" id="bank">${bank.map((t,k) => `<button class="tile" data-k="${k}">${esc(t)}</button>`).join("")}</div>`, checkFooter());
+  if (retell) wire17([p.past[0]]);
+  const draw = () => {
+    $("#ans").innerHTML = order.map(k => `<button class="tile" data-a="${k}">${esc(bank[k])}</button>`).join("");
+    app.querySelectorAll("#bank .tile").forEach(b => b.classList.toggle("used", order.includes(+b.dataset.k)));
+    app.querySelectorAll("#ans .tile").forEach(b => b.onclick = () => { order.splice(order.indexOf(+b.dataset.a), 1); sfx.remove(); draw(); });
+    setReady(order.length > 0);
+  };
+  app.querySelectorAll("#bank .tile").forEach(b => b.onclick = () => { const k = +b.dataset.k; if (order.includes(k)) return; if (!order.length) hush17(); order.push(k); sfx.place(); if (S.listenOn !== false && vpFind(bank[k])) speakQ(bank[k]); draw(); });
+  $("#checkBtn").onclick = () => {
+    clearQueue(); hush17();
+    const ok = clean17(order.map(k => bank[k]).join(" ")) === clean17(line[0]);
+    $("#ans").classList.add(ok ? "ok" : "no");
+    feedback(ok, esc(line[0]), ok ? esc(line[1]) : "");
+    if (S.listenOn !== false) setTimeout(() => clip17(line), 350);
+  };
+};
+/* ---- circles 5 and 9: listening ---- */
+function ears17(ex){
+  const l = ex.line, who = l[3] === "teacher" ? "misha" : l[3], q = ex.q, opts = opts17(q ? q.o : ex.choices, q && q.pics);
+  screen17(ex.kind === "ears" ? "Detective Ears" : "Listen closely", `<div class="nxears"><div><div class="nxface">${who === "misha" ? chip("happy-sitting") : AV[who]()}</div><div class="nxwho">${WHO[who]}</div></div>
+      <button class="speaker" data-clip17="0" aria-label="Listen again" style="width:76px;height:76px;font-size:34px">🔊</button></div>
+    <button class="nxlink" id="nxw">Show the words</button>
+    <p class="nxhead">${esc(q ? q.ask : "What did you hear?")}</p>${options17(opts)}`, checkFooter());
+  wire17([l], {rate: ex.rate || 1});
+  const show = () => { ex.assisted = true; $("#nxw").outerHTML = `<div class="ru" style="text-align:center;font-weight:800;font-size:19px">${esc(l[0])}</div>`; };
+  $("#nxw").onclick = show; if (S.listenOn === false) show();
+  choice(opts, o => o.ok, () => esc(opts.find(o => o.ok).t));
+  const chk = $("#checkBtn").onclick;
+  $("#checkBtn").onclick = () => {
+    hush17(); const pick = app.querySelector(".opts .opt[aria-pressed='true']"), ok = pick && opts[+pick.dataset.k].ok;
+    if (ok && ex.kind === "ears" && !ex.assisted && S.listenOn !== false){ bumpCnt("listen"); questProgress("listen", 1); }
+    chk(); const d = app.querySelector("#footer .fb div"); if (d) d.insertAdjacentHTML("beforeend", `<p>${esc(l[0])}</p>`);
+  };
+}
+/* ---- circle 7: Yesterday's Story ---- */
+function past17(ex){
+  const p = pack17(CU), t = p.tale;
+  screen17("Yesterday’s Story", `<p class="nxhead">Remember this ${t ? "from " + t.from : "scene"}?</p><p class="sub">Listen carefully. Next time, one thing will be different!</p><div class="story">${ex.lines.map((l,i) => talk17(l, i, "show")).join("")}</div>`);
+  wire17(ex.lines); storyButton("What’s different?", next);
+}
+function change17(ex){
+  const p = pack17(CU), t = p.tale, opts = t ? opts17(t.o) : opts17([ex.choices[0], ...ex.choices.slice(1).filter(x => x !== ex.lines[0][1])]);
+  screen17("What changed?", `<div class="nxtwo"><div><b class="t">BEFORE</b>${t ? wpic17(t.before) : ""}<div class="ru">${esc(p.past[1][0])}</div></div><div><b class="t">NOW</b><div style="font-size:44px;height:${t ? 64 : 50}px">❓</div><div class="sub" style="margin:6px 0 0">Listen to Misha</div></div></div>
+    <div class="story">${ex.lines.map((l,i) => talk17(l, i, "none")).join("")}</div>${options17(opts)}`, checkFooter());
+  wire17(ex.lines); choice(opts, o => o.ok, () => esc(opts.find(o => o.ok).t));
+  const chk = $("#checkBtn").onclick; $("#checkBtn").onclick = () => { hush17(); chk(); if (t){ const q = app.querySelector(".nxtwo>div:last-child"); q.innerHTML = `<b class="t">NOW</b>${wpic17(t.after)}<div class="ru">${esc(ex.lines[1][0])}</div>`; } };
+}
+/* ---- circle 8: a real back-and-forth, microphone first ---- */
+function heard17(options, raw){
+  const n = clean17(raw), exact = answer17(options, raw); if (exact >= 0) return exact;
+  const words = options.map(l => clean17(l[0]).split(" ")), said = new Set(n.split(" "));
+  const hit = words.map((w,i) => { const own = w.filter(x => !words.some((o,j) => j !== i && o.includes(x))); return own.length && own.some(x => said.has(x)) ? i : -1; }).filter(i => i >= 0);
+  return hit.length === 1 ? hit[0] : -1;
+}
+branch17 = function(ex, i){
+  const p = pack17(ex.topic), said = (ex.stage ? p.yesno : p.pairs)[i], past = (ex.past || []).concat(ex.stage ? [ex.response, ex.line] : [ex.line], [said]);
+  return ex.stage ? [card17("reply", {past, lines:[p.end[i]]})] : [card17("mission", {topic:ex.topic, stage:1, line:p.follow, response:p.replies[i], past})];
+};
+function reply17(ex){
+  const past = ex.past || [], all = past.concat(ex.lines);
+  screen17("Talk with Misha", `<div class="story">${all.map((l,i) => talk17(l, i, i < past.length ? "none" : "show", false, true)).join("")}</div>`);
+  wire17(all, {auto:false}); if (S.listenOn !== false) setTimeout(() => { const b = app.querySelector(`[data-clip17="${all.length-1}"]`); if (b) b.click(); }, 250);
+  storyScroll(); storyButton("Continue", next);
+}
+mission17 = function(ex){
+  const p = pack17(ex.topic), options = ex.stage ? p.yesno : p.pairs, pics = ex.stage ? null : p.pairPics;
+  const hints = ex.topic <= 8 ? 2 : ex.topic <= 18 ? 1 : 0, past = (ex.past || []).slice(-2), fresh = [ex.response, ex.line].filter(Boolean), all = past.concat(fresh);
+  const canMic = azOn() && S.speakOn !== false && navigator.onLine && !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
+  let tap = !canMic, open = hints === 2 || tap, sent = false, rec = null, timer = null, busy = false;
+  const ideas = () => `<p class="nxlbl">${tap ? "Say it out loud, then tap your answer" : "You can say (tap to hear it)"}</p><div class="nxsay">${options.map((l,i) => `<button data-idea="${i}">${pics ? wpic17(pics[i]) : ""}<span>${tap || hints ? `<b>${tap || hints === 2 ? esc(l[0]) : esc(l[1])}</b>${tap || hints === 2 ? `<small>${esc(l[1])}</small>` : ""}` : `<b>${esc(l[1])}</b>`}</span></button>`).join("")}</div>`;
+  screen17(ex.stage ? "Talk with Misha" : "Talk with Misha: " + p.task.toLowerCase(), `<div class="story">${all.map((l,i) => talk17(l, i, i < past.length ? "none" : hints === 2 ? "show" : "tap", false, true)).join("")}</div>
+    <div class="nxmic" id="nxmic" ${tap ? "hidden" : ""}><button class="recbtn" id="rec17" aria-label="Tap to speak">🎙️</button><div class="reclbl" id="lbl17">Tap and answer Misha</div></div>
+    <div class="note" id="help17" role="status" style="text-align:center"></div><div id="ideas17"></div>`, `<button class="btn ghost" id="cant17">Can’t speak now</button>`);
+  const help = $("#help17"), btn = $("#rec17"), lbl = $("#lbl17"), owner = L, pos = L.i, live = () => owner === L && L.i === pos && btn.isConnected;
+  const player = wire17(all, {auto:false});
+  if (S.listenOn !== false) (async () => { const gen = ++clipSequence17; for (let i = past.length; i < all.length; i++){ if (gen !== clipSequence17 || !live() || document.hidden) return; if (!await clip17(all[i])) return; } })();
+  const accept = i => {
+    if (sent) return; sent = true; L.graded++; if (!ex.missed) L.firstTry++;
+    hush17(); sfx.good(); buzz(25);
+    L.queue.splice(L.i + 1, 0, ...branch17(ex, i)); L.total = L.queue.length; next();
+  };
+  const paint = () => {
+    $("#nxmic").hidden = tap; $("#cant17").classList.toggle("hidden", tap);
+    $("#ideas17").innerHTML = open ? ideas() : `<button class="nxlink" id="show17" style="display:block;margin:0 auto">💡 Give me an idea</button>`;
+    const sh = $("#show17"); if (sh) sh.onclick = () => { open = true; paint(); };
+    app.querySelectorAll("[data-idea]").forEach(b => b.onclick = () => { const i = +b.dataset.idea; if (busy || rec) return; if (tap) return accept(i); ++clipSequence17; clip17(options[i]); });
+  };
+  paint(); if (past.length) storyScroll();
+  $("#cant17").onclick = () => { if (rec){ clearTimeout(timer); try { rec.stop(); } catch(_){} rec = null; } tap = open = true; help.textContent = ""; paint(); };
+  const ui = on => { btn.classList.toggle("on", on); lbl.classList.toggle("on", on); lbl.textContent = on ? "Listening… tap when done" : "Tap and answer Misha"; };
+  const miss = t => { help.innerHTML = t; open = true; paint(); };
+  async function finish(){
+    clearTimeout(timer); const r = rec; if (!r) return; rec = null; busy = true; ui(false); lbl.textContent = "Checking…"; btn.disabled = true;
+    const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), ASSESS_MS);
+    try {
+      const wav = await r.stop(); if (!live()) return;
+      const res = await fetch(`https://${S.azRegion}.stt.speech.microsoft.com/speech/recognition/conversation/cognitiveservices/v1?language=${COURSE_LANG[CC]}&format=detailed`, {method:"POST", body:wav, signal:ctl.signal, headers:{"Ocp-Apim-Subscription-Key":S.azKey, "Content-Type":"audio/wav; codecs=audio/pcm; samplerate=16000", "Accept":"application/json"}});
+      if (!res.ok) throw Error("speech"); const j = await res.json(); if (!live()) return;
+      P.stt = P.stt || {}; const m = todayKey().slice(0,7); P.stt[m] = (P.stt[m]||0) + wav.size/32000; saveP();
+      const tries = (j.NBest||[]).flatMap(x => [x.Lexical, x.Display]).concat(j.DisplayText).filter(Boolean);
+      const hit = tries.map(t => heard17(options, t)).find(i => i >= 0);
+      if (hit !== undefined) return accept(hit);
+      ex.missed = true; miss(tries.length ? `I heard: <b>${esc(tries[tries.length-1])}</b><br>Try one of these.` : "I couldn’t hear you. Try again a little closer to the phone.");
+    } catch(e){ if (live()) miss("I couldn’t check that. Try again, or tap “Can’t speak now”."); }
+    finally { clearTimeout(tm); busy = false; if (live()){ btn.disabled = false; ui(false); } }
+  }
+  btn.onclick = async () => {
+    if (busy) return; if (rec) return finish();
+    hush17(); help.textContent = ""; busy = true;
+    try { const r = await startRec(); if (!live() || tap){ r.stop(); return; } rec = r; ui(true); sfx.mic(); buzz(20); timer = setTimeout(finish, 7000); }
+    catch(e){ if (live()){ tap = open = true; help.textContent = "The microphone isn’t available. Say it out loud, then tap your answer."; paint(); } }
+    finally { busy = false; }
+  };
+  const onHush = () => { if (!btn.isConnected){ window.removeEventListener("mishahush", onHush); return; } if (rec){ rec = null; clearTimeout(timer); ui(false); } };
+  window.addEventListener("mishahush", onHush);
+};
+
+const nineBase17 = nineBuild;
+nineBuild = function(level, n){
+  const p = pack17(CU), q = nineBase17(level, n);
+  if (level === 2) return (p.gaps || q.map(c => ({t:c.phrase, o:c.choices, rule:c.rule}))).map((g,i) => card17("gap", {g, n:i}));
+  if (level === 4 && p.earsQ) q.forEach(c => { c.q = p.earsQ[p.ears.indexOf(c.line)]; });
+  if (level === 8 && p.last){ const c = q.find(x => x.kind === "challenge"); if (c){ c.line = p.last.line; c.q = p.last; } }
+  return q;
+};
+const pathRender17 = RENDER.path17;
+RENDER.path17 = ex => {
+  switch (ex.kind){
+    case "gap": return gap17(ex);
+    case "ears": case "challenge": return ears17(ex);
+    case "remember": return past17(ex);
+    case "change": return change17(ex);
+    case "reply": return reply17(ex);
+    default: return pathRender17(ex);
+  }
+};
 
 useCourse(COURSE);
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost") && !/claude\.ai|claudeusercontent/.test(location.host)) navigator.serviceWorker.register("sw.js").catch(() => {});
