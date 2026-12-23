@@ -1,0 +1,48 @@
+/* ---- 17 preview, polished by Claude: the new routines use the app's own look ---- */
+.pathLesson{width:100%;max-width:none;margin:0;text-align:left;padding:0 0 20px}
+.pathLesson .tag{position:static;display:block;width:max-content;margin:2px 0 8px;font-size:13px}
+.pathLesson h2{font-family:var(--font-head);font-size:23px;margin:10px 0 12px;line-height:1.25}
+.pathLesson p{margin:6px 0 12px}
+.pathLesson .option17,.pathLesson .piece17,.pathLesson #input17{background:var(--surface);color:var(--ink);border:2px solid var(--line);border-bottom-width:5px;border-radius:18px;font:800 19px/1.3 var(--font-body)}
+.pathLesson .option17{text-align:center;min-height:60px;margin:0 0 12px}
+.pathLesson .bubble17{background:var(--surface);color:var(--ink);border:2px solid var(--line);border-radius:18px;text-align:left}
+.pathLesson .bubble17>button{border:0;background:var(--primary);border-radius:12px;padding:8px 10px;margin-right:6px;font-size:18px}
+.pathLesson small{color:var(--muted)}
+.nx{display:grid;gap:14px}
+.nx .nxpic{width:100%;border-radius:20px;border:2px solid var(--line);display:block}
+.nx .nxhead{font-family:var(--font-head);font-weight:700;font-size:21px;margin:0;line-height:1.25}
+.nx .sub{margin:0}
+.nx .story{gap:8px}
+.nx .line .bub{min-height:44px;font-family:inherit;color:var(--ink)}
+.nx .line.on .bub{border-color:var(--primary);background:var(--chip)}
+.nx .line .av{width:44px;height:44px}
+.nx .nxdots{letter-spacing:.25em;color:var(--muted);font-weight:800}
+.nx .opts{gap:10px}
+.nx .opts .wp,.nx .nxsay .wp{width:44px;height:44px;object-fit:contain}
+.nx .opt.row{flex-direction:row;justify-content:center;gap:10px;padding:8px 12px;min-height:60px}
+.nx .nxbig{width:120px;height:96px;margin:0 auto;display:grid;place-items:center}
+.nx .nxbig .wp{max-width:120px;height:96px;object-fit:contain}
+.nx .nxgap{font-size:30px;font-weight:800;text-align:center}
+.nx .nxgap i{display:inline-block;min-width:84px;border-bottom:3px solid var(--primary);color:var(--primary);font-style:normal}
+.nx .nxears{display:flex;align-items:center;justify-content:center;gap:16px}
+.nx .nxears .nxface{width:92px;height:92px;border-radius:50%;background:var(--chip);display:grid;place-items:center;font-size:56px;overflow:hidden;flex:none}
+.nx .nxears .nxface img{width:86px}
+.nx .nxears .nxwho{font-weight:800;text-align:center;margin-top:4px}
+.nx .nxtwo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.nx .nxtwo>div{background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:10px;text-align:center}
+.nx .nxtwo b.t{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+.nx .nxtwo .wp{width:64px;height:64px;object-fit:contain}
+.nx .nxtwo .ru{font-weight:800;font-size:18px;margin-top:6px}
+.nx .nxmic{display:grid;justify-items:center;gap:8px;padding-top:6px}
+.nx .nxsay{display:grid;gap:8px}
+.nx .nxsay button{appearance:none;font:inherit;color:var(--ink);cursor:pointer;display:flex;align-items:center;gap:10px;text-align:left;background:var(--surface);border:2px solid var(--line);border-bottom-width:4px;border-radius:16px;padding:6px 12px;min-height:54px}
+.nx .nxsay b{font-size:18px}.nx .nxsay small{display:block;margin:0}
+.nx .nxlbl{font-size:14px;font-weight:800;color:var(--muted);margin:0}
+.nxlink{appearance:none;border:0;background:none;color:var(--primary);font:800 15px var(--font-body);padding:8px;cursor:pointer;justify-self:center}
+.nx img.wp{margin:0!important;flex:none}
+.nx .nxbig .wp{width:96px;height:96px}
+.nx .opt.row{justify-content:flex-start;padding:8px 16px}
+.nx [hidden]{display:none!important}
+.nx .nxears .nxface img.chip{width:84px}
+.nx .nxtwo img.wp{margin:0 auto!important;display:block}
+.line .av img.chip.tima{width:40px;animation:none}.nx .nxears .nxface img.chip.tima{width:70px}
